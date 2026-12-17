@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="葛壮研究项目" />
+  <title>OES V4 — 严格审查修订记录与科学补充材料</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">OES V4 — 严格审查修订记录与科学补充材料</h1>
+<p class="author">葛壮研究项目</p>
+<p class="date">2026年12月17日</p>
+</header>
+<h2 id="建议">建议</h2>
+<p><strong>V4
+已完成实质性大修，但不能当作已证明新物理的论文，也不能自动视为通过投稿审查。</strong>
+目前可作为更严谨的局域有限差分方法和模型基准论文。投稿前需作者确认署名、单位、目标期刊、基金资助、致谢、数据政策与下述未解决的科学问题。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>V3 严重问题</th>
+<th>V4 修订</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1：K–Abar 负相关被理解为物理独立</td>
+<td>严格推导奇偶方差恒等式；独立奇数索引序列循环移位 2500 次</td>
+<td>解释修正，不给物理 p 值</td>
+</tr>
+<tr class="even">
+<td>A2：CD–Vpn 合并相关</td>
+<td>1857 点四类奇偶分层、符号对齐</td>
+<td>已解决</td>
+</tr>
+<tr class="odd">
+<td>A3：得分分母</td>
+<td>零、样本均值、奇偶均值基准，绝对 RMS、偏差及共同覆盖</td>
+<td>描述性解决</td>
+</tr>
+<tr class="even">
+<td>A4：物理隔离</td>
+<td>修正质量中心、多项式反例、频率增益，取消唯一机制主张</td>
+<td>已修正</td>
+</tr>
+<tr class="odd">
+<td>A5：协方差/依赖</td>
+<td>下载官方主核素协方差，完整时传播，否则标记并给上界；相邻链敏感性</td>
+<td>次级核素与跨版本协方差未解决</td>
+</tr>
+<tr class="even">
+<td>A6：新文献和模型</td>
+<td>引用 Simpson 2026 TITAN、AME 第一/二部分影响及 BSkG5；BSkG4
+代理量</td>
+<td>BSkG5 表未取得，未实际比较</td>
+</tr>
+<tr class="odd">
+<td>B1：闭壳层</td>
+<td>真正窗口外均值、28项调整、相邻链、奇偶及完整窗口敏感性</td>
+<td>给定样本已处理；空间依赖仍待研究</td>
+</tr>
+<tr class="even">
+<td>B2：筛选项</td>
+<td>去除 80Y 重复表示，展示符号及质量贡献</td>
+<td>旧版 NUBASE 数据、跨版依赖仍在</td>
+</tr>
+<tr class="odd">
+<td>B3：既有 pn 文献、Wigner 项</td>
+<td>引用关键文献，有限差分联系、背景及 Wigner 泄漏</td>
+<td>已纳入</td>
+</tr>
+<tr class="even">
+<td>B4：模型覆盖</td>
+<td>2591 共同质量，1614/1348 差分位置；新增信息敏感性</td>
+<td>非真正留出预测</td>
+</tr>
+<tr class="odd">
+<td>B4：过度断言</td>
+<td>删除全图均为负、Sb/Bi
+唯一、自动态指定、模型差异均为新物理等断言</td>
+<td>撤回</td>
+</tr>
+<tr class="even">
+<td>C：图</td>
+<td>六套中英文新图，奇偶方差、分层、基准、闭壳层、Sb/Bi、共同覆盖</td>
+<td>已替换</td>
+</tr>
+<tr class="odd">
+<td>C：配对经验拟合</td>
+<td>删除证据不足拟合及因果解释</td>
+<td>撤回</td>
+</tr>
+<tr class="even">
+<td>C：全核图可视化</td>
+<td>原版本归档，V4 聚焦核心主张的检验</td>
+<td>不冒称全部完成</td>
+</tr>
+<tr class="odd">
+<td>C：数据政策</td>
+<td>私有 GitHub、清单、校验和、代码与补充数值</td>
+<td>公开 DOI 与授权待定</td>
+</tr>
+<tr class="even">
+<td>C：投稿格式</td>
+<td>独立中英文及 clean REVTeX</td>
+<td>仍需作者核准</td>
+</tr>
+</tbody>
+</table>
+<h2 id="数值补充和文件说明">数值补充和文件说明</h2>
+<p>全部 V4 数值结果在 V4/results，原始 V3 数据与文稿在
+history/drive_originals_20261217，独立严格评审在
+review/20261217_v3_independent_audit。原始文件不修改。</p>
+<ul>
+<li>parity_variance.csv：1525
+个共同中子相邻对，采用总体方差的协方差恒等式和等级系数；</li>
+<li>parity_rotation_diagnostic.csv：2500 次说明性移位，按 Z
+区分连续独立奇数 N，并重建重复对；</li>
+<li>pn_common.csv、pn_parity.csv：1857 共同位置和奇偶系数；按 (-1)^Z
+符号对齐；</li>
+<li>model_scores.csv：模型、方向、诊断、掩膜、样本数、均值、标准差、偏差、RMS、中位绝对误差与三个基准；</li>
+<li>edition_new_scores.csv：原始标记回顾性选择，不是真正训练外预测；</li>
+<li>closure_windows.csv：七个闭壳层×四个窗口，位置均值、链重采样、相邻链、28项调整百分位、完整窗口、等链均值、奇偶均值；随机种子
+20261217；</li>
+<li>chart_reference.csv：全核图与严格窗口外均值；</li>
+<li>Sb_Bi_contrast.csv、Sb_Bi_covariance.csv：索引、值、对角实验误差、保守上界、模型预测、官方协方差覆盖；</li>
+<li>covariance_propagated.csv、covariance_coverage.csv、covariance_diagonal_check.csv：可支持的完整传播、缺项及误差、源比较；</li>
+<li>candidate_mass_drivers.csv、candidates.csv：三个不同筛选项，质量权重和各质量变化贡献；</li>
+<li>BSkG4_internal_proxies.csv、summary.json：模型内部代理量比较、摘要数值；</li>
+<li>official_mass_comparison.csv：下载的官方舍入表与归档未舍入表 3723
+个键全部匹配，外推标记完全相同，质量过剩最大差 0.000004 keV、误差最大差
+0.000005 keV；</li>
+<li>analysis_log.txt、covariance_log.txt：实际计算和覆盖检查日志。</li>
+</ul>
+<h2 id="不确定度的证据边界">不确定度的证据边界</h2>
+<p>官方下三角文件为主核素协方差，并非所有次级核态。仅当完整矩阵元存在、单位匹配、对角线在容差内一致、子矩阵数值半正定时进行完整传播。3249/27602
+行通过，24353 行缺一个或多个矩阵元。完整误差/对角误差比范围
+0.0275–1.2266。所选 Sb/Bi 核函数均缺完整协方差。任意相关性上界来自
+Cauchy–Schwarz 不等式；它不是实验误差估计。链自助区间、模型残差 RMS
+均不同于质量测量协方差。跨版本差值 d 的协方差需
+Sigma(2026)+Sigma(2020)-Sigma(2026,2020)-Sigma(2020,2026)，交叉项缺失。</p>
+<h2 id="titan-溯源">TITAN 溯源</h2>
+<p>AME2026 I（CPC 50, 120002）列有 137Sb–136Xe（24Be25）及
+137Sb–137Cs（26Si.A），主影响舍入为 91%、9%；AME2026 II（CPC 50,
+120003）表II给出 90.5%、9.5%。第一部分将
+138Sb–138Ba（26Si.A）列为次级输入。参考文献 2026Si.A 为 R. Simpson 向 S.
+Naimi 的私人通信。随后公开 arXiv:2607.05647v1（2026年7月6日），TITAN
+报告质量过剩 -60037(20)、-54379(68) keV，并研究偶 Z 壳/配对结构，指出奇
+Z
+核解释困难。评价值已包含该输入，不是独立确认。其余版本筛选质量贡献的个别实验文献和核态指定仍需核查。</p>
+<h2 id="到-1-可复现操作手册">0 到 1 可复现操作手册</h2>
+<p>在仓库根目录，Python 3.12 环境下运行：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> V4/analysis/requirements.txt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> V4/analysis/analyze_v4.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> V4/analysis/covariance_v4.py</span></code></pre></div>
+<p>第一脚本独立计算全部非 R
+实验差分行并重建奇偶、模型、闭壳层、横向对比量和版本筛选。任何断言失败均终止。输出数值及中英文
+PDF/PNG 图。第二脚本需要 source_verification 官方 AME2026
+ZIP，不把缺项当零，检验对角线尺度和半正定后输出协方差表。随机种子固定；不同
+NumPy/SciPy 版本可能造成数值末位差异。中文绘图安装 Noto Sans CJK
+SC。源数据只读，仅生成 V4 输出。</p>
+<p>MD 为基准文稿；文档构建脚本生成多格式版本和 clean APS
+源码。编译命令见 V4/README.md。原始完整英文评审请见
+review/20261217_v3_independent_audit。</p>
+<h2 id="投稿前仍应完成">投稿前仍应完成</h2>
+<ol type="1">
+<li>获取次级质量响应/影响矩阵，独立确认 Sb/Bi
+指定核函数协方差；目前不可声明精确误差。</li>
+<li>获取并校验 BSkG5 质量表，检查
+HFB-30/31/32，在匹配数据上比较奇偶阻塞、形变及配对。BSkG5 DOI
+10.1016/j.physletb.2026.140590；本次未获取数表，无虚构结果。</li>
+<li>正确获取 AME2016/2020 未舍入表替代历史 NUBASE
+基准，核实候选项每个质量的实验来源和核态；不据此宣布新同核异能态。</li>
+<li>预设核区和窗口，使用空间/测量层级重采样；测试真实留出质量、测量前冻结的预测。当前未建立前瞻统计显著性。</li>
+<li>若目标
+PRL，需要真正新颖、稳健且量化的新物理结论，最好由独立微观理论和/或新实验支持；目前
+PRC 类型的方法和模型基准论文更合适。</li>
+<li>投稿前确认作者、单位、基金及致谢、参考文献、期刊格式及公开或受控 DOI
+数据归档。私有 GitHub 不是期刊公开数据访问。</li>
+</ol>
+</body>
+</html>

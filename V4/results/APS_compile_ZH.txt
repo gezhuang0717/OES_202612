@@ -1,0 +1,19 @@
+note: Running TeX ...
+warning: accessing absolute path `/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc`; build may not be reproducible in other environments
+warning: OES_V4_APS_clean_ZH.tex:153: Underfull \hbox (badness 10000) in paragraph at lines 152--153
+warning: OES_V4_APS_clean_ZH.tex:153: Underfull \hbox (badness 6268) in paragraph at lines 152--153
+warning: OES_V4_APS_clean_ZH.tex:163: Underfull \hbox (badness 1616) in paragraph at lines 162--163
+note: Running BibTeX on OES_V4_APS_clean_ZH.aux ...
+note: warnings were issued by BibTeX; use --print and/or --keep-logs for details.
+note: Rerunning TeX because bibtex was run ...
+warning: OES_V4_APS_clean_ZH.tex:153: Underfull \hbox (badness 10000) in paragraph at lines 152--153
+warning: OES_V4_APS_clean_ZH.tex:153: Underfull \hbox (badness 6658) in paragraph at lines 152--153
+warning: OES_V4_APS_clean_ZH.tex:163: Underfull \hbox (badness 1728) in paragraph at lines 162--163
+warning: OES_V4_APS_clean_ZH.tex:166: Underfull \hbox (badness 1009) in paragraph at lines 165--166
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `OES_V4_APS_clean_ZH.log` (22.400390625 KiB)
+note: Writing `OES_V4_APS_clean_ZH.blg` (1.6416015625 KiB)
+note: Writing `OES_V4_APS_clean_ZH.pdf` (292.578125 KiB)
+note: Skipped writing 4 intermediate files (use --keep-intermediates to keep them)

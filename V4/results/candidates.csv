@@ -1,0 +1,4 @@
+axis,filt,Z,N,A,new,sig_new,old_systematics,sig_old,z_sys,models_same_sign,zmin_models,z_WS4,z_HFB-27,z_FRDM-2012,z_BSkG4,candidate,same_sign_old_and_models
+p,Abar,27,41,68,916.958,14.708,1049.65,50.844,-2.507,True,1.303,1.467,1.303,3.325,1.934,True,False
+n,CD,39,41,80,-642.206,8.447,-856.275,96.479,2.21,True,1.019,-1.795,-1.593,-1.643,-1.019,True,False
+n,C,33,35,68,1169.95,26.823,1007.575,74.809,2.043,True,3.243,4.726,3.243,4.962,3.67,True,True

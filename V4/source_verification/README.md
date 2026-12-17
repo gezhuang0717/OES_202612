@@ -1,0 +1,8 @@
+# Source verification, 2026-12-17
+
+* AMDC unrounded source: https://amdc.impcas.ac.cn/masstables/Ame2026/mass_1.mas26 — direct independent download, exactly 494518 bytes, SHA-256 475e2b8e092ccb12855a2e0f56e51bbc72af797aaa385f173ad5afb4ec0ebe45; exact match to the archived input. No second duplicate file needed. Rounded table: https://amdc.impcas.ac.cn/masstables/Ame2026/mass.mas26 (local file official_mass_2026.mas26), compare all 3723 records; results/official_mass_comparison.csv.
+* Official AME2026 covariance file, https://www.anl.gov/sites/www/files/2026-11/covariance.mas26.zip ; member covariance.mas26, units nano-u squared. Archive included for reproducibility. Official resource page https://www.anl.gov/phy/atomic-mass-data-resources.
+* AME2026 I DOI https://doi.org/10.1088/1674-1137/aebcec, II https://doi.org/10.1088/1674-1137/aebceb. Part I Sec. 4.3 describes covariance and influence; Part I A=137/138 input listings, Part II Table II 137Sb entry, ref 2026Si.A confirm inputs. Full publisher PDFs consulted, not redistributed in new archive.
+* Simpson et al. https://arxiv.org/abs/2607.05647 ; abstract and Table I inspected; TITAN measurement of 137,138Sb, 138Sb first determination. Source PDF consulted, not redistributed in new archive.
+* BSkG5 https://doi.org/10.1016/j.physletb.2026.140590 ; official supplementary table listed but could not retrieve through publisher. No BSkG5 calculations claimed.
+* REVTeX source distribution https://ctan.org/pkg/revtex ; official class obtained by the TeX engine from its verified bundle. No need to redistribute the entire class source ZIP.

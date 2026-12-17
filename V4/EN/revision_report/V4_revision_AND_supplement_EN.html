@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Prepared for Zhuang Ge" />
+  <meta name="dcterms.date" content="2026-12-17" />
+  <title>OES V4 — critical revision record and scientific supplement</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">OES V4 — critical revision record and scientific
+supplement</h1>
+<p class="author">Prepared for Zhuang Ge</p>
+<p class="date">17 December 2026</p>
+</header>
+<h2 id="recommendation">Recommendation</h2>
+<p><strong>Major revision successfully implemented in V4; do not treat
+V4 as a discovery paper or as an automatically submission-approved
+manuscript.</strong> It is a much more defensible finite-difference and
+benchmark paper. Before submission the author must confirm authorship,
+affiliation, target APS journal, acknowledgments, data policy and
+validation status; the remaining scientific gaps below determine the
+scope.</p>
+<h3 id="revision-matrix">Revision matrix</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>V3 critical issue</th>
+<th>V4 action</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1: K–Abar correlation claimed independent</td>
+<td>Exact even/odd covariance identity; unique odd-sequence circular
+rotation, 2500 trials, no physical p-value</td>
+<td>Resolved interpretation</td>
+</tr>
+<tr class="even">
+<td>A2: pooled CD–Vpn correlation</td>
+<td>Four parity strata and sign alignment on 1857 common entries</td>
+<td>Resolved</td>
+</tr>
+<tr class="odd">
+<td>A3: score denominator</td>
+<td>Report zero, sample-mean and parity-mean baselines, absolute
+RMS/bias/median error and common support</td>
+<td>Resolved descriptively</td>
+</tr>
+<tr class="even">
+<td>A4: physical filter isolation</td>
+<td>Correct mass centers, polynomial counterexamples, frequency gain; no
+unique mechanism</td>
+<td>Resolved wording/algebra</td>
+</tr>
+<tr class="odd">
+<td>A5: covariance and dependence</td>
+<td>Download official primary covariance, propagate only complete
+supported matrices, carry missing flags and upper bounds; closure block
+sensitivity</td>
+<td>Partial: secondary/cross-edition covariance unresolved</td>
+</tr>
+<tr class="even">
+<td>A6: literature/model updates</td>
+<td>Include Simpson 2026 TITAN plus AME Part I/II influences, BSkG5
+publication citation; BSkG4 microscopic proxies</td>
+<td>Partial: BSkG5 table not retrieved; newer models not
+benchmarked</td>
+</tr>
+<tr class="odd">
+<td>B1: closures</td>
+<td>True outside-window means, 28-test adjustment, adjacent-chain
+blocks, parity and complete-window sensitivities</td>
+<td>Addressed for given data; spatial dependence remains</td>
+</tr>
+<tr class="even">
+<td>B2: candidates</td>
+<td>Remove redundant 80Y representation, show signs, weighted mass
+drivers, no discovery/state assignments</td>
+<td>Partial: old NUBASE source and cross-edition dependence persist</td>
+</tr>
+<tr class="odd">
+<td>B3: prior pn literature and Wigner</td>
+<td>Cite key primary studies; mixed differences and polynomial/Wigner
+leakage</td>
+<td>Addressed in manuscript</td>
+</tr>
+<tr class="even">
+<td>B4: model support</td>
+<td>2591 common mass sample; 1614/1348 new-filter supports; edition-new
+sensitivity, not a held-out forecast</td>
+<td>Partial: genuine blind/frozen model forecast absent</td>
+</tr>
+<tr class="odd">
+<td>B4: unsupported sweeping assertions</td>
+<td>Remove claims of all-chart negativity, uniqueness of Sb/Bi,
+automatic assignment, model discrepancies solely missing physics</td>
+<td>Resolved by withdrawing claims</td>
+</tr>
+<tr class="even">
+<td>C: figures</td>
+<td>Six recreated bilingual figure pairs, parity variances,
+sign-stratified correlation, zero/mean skill, closure intervals, Sb/Bi
+uncertainties and model curves, shared support</td>
+<td>Replaced</td>
+</tr>
+<tr class="odd">
+<td>C: pairing trend fit</td>
+<td>Removed unsupported fit and causal interpretation rather than
+retaining weak extrapolation</td>
+<td>Withdrawn</td>
+</tr>
+<tr class="even">
+<td>C: full chart maps</td>
+<td>Historical versions preserved, new V4 focuses on tests for strongest
+claims</td>
+<td>Scoped out, not claimed complete</td>
+</tr>
+<tr class="odd">
+<td>C: data availability</td>
+<td>Private pinned GitHub archive, checksum inventory, code, output
+supplement</td>
+<td>Public DOI/permissions pending</td>
+</tr>
+<tr class="even">
+<td>C: publication style</td>
+<td>Separate manuscript and clean REVTeX source; English intended for
+APS, Chinese scientific reference edition</td>
+<td>Author review pending</td>
+</tr>
+</tbody>
+</table>
+<h2 id="numerical-supplement-and-file-map">Numerical supplement and file
+map</h2>
+<p>Every number in the revised paper is tied to a machine-readable table
+in V4/results. The full original V3 data and manuscripts are preserved
+unchanged under history/drive_originals_20261217, and the original
+referee report with independent audit under
+review/20261217_v3_independent_audit.</p>
+<ul>
+<li>parity_variance.csv: 1525 common neutron adjacent pairs,
+population-standard-deviation convention, exact Pearson covariance
+identity and rank coefficients.</li>
+<li>parity_rotation_diagnostic.csv: 2500 illustrative rotations,
+contiguous unique odd-N sequences grouped by Z, repeated pair indexes
+retained.</li>
+<li>pn_common.csv, pn_parity.csv: all 1857 matched locations and
+parity-class coefficients; signed alignment by (-1)^Z.</li>
+<li>model_scores.csv: model, axis, filter, mask, n, mean, SD, bias, RMS,
+median absolute residual, three denominator choices.</li>
+<li>edition_new_scores.csv: retrospective selection using original
+flags. Not a true forecast; data are partly shared with historical
+editions and calibration.</li>
+<li>closure_windows.csv: seven closures × four windows, location means,
+chain resampling, adjacent-pair resampling, 28-test adjusted percentile
+bounds, complete windows, equal-chain mean, parity means. Resampling
+seed 20261217.</li>
+<li>chart_reference.csv: all-chart and truly window-excluded mean.</li>
+<li>Sb_Bi_contrast.csv and Sb_Bi_covariance.csv: each isotope index,
+values, experimental diagonal error, arbitrary-covariance upper bound,
+model predictions, official coverage status.</li>
+<li>covariance_propagated.csv, covariance_coverage.csv,
+covariance_diagonal_check.csv: exact supported covariance, missing-entry
+flags, uncertainties and source comparison.</li>
+<li>candidate_mass_drivers.csv and candidates.csv: three unique flagged
+stencils, mass weights and old/new contributions.</li>
+<li>BSkG4_internal_proxies.csv and summary.json: proxy comparison,
+numerical summaries.</li>
+<li>official_mass_comparison.csv: 3723 matching keys from downloaded
+rounded official table vs archived unrounded table; no difference in
+extrapolation flags, max absolute mass-excess difference 0.000004 keV
+and sigma difference 0.000005 keV.</li>
+<li>analysis_log.txt, covariance_log.txt: executed numeric checks and
+coverage counts.</li>
+</ul>
+<h2 id="uncertainty-what-was-and-was-not-established">Uncertainty: what
+was and was not established</h2>
+<p>The lower-triangle official file contains primary-nuclide
+covariances, not every secondary state. Full propagation succeeds when
+all matrix entries exist, units match, diagonals pass the consistency
+tolerance and the submatrix is numerically PSD. 3249/27602 rows pass;
+24353 lack one or more entries. The reference mass errors are rounded
+for low-uncertainty cases; tolerances are documented in code. The exact
+full-to-diagonal ratio spans 0.0275–1.2266. No full coverage for the
+selected Sb/Bi stencils. The upper bound follows Cauchy–Schwarz: for any
+positive-semidefinite covariance with fixed marginal errors, the
+magnitude of each covariance is at most the product of those errors. It
+is not a measured error bar. Neither bootstrap intervals nor model
+residual RMS represents the covariance of every mass. For a
+cross-edition difference d,
+Sigma(d)=Sigma(2026)+Sigma(2020)-Sigma(2026,2020)-Sigma(2020,2026); the
+cross terms are unavailable.</p>
+<h2 id="titan-source-provenance">TITAN source provenance</h2>
+<p>AME2026 I (CPC 50, 120002) lists 137Sb–136Xe (24Be25) and 137Sb–137Cs
+(26Si.A), with primary influences rounded to 91% and 9%. AME2026 II (CPC
+50, 120003) Table II lists 90.5% and 9.5%. Part I labels 138Sb–138Ba
+(26Si.A) secondary. Bibliography 2026Si.A gives R. Simpson, private
+communication to S. Naimi. Simpson et al. arXiv:2607.05647v1 (6 July
+2026) reports -60037(20), -54379(68) keV and interprets even-Z
+shell/pairing structure; odd-Z analysis is challenging. Evaluation
+values incorporate these input results, so no independent confirmation.
+Other edition-screen mass drivers still require individual
+literature/assignment verification before any state-level assertion.</p>
+<h2 id="reproduction-manual">Reproduction manual</h2>
+<p>From repository root, use Python 3.12:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> V4/analysis/requirements.txt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> V4/analysis/analyze_v4.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> V4/analysis/covariance_v4.py</span></code></pre></div>
+<p>The first job independently rederives every non-R experimental kernel
+row and reconstructs parity, model, closure, contrast and edition
+analyses. Failure of an assertion stops execution. It writes results and
+all English/Chinese PDF/PNG figures. The second job requires the
+official AME2026 ZIP from source_verification, does not fill missing
+entries, validates diagonal scale and positive semidefiniteness, and
+writes the covariance tables. Initial computation is deterministic for
+the specified seed, subject to NumPy/SciPy version differences. Install
+Noto Sans CJK SC for Chinese figure rendering. The source files are
+read-only input; regenerate only the V4 outputs.</p>
+<p>The manuscript MD files are canonical. The regular formats are
+generated from these, and the APS clean source is created by the
+document build script. See V4/README.md for compilation commands. Full
+original review remains in review/20261217_v3_independent_audit.</p>
+<h2 id="remaining-publication-gates">Remaining publication gates</h2>
+<ol type="1">
+<li>Obtain secondary-mass response/measurement influence matrix and
+independent verification of covariance propagation for the specific
+Sb/Bi stencils; do not claim exact errors meanwhile.</li>
+<li>Retrieve and verify BSkG5 model table, check HFB-30/31/32 and
+compare parity-dependent blocking/deformation observables. BSkG5 DOI is
+10.1016/j.physletb.2026.140590; access to supplementary data failed in
+this session. No fabricated numbers.</li>
+<li>Replace NUBASE-derived old baselines with correct unrounded
+AME2016/2020 mass files and verify every candidate measurement source
+and state. No novel-isomer claim.</li>
+<li>Predefine region windows and spatial/measurement-level resampling;
+evaluate genuinely withheld experimental data and model predictions
+frozen before those measurements. Prospective significance is not
+established.</li>
+<li>For a PRL-level claim, require a genuinely new robust quantitative
+physical finding, ideally linked to new measurements or independent
+microscopic predictions. A PRC-style methods/benchmark article is a more
+defensible target today.</li>
+<li>Confirm final author and affiliation, institutional review,
+reference metadata, acknowledgment/funding, target journal and
+public/embargoed DOI data archive before submitting. Private GitHub does
+not constitute public journal data access.</li>
+</ol>
+</body>
+</html>

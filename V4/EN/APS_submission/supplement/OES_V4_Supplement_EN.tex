@@ -1,0 +1,232 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Latin Modern Roman}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Noto Serif CJK SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Noto Serif CJK SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Supplemental Material: Parity-resolved finite-difference diagnostics of nuclear masses},
+  pdfauthor={Zhuang Ge},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Supplemental Material: Parity-resolved finite-difference
+diagnostics of nuclear masses}
+\author{Zhuang Ge}
+\date{}
+
+\begin{document}
+\maketitle
+
+\subsection{S1. Reproducible
+definitions}\label{s1.-reproducible-definitions}
+
+The main text defines neutron-direction mass kernels and proton
+counterparts. In all CSV files the stored index is the integer N for the
+neutron direction or Z for the proton direction. Mass excesses and
+propagated uncertainties are in keV.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Diagnostic & Kernel offsets & Relative weights \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D3 & -1, 0, 1 & s × (1,-2,1)/2 \\
+Roes & -3,-2,0,1 & s × (-1,2,-2,1)/2 \\
+K & -3,-2,-1,0,1,2 & (-1,1,2,-2,-1,1)/2 \\
+Abar & -3,-2,-1,0,1,2 & s × (-1,3,-2,-2,3,-1)/4 \\
+G & -3,-2,-1,0,1,2,3,4 & s × (1,-3,1,5,-5,-1,3,-1)/4 \\
+CD & D3 × transverse (-1,0,+1) & transverse weights (-1/2,1,-1/2) \\
+C & Roes × transverse (-1,0,+1) & transverse weights (-1/2,1,-1/2) \\
+D4 & -2,-1,0,1 & s × (-1,3,-3,1)/4 \\
+D5 & -2,-1,0,1,2 & -s × (1,-4,6,-4,1)/8 \\
+\end{longtable}
+
+Here s is (-1) to the power of the stored integer index. For d2n (or
+d2p), the mass stencil uses offsets -2,0,+2 and weights 1,-2,1. For Vpn
+the four offsets in (Z,N) are (0,0), (0,-2), (-2,0), (-2,-2) with
+weights -1/4,+1/4,+1/4,-1/4.
+
+\subsection{S2. Data and masks}\label{s2.-data-and-masks}
+
+All 3723 archived AME2026 unrounded mass records match the independently
+downloaded AMDC file byte-for-byte; 2687 have no extrapolation markers.
+Stencil completeness requires every nonzero-weight input, no
+extrapolated input for the measured mask, and all four model inputs for
+common-model support. The clean flag is reproduced from the archived
+selection. Exact masks and data are in the analysis source and result
+tables. All 42,375 exported non-R rows are independently recomputed. The
+model comparison uses Z≥8; the five-filter shared sets contain 1614
+neutron and 1348 proton positions. The parity sample uses A≥40, original
+clean flags and distance greater than three from standard closures at
+the pair label. It comprises 1525 neutron pairs.
+
+\subsection{S3. Uncertainty treatment}\label{s3.-uncertainty-treatment}
+
+The official AME2026 primary covariance ZIP contains 1,112,286
+lower-triangle records, with 1491 diagonals. Among matched
+nonextrapolated non-R filter rows, 3249 permit full covariance
+propagation and 24,353 have missing entries. Source mass units and
+nano-u squared conversion, consistency tolerance and
+positive-semidefinite check are implemented in covariance\_v4.py.
+Missing covariances are not zero-filled. All selected Sb/Bi full stencil
+covariances remain unavailable; diagonal and worst-case uncertainty
+bounds are reported. The ratio full/diagonal over supported stencils has
+median 0.993 and central 90\% 0.368--1.002. These are not bounds on the
+variation across nuclei.
+
+\subsection{S4. Model and closure
+tables}\label{s4.-model-and-closure-tables}
+
+Machine-readable CSVs accompany this supplemental material under
+V4/results. model\_scores.csv records per-filter and common-five
+support, residual RMS, median absolute residual, bias, zero, centered
+and parity-centered scores. edition\_new\_scores.csv represents the
+evaluation-new subset, not a fully independent forecast.
+closure\_windows.csv contains the 28 closure/window combinations,
+counts, chain means, percentile confidence intervals and adjacent-chain
+sensitivity. The primary offset window is +3 to +6. We use 30,000 chain
+resampling trials per window and retain complete-window and equal-chain
+summaries. The additional Bonferroni percentile quantiles have tail
+probability 0.05/56. The design is descriptive conditional on observed
+chains.
+
+\subsection{S5. Transverse contrast and candidate
+records}\label{s5.-transverse-contrast-and-candidate-records}
+
+pn\_common.csv contains all 1857 paired CD/Vpn positions; pn\_parity.csv
+records pooled and parity-class Spearman coefficients.
+Sb\_Bi\_contrast.csv and Sb\_Bi\_covariance.csv give all displayed
+experimental and model values, uncertainties, and official covariance
+status. candidates.csv and candidate\_mass\_drivers.csv preserve the
+retrospective screen, old and new mass contributions, original
+standardized residuals, and directional consistency. Shared inputs and
+cross-edition correlations preclude independent discovery significance.
+
+\subsection{S6. Reproduction}\label{s6.-reproduction}
+
+From the repository root, install the pinned Python dependencies in a
+Python 3.12 environment. Run the following in sequence:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pip}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ V4/analysis/requirements.txt}
+\ExtensionTok{python}\NormalTok{ V4/analysis/verify\_official\_mass.py}
+\ExtensionTok{python}\NormalTok{ V4/analysis/analyze\_v4.py}
+\ExtensionTok{python}\NormalTok{ V4/analysis/covariance\_v4.py}
+\end{Highlighting}
+\end{Shaded}
+
+All input tables are preserved in the archived source tree, with SHA-256
+provenance. The scripts rebuild all numerical results and
+English/Chinese PDF/PNG figures. The official covariance and official
+rounded source used for checks are in V4/source\_verification. Noto CJK
+fonts are required for Chinese labels. The manuscript and this
+supplement distinguish computed results, missing covariance, and
+retrospective versus prospective inference.
+
+\end{document}
