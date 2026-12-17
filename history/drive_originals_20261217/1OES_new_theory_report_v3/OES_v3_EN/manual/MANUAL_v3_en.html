@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-17" />
+  <title>OES filter toolkit – manual (version 3)</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">OES filter toolkit – manual (version 3)</h1>
+<p class="subtitle">Code, data, figures and documents of the paper on
+same-parity curvature filters</p>
+<p class="date">2026-12-17</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Contents</h2>
+<ul>
+<li><a href="#what-the-toolkit-does" id="toc-what-the-toolkit-does">1.
+What the toolkit does</a></li>
+<li><a href="#quick-start" id="toc-quick-start">2. Quick start</a></li>
+<li><a href="#data" id="toc-data">3. Data</a>
+<ul>
+<li><a href="#a-new-mass-evaluation" id="toc-a-new-mass-evaluation">3.1
+A new mass evaluation</a></li>
+</ul></li>
+<li><a href="#the-package-oes" id="toc-the-package-oes">4. The package
+<code>oes</code></a>
+<ul>
+<li><a href="#oesdata.py" id="toc-oesdata.py">4.1
+<code>oes/data.py</code></a></li>
+<li><a href="#oesfilters.py" id="toc-oesfilters.py">4.2
+<code>oes/filters.py</code></a></li>
+<li><a href="#oesstats.py" id="toc-oesstats.py">4.3
+<code>oes/stats.py</code></a></li>
+<li><a href="#oesplotstyle.py-and-oeslayoutcheck.py" id="toc-oesplotstyle.py-and-oeslayoutcheck.py">4.4
+<code>oes/plotstyle.py</code> and
+<code>oes/layoutcheck.py</code></a></li>
+</ul></li>
+<li><a href="#analysis-scripts-and-their-outputs" id="toc-analysis-scripts-and-their-outputs">5. Analysis scripts and
+their outputs</a></li>
+<li><a href="#figures" id="toc-figures">6. Figures</a></li>
+<li><a href="#statistics-conventions" id="toc-statistics-conventions">7.
+Statistics conventions</a></li>
+<li><a href="#tests-and-checks" id="toc-tests-and-checks">8. Tests and
+checks</a></li>
+<li><a href="#troubleshooting" id="toc-troubleshooting">9.
+Troubleshooting</a></li>
+<li><a href="#provenance-and-versions" id="toc-provenance-and-versions">10. Provenance and versions</a></li>
+</ul>
+</nav>
+<h1 id="what-the-toolkit-does">1. What the toolkit does</h1>
+<p>The toolkit computes linear mass filters (exact finite-difference
+kernels on mass excesses) over the whole chart of nuclides, compares
+them with mass models and between mass-evaluation editions, and produces
+every number, table and figure of the paper, in English and in
+Chinese.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Filter</th>
+<th>Code name</th>
+<th>Masses</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Δ⁽³⁾</td>
+<td><code>D3</code></td>
+<td>3</td>
+<td>odd–even indicator (pairing + mean field)</td>
+</tr>
+<tr class="even">
+<td>R</td>
+<td><code>R</code></td>
+<td>4</td>
+<td>curvature residual of S₂ₙ (central third difference)</td>
+</tr>
+<tr class="odd">
+<td>R^OES</td>
+<td><code>Roes</code></td>
+<td>4</td>
+<td>Δ⁽³⁾(N) − Δ⁽³⁾(N−2)</td>
+</tr>
+<tr class="even">
+<td>K</td>
+<td><code>K</code></td>
+<td>5</td>
+<td>shell curvature, free of odd–even staggering; K = ½[δ₂ₙ(N) −
+δ₂ₙ(N−1)]</td>
+</tr>
+<tr class="odd">
+<td>Ā</td>
+<td><code>Abar</code></td>
+<td>5</td>
+<td>odd–even gradient, free of curvature</td>
+</tr>
+<tr class="even">
+<td>G_OES</td>
+<td><code>G</code></td>
+<td>8</td>
+<td>curvature of Δ⁽³⁾</td>
+</tr>
+<tr class="odd">
+<td>C_Δ</td>
+<td><code>CD</code></td>
+<td>9</td>
+<td>odd-nucleon quenching; = −¼(−1)^N δ²_N δ²_Z ME</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td><code>C</code></td>
+<td>12</td>
+<td>odd-nucleon contrast of the gradient; C = C_Δ(N) − C_Δ(N−2)</td>
+</tr>
+</tbody>
+</table>
+<p>Every filter exists for neutrons (<code>axis=&quot;n&quot;</code>, along
+isotopic chains) and protons (<code>axis=&quot;p&quot;</code>, along isotonic
+chains).</p>
+<h1 id="quick-start">2. Quick start</h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">--break-system-packages</span> numpy scipy pandas matplotlib      <span class="co"># Python 3.9+</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/run_all_v3.sh</span>          <span class="co"># tests, analysis of AME2026 and AME2020, diagnostics, fact checks, edition comparisons</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">/tmp/render.sh</span>                   <span class="co"># or: the two make_figures.py commands of Sec. 6 (English and Chinese figures)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> scripts/make_v3_macros.py <span class="at">--root</span> . <span class="at">--out</span> paper_v3/numbers_v3.tex <span class="at">--json</span> results_ame2026/v3_facts.json</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> L <span class="kw">in</span> en zh<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> <span class="at">-I</span> scripts/make_tables.py    <span class="at">--results</span> results_ame2026 <span class="at">--out</span> paper_v3/tables_<span class="va">$L</span> <span class="at">--lang</span> <span class="va">$L</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> <span class="at">-I</span> scripts/make_tables_v3.py <span class="at">--facts</span> results_ame2026/v3_facts.json <span class="at">--out</span> paper_v3/tables_<span class="va">$L</span> <span class="at">--lang</span> <span class="va">$L</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> results_ame2026/numbers.tex paper_v3/numbers.tex</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/build_v3.sh</span> en<span class="kw">;</span> <span class="ex">./scripts/build_v3.sh</span> zh                  <span class="co"># paper: pdf, tex, docx, html, md</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/build_reports_v3.sh</span> en<span class="kw">;</span> <span class="ex">./scripts/build_reports_v3.sh</span> zh  <span class="co"># fact-check report: same five formats</span></span></code></pre></div>
+<p>Everything takes about 15 minutes on two cores. Outputs go to
+<code>results*/</code>, <code>figures_v3*/</code>,
+<code>paper_v3/</code> and <code>deliver_v3/&lt;lang&gt;/</code>. Run
+every Python script with <code>python3 -I</code> (isolated mode), from
+the toolkit root.</p>
+<h1 id="data">3. Data</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Content</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>data/ame2026/mass_1.mas26</code></td>
+<td>AME2026 masses, unrounded (primary)</td>
+<td>AMDC, supplied by the author</td>
+</tr>
+<tr class="even">
+<td><code>data/ame2026/nubase_1.mas26</code></td>
+<td>NUBASE2026 (rounded; used for the rounding test)</td>
+<td>idem</td>
+</tr>
+<tr class="odd">
+<td><code>data/raw/2020_nubase_4.mas20.txt</code></td>
+<td>NUBASE2020, i.e. AME2020 ground states (rounded)</td>
+<td>nucleardatapy 1.0.2</td>
+</tr>
+<tr class="even">
+<td><code>data/raw/2016_nubase2016.txt</code></td>
+<td>NUBASE2016, i.e. AME2016 ground states (rounded)</td>
+<td>nucleardatapy 1.0.2</td>
+</tr>
+<tr class="odd">
+<td><code>data/raw/2014-WS4-RIPL4.dat</code></td>
+<td>WS4 (without RBF correction)</td>
+<td>RIPL-4, github.com/IAEA-NDS/RIPL-4, commit 9fab0be</td>
+</tr>
+<tr class="even">
+<td><code>data/raw/2013-HFB27-RIPL4.dat</code></td>
+<td>HFB-27</td>
+<td>RIPL-4</td>
+</tr>
+<tr class="odd">
+<td><code>data/raw/2012-FRDM-RIPL4.dat</code></td>
+<td>FRDM-2012</td>
+<td>RIPL-4</td>
+</tr>
+<tr class="even">
+<td><code>data/raw/2025-BSkG4.txt</code></td>
+<td>BSkG4</td>
+<td>nucleardatapy 1.0.2</td>
+</tr>
+</tbody>
+</table>
+<p>SHA-256 hashes are in <code>data/README.md</code> and in the
+fact-check report. The model set is defined in one place,
+<code>oes.data.THEORY_FILES</code>; to use another table, add it to
+<code>data/raw/</code> and to that dictionary (the reader recognises
+RIPL-4 fixed-width files, nucleardatapy <code>Z N Mexp Mth ...</code>
+files and plain <code>Z N M</code> files from their header). <strong>Use
+the newest table of each model family</strong>: the v3 set is WS4,
+HFB-27, FRDM-2012 and BSkG4. HFB-30–32 and BSkG5 are newer but were not
+obtainable offline; add them here when available and re-run
+everything.</p>
+<h2 id="a-new-mass-evaluation">3.1 A new mass evaluation</h2>
+<p><code>oes.data.read_any(path)</code> recognises AME
+<code>mass_1</code> files (unrounded; preferred) and NUBASE files. For a
+new edition, run
+<code>run_analysis.py --mass &lt;file&gt; --edition &lt;name&gt; --out &lt;dir&gt;</code>,
+then <code>compare_editions.py</code> against the previous edition.
+Nothing else needs to change.</p>
+<h1 id="the-package-oes">4. The package <code>oes</code></h1>
+<h2 id="oesdata.py">4.1 <code>oes/data.py</code></h2>
+<ul>
+<li><code>read_ame_mass1(path)</code>, <code>read_nubase(path)</code>,
+<code>read_any(path)</code> →
+<code>{(Z, N): Entry(me, sigma, extrapolated)}</code> (mass excess and
+uncertainty in keV; <code>extrapolated</code> is True for <code>#</code>
+values).</li>
+<li><code>read_theory(path)</code> → same dictionary for a model table
+(sigma = 0).</li>
+<li><code>THEORY_FILES</code>, <code>MAGIC</code>,
+<code>ME_NEUTRON</code>, <code>ME_HYDROGEN</code>.</li>
+</ul>
+<h2 id="oesfilters.py">4.2 <code>oes/filters.py</code></h2>
+<ul>
+<li>Kernel functions
+<code>k_D3, k_R, k_Roes, k_K, k_Abar, k_G, k_CD, k_C (Z, N, axis)</code>
+return <code>{(dZ, dN): weight}</code> on mass excesses;
+<code>FILTERS</code> maps the code names to them.</li>
+<li><code>evaluate(table, Z, N, kernel, cov=None)</code> →
+<code>(value, sigma, measured)</code>; <code>sigma</code> is the exact
+propagation √(Σ w²σ²) (or wᵀCw with a covariance matrix
+<code>cov</code>); <code>measured</code> is False if any mass is
+extrapolated or missing.</li>
+<li><code>kernel_norm2(kernel)</code> (Σw²),
+<code>frequency_response(kernel, k)</code>.</li>
+</ul>
+<p>To add a filter: write <code>k_new(Z, N, axis)</code> returning its
+weights, add it to <code>FILTERS</code>, and add a test in
+<code>tests/test_identities.py</code>. <code>run_analysis.py</code> then
+evaluates it everywhere.</p>
+<h2 id="oesstats.py">4.3 <code>oes/stats.py</code></h2>
+<p><code>chain_bootstrap(values, groups, stat, n_boot, seed)</code>
+resamples whole chains (blocks) with replacement and returns the
+statistic’s distribution; <code>explained_variance(exp, model)</code>;
+<code>rms(x)</code>.</p>
+<h2 id="oesplotstyle.py-and-oeslayoutcheck.py">4.4
+<code>oes/plotstyle.py</code> and <code>oes/layoutcheck.py</code></h2>
+<ul>
+<li><code>use_style()</code>, <code>panel_label(ax, &quot;(a)&quot;)</code>,
+<code>OKABE</code> colours, <code>MODEL_COLORS</code>,
+<code>chart_map(...)</code> (nuclide-chart maps).</li>
+<li><code>nuclide_label(Z, N, filt, axis)</code> →
+e.g. <code>$^{66}$Fe $\bar A_n$</code>.</li>
+<li><code>place_labels(ax, [(x, y, text), ...])</code>: collision-aware
+labels. Candidate positions on rings around each point are scored by the
+data markers and lines under the text, crossing of reference lines,
+leaving the axes, and overlap with the legend or other labels; up to
+~2·10⁵ combinations are searched jointly. Call after
+<code>tight_layout</code>.</li>
+<li><code>save(fig, stem)</code> writes <code>stem.pdf</code> and a
+300-dpi <code>stem.png</code> and first runs
+<code>layoutcheck.audit(fig)</code>, which reports text–text overlaps
+(true rotated boxes), text over data, legends over data and fonts below
+6 pt into <code>layout_report.json</code> next to the figure. A clean
+figure has an empty list. Exempt an artist with
+<code>artist.set_gid(&quot;layout-ok&quot;)</code>.</li>
+</ul>
+<h1 id="analysis-scripts-and-their-outputs">5. Analysis scripts and
+their outputs</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Arguments</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>run_analysis.py</code></td>
+<td><code>--mass --theory-dir --out --edition</code></td>
+<td><code>filters_long.csv</code> (every filter value, σ, measured flag,
+model values), <code>results.json</code>, <code>numbers.tex</code>,
+<code>post_closure.csv</code>, <code>model_rms.csv</code>,
+<code>anomalies_G.csv</code>, <code>chains.csv</code>, pairing-law fits
+with 95% bootstrap bands</td>
+</tr>
+<tr class="even">
+<td><code>diag_KA.py</code></td>
+<td><code>--results --raw --mass</code></td>
+<td><code>diag_KA.json</code>: K–Ā tests (parity, A bins, transitional
+regions, chains, chain-shift null, synthetic control, models), Theil–Sen
+fit with 95% band, binned medians, noise-induced correlation</td>
+</tr>
+<tr class="odd">
+<td><code>factcheck.py</code></td>
+<td><code>--results --raw [--mass]</code></td>
+<td><code>factcheck.json</code>, <code>factcheck_log.txt</code>: 97
+checks, ways A/B/C</td>
+</tr>
+<tr class="even">
+<td><code>compare_editions.py</code></td>
+<td><code>--old --old-label --new --new-label --theory-dir --out</code></td>
+<td><code>mass_diff.csv</code>, <code>filter_diff.csv</code>,
+<code>screen.csv</code>, <code>summary.json</code>,
+<code>headline.json</code></td>
+</tr>
+<tr class="odd">
+<td><code>make_v3_macros.py</code></td>
+<td><code>--root --out --json</code></td>
+<td><code>numbers_v3.tex</code> (LaTeX macros) and
+<code>v3_facts.json</code></td>
+</tr>
+<tr class="even">
+<td><code>make_tables.py</code>, <code>make_tables_v3.py</code></td>
+<td><code>--lang en|zh</code></td>
+<td>LaTeX tables with identical numbers in both languages</td>
+</tr>
+<tr class="odd">
+<td><code>make_factcheck_report.py</code></td>
+<td><code>--lang --aux --out</code></td>
+<td>fact-check report (Markdown)</td>
+</tr>
+<tr class="even">
+<td><code>run_all_v3.sh</code></td>
+<td>–</td>
+<td>runs the analysis chain for AME2026 and AME2020 in parallel</td>
+</tr>
+<tr class="odd">
+<td><code>build_v3.sh LANG</code>,
+<code>build_reports_v3.sh LANG</code></td>
+<td><code>en</code> or <code>zh</code></td>
+<td>paper and report in PDF, TeX, DOCX, HTML, MD</td>
+</tr>
+</tbody>
+</table>
+<p>Definitions used by <code>compare_editions.py</code>: a mass is
+<em>revised</em> if it moved by &gt; 3σ_old and ≥ 0.5 keV; a filter
+value carries <em>new information</em> if it is clean in the new edition
+and not in the old one; its <em>old systematics</em> is the old-edition
+value built from extrapolated masses; z_sys = (new − old)/√(σ_new² +
+σ_old²); a <em>candidate</em> has |z_sys| &gt; 2 and is missed by all
+four models in the same direction with min|z_m| &gt; 1.</p>
+<h1 id="figures">6. Figures</h1>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> scripts/make_figures.py <span class="at">--results</span> results_ame2026 <span class="at">--out</span> figures_v3    <span class="at">--lang</span> en <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">--compare</span> results/compare_2020_2026,results/compare_2016_2020 [--only fig9]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> scripts/make_figures.py <span class="at">--results</span> results_ame2026 <span class="at">--out</span> figures_v3_zh <span class="at">--lang</span> zh <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">--compare</span> results/compare_2020_2026,results/compare_2016_2020</span></code></pre></div>
+<p>All visible strings pass through <code>figure_text.T(s, lang)</code>;
+the Chinese dictionary is <code>figure_text.ZH</code>. Chinese figures
+use Noto Sans CJK SC with DejaVu Sans fallback, and true minus
+signs.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Paper (v3)</th>
+<th>Content</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>fig1_kernels</code></td>
+<td>Fig. 1</td>
+<td>kernels (a) and frequency responses (b)</td>
+<td>closed form</td>
+</tr>
+<tr class="even">
+<td><code>fig2_maps_neutron</code>, <code>fig3_maps_proton</code></td>
+<td>Figs. 2, 3</td>
+<td>chart maps of R^OES, K, Ā, C</td>
+<td><code>filters_long.csv</code></td>
+</tr>
+<tr class="odd">
+<td><code>fig6_pairing_law</code></td>
+<td>Fig. 4</td>
+<td>Δ⁽³⁾ vs A with fitted laws and 95% bootstrap bands</td>
+<td><code>filters_long.csv</code>, <code>results.json</code></td>
+</tr>
+<tr class="even">
+<td><code>fig4_post_closure</code></td>
+<td>Fig. 5</td>
+<td>post-closure means, parity split, models</td>
+<td><code>results.json</code></td>
+</tr>
+<tr class="odd">
+<td><code>fig5_models</code></td>
+<td>Fig. 6</td>
+<td>explained variance; residual rms vs A</td>
+<td><code>results.json</code></td>
+</tr>
+<tr class="even">
+<td><code>fig9_K_vs_Abar</code></td>
+<td>Fig. 7</td>
+<td>K–Ā: hexbin, Theil–Sen fit + 95% band, binned medians; null tests;
+subsets and models</td>
+<td><code>diag_KA.json</code></td>
+</tr>
+<tr class="odd">
+<td><code>fig10_odd_nucleon_quenching</code></td>
+<td>Fig. 8</td>
+<td>C_Δ vs distance past closure</td>
+<td><code>results.json</code></td>
+</tr>
+<tr class="even">
+<td><code>fig8_chains</code></td>
+<td>Fig. 9</td>
+<td>Δ⁽³⁾, R^OES, C above ¹³²Sn and ²⁰⁸Pb; off-scale values as edge
+triangles</td>
+<td><code>chains.csv</code></td>
+</tr>
+<tr class="odd">
+<td><code>fig7_consensus</code></td>
+<td>Fig. 10</td>
+<td>windows missed by all four models</td>
+<td><code>anomalies_G.csv</code></td>
+</tr>
+<tr class="even">
+<td><code>fig11_editions_2020_2026</code>,
+<code>fig11_editions_2016_2020</code></td>
+<td>Figs. 11, 12</td>
+<td>edition comparison</td>
+<td><code>compare_*</code></td>
+</tr>
+</tbody>
+</table>
+<p>Recipes:</p>
+<ul>
+<li><em>Change a colour or a font size</em>:
+<code>oes/plotstyle.py</code> (<code>OKABE</code>,
+<code>MODEL_COLORS</code>, <code>use_style</code>). Keep fonts ≥ 6 pt;
+the audit flags smaller text.</li>
+<li><em>Move a legend</em>: change
+<code>loc</code>/<code>bbox_to_anchor</code> in the figure’s function;
+re-render and read <code>layout_report.json</code>.</li>
+<li><em>Label points</em>: use <code>P.place_labels</code> instead of
+fixed offsets.</li>
+<li><em>Add a fit</em>: compute the fit and its chain-bootstrap band in
+the analysis script (see <code>diag_KA.py</code>,
+<code>run_analysis.py</code> pairing law) and draw the band with
+<code>fill_between</code>; never draw a fitted line without its
+band.</li>
+<li><em>Translate a new label</em>: add the English string and its
+Chinese form to <code>figure_text.ZH</code>.</li>
+</ul>
+<h1 id="statistics-conventions">7. Statistics conventions</h1>
+<p>Confidence intervals come from chain (block) bootstrap: 4000 replicas
+for means, 1000 for explained variances, 400 for the Theil–Sen line and
+rank correlations, 200 for the pairing-law refits. Correlations are
+Spearman and slopes Theil–Sen. Explained variance = 1 − ⟨(exp −
+model)²⟩/⟨exp²⟩. Model uncertainty in consensus tests = the model’s
+chart-wide rms residual of the filter.</p>
+<h1 id="tests-and-checks">8. Tests and checks</h1>
+<ul>
+<li><code>tests/test_identities.py</code>: 15 identities on synthetic
+and random mass surfaces (kernel definitions, R^OES = Δ⁽³⁾(N) −
+Δ⁽³⁾(N−2), K–Ā orthogonality, kernel norms, K = δ₂ₙ identity, Δ⁽⁵⁾, C_Δ
+mixed fourth difference and its n/p symmetry, reader tests).</li>
+<li><code>factcheck.py</code>: ways A (independent parser and
+definitions), B (independent recomputation), C (external facts and
+robustness). Statuses PASS, FAIL, NOT ROBUST.</li>
+<li><code>layout_report.json</code> in each figure folder: must be empty
+for every figure.</li>
+</ul>
+<h1 id="troubleshooting">9. Troubleshooting</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chinese characters as boxes in figures</td>
+<td>install <code>fonts-noto-cjk</code>; CJK font must come first in
+<code>font.family</code></td>
+</tr>
+<tr class="even">
+<td>pandoc garbles Chinese</td>
+<td>run with <code>LC_ALL=C.UTF-8</code> (the build scripts do)</td>
+</tr>
+<tr class="odd">
+<td><code>Double subscript</code> in a table</td>
+<td>use <code>make_tables_v3.fsym(filt, axis)</code> for symbols with
+subscripts</td>
+</tr>
+<tr class="even">
+<td>a check FAILs after new data</td>
+<td>read <code>factcheck_log.txt</code>; a failed claim check means the
+paper’s sentence must change with the data</td>
+</tr>
+<tr class="odd">
+<td>model column read wrongly</td>
+<td>check the table header; <code>read_theory</code> selects the format
+from it</td>
+</tr>
+</tbody>
+</table>
+<h1 id="provenance-and-versions">10. Provenance and versions</h1>
+<p>Version 3 (17 December 2026): AME2026 primary; newest model tables;
+edition comparison; fit bands; layout audit; bilingual packages with
+identical content. See <code>CHANGELOG.md</code> for all changes and
+<code>deliver_v3/&lt;lang&gt;/factcheck/</code> for the verification of
+every statement.</p>
+</body>
+</html>

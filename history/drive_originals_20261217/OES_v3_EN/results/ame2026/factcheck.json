@@ -1,0 +1,1086 @@
+{
+ "mass_file": "mass_1.mas26",
+ "edition": "AME2026",
+ "checks": [
+  {
+   "id": "A0",
+   "item": "data",
+   "claim": "n and 1H mass excesses read; they cancel exactly in every filter kernel",
+   "way": "A",
+   "method": "read from file; kernel sums",
+   "expected": "present; sum of weights = 0 and first moment = 0 for every kernel",
+   "observed": "ME(n)=8071.31807, ME(1H)=7288.971083 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "A1",
+   "item": "data",
+   "claim": "ground-state count and measured count",
+   "way": "A",
+   "method": "independent parser",
+   "expected": "3723 / 2687",
+   "observed": "3723 / 2687",
+   "status": "PASS"
+  },
+  {
+   "id": "A2-D3",
+   "item": "all figures/tables",
+   "claim": "every D3 value equals its textbook definition",
+   "way": "A",
+   "method": "independent parser + explicit differences, every row",
+   "expected": "< 1e-6 keV",
+   "observed": "max 1.6e-11 keV over 6850 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A2-R",
+   "item": "all figures/tables",
+   "claim": "every R value equals its textbook definition",
+   "way": "A",
+   "method": "independent parser + explicit differences, every row",
+   "expected": "< 1e-6 keV",
+   "observed": "max 3.0e-11 keV over 6261 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A2-Roes",
+   "item": "all figures/tables",
+   "claim": "every Roes value equals its textbook definition",
+   "way": "A",
+   "method": "independent parser + explicit differences, every row",
+   "expected": "< 1e-6 keV",
+   "observed": "max 3.0e-11 keV over 6261 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A2-K",
+   "item": "all figures/tables",
+   "claim": "every K value equals its textbook definition",
+   "way": "A",
+   "method": "independent parser + explicit differences, every row",
+   "expected": "< 1e-6 keV",
+   "observed": "max 3.1e-11 keV over 5968 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A2-Abar",
+   "item": "all figures/tables",
+   "claim": "every Abar value equals its textbook definition",
+   "way": "A",
+   "method": "independent parser + explicit differences, every row",
+   "expected": "< 1e-6 keV",
+   "observed": "max 5.0e-08 keV over 5968 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A2-CD",
+   "item": "all figures/tables",
+   "claim": "every CD value equals its textbook definition",
+   "way": "A",
+   "method": "independent parser + explicit differences, every row",
+   "expected": "< 1e-6 keV",
+   "observed": "max 5.0e-08 keV over 6262 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A2-G",
+   "item": "all figures/tables",
+   "claim": "every G value equals its textbook definition",
+   "way": "A",
+   "method": "independent parser + explicit differences, every row",
+   "expected": "< 1e-6 keV",
+   "observed": "max 5.0e-08 keV over 5385 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A2-C",
+   "item": "all figures/tables",
+   "claim": "every C value equals its textbook definition",
+   "way": "A",
+   "method": "independent parser + explicit differences, every row",
+   "expected": "< 1e-6 keV",
+   "observed": "max 5.0e-08 keV over 5681 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A3-WS4",
+   "item": "Figs 4-8, Tables 4-6",
+   "claim": "WS4 filter values equal independent recomputation",
+   "way": "A",
+   "method": "independent model reader, Roes/G/C rows",
+   "expected": "< 1e-6 keV",
+   "observed": "max 2.2e-11 keV over 16940 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A3-HFB-27",
+   "item": "Figs 4-8, Tables 4-6",
+   "claim": "HFB-27 filter values equal independent recomputation",
+   "way": "A",
+   "method": "independent model reader, Roes/G/C rows",
+   "expected": "< 1e-6 keV",
+   "observed": "max 2.9e-11 keV over 16940 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A3-FRDM-2012",
+   "item": "Figs 4-8, Tables 4-6",
+   "claim": "FRDM-2012 filter values equal independent recomputation",
+   "way": "A",
+   "method": "independent model reader, Roes/G/C rows",
+   "expected": "< 1e-6 keV",
+   "observed": "max 4.0e-11 keV over 16940 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A3-BSkG4",
+   "item": "Figs 4-8, Tables 4-6",
+   "claim": "BSkG4 filter values equal independent recomputation",
+   "way": "A",
+   "method": "independent model reader, Roes/G/C rows",
+   "expected": "< 1e-6 keV",
+   "observed": "max 6.4e-11 keV over 16862 rows",
+   "status": "PASS"
+  },
+  {
+   "id": "A4",
+   "item": "selection",
+   "claim": "'measured' flag of R_n equals independent check of the 4 masses",
+   "way": "A",
+   "method": "every row",
+   "expected": "0 mismatches",
+   "observed": "0 mismatches",
+   "status": "PASS"
+  },
+  {
+   "id": "B1-D3",
+   "item": "Fig 1(b)",
+   "claim": "|H(k)| of D3 equals closed form",
+   "way": "B",
+   "method": "numerical sum vs closed form",
+   "expected": "< 1e-12",
+   "observed": "2.2e-16",
+   "status": "PASS"
+  },
+  {
+   "id": "B1-R",
+   "item": "Fig 1(b)",
+   "claim": "|H(k)| of R equals closed form",
+   "way": "B",
+   "method": "numerical sum vs closed form",
+   "expected": "< 1e-12",
+   "observed": "8.9e-16",
+   "status": "PASS"
+  },
+  {
+   "id": "B1-K",
+   "item": "Fig 1(b)",
+   "claim": "|H(k)| of K equals closed form",
+   "way": "B",
+   "method": "numerical sum vs closed form",
+   "expected": "< 1e-12",
+   "observed": "8.9e-16",
+   "status": "PASS"
+  },
+  {
+   "id": "B1-Abar",
+   "item": "Fig 1(b)",
+   "claim": "|H(k)| of Abar equals closed form",
+   "way": "B",
+   "method": "numerical sum vs closed form",
+   "expected": "< 1e-12",
+   "observed": "8.9e-16",
+   "status": "PASS"
+  },
+  {
+   "id": "B1-G",
+   "item": "Fig 1(b)",
+   "claim": "|H(k)| of G equals closed form",
+   "way": "B",
+   "method": "numerical sum vs closed form",
+   "expected": "< 1e-12",
+   "observed": "1.3e-15",
+   "status": "PASS"
+  },
+  {
+   "id": "B2-N28",
+   "item": "Fig 5, Table 4",
+   "claim": "post-closure mean after N28",
+   "way": "B",
+   "method": "explicit loop; bootstrap seed 99 (orig. 12345)",
+   "expected": "54.4 [25.0,83.9]",
+   "observed": "54.4 [25.0,85.1]",
+   "status": "PASS"
+  },
+  {
+   "id": "B2-N50",
+   "item": "Fig 5, Table 4",
+   "claim": "post-closure mean after N50",
+   "way": "B",
+   "method": "explicit loop; bootstrap seed 99 (orig. 12345)",
+   "expected": "50.3 [42.4,57.8]",
+   "observed": "50.3 [42.3,58.2]",
+   "status": "PASS"
+  },
+  {
+   "id": "B2-N82",
+   "item": "Fig 5, Table 4",
+   "claim": "post-closure mean after N82",
+   "way": "B",
+   "method": "explicit loop; bootstrap seed 99 (orig. 12345)",
+   "expected": "55.7 [46.5,65.1]",
+   "observed": "55.7 [46.5,64.7]",
+   "status": "PASS"
+  },
+  {
+   "id": "B2-N126",
+   "item": "Fig 5, Table 4",
+   "claim": "post-closure mean after N126",
+   "way": "B",
+   "method": "explicit loop; bootstrap seed 99 (orig. 12345)",
+   "expected": "21.9 [2.0,41.8]",
+   "observed": "21.9 [0.5,41.2]",
+   "status": "PASS"
+  },
+  {
+   "id": "B2-Z28",
+   "item": "Fig 5, Table 4",
+   "claim": "post-closure mean after Z28",
+   "way": "B",
+   "method": "explicit loop; bootstrap seed 99 (orig. 12345)",
+   "expected": "112.7 [78.9,145.5]",
+   "observed": "112.7 [78.3,143.9]",
+   "status": "PASS"
+  },
+  {
+   "id": "B2-Z50",
+   "item": "Fig 5, Table 4",
+   "claim": "post-closure mean after Z50",
+   "way": "B",
+   "method": "explicit loop; bootstrap seed 99 (orig. 12345)",
+   "expected": "79.3 [66.2,91.5]",
+   "observed": "79.3 [67.0,92.4]",
+   "status": "PASS"
+  },
+  {
+   "id": "B2-Z82",
+   "item": "Fig 5, Table 4",
+   "claim": "post-closure mean after Z82",
+   "way": "B",
+   "method": "explicit loop; bootstrap seed 99 (orig. 12345)",
+   "expected": "72.6 [57.9,87.1]",
+   "observed": "72.6 [58.4,86.7]",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-Roes-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Roes WS4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.5971",
+   "observed": "0.5971",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-Roes-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Roes HFB-27 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.3016",
+   "observed": "-0.3016",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-Roes-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Roes FRDM-2012 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.3947",
+   "observed": "0.3947",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-Roes-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Roes BSkG4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.1341",
+   "observed": "0.1341",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-Abar-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Abar WS4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.4943",
+   "observed": "0.4943",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-Abar-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Abar HFB-27 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.6905",
+   "observed": "-0.6905",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-Abar-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Abar FRDM-2012 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.2912",
+   "observed": "0.2912",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-Abar-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Abar BSkG4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.0631",
+   "observed": "-0.0631",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-G-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance G WS4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.5680",
+   "observed": "0.5680",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-G-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance G HFB-27 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.3213",
+   "observed": "-0.3213",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-G-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance G FRDM-2012 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.3540",
+   "observed": "0.3540",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-G-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance G BSkG4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.0658",
+   "observed": "0.0658",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-K-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance K WS4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.7272",
+   "observed": "0.7272",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-K-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance K HFB-27 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.2349",
+   "observed": "0.2349",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-K-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance K FRDM-2012 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.5384",
+   "observed": "0.5384",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-K-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance K BSkG4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.4063",
+   "observed": "0.4063",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-C-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance C WS4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.2833",
+   "observed": "0.2833",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-C-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance C HFB-27 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-1.6304",
+   "observed": "-1.6304",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-C-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance C FRDM-2012 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.5333",
+   "observed": "-0.5333",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-n-C-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance C BSkG4 (n)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.7987",
+   "observed": "-0.7987",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-Roes-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Roes WS4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.5458",
+   "observed": "0.5458",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-Roes-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Roes HFB-27 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.3804",
+   "observed": "-0.3804",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-Roes-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Roes FRDM-2012 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.3055",
+   "observed": "0.3055",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-Roes-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Roes BSkG4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.0439",
+   "observed": "0.0439",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-Abar-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Abar WS4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.4655",
+   "observed": "0.4655",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-Abar-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Abar HFB-27 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.6988",
+   "observed": "-0.6988",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-Abar-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Abar FRDM-2012 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.1993",
+   "observed": "0.1993",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-Abar-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance Abar BSkG4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.1282",
+   "observed": "-0.1282",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-G-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance G WS4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.4741",
+   "observed": "0.4741",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-G-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance G HFB-27 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.3938",
+   "observed": "-0.3938",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-G-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance G FRDM-2012 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.2085",
+   "observed": "0.2085",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-G-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance G BSkG4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.0016",
+   "observed": "0.0016",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-K-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance K WS4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.6577",
+   "observed": "0.6577",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-K-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance K HFB-27 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.2168",
+   "observed": "0.2168",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-K-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance K FRDM-2012 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.4599",
+   "observed": "0.4599",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-K-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance K BSkG4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.3092",
+   "observed": "0.3092",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-C-WS4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance C WS4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "0.3088",
+   "observed": "0.3088",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-C-HFB-27",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance C HFB-27 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-1.6661",
+   "observed": "-1.6661",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-C-FRDM-2012",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance C FRDM-2012 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.2244",
+   "observed": "-0.2244",
+   "status": "PASS"
+  },
+  {
+   "id": "B3-p-C-BSkG4",
+   "item": "Fig 6(a), Table 5",
+   "claim": "explained variance C BSkG4 (p)",
+   "way": "B",
+   "method": "sum form instead of mean form",
+   "expected": "-0.7074",
+   "observed": "-0.7074",
+   "status": "PASS"
+  },
+  {
+   "id": "B4-n-odd",
+   "item": "Fig 4, Table 3",
+   "claim": "pairing-law fit n odd",
+   "way": "B",
+   "method": "TRF optimiser, different start",
+   "expected": "c=3.151 MeV a=0.204 b=7.64",
+   "observed": "c=3.151 MeV a=0.204 b=7.64",
+   "status": "PASS"
+  },
+  {
+   "id": "B4-n-even",
+   "item": "Fig 4, Table 3",
+   "claim": "pairing-law fit n even",
+   "way": "B",
+   "method": "TRF optimiser, different start",
+   "expected": "c=7.629 MeV a=0.351 b=6.61",
+   "observed": "c=7.629 MeV a=0.351 b=6.61",
+   "status": "PASS"
+  },
+  {
+   "id": "B4-p-odd",
+   "item": "Fig 4, Table 3",
+   "claim": "pairing-law fit p odd",
+   "way": "B",
+   "method": "TRF optimiser, different start",
+   "expected": "c=3.037 MeV a=0.217 b=6.92",
+   "observed": "c=3.037 MeV a=0.217 b=6.92",
+   "status": "PASS"
+  },
+  {
+   "id": "B4-p-even",
+   "item": "Fig 4, Table 3",
+   "claim": "pairing-law fit p even",
+   "way": "B",
+   "method": "TRF optimiser, different start",
+   "expected": "c=13.434 MeV a=0.447 b=1.66",
+   "observed": "c=13.434 MeV a=0.447 b=1.66",
+   "status": "PASS"
+  },
+  {
+   "id": "B5-d-1",
+   "item": "Fig 8(a)",
+   "claim": "chart-average C_Delta at d=-1",
+   "way": "B",
+   "method": "explicit loop on independent masses",
+   "expected": "-347.6 (n=32)",
+   "observed": "-347.6 (n=32)",
+   "status": "PASS"
+  },
+  {
+   "id": "B5-d0",
+   "item": "Fig 8(a)",
+   "claim": "chart-average C_Delta at d=0",
+   "way": "B",
+   "method": "explicit loop on independent masses",
+   "expected": "-237.8 (n=30)",
+   "observed": "-237.8 (n=30)",
+   "status": "PASS"
+  },
+  {
+   "id": "B5-d1",
+   "item": "Fig 8(a)",
+   "claim": "chart-average C_Delta at d=1",
+   "way": "B",
+   "method": "explicit loop on independent masses",
+   "expected": "-235.4 (n=32)",
+   "observed": "-235.4 (n=32)",
+   "status": "PASS"
+  },
+  {
+   "id": "B5-d2",
+   "item": "Fig 8(a)",
+   "claim": "chart-average C_Delta at d=2",
+   "way": "B",
+   "method": "explicit loop on independent masses",
+   "expected": "-279.5 (n=30)",
+   "observed": "-279.5 (n=30)",
+   "status": "PASS"
+  },
+  {
+   "id": "B5-d4",
+   "item": "Fig 8(a)",
+   "claim": "chart-average C_Delta at d=4",
+   "way": "B",
+   "method": "explicit loop on independent masses",
+   "expected": "-312.8 (n=31)",
+   "observed": "-312.8 (n=31)",
+   "status": "PASS"
+  },
+  {
+   "id": "B6-Sb83",
+   "item": "Fig 8(b), Fig 9, Table 6",
+   "claim": "C_Delta(Sb, N=83)",
+   "way": "B",
+   "method": "independent masses vs kernel",
+   "expected": "-396.77 +- 3.85 keV",
+   "observed": "-396.77 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "B6-Sb84",
+   "item": "Fig 8(b), Fig 9, Table 6",
+   "claim": "C_Delta(Sb, N=84)",
+   "way": "B",
+   "method": "independent masses vs kernel",
+   "expected": "-367.24 +- 4.79 keV",
+   "observed": "-367.24 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "B6-Bi127",
+   "item": "Fig 8(b), Fig 9, Table 6",
+   "claim": "C_Delta(Bi, N=127)",
+   "way": "B",
+   "method": "independent masses vs kernel",
+   "expected": "-415.10 +- 1.03 keV",
+   "observed": "-415.10 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "B6-Bi132",
+   "item": "Fig 8(b), Fig 9, Table 6",
+   "claim": "C_Delta(Bi, N=132)",
+   "way": "B",
+   "method": "independent masses vs kernel",
+   "expected": "-116.54 +- 16.49 keV",
+   "observed": "-116.54 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "B7",
+   "item": "Fig 10, Table 7",
+   "claim": "top-5 neutron consensus misses and the number of neutron windows with min|z| > 2",
+   "way": "B",
+   "method": "recomputed ranking",
+   "expected": "[(20, 27), (21, 27), (37, 50), (20, 29), (48, 80)]; 4 above 2",
+   "observed": "[(20, 27), (21, 27), (37, 50), (20, 29), (48, 80)]; 4 above 2 (max 2.627)",
+   "status": "PASS"
+  },
+  {
+   "id": "B8",
+   "item": "Fig 7",
+   "claim": "Spearman K-Abar (neutrons)",
+   "way": "B",
+   "method": "Pearson of ranks computed by hand",
+   "expected": "-0.3231 (n=1525)",
+   "observed": "-0.3231 (n=1525)",
+   "status": "PASS"
+  },
+  {
+   "id": "C1-WS4",
+   "item": "data (model tables)",
+   "claim": "WS4 mass rms vs the analysed edition is consistent with the published value",
+   "way": "C",
+   "method": "rms over 2592 measured masses, N,Z>=8",
+   "expected": "295 keV on 2457 AME2020 masses [RIPL-4 readme]; 298 keV on 2353 AME2012 [Wang 2014]",
+   "observed": "309 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "C1-FRDM-2012",
+   "item": "data (model tables)",
+   "claim": "FRDM-2012 mass rms vs the analysed edition is consistent with the published value",
+   "way": "C",
+   "method": "rms over 2592 measured masses, N,Z>=8",
+   "expected": "559.5 keV on 2149 AME2003 masses [Moller 2016]",
+   "observed": "614 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "C1-BSkG4",
+   "item": "data (model tables)",
+   "claim": "BSkG4 mass rms vs the analysed edition is consistent with the published value",
+   "way": "C",
+   "method": "rms over 2591 measured masses, N,Z>=8",
+   "expected": "633 keV on 2457 AME2020 masses [Grams 2025]",
+   "observed": "632 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "C1-HFB-27",
+   "item": "data (model tables)",
+   "claim": "HFB-27 mass rms vs the analysed edition is consistent with the published value",
+   "way": "C",
+   "method": "rms over 2592 measured masses, N,Z>=8",
+   "expected": "518 keV on 2457 AME2020 masses [RIPL-4 readme]; 500 keV on 2353 AME2012 [Goriely 2013]",
+   "observed": "533 keV",
+   "status": "PASS"
+  },
+  {
+   "id": "C2-N28",
+   "item": "Fig 5 conclusion",
+   "claim": "rise of D3 after N28 is positive for every window",
+   "way": "C",
+   "method": "windows M+3..6, 3..5, 3..8, 4..7",
+   "expected": "all > 0",
+   "observed": "+54, +95, +73, +78",
+   "status": "PASS"
+  },
+  {
+   "id": "C2-N50",
+   "item": "Fig 5 conclusion",
+   "claim": "rise of D3 after N50 is positive for every window",
+   "way": "C",
+   "method": "windows M+3..6, 3..5, 3..8, 4..7",
+   "expected": "all > 0",
+   "observed": "+50, +32, +35, +56",
+   "status": "PASS"
+  },
+  {
+   "id": "C2-N82",
+   "item": "Fig 5 conclusion",
+   "claim": "rise of D3 after N82 is positive for every window",
+   "way": "C",
+   "method": "windows M+3..6, 3..5, 3..8, 4..7",
+   "expected": "all > 0",
+   "observed": "+56, +64, +54, +76",
+   "status": "PASS"
+  },
+  {
+   "id": "C2-N126",
+   "item": "Fig 5 conclusion",
+   "claim": "rise of D3 after N126 is positive for every window",
+   "way": "C",
+   "method": "windows M+3..6, 3..5, 3..8, 4..7",
+   "expected": "all > 0",
+   "observed": "+22, +43, -8, -23",
+   "status": "NOT ROBUST"
+  },
+  {
+   "id": "C2-Z28",
+   "item": "Fig 5 conclusion",
+   "claim": "rise of D3 after Z28 is positive for every window",
+   "way": "C",
+   "method": "windows M+3..6, 3..5, 3..8, 4..7",
+   "expected": "all > 0",
+   "observed": "+113, +131, +79, +104",
+   "status": "PASS"
+  },
+  {
+   "id": "C2-Z50",
+   "item": "Fig 5 conclusion",
+   "claim": "rise of D3 after Z50 is positive for every window",
+   "way": "C",
+   "method": "windows M+3..6, 3..5, 3..8, 4..7",
+   "expected": "all > 0",
+   "observed": "+79, +91, +64, +71",
+   "status": "PASS"
+  },
+  {
+   "id": "C2-Z82",
+   "item": "Fig 5 conclusion",
+   "claim": "rise of D3 after Z82 is positive for every window",
+   "way": "C",
+   "method": "windows M+3..6, 3..5, 3..8, 4..7",
+   "expected": "all > 0",
+   "observed": "+73, +74, +45, +45",
+   "status": "PASS"
+  },
+  {
+   "id": "C3",
+   "item": "Fig 6 conclusion",
+   "claim": "K easiest and C hardest for every model and both axes, also for A>=60",
+   "way": "C",
+   "method": "changed mass cut",
+   "expected": "K max, C min in all 8 cases",
+   "observed": "n/WS4:K=0.70,C=0.08; n/HFB-27:K=0.33,C=-2.40; n/FRDM-2012:K=0.57,C=-0.74; n/BSkG4:K=0.59,C=-0.36; p/WS4:K=0.61,C=0.14; p/HFB-27:K=0.34,C=-2.69; p/FRDM-2012:K=0.46,C=-0.59; p/BSkG4:K=0.47,C=-0.34",
+   "status": "PASS"
+  },
+  {
+   "id": "C4",
+   "item": "Fig 7 conclusion",
+   "claim": "anticorrelation is not an artefact",
+   "way": "C",
+   "method": "parity split, chain-shift null, synthetic control",
+   "expected": "same sign both parities; |z|>>3 vs null; synthetic ~0",
+   "observed": "even -0.30, odd -0.34; z=-16.4; synthetic 0.000+-0.086",
+   "status": "PASS"
+  },
+  {
+   "id": "C5-Sb",
+   "item": "Fig 8 conclusion",
+   "claim": "Sb at N=83 is among the deepest quenches at d=1",
+   "way": "C",
+   "method": "rank among 32 odd-Z chains at d=1; sigma from kernel",
+   "expected": "value < chart mean -235 by >> sigma",
+   "observed": "-396.8 +- 3.8 keV; rank 3 of 32 (1 = deepest); chain values -828..-61",
+   "status": "PASS"
+  },
+  {
+   "id": "C5-Bi",
+   "item": "Fig 8 conclusion",
+   "claim": "Bi at N=127 is among the deepest quenches at d=1",
+   "way": "C",
+   "method": "rank among 32 odd-Z chains at d=1; sigma from kernel",
+   "expected": "value < chart mean -235 by >> sigma",
+   "observed": "-415.1 +- 1.0 keV; rank 1 of 32 (1 = deepest); chain values -828..-61",
+   "status": "PASS"
+  },
+  {
+   "id": "D1",
+   "item": "Table 3, Fig 12(c)",
+   "claim": "explained variances of the established filters (four models)",
+   "way": "D",
+   "method": "independent parser, model reader and textbook formulas",
+   "expected": "|diff| < 5e-4",
+   "observed": "max |diff| 2.2e-16; D3: 2340 values with all four models (of 2356 clean); D4: 2230 values with all four models (of 2246 clean); D5: 2125 values with all four models (of 2141 clean); d2n: 2154 values with all four models (of 2170 clean); dVpn: 2048 values with all four models (of 2077 clean)",
+   "status": "PASS"
+  },
+  {
+   "id": "D2",
+   "item": "Sec. 4, Table 3 note",
+   "claim": "R^OES = (-1)^N R_n and K(N+1/2) = [delta_2n(N) - delta_2n(N-1)]/2 (Eq. Kdelta) on every nucleus",
+   "way": "D",
+   "method": "explicit differences on AME data",
+   "expected": "< 1e-6 keV",
+   "observed": "max 0.0e+00 (3251), 7.3e-12 (3135) keV",
+   "status": "PASS"
+  },
+  {
+   "id": "D3",
+   "item": "Sec. 4 'orthogonal pair'",
+   "claim": "kernel cosine of K and Abar is 0 at both parities",
+   "way": "D",
+   "method": "unit impulses through textbook K, Abar",
+   "expected": "|cos| < 1e-12",
+   "observed": "0.0e+00, 0.0e+00",
+   "status": "PASS"
+  },
+  {
+   "id": "D4-1",
+   "item": "Table 3, Sec. 4",
+   "claim": "Delta3, Delta4, Delta5 return Delta for constant staggering",
+   "way": "D",
+   "method": "textbook formulas on synthetic surfaces",
+   "expected": "exact",
+   "observed": "holds",
+   "status": "PASS"
+  },
+  {
+   "id": "D4-2",
+   "item": "Table 3, Sec. 4",
+   "claim": "delta_2n and all new filters return 0 for constant staggering",
+   "way": "D",
+   "method": "textbook formulas on synthetic surfaces",
+   "expected": "exact",
+   "observed": "holds",
+   "status": "PASS"
+  },
+  {
+   "id": "D4-3",
+   "item": "Table 3, Sec. 4",
+   "claim": "R^OES and Abar return 2g, K and G return 0, for a linear slope",
+   "way": "D",
+   "method": "textbook formulas on synthetic surfaces",
+   "expected": "exact",
+   "observed": "holds",
+   "status": "PASS"
+  },
+  {
+   "id": "D4-4",
+   "item": "Table 3, Sec. 4",
+   "claim": "curvature leak: delta_2n -4c (even N) and 0 (odd N); K +-2c",
+   "way": "D",
+   "method": "textbook formulas on synthetic surfaces",
+   "expected": "exact",
+   "observed": "holds",
+   "status": "PASS"
+  },
+  {
+   "id": "D4-5",
+   "item": "Table 3, Sec. 4",
+   "claim": "kink peaks: delta_2n 1000, Delta3 250, K 250, Abar 125 keV",
+   "way": "D",
+   "method": "textbook formulas on synthetic surfaces",
+   "expected": "exact",
+   "observed": "holds",
+   "status": "PASS"
+  },
+  {
+   "id": "D4-6",
+   "item": "Table 3, Sec. 4",
+   "claim": "dVpn returns -a for aNZ and 0 for odd-odd eps; C_Delta 0 and +-eps",
+   "way": "D",
+   "method": "textbook formulas on synthetic surfaces",
+   "expected": "exact",
+   "observed": "holds",
+   "status": "PASS"
+  },
+  {
+   "id": "D5",
+   "item": "Sec. 4 'odd-odd staggering'",
+   "claim": "C_Delta and delta V_pn are uncorrelated on the data",
+   "way": "D",
+   "method": "independent values, Spearman",
+   "expected": "|rho| < 0.05 (json 0.006, n=1857)",
+   "observed": "rho = 0.006, n = 1857",
+   "status": "PASS"
+  },
+  {
+   "id": "D6",
+   "item": "Sec. 4 'noise ceiling'",
+   "claim": "noise ceiling of Delta3 from the mass uncertainties",
+   "way": "D",
+   "method": "sigma^2 = sum (w sigma)^2",
+   "expected": "0.9985",
+   "observed": "0.9985",
+   "status": "PASS"
+  }
+ ]
+}

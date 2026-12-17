@@ -1,0 +1,33 @@
+raw counts 3723 2687
+CD and deltaVpn: n and Spearman pooled 1857 0.005714160537981894
+Z,N parity (np.int64(0), np.int64(0)) n 462 rho 0.6951350069981272
+Z,N parity (np.int64(0), np.int64(1)) n 469 rho 0.6837651815740099
+Z,N parity (np.int64(1), np.int64(0)) n 465 rho -0.6818733583891905
+Z,N parity (np.int64(1), np.int64(1)) n 461 rho -0.6841493034928856
+parity aligned rho 0.6867242870245611
+value even SD 118.32607297405433 odd SD 156.65666637074418 cov -5270.125786466712 half variance difference -5270.12578646671 Pearson -0.28519712818767307 Spearman -0.3231080622671374
+WS4 even SD 145.60870223853158 odd SD 105.97722255112477 cov 4985.361233969363 half variance difference 4985.361233969363 Pearson 0.3078509380343543 Spearman 0.43787046535135393
+HFB-27 even SD 178.34320698341668 odd SD 250.07083118362402 cov -15364.560565869388 half variance difference -15364.56056586939 Pearson -0.36060194266890006 Spearman -0.3617845949218706
+FRDM-2012 even SD 151.07015906155002 odd SD 136.4375460693479 cov 2103.4944907282998 half variance difference 2103.494490728297 Pearson 0.1020555969555668 Spearman 0.019790163441422405
+BSkG4 even SD 117.92771505122948 odd SD 195.49730035757312 cov -12156.1242349476 half variance difference -12156.124234947594 Pearson -0.5121827946898679 Spearman -0.4410650725138776
+illustrative global parity-marginal shuffle mean/std/95% -0.25268516281524905 0.004245519626384705 [-0.26161425 -0.24441847]
+illustrative within-chain parity-marginal shuffle mean/std/95% -0.2745740212150067 0.0056628561088686875 [-0.28606175 -0.26392604]
+N28 1e6 resamples 95% percentile [  0.12642773 116.9504822 ] fraction <=0 0.024669
+cross-lag kernel dot products
+-5 -0.125
+-4 -0.5
+-3 -0.375
+-2 1.0
+-1 1.75
+0 0.0
+1 -1.75
+2 -1.0
+3 0.375
+4 0.5
+5 0.125
+candidate direction audit
+axis filt  Z  N  z_sys  z_WS4  zmin_models
+   p Abar 27 41 -2.507  1.467        1.303
+   p   CD 39 41  2.210 -1.795        1.019
+   n   CD 39 41  2.210 -1.795        1.019
+   n    C 33 35  2.043  4.726        3.243

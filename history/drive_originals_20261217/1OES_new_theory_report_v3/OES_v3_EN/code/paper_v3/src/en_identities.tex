@@ -1,0 +1,35 @@
+\subsection{Further exact identities}\label{sec:identities}
+Three further identities connect the filters to quantities already shown on CoN\_PT (proofs in
+App.~\ref{app:newproofs}; each is verified numerically in the test suite).
+
+\paragraph{Shell curvature and the two-neutron shell gap.} With the CoN\_PT shell-gap indicator
+$\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N+2)$,
+\begin{equation}
+K(N+\tfrac12)=\tfrac12\left[\delta_{2n}(N)-\delta_{2n}(N-1)\right].
+\label{eq:Kdelta}
+\end{equation}
+$K$ is the step-one difference of the shell gap: a closure produces a dipole in $K$ because $\delta_{2n}$ peaks there.
+
+\paragraph{Five-point indicator.} The five-point odd--even indicator in the binding-energy convention,
+$\Delta^{(5)}(N)=\tfrac{(-1)^N}{8}\left[B(N+2)-4B(N+1)+6B(N)-4B(N-1)+B(N-2)\right]$, is the smoothed three-point one,
+\begin{equation}
+\Delta^{(5)}(N)=\tfrac14\left[\Dthree(N-1)+2\Dthree(N)+\Dthree(N+1)\right],
+\label{eq:d5}
+\end{equation}
+so that differences of $\Delta^{(5)}$ are smoothed versions of $\Roes$ and carry no information beyond it.
+
+\paragraph{Odd-nucleon quenching is a mixed fourth difference.} Writing $\delta^2_x f(x)=f(x+1)-2f(x)+f(x-1)$,
+\begin{equation}
+C_{\Delta,n}(Z,N)=-\tfrac14(-1)^N\,\delta^2_N\delta^2_Z\,\ME(Z,N),\qquad
+C_{\Delta,n}(Z,N)=(-1)^{N+Z}\,C_{\Delta,p}(Z,N).
+\label{eq:CDmixed}
+\end{equation}
+The nine-point stencil is the outer product $(1,-2,1)\otimes(1,-2,1)/4$, which gives $\sum w^2=2.25$
+(Table~\ref{tab:kernels}). The neutron and proton forms of $C_\Delta$ are therefore one quantity for odd--odd and
+even--even nuclei and differ only in sign for odd-$A$ nuclei. $C_\Delta$ is the unit-step analogue of the
+proton--neutron interaction indicator $\delta V_{pn}$, which uses steps of two~\cite{Zhang1989}. For an odd--odd
+centre (odd $N$) the stencil weights the mass excess of the odd--odd nucleus by $+1$, its four odd-$A$ neighbours by $-\tfrac12$ and the four
+even--even corners by $+\tfrac14$, i.e.\ it is a difference of the type used to estimate the residual interaction
+between the unpaired proton and the unpaired neutron. On \Edition\
+the identity holds for all \NCDboth\ nuclides where both forms are defined (largest difference \DevCD~keV).
+

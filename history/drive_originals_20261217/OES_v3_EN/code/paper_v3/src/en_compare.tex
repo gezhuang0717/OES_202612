@@ -1,0 +1,163 @@
+%=============================================================================
+\section{Comparison with established mass filters}\label{sec:compare}
+
+Local mass filters have a long history, and the filters of Sec.~\ref{sec:theory} should be judged against
+them. Three families are in common use.
+
+\paragraph{Odd--even indicators.} The three-, four- and five-point formulas
+\begin{align}
+\Delta^{(3)}(N) &= \tfrac12(-1)^N\big[\ME(N{+}1)-2\ME(N)+\ME(N{-}1)\big], \nonumber\\
+\Delta^{(4)}(N) &= \tfrac14(-1)^N\big[\ME(N{+}1)-3\ME(N)\nonumber\\
+&\qquad+3\ME(N{-}1)-\ME(N{-}2)\big], \label{eq:oldoes}\\
+\Delta^{(5)}(N) &= \tfrac18(-1)^{N+1}\big[\ME(N{+}2)-4\ME(N{+}1)\nonumber\\
+&\quad+6\ME(N)-4\ME(N{-}1)\nonumber\\
+&\quad+\ME(N{-}2)\big] \nonumber
+\end{align}
+are designed to measure the pairing gap~\cite{Jensen1984,Satula1998,Bender2000}. Each returns $\Delta$ for
+a pure staggering surface $\ME=-\Delta[1+(-1)^N]/2$ (the normalisation used here), and the longer formulas
+remove more of the smooth background. At even $N$, $\Delta^{(3)}$ also contains the spacing of the
+single-particle levels near the Fermi surface~\cite{Satula1998,Dobaczewski2001}.
+
+\paragraph{Shell-gap indicators.} The two-neutron shell gap
+$\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N{+}2)=\ME(N{-}2)-2\ME(N)+\ME(N{+}2)$~\cite{Lunney2003} is a second
+difference over nuclei of one parity, so it is blind to any constant staggering. It peaks at magic numbers.
+
+\paragraph{Double differences.} The double difference
+$\delta V_{pn}(Z,N)=-\tfrac14[\ME(Z,N)-\ME(Z,N{-}2)-\ME(Z{-}2,N)+\ME(Z{-}2,N{-}2)]$~\cite{Zhang1989}
+estimates the average interaction between the last two protons and the last two neutrons.
+
+\subsection{Test protocol}
+Every filter in Table~\ref{tab:filters} is a fixed linear combination of masses, so its response to any
+mass surface can be computed exactly. We apply each filter to seven model surfaces:
+\begin{itemize}
+\item a polynomial background in $N$;
+\item a constant staggering of size $\Delta$;
+\item a staggering whose size changes linearly along the chain, $\Delta(N)=\Delta_0+g(N-N_0)$ (``slope'');
+\item a staggering whose size changes quadratically, $\Delta(N)=\Delta_0+\tfrac c2(N-N_0)^2$ (``curvature'');
+\item a shell kink, in which $S_{2n}$ drops by 1~MeV at $N=M$;
+\item a smooth proton--neutron term $aNZ$;
+\item an odd--odd staggering $\varepsilon$, an extra binding of nuclei with both $N$ and $Z$ odd.
+\end{itemize}
+For each filter we also give its white-noise gain $\sqrt{\sum w^2}$, its frequency response $|H(k)|$
+along a chain, and the cosine between its weights and the weights of every other filter at the same
+stored position. On AME2026 we then compare all filters with the clean-value selection and the four
+models of Sec.~\ref{sec:datamodels}, using the same chain bootstrap.
+%<*long>
+The complete tables of responses, kernel cosines, correlations and explained variances are given in the supplement
+to this report.
+%</long>
+%<*aps>
+The complete tables of responses, kernel cosines, correlations and explained variances are given in the
+Supplemental Material.
+%</aps>
+
+\begin{table*}[t]
+\caption{Established (top) and new (bottom) mass filters. Columns: $n_m$, number of masses;
+Bkg., highest polynomial degree in $N$ removed exactly (for the two-dimensional filters, the class
+of surfaces removed); $\Delta$, response to a constant staggering, in units of its size; Slope, response
+to a staggering whose size changes by $g$ per neutron, in units of $g$ (for the gap indicators it is carried by the local value $\Delta(N)$); Kink, peak response in keV to a
+1~MeV drop of $S_{2n}$, with the number of responding positions in brackets; $\sqrt{\sum w^2}$,
+white-noise gain; $n$, number of clean AME2026 values; EV, range of explained variance over WS4, HFB-27,
+FRDM-2012 and BSkG4. ``lin.\ $N$ or $Z$'': any surface linear in $N$ or in $Z$. $R_n$ is not listed: $R^{\rm OES}=(-1)^N R_n$, so its entries are the same except
+that its slope response alternates in sign ($\pm2$).}
+\label{tab:filters}
+\centering\footnotesize
+\input{tables/tab_filters.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig12_filter_comparison}
+\caption{Established versus new filters.
+(a)~Frequency responses along a chain, each normalised to its maximum. The established odd--even
+indicators pass $k=\pi$, which is the staggering itself. $\delta_{2n}$ peaks at $k=\pi/2$. The new filters
+vanish at $k=\pi$ and are band-pass.
+(b)~A synthetic chain with a smooth liquid-drop-like background, a shell kink at $N=82$ and a pairing gap
+that grows by 60~keV per neutron between $N=90$ and 100. $\Delta^{(3)}$ follows the gap and also responds
+to the kink. $\delta_{2n}$ responds to the kink on top of the offset set by the background curvature. $K$
+responds only to the kink. $\bar A$ measures the growth of the gap.
+(c)~Explained variance of the four models on AME2026 for each filter, with 95\% chain-bootstrap intervals
+(bars that extend below $-1.2$ are cut).}
+\label{fig:compare}
+\end{figure*}
+
+\subsection{What the established filters measure}
+The odd--even indicators measure the gap itself. They return exactly $\Delta$ for a constant staggering,
+and their AME2026 values have an rms of \FcDtRms~keV ($\Delta^{(3)}$) and a median of \FcDtMedFar~keV
+away from closures. A change of the gap along a chain, the subject of this work, therefore appears only
+as a small difference between large numbers. At a closure, $\Delta^{(3)}$ also responds to the kink with
+\FcKinkDt~keV per MeV drop of $S_{2n}$, which is the known mixing of pairing and mean-field
+contributions~\cite{Satula1998,Dobaczewski2001}. $\Delta^{(3)}$ and $\Delta^{(5)}$ are almost redundant
+on the data (Spearman $\rho$~=~\FcRhoDtDf).
+
+$\delta_{2n}$ rejects a constant staggering and a linear slope, but it removes only a linear background.
+The smooth curvature of the mass surface therefore leaves an offset: away from closures the median of
+$\delta_{2n}$ is \FcDnMedFar~keV, against \FcKMedFar~keV for $K$. Because $\delta_{2n}$ uses one parity
+at a time, staggering whose size curves along the chain leaks into it unevenly: the leak is $-4c$ at even
+$N$ and $0$ at odd $N$, so it does not average out. Eq.~\eqref{eq:Kdelta} shows that
+$K=\tfrac12[\delta_{2n}(N)-\delta_{2n}(N{-}1)]$ is the derivative of $\delta_{2n}$ across the two parities.
+It removes the quadratic background, still rejects constant and linear staggering, and its leak from
+curvature, $\pm2c$, changes sign between neighbouring positions and cancels on average.
+
+\subsection{What the new filters add}
+The comparison with the established filters gives four results.
+
+\paragraph{The staggering is removed exactly, not subtracted with a model.} Every new filter returns zero
+for any constant staggering and for any smooth background up to degree~2 ($R^{\rm OES}$, $K$),
+3~($\bar A$) or 4~($G_{\rm OES}$). Changes of the staggering and of shell structure therefore appear
+directly, without fitting a smooth mass formula first. Their rms values on AME2026 are \FcARms~keV for
+$\bar A$, \FcRRms~keV for $R^{\rm OES}$ and \FcKRms~keV for $K$, compared with \FcDtRms~keV for
+$\Delta^{(3)}$.
+
+\paragraph{The slope of the staggering is measured directly, and separately from shell curvature.}
+$R^{\rm OES}$ and $\bar A$ return $2g$ for a staggering whose size changes by $g$ per neutron. $K$ and
+$G_{\rm OES}$ return zero for the same surface. Of the established filters, only the difference of two
+$\Delta^{(3)}$ values measures this slope, and that difference is $R^{\rm OES}$ itself.
+
+In frequency (Fig.~\ref{fig:compare}a), a staggering whose size changes slowly fills sidebands close to
+$k=\pi$. There the response grows linearly with the distance from $k=\pi$ for $R^{\rm OES}$ and $\bar A$,
+but quadratically for $K$. This is why $R^{\rm OES}$ and $\bar A$ see the slope of the staggering while
+$K$ rejects it. The synthetic chain in Fig.~\ref{fig:compare}b shows the separation directly:
+\begin{itemize}
+\item $K$ responds only at the kink, with $\pm$\FcKinkK~keV;
+\item $\bar A$ returns $2g=120$~keV in the region where the gap grows;
+\item $\bar A$ also responds to the kink with \FcKinkA~keV, which is why the $K$--$\bar A$ analysis of
+Sec.~\ref{sec:KA} excludes the neighbourhood of closures.
+\end{itemize}
+
+\paragraph{An orthogonal pair.} Filters that one would naturally use together among the established ones
+share noise. The cosine between their weights is \FcCosDtDn{} for $\Delta^{(3)}$ and $\delta_{2n}$, and
+\FcCosDnK{} for $\delta_{2n}$ and $K$. For $K$ and $\bar A$ it is exactly \FcCosKA{} at both parities, so
+errors of equal size in the masses give no correlation between them (Sec.~\ref{sec:KA}). Over the whole
+chart, $K$ is unrelated to the established filters: $\rho$~=~\FcRhoKDt{} with $\Delta^{(3)}$ and
+$\rho$~=~\FcRhoKDn{} with $\delta_{2n}$.
+
+\paragraph{The odd--odd staggering separately from the smooth $pn$ interaction.} $\delta V_{pn}$ returns
+$-a$ for a smooth term $aNZ$ and is blind to an odd--odd staggering $\varepsilon$. $C_\Delta$ is blind to
+any term linear in $N$ or in $Z$, including $aNZ$, and returns $\pm\varepsilon$. On the data the two are
+uncorrelated: $\rho$~=~\FcRhoCDVpn{} for $n=\FcRhoCDVpnN$ in AME2026, and $\rho$~=~\FcRhoCDVpnOld{} in AME2020.
+$C_\Delta$ therefore complements $\delta V_{pn}$; it is not a variant of it.
+
+\subsection{Discrimination between models}
+Figure~\ref{fig:compare}c shows that the established filters cannot tell the four models apart:
+\begin{itemize}
+\item every model explains \FcEVOldLo--\FcEVOldHi{} of their variance;
+\item for each established filter, the four models differ by at most \FcSpreadOldMax.
+\end{itemize}
+The reason is that these filters are dominated by the large pairing and shell gaps, to which all mass
+models are fitted.
+
+The new filters separate the models. Their explained variances run from \FcEVNewLo{} to \FcEVNewHi, and for
+each filter the four models differ by at least \FcSpreadNewMin. For $K$, WS4 explains \FcKWS{}
+[\FcKWSLo, \FcKWSHi] and HFB-27 \FcKHFB{} [\FcKHFBLo, \FcKHFBHi]. For $\bar A$, HFB-27 gives \FcAHFB{}
+[\FcAHFBLo, \FcAHFBHi]: it is worse than predicting zero. For $C_\Delta$, the range is from \FcCDBSkG{}
+(BSkG4) to \FcCDWS{} (WS4).
+
+Experimental noise does not cause these shortfalls. With the measured uncertainties, an exact model would
+explain at least \FcCeilMin{} of the variance of every filter. The shortfalls are therefore missing
+physics in the models. All explained variances change by at most \FcEVEditionMax{} between AME2020 and
+AME2026.
+
+The new filters come at a cost. They need 4--9 masses instead of 3--5, which reduces the number of clean
+values by up to a fifth ($\Delta^{(3)}$: \FcDtN; $G_{\rm OES}$: \FcGN). Their noise gains, 1.32--2.12,
+lie between those of $\Delta^{(3)}$ (1.22) and $\delta_{2n}$ (2.45).

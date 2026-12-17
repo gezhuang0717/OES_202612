@@ -1,0 +1,46 @@
+\section{Derivations}\label{app:proofs}
+
+\subsection{Kernel of $R_n$}\label{app:kernel}
+From Eq.~\eqref{eq:s2n}, $S_{2n}(N\pm1)=\ME(N\pm1-2)+2\ME(n)-\ME(N\pm1)$, so
+\begin{align*}
+&\tfrac{1}{2}[S_{2n}(N-1)+S_{2n}(N+1)]\\
+&\quad=\tfrac{1}{2}[\ME(N-3)-\ME(N-1)\\
+&\qquad\;+\ME(N-1)-\ME(N+1)]+2\ME(n)\\
+&\quad=\tfrac{1}{2}[\ME(N-3)-\ME(N+1)]+2\ME(n).
+\end{align*}
+Subtracting this from $S_{2n}(N)=\ME(N-2)-\ME(N)+2\ME(n)$ gives Eq.~\eqref{eq:rkernel}; $\ME(N-1)$ cancels.
+Expanding $D(N)-D(N-2)$ reproduces the same four terms, which proves the second form.
+
+\subsection{Taylor expansion}\label{app:taylor}
+With $x_0=N-1$ the weights $(\tfrac{1}{2},-1,1,-\tfrac{1}{2})$ sit at $j=(2,1,-1,-2)$. Then
+$\sum w_j j^m=0$ for even $m$ (antisymmetry), $\sum w_jj=\tfrac{1}{2}\cdot2-1-1+\tfrac{1}{2}\cdot2=0$,
+$\sum w_jj^3=4-1-1+4=6$ and $\sum w_jj^5=16-1-1+16=30$. Hence
+$R_n=\sum_m \ME^{(m)}(x_0)\sum_j w_jj^m/m!=\ME'''(x_0)+\tfrac{30}{120}\ME^{(5)}(x_0)+\ldots$, Eq.~\eqref{eq:taylor}.
+
+\subsection{Identity and sum rule}
+$(-1)^N R_n(N)=\tfrac{1}{2}(-1)^ND(N)-\tfrac{1}{2}(-1)^{N-2}D(N-2)=\Dthree(N)-\Dthree(N-2)$. Summing over
+$N+2,\ldots,N+2m$ telescopes to Eq.~\eqref{eq:sumrule}.
+
+\subsection{Decomposition}\label{app:decomp}
+With $S_{2n}=g+(-1)^NA$, $R_n(N)=g_N-\tfrac{1}{2}(g_{N-1}+g_{N+1})+(-1)^NA_N-\tfrac{1}{2}[(-1)^{N-1}A_{N-1}+(-1)^{N+1}A_{N+1}]
+=-\tfrac{1}{2}\Delta^2g_N+(-1)^N[A_N+\tfrac{1}{2}(A_{N-1}+A_{N+1})]$. Multiplying by $(-1)^N$ gives Eq.~\eqref{eq:roesdecomp}.
+Adding $R_n(N)$ and $R_n(N+1)$ cancels the leading $A$ terms, leaving
+$K=-\tfrac{1}{2}(\Delta^2g_N+\Delta^2g_{N+1})+(-1)^N[A_N-A_{N+1}+\tfrac{1}{2}(A_{N-1}-A_{N+2})]$, in which $A$ enters only
+through differences. Adding $\Roes(N)$ and $\Roes(N+1)$ leaves the background as
+$-\tfrac{1}{4}(-1)^N(\Delta^2g_N-\Delta^2g_{N+1})$, a third difference of $g$.
+
+\subsection{Orthogonality of $K$ and $\Ab$}\label{app:ortho}
+About $N-\tfrac{1}{2}$ the $K$ weights at offsets $(+\tfrac{5}{2},\ldots,-\tfrac{5}{2})$ are
+$(\tfrac{1}{2},-\tfrac{1}{2},-1,1,\tfrac{1}{2},-\tfrac{1}{2})$, antisymmetric; the $\Ab$ weights are
+$(-1)^N(-\tfrac{1}{4},\tfrac{3}{4},-\tfrac{1}{2},-\tfrac{1}{2},\tfrac{3}{4},-\tfrac{1}{4})$, symmetric. The scalar product of an antisymmetric
+and a symmetric vector vanishes, so for uncorrelated equal mass errors $\mathrm{cov}(K,\Ab)=\sigma_m^2\sum w^Kw^{\Ab}=0$.
+
+\subsection{$\Goes$ as curvature of $\Dthree$}
+By Eq.~\eqref{eq:identity}, $\Roes(N_0+2)-\Roes(N_0)=\Dthree(N_0+2)-2\Dthree(N_0)+\Dthree(N_0-2)$ and similarly for
+$N_0+3,N_0+1$; half their sum is Eq.~\eqref{eq:G}. Collecting the kernels of the four $R_n$ values gives the
+eight weights quoted, with $\sum w^2=4.5$.
+
+\subsection{Odd-nucleon contrast}
+$C=\Roes(Z,N)-\tfrac{1}{2}[\Roes(Z-1,N)+\Roes(Z+1,N)]$; applying Eq.~\eqref{eq:identity} to each term and regrouping
+gives $C_\Delta(Z,N)-C_\Delta(Z,N-2)$. Its kernel has twelve masses with $\sum w^2=3.75$.
+

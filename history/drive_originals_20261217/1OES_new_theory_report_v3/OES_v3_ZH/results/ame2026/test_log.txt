@@ -1,0 +1,15 @@
+PASS  R kernel == S2 definition                    max dev 4.1e-12 keV
+PASS  Roes == D3(N) - D3(N-2)                      max dev 9.1e-13 keV
+PASS  R kills quadratic + constant OES             max |R| 0.0e+00
+PASS  R of 2N^3 equals 12 (= d3ME/dN3)             value 12.0
+PASS  K . Abar kernels orthogonal                  dot 0.0
+PASS  G == 1/2 sum of same-parity d2(D3)           max dev 1.8e-12 keV
+PASS  kernel norms                                 {'CD': 2.25, 'D3': 1.5, 'R': 2.5, 'K': 3.0, 'Abar': 1.75, 'G': 4.5, 'C': 3.75}
+PASS  mass_1 reader (synthetic line)               {(50, 82): Entry(me=-76546.6, sigma=2.0, extrapolated=False)}
+PASS  C == CD(N) - CD(N-2)                         max dev 1.8e-12 keV
+PASS  k_CD kernel == CD definition                 max dev 9.1e-13 keV
+PASS  K == [d2n(N) - d2n(N-1)]/2                   max dev 2.7e-12 keV
+PASS  Delta5 == [D3(N-1)+2D3(N)+D3(N+1)]/4         max dev 4.5e-13 keV
+PASS  NUBASE token reader == fixed columns (2020)  3558 nuclides
+PASS  C_Dn = (-1)^(N+Z) C_Dp  (random surface)     max dev 3.6e-11 keV
+PASS  C_Dn = -(1/4)(-1)^N d2_N d2_Z ME             max dev 3.6e-11 keV

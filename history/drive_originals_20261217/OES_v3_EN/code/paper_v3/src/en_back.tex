@@ -1,0 +1,60 @@
+\subsection{Proofs of the further identities}\label{app:newproofs}
+\emph{Eq.~\eqref{eq:Kdelta}.} $\delta_{2n}(N)-\delta_{2n}(N-1)=S_{2n}(N)-S_{2n}(N+2)-S_{2n}(N-1)+S_{2n}(N+1)$. From
+Eq.~\eqref{eq:r}, $R_n(N)+R_n(N+1)=S_{2n}(N)+S_{2n}(N+1)-\tfrac12[S_{2n}(N-1)+S_{2n}(N+1)+S_{2n}(N)+S_{2n}(N+2)]
+=\tfrac12[S_{2n}(N)+S_{2n}(N+1)-S_{2n}(N-1)-S_{2n}(N+2)]$, which is half the previous line.
+
+\emph{Eq.~\eqref{eq:d5}.} With $D(N)=\ME(N+1)-2\ME(N)+\ME(N-1)=-\delta^2_N B$ (the linear terms of $B$ cancel),
+$\tfrac14[\Dthree(N-1)+2\Dthree(N)+\Dthree(N+1)]=\tfrac{(-1)^N}{8}[-D(N-1)+2D(N)-D(N+1)]=\tfrac{(-1)^N}{8}\delta^4_N B$,
+and $\delta^4_N B=B(N+2)-4B(N+1)+6B(N)-4B(N-1)+B(N-2)$.
+
+\emph{Eq.~\eqref{eq:CDmixed}.} $\Dthree_n(Z,N)=\tfrac12(-1)^N\delta^2_N\ME(Z,N)$, so
+$C_{\Delta,n}=\tfrac12(-1)^N\delta^2_N[\ME(Z,N)-\tfrac12\ME(Z-1,N)-\tfrac12\ME(Z+1,N)]=-\tfrac14(-1)^N\delta^2_N\delta^2_Z\ME$.
+The same steps with $N\leftrightarrow Z$ give $C_{\Delta,p}=-\tfrac14(-1)^Z\delta^2_Z\delta^2_N\ME$; the difference
+operators commute, hence $C_{\Delta,n}=(-1)^{N+Z}C_{\Delta,p}$.
+
+%=============================================================================
+%<*long>
+\section{Validation}\label{app:validation}
+Every number, figure and table was checked in independent ways, with the reports distributed with this paper
+(fact-check report, English and Chinese).
+\emph{Way A} re-reads every mass and model table with a separate parser (the model column is located from the file
+header, not from the package's fixed columns) and recomputes every filter value from its textbook definition.
+\emph{Way B} recomputes the derived results (frequency responses, post-closure means, explained variances,
+pairing-law fits, rankings, correlations) by different code paths.
+\emph{Way C} tests against external facts and for robustness: published model accuracies (Table~\ref{tab:modelrms}),
+the dependence of every conclusion on the averaging window, and artefact tests for the $K$--$\Ab$ correlation.
+\emph{Way D} re-derives the comparison with the established filters of Sec.~\ref{sec:compare}: the textbook formulas
+for $\Delta^{(3,4,5)}$, $\delta_{2n}$ and $\delta V_{pn}$ are written out independently, their explained variances are
+recomputed with the independent model reader, the identities $\Roes=(-1)^N R_n$ and Eq.~\eqref{eq:Kdelta} are tested on
+every nucleus, and every response quoted in Table~\ref{tab:filters} is recomputed on synthetic surfaces.
+In addition, an automatic layout audit measures every text box and data mark of every figure after rendering and
+reports overlapping text, legends covering data, labels or legends crossing a frame, and fonts below 6~pt.
+Table~\ref{tab:validation} summarises the outcome. The one item marked NOT ROBUST is the rise after $N=126$, which the
+text reports as window-dependent.
+
+\begin{table}[h]
+\centering\small
+\caption{Validation summary.}\label{tab:validation}
+\input{tables/tab_validation.tex}
+\end{table}
+
+\section{Code, reproducibility and how to rebuild everything}\label{app:code}
+The package \texttt{oes} (readers, kernel engine, statistics, plot style, layout audit) and the scripts
+\texttt{run\_all\_v3.sh} (analysis of both editions, diagnostics, comparison with the established filters,
+fact checks and edition comparisons),
+\texttt{make\_figures.py} (\texttt{--lang en|zh}), \texttt{make\_tables.py}, \texttt{make\_tables\_v3.py},
+\texttt{make\_v3\_macros.py}, \texttt{make\_bib.py} and \texttt{build\_v3.sh} regenerate every number, figure and table of this paper
+and of its Chinese edition, which differs only in language. \texttt{tests/test\_identities.py} checks all identities on
+synthetic and random mass surfaces. Input files and their SHA-256 hashes are listed in \texttt{data/README.md}; the
+manual describes every function and every figure, and how to change them.
+
+%</long>
+%<*aps>
+\section*{Data availability}
+The evaluated masses are those of Refs.~\cite{AME2026a,AME2026b,NUBASE2026,Wang2021,Kondev2021,Audi2017} and the model tables those of
+Refs.~\cite{WS4,HFB27,FRDM2012,BSkG4,RIPL4}. The analysis code, which regenerates every number, table and figure of this paper,
+and the filter values for all nuclides are available from the author.
+%</aps>
+
+\input{bib_items}
+\end{document}
