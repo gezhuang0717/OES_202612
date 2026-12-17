@@ -1,3 +1,4 @@
+from legends import key as draw_key
 from pathlib import Path
 import numpy as np,pandas as pd,matplotlib.pyplot as plt
 root=Path(__file__).parent
@@ -22,6 +23,7 @@ for lang in ['EN','ZH']:
  zh=lang=='ZH'
  plt.rcParams.update({'font.family':'Noto Sans CJK JP' if zh else 'DejaVu Sans','font.size':8.6,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':.7,'pdf.fonttype':3 if zh else 42,'axes.labelcolor':dark,'text.color':dark})
  def save(name):
+  draw_key(f,name,zh,blue,red)
   for ext in ['png','pdf']:f.savefig(root/lang/'figures'/(name+'.'+ext),dpi=320,bbox_inches='tight',pad_inches=.05)
   plt.close(f)
  def style(a):
@@ -45,7 +47,7 @@ for lang in ['EN','ZH']:
   for i,key in enumerate(['D3','R','Roes']):
    a=ax[i,j];a.axvline(c,color='#98a5ad',ls=':',lw=1)
    for p,col,mk in [(0,blue,'o'),(1,red,'s')]:
-    u=h[h.N%2==p];a.errorbar(u.N,u[key]/1000,yerr=None if i==0 else u.diag/1000,fmt=mk+'-',ms=3.7,lw=1.1,color=col,capsize=2)
+    u=h[h.N%2==p];a.errorbar(u.N,u[key]/1000,yerr=None if i==0 else u.diag/1000,fmt=mk+('-' if p==0 else '--'),ms=3.7,lw=1.1,color=col,capsize=2)
    if not j:a.set_ylabel([r'$\Delta_n^{(3)}$',r'$R_n$',r'$R_n^{\mathrm{OES}}$'][i]+' (MeV)')
    if i==0:a.set_title('('+chr(97+j)+')  '+name+'   $Z='+str(z)+'$',loc='left',size=9.5)
    if i==2:a.set_xlabel('中子数 $N$' if zh else 'Neutron number $N$')
@@ -58,7 +60,7 @@ for lang in ['EN','ZH']:
   d=np.diff(mass,2)*(-1.)**x[1:-1]/2;r=(d[2:]-d[:-2])*(-1.)**n
   if j<2:assert np.allclose(r*(-1.)**n,2*slope)
   for i,y in enumerate([r,r*(-1.)**n]):
-   a=ax[i,j];a.plot(n,y,'o-',color=[blue,red][i],ms=3,lw=1);a.set_ylim(-600,600);style(a);a.set_xticks([-8,-4,0,4,8])
+   a=ax[i,j];a.plot(n,y,('o-' if i==0 else 's-'),color=[blue,red][i],ms=3,lw=1);a.set_ylim(-600,600);style(a);a.set_xticks([-8,-4,0,4,8])
    if not j:a.set_ylabel([r'$R_n$',r'$R_n^{\mathrm{OES}}$'][i]+' (keV)')
    if i:a.set_xlabel(r'$N-N_0$')
    else:a.set_title('('+chr(97+j)+')  '+(['恒定交错','线性变化','斜率突变'] if zh else ['Constant gap','Linear gap','Slope break'])[j],loc='left',size=9)
