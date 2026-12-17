@@ -2,7 +2,13 @@
 
 Private research repository of Zhuang Ge: original V3 sources, critical audit, and V4 development.
 
-## Start here
+## Full-length V4.1 manuscript · 完整修订稿
+
+[Download English and Chinese ZIP](https://github.com/gezhuang0717/OES_202612_new_physics/raw/main/downloads/OES_V4_1_Full_EN_ZH.zip) · [English PDF](V4_1_full/EN/OES_V4_1_full_EN.pdf) · [中文 PDF](V4_1_full/ZH/OES_V4_1_full_ZH.pdf) · [Sources, figures and data](V4_1_full/)
+
+V4.1 is the full working draft. For the earlier short edition, run `python downloads/rebuild_v4.py` from the repository root. [Checksums](downloads/SHA256SUMS.txt)
+
+## Earlier versions and audit
 
 - [Original Drive file archive (17 December 2026)](history/drive_originals_20261217/): original path structure, English and Chinese versions, code, figures, manuals, numerical data and historical packages.
 - [Complete Drive inventory](DRIVE_INVENTORY.csv): original Drive file IDs, paths, byte counts, SHA-256 and Git blob IDs.
