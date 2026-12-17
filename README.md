@@ -2,6 +2,10 @@
 
 Private research repository of Zhuang Ge: original V3 sources, critical audit, and V4 development.
 
+## V4.2 · Neutron residuals and OES increments
+
+[Download bilingual ZIP](https://github.com/gezhuang0717/OES_202612_new_physics/raw/main/downloads/OES_V4_2_full.zip) · [English PDF](V4_2_full/EN/OES_V4_2_full_EN.pdf) · [中文 PDF](V4_2_full/ZH/OES_V4_2_full_ZH.pdf) · [Analysis and figures](V4_2_full/)
+
 ## Full-length V4.1 manuscript · 完整修订稿
 
 [Download English and Chinese ZIP](https://github.com/gezhuang0717/OES_202612_new_physics/raw/main/downloads/OES_V4_1_Full_EN_ZH.zip) · [English PDF](V4_1_full/EN/OES_V4_1_full_EN.pdf) · [中文 PDF](V4_1_full/ZH/OES_V4_1_full_ZH.pdf) · [Sources, figures and data](V4_1_full/)
