@@ -1,0 +1,75 @@
+check,claim,expected,observed,status
+E1-1,"Cov(K, Abar) = [Var(E) - Var(O)]/2 exactly (Eq. paritycov)",|diff| < 1e-6 keV^2,1.8e-12,PASS
+E1-2,R^OES values of the 1525 pairs reproduced,< 1e-3 keV,max |diff| 5.0e-04 keV,PASS
+E1-3,sigma_O/sigma_E and s_q of AME2026,"1.3239, 83.85 keV","1.3239, 83.85 keV",PASS
+E1-WS4,sigma_O/sigma_E of WS4,0.7278,0.7278,PASS
+E1-dsq-WS4,s_q(WS4) - s_q(AME2026),-165.41 keV,-165.41 keV,PASS
+E1-HFB-27,sigma_O/sigma_E of HFB-27,1.4022,1.4022,PASS
+E1-dsq-HFB-27,s_q(HFB-27) - s_q(AME2026),59.32 keV,59.32 keV,PASS
+E1-FRDM-2012,sigma_O/sigma_E of FRDM-2012,0.9031,0.9031,PASS
+E1-dsq-FRDM-2012,s_q(FRDM-2012) - s_q(AME2026),-136.83 keV,-136.83 keV,PASS
+E1-BSkG4,sigma_O/sigma_E of BSkG4,1.6578,1.6578,PASS
+E1-dsq-BSkG4,s_q(BSkG4) - s_q(AME2026),43.50 keV,43.50 keV,PASS
+E2-Zeven_Neven,"Spearman(C_Delta, dVpn), Zeven_Neven",0.6951,0.6951,PASS
+E2-Zeven_Nodd,"Spearman(C_Delta, dVpn), Zeven_Nodd",0.6838,0.6838,PASS
+E2-Zodd_Neven,"Spearman(C_Delta, dVpn), Zodd_Neven",-0.6819,-0.6819,PASS
+E2-Zodd_Nodd,"Spearman(C_Delta, dVpn), Zodd_Nodd",-0.6841,-0.6841,PASS
+E2-aligned,"Spearman((-1)^Z C_Delta, dVpn)",0.6867,0.6867,PASS
+E2-pooled,pooled Spearman near zero,0.0057,0.0057,PASS
+E3-WS4,S_mu and S_0 of Delta3 for WS4,"0.7783, 0.9648","0.7783, 0.9648",PASS
+E3-HFB-27,S_mu and S_0 of Delta3 for HFB-27,"0.3476, 0.8966","0.3476, 0.8966",PASS
+E3-FRDM-2012,S_mu and S_0 of Delta3 for FRDM-2012,"0.6828, 0.9497","0.6828, 0.9497",PASS
+E3-BSkG4,S_mu and S_0 of Delta3 for BSkG4,"0.4726, 0.9164","0.4726, 0.9164",PASS
+E4-post-N28,chain-balanced post-closure mean at N=28,41.96 keV (12 chains),41.96 keV (12 chains),PASS
+E4-pre-N28,chain-balanced pre-closure mean at N=28,-156.01 keV (10 chains),-156.01 keV (10 chains),PASS
+E4-post-N50,chain-balanced post-closure mean at N=50,61.19 keV (17 chains),61.19 keV (17 chains),PASS
+E4-pre-N50,chain-balanced pre-closure mean at N=50,-77.59 keV (14 chains),-77.59 keV (14 chains),PASS
+E4-post-N82,chain-balanced post-closure mean at N=82,55.65 keV (19 chains),55.65 keV (19 chains),PASS
+E4-pre-N82,chain-balanced pre-closure mean at N=82,-62.25 keV (15 chains),-62.25 keV (15 chains),PASS
+E4-post-N126,chain-balanced post-closure mean at N=126,27.18 keV (10 chains),27.18 keV (10 chains),PASS
+E4-pre-N126,chain-balanced pre-closure mean at N=126,-67.61 keV (12 chains),-67.61 keV (12 chains),PASS
+E5-51-85,"C, sigma, sigma_max at Z=51, N=85","52.82, 10.61, 26.27","52.82, 10.61, 26.27",PASS
+E5-51-86,"C, sigma, sigma_max at Z=51, N=86","115.12, 37.38, 67.22","115.12, 37.38, 67.22",PASS
+E5-83-129,"C, sigma, sigma_max at Z=83, N=129","124.87, 1.72, 4.01","124.87, 1.72, 4.01",PASS
+E5-83-130,"C, sigma, sigma_max at Z=83, N=130","136.19, 5.94, 10.13","136.19, 5.94, 10.13",PASS
+E5-83-131,"C, sigma, sigma_max at Z=83, N=131","155.22, 12.08, 20.60","155.22, 12.08, 20.60",PASS
+E5-83-132,"C, sigma, sigma_max at Z=83, N=132","104.00, 15.45, 28.60","104.00, 15.45, 28.60",PASS
+E6-1,|z_sys| > 2 and > 3 counts,"47, 9 of 1632","47, 9 of 1632",PASS
+E6-2,only 68As departs from old systematics and all models in the same direction,"{(33, 35): True, others False}","{(27, 41): False, (39, 41): False, (33, 35): True}",PASS
+E7,"K[x^3]=12, K[x^4]=-24, K[(-1)^N x^2]=8, Abar[x^4]=-12, Abar[(-1)^N x^2]=4 (N0 even)",exact,"{'x3': [12.0, 0.0], 'x4': [-24.0, -12.0], 'sx2': [8.0, 4.0]}",PASS
+E8,"spread ratio of odd-N increments, J changed vs unchanged (even Z)",1.2211 (173/159),1.2211 (173/159),PASS
+F1-1,"sigma_E, sigma_O, Cov(E,O) of AME2026 (keV, keV^2)","118.36, 156.71, 5472.5","118.36, 156.71, 5472.5",PASS
+F1-2,"Pearson(K, Abar) direct = Eq. (pearsonKA)",-0.2852,"direct -0.2852, formula -0.2852",PASS
+F1-3,"Spearman(K, Abar)",-0.3231,-0.3231,PASS
+F1-4,"D_OES = (2/3)(sigma_O^2 - sigma_E^2), Q_OES = sgn D sqrt|D|","7031 keV^2, 83.85 keV","7031 keV^2, 83.85 keV",PASS
+F1-Q-WS4,Q_OES of WS4,-81.56 keV,-81.56 keV,PASS
+F1-Q-HFB-27,Q_OES of HFB-27,143.18 keV,143.18 keV,PASS
+F1-Q-FRDM-2012,Q_OES of FRDM-2012,-52.98 keV,-52.98 keV,PASS
+F1-Q-BSkG4,Q_OES of BSkG4,127.35 keV,127.35 keV,PASS
+F2-1,"Var O - Var E = g0(1-rho)(3-rho)/2 and Cov(E,O) = g0(1-rho^2)/2 for AR(1) odd-neutron terms","0.7800, 0.4200","0.7803, 0.4182 (simulation, rho=0.4)",PASS
+F2-2,"moment estimate rho1 = (3-r)/(1+r), s_q from noise-corrected Var O - Var E and Cov(E,O)","0.364, 108.0 keV","0.364, 108.0 keV",PASS
+F2-3,s_q(rho1) = sqrt(DeltaVar/(1.5 - 2 rho1 + 0.5 rho1^2)) for rho1 = -0.3...0.7,"70, 84, 106, 130, 175","70, 84, 106, 130, 175",PASS
+F2-cut5,sigma_O/sigma_E for stencil uncertainties <= 5 keV,1.138 (n=366),1.138 (n=366),PASS
+F2-cut10,sigma_O/sigma_E for stencil uncertainties <= 10 keV,1.277 (n=625),1.277 (n=625),PASS
+F2-cut20,sigma_O/sigma_E for stencil uncertainties <= 20 keV,1.305 (n=979),1.305 (n=979),PASS
+F2-cut50,sigma_O/sigma_E for stencil uncertainties <= 50 keV,1.362 (n=1351),1.362 (n=1351),PASS
+F2-cut100,sigma_O/sigma_E for stencil uncertainties <= 100 keV,1.347 (n=1484),1.347 (n=1484),PASS
+F3-1,simultaneous (Bonferroni) level for all windows,99.64% (14 windows),99.64%,PASS
+F3-2,Bonferroni intervals contain the 95% intervals,all windows,14/14,PASS
+F3-Z82-pre,chain-balanced pre-closure mean at Z=82 (proton axis),57.54 keV (20 chains),57.54 keV (20 chains),PASS
+F3-Z82-post,chain-balanced post-closure mean at Z=82 (proton axis),84.80 keV (20 chains),84.80 keV (20 chains),PASS
+F4-15F,"C_Delta,n of 15F positive",93.08 keV,93.08 keV,PASS
+F4-s-15F,"diagonal and worst-case uncertainty of C_Delta,n, 15F","30.75, 62.52 keV","30.75, 62.52 keV",PASS
+F4-182Tl,"C_Delta,n of 182Tl positive",70.69 keV,70.69 keV,PASS
+F4-s-182Tl,"diagonal and worst-case uncertainty of C_Delta,n, 182Tl","18.45, 48.52 keV","18.45, 48.52 keV",PASS
+F4-183Tl,"C_Delta,n of 183Tl positive",70.48 keV,70.48 keV,PASS
+F4-s-183Tl,"diagonal and worst-case uncertainty of C_Delta,n, 183Tl","16.08, 45.04 keV","16.08, 45.04 keV",PASS
+F4-184Tl,"C_Delta,n of 184Tl positive",47.95 keV,47.95 keV,PASS
+F4-s-184Tl,"diagonal and worst-case uncertainty of C_Delta,n, 184Tl","18.24, 47.16 keV","18.24, 47.16 keV",PASS
+F5-oo,"fraction of negative C_Delta,n at odd Z on the odd-odd pn null surface",1.000,1.000 (n=1531),PASS
+F5-pair,"fraction of negative C_Delta,n at odd Z on the pairing null surface",0.511,0.500 (n=1531),PASS
+F6-2016,rms model - AME2026 on masses new since AME2016 (keV),"n=203: 439, 715, 750, 673","n=203: 439, 715, 750, 673",PASS
+F6-2020,rms model - AME2026 on masses new since AME2020 (keV),"n=145: 498, 720, 741, 616","n=145: 498, 720, 741, 616",PASS
+F7-1,"sum of squared weights: R^OES 2.5, delta_2n 6, Delta3 1.5","2.5, 6, 1.5","2.5, 6, 1.5",PASS
+F7-2,"sigma_req for a single 50 keV mass shift: R^OES, delta_2n",14-20 keV range in text,"15.8, 20.4 keV",PASS
+F7-3,"sigma_req for a 50 keV change of a shell gap: delta_2n 10.2, R^OES 4.0 keV","10.2, 4.0","10.2, 4.0",PASS

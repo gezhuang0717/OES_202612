@@ -1,5 +1,10 @@
 # OES nuclear-mass diagnostics (AME2026)
 
+## APS manuscripts | 双语论文
+
+[English paper](Submission/EN/OES_EN.pdf) · [中文论文](Submission/ZH/OES_ZH.pdf) · [EN source ZIP](downloads/OES_EN.zip) · [中文源文件](downloads/OES_ZH.zip) · [Reference inventory](Submission/evidence/references.csv) · [Methods and numerical checks](Submission/)
+
+
 ## Uncertainty edition | 不确定度版
 
 [English paper](UQ/EN/OES_UQ_EN.pdf) · [中文论文](UQ/ZH/OES_UQ_ZH.pdf) · [Guide](UQ/EN/LD_guide_EN.pdf) · [中文报告](UQ/ZH/LD_guide_ZH.pdf) · [Fit errors](UQ/data/fit_metrics.csv) · [Filter errors](UQ/data/filters.csv) · [Paired intervals](UQ/data/paired.csv) · [Rebuild ZIP](downloads/OES_uncertainty.zip) · [Methods and limitations](UQ/)

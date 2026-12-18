@@ -1,0 +1,57 @@
+feature,filt,response,noise_gain,sigma_req_50
+smooth background (A = 120),D3,139.2711,1.2247,
+smooth background (A = 120),D4,1.7786,1.1180,
+smooth background (A = 120),D5,0.0291,1.0458,
+smooth background (A = 120),d2n,1114.4017,2.4495,
+smooth background (A = 120),Roes,7.2358,1.5811,
+smooth background (A = 120),K,14.2336,1.7321,
+smooth background (A = 120),Abar,0.1190,1.3229,
+smooth background (A = 120),G,0.0095,2.1213,
+constant staggering (1 MeV),D3,1000.0000,1.2247,
+constant staggering (1 MeV),D4,1000.0000,1.1180,
+constant staggering (1 MeV),D5,1000.0000,1.0458,
+constant staggering (1 MeV),d2n,0.0000,2.4495,
+constant staggering (1 MeV),Roes,0.0000,1.5811,
+constant staggering (1 MeV),K,0.0000,1.7321,
+constant staggering (1 MeV),Abar,0.0000,1.3229,
+constant staggering (1 MeV),G,0.0000,2.1213,
+staggering gradient (50 keV per neutron),D3,,1.2247,
+staggering gradient (50 keV per neutron),D4,,1.1180,
+staggering gradient (50 keV per neutron),D5,,1.0458,
+staggering gradient (50 keV per neutron),d2n,0.0000,2.4495,
+staggering gradient (50 keV per neutron),Roes,100.0000,1.5811,
+staggering gradient (50 keV per neutron),K,0.0000,1.7321,
+staggering gradient (50 keV per neutron),Abar,100.0000,1.3229,
+staggering gradient (50 keV per neutron),G,0.0000,2.1213,
+shell gap (1 MeV),D3,250.0000,1.2247,5.1031
+shell gap (1 MeV),D4,125.0000,1.1180,2.7951
+shell gap (1 MeV),D5,125.0000,1.0458,2.9881
+shell gap (1 MeV),d2n,1000.0000,2.4495,10.2062
+shell gap (1 MeV),Roes,250.0000,1.5811,3.9528
+shell gap (1 MeV),K,250.0000,1.7321,3.6084
+shell gap (1 MeV),Abar,125.0000,1.3229,2.3623
+shell gap (1 MeV),G,250.0000,2.1213,2.9463
+deformation onset (1 MeV),D3,40.9172,1.2247,0.8352
+deformation onset (1 MeV),D4,4.8920,1.1180,0.1094
+deformation onset (1 MeV),D5,2.0143,1.0458,0.0482
+deformation onset (1 MeV),d2n,311.2230,2.4495,3.1764
+deformation onset (1 MeV),Roes,19.1577,1.5811,0.3029
+deformation onset (1 MeV),K,36.3118,1.7321,0.5241
+deformation onset (1 MeV),Abar,6.7011,1.3229,0.1266
+deformation onset (1 MeV),G,7.7030,2.1213,0.0908
+Wigner cusp (W = 0.5 MeV),D3,500.0000,1.2247,20.4124
+Wigner cusp (W = 0.5 MeV),D4,250.0000,1.1180,11.1803
+Wigner cusp (W = 0.5 MeV),D5,250.0000,1.0458,11.9523
+Wigner cusp (W = 0.5 MeV),d2n,2000.0000,2.4495,40.8248
+Wigner cusp (W = 0.5 MeV),Roes,500.0000,1.5811,15.8114
+Wigner cusp (W = 0.5 MeV),K,500.0000,1.7321,14.4338
+Wigner cusp (W = 0.5 MeV),Abar,250.0000,1.3229,9.4491
+Wigner cusp (W = 0.5 MeV),G,500.0000,2.1213,11.7851
+single-mass shift (50 keV),D3,50.0000,1.2247,20.4124
+single-mass shift (50 keV),D4,37.5000,1.1180,16.7705
+single-mass shift (50 keV),D5,37.5000,1.0458,17.9284
+single-mass shift (50 keV),d2n,100.0000,2.4495,20.4124
+single-mass shift (50 keV),Roes,50.0000,1.5811,15.8114
+single-mass shift (50 keV),K,50.0000,1.7321,14.4338
+single-mass shift (50 keV),Abar,37.5000,1.3229,14.1737
+single-mass shift (50 keV),G,62.5000,2.1213,14.7314
