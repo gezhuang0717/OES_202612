@@ -29,7 +29,7 @@ Table IV now gives the fractional responses and defines the peak change, noise g
 
 Figure 10 shows all 44 HFB-27 predictions on aligned axes with the substituted Ba data. The English figure is on page 25 and the Chinese figure on page 23. 图 10 采用共用横坐标的上下分图，完整显示 HFB-27 的 44 个预言值及相应的钡同位素数据。
 
-[Manuscript snapshot · 2c88d11](https://github.com/gezhuang0717/OES_202612/commit/2c88d114a2216dd399245dd3c3fe0a642a06848d) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
+[Manuscript snapshot · 6b16005](https://github.com/gezhuang0717/OES_202612/commit/6b16005aa6f8f76bfc4b350bc1756b9b724540f4) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
 
 These are the current author manuscripts. Full-text citation review remains incomplete. Earlier paper editions are preserved below with the analysis files.
 
