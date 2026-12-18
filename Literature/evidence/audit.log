@@ -1,5 +1,17 @@
-English 35 pages, paired covariance table p. 25, Fig. 11 p. 27.
-Chinese 31 pages, paired covariance table p. 23, Fig. 11 p. 25.
-Both PDFs render grouped [1–6]. 89 references, 168 uses per edition checked against source lines.
-Tectonic cached builds, no missing characters, undefined references or overfull boxes. ZIP CRC tests passed.
-Python 3.12.16. AMDC extracted covariance file SHA-256 matched Audit/verify.py. 130 K values and diagonal uncertainties reproduced. 44 published full K errors matched. 13 paired differences and diagonal uncertainties reproduced. 7 complete matrix sums verified independently. 6 bounds conditional on available covariance and missing-mass marginal uncertainties.
+EN 35 pages
+150 cross-references, 98 references, 177 citation uses
+figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
+table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
+ZH 31 pages
+150 cross-references, 98 references, 177 citation uses
+figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
+table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
+EN references 98 citation keys used 177 unique DOI links 83 internal cross-references 150 figures 14 pages 35
+EN contact, affiliation, typesetting and text checks passed
+ZH references 98 citation keys used 177 unique DOI links 83 internal cross-references 150 figures 14 pages 31
+ZH contact, affiliation, typesetting and text checks passed
+32 equations matched in English and Chinese
+23 tables matched in English and Chinese
+No unresolved labels, missing glyphs, or overfull boxes in either cached Tectonic build.
+ZIP CRC checks and comparisons of PDF, TeX and figure PDFs passed. DOCX packages contain 14 embedded figures and 23 tables each.
+The introduction and abstract were revised. Numerical table bodies, display equations and figure captions from the theory section onward were compared with f089699 and retained. The source-order check does not independently reproduce all physics results.

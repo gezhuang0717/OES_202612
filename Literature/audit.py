@@ -34,7 +34,7 @@ for n,pat in [('equations',r'\\begin\{(?:align|equation|multline)\*?\}(.*?)\\end
  x,y=[re.findall(pat,s,re.S)for s in texts]
  assert len(x)==len(y)
  for i,(l,r) in enumerate(zip(x,y)):
-    if n=='equations' and i==0: l=l.replace('delta_p,','delta_p')
+    if n=='equations' and 'delta_p,' in l: l=l.replace('delta_p,','delta_p')
     if n=='equations':assert re.sub(r'\s','',l).rstrip(',')==re.sub(r'\s','',r).rstrip(','),i
     else:
         def nums(s):return re.findall(r'(?:\$-\$|[+-])?\d+\.?\d*',s)
@@ -44,3 +44,4 @@ with open('evidence/references.csv','w') as h:
  w=csv.writer(h);w.writerow(['number','key','citation_count','source_link'])
  for j,(k,entry) in enumerate(re.findall(r'\\bibitem\{(.*?)\}(.*)',texts[0]),1):
     w.writerow([j,k,calls.count(k),' '.join(re.findall(r'\\(?:href|url)\{([^}]+)\}',entry))])
+
