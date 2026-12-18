@@ -23,7 +23,7 @@ Table IV now gives the fractional responses and defines the peak change, noise g
 | English | [PDF](Literature/EN/OES_EN.pdf) | [TEX](Literature/EN/OES_EN.tex) | [DOCX](Literature/EN/OES_EN.docx) | [HTML](Literature/EN/OES_EN.html) | [MD](Literature/EN/OES_EN.md) | [ZIP](downloads/OES_bib_EN.zip) |
 | 中文 | [PDF](Literature/ZH/OES_ZH.pdf) | [TEX](Literature/ZH/OES_ZH.tex) | [DOCX](Literature/ZH/OES_ZH.docx) | [HTML](Literature/ZH/OES_ZH.html) | [MD](Literature/ZH/OES_ZH.md) | [ZIP](downloads/OES_bib_ZH.zip) |
 
-[Manuscript snapshot · ea00fa0](https://github.com/gezhuang0717/OES_202612/commit/ea00fa08ba0fc058fd2f5f802dabcc8694cfbcfe) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
+[Manuscript snapshot · 300c328](https://github.com/gezhuang0717/OES_202612/commit/300c328af2c91929b0274401053461ecdc942e2f) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
 
 These are the current author manuscripts. Full-text citation review remains incomplete. Earlier paper editions are preserved below with the analysis files.
 
