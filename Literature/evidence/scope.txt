@@ -1,4 +1,3 @@
-JYU Chart of Nuclides. The site provides interactive mass filters and chain plots.
 Mass determination and separation-energy systematics. Sign conventions follow the manuscript definitions.
 Precision mass spectrometry and stored ions. Historical background only for contemporary instruments.
 Penning-trap precision. Abstract reports relative precision beyond 10⁻⁸, corresponding to 0.93 keV at A=100 at 10⁻⁸.
@@ -80,3 +79,4 @@ Lecture slide 5. Fixed example coefficients, no reported parameter covariance us
 PH2510 p. 1. Fixed teaching example with its own A exponent.
 Eqs. (5) and (7). Omitting the shell term is a modification by the present authors.
 IAEA RIPL-4 repository and local table readmes for WS4, HFB-27 and FRDM-2012 only.
+JYU Chart of Nuclides. The site provides interactive mass filters and chain plots.

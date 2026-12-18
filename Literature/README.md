@@ -8,11 +8,11 @@
 
 Each row of the concordance identifies one reference in one citation group, with line numbers in both TeX files. Context excerpts may include adjacent claims. The scope field describes what each work contributes. A cited source does not establish the authors’ own sample counts, fitted coefficients, window choices or significance tests.
 
-48 source texts were available, including preprints, 4 more works were checked at specific passages, 24 at abstract level including the AMDC index check, and 2 as web resources. For 44, 66, 68 and 69 only bibliographic or catalogue evidence was obtained. Full passage verification is still open for these and abstract-only claims. PDF search hits in sources.csv are navigation aids, not proof of support. No third-party papers are redistributed.
+48 source texts were available, including preprints, 4 more works were checked at specific passages, 24 at abstract level including the AMDC index check, and 2 as web resources. For 43, 65, 67 and 68 only bibliographic or catalogue evidence was obtained. Full passage verification is still open for these and abstract-only claims. PDF search hits in sources.csv are navigation aids, not proof of support. No third-party papers are redistributed.
 
 ## 核查范围
 
-引文表按每次引用逐条列出中英文源文件行号、上下文和文献适用范围。48 项可取得全文（含预印本），4 项核对了特定段落，24 项以摘要为依据，另有 2 项网站资源。第 44、66、68、69 项仅核对了书目信息。摘要及目录不能代替原文逐句核查。检索页码仅供定位。本文的统计结果须依据计算数据检验。
+引文表按每次引用逐条列出中英文源文件行号、上下文和文献适用范围。48 项可取得全文（含预印本），4 项核对了特定段落，24 项以摘要为依据，另有 2 项网站资源。第 43、65、67、68 项仅核对了书目信息。摘要及目录不能代替原文逐句核查。检索页码仅供定位。本文的统计结果须依据计算数据检验。
 
 ## Reproduction | 复核
 
