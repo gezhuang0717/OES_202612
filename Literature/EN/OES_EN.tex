@@ -1286,6 +1286,18 @@ In Ba, replacing the $^{146\text{--}151}$Ba masses with JYFLTRAP results changes
 \includegraphics[width=.91\textwidth]{figJ7_recent}
 \caption{Sensitivity to alternative mass inputs. (a) Measured minus evaluated mass excess, with uncertainties added in quadrature as a reference scale. Open TITAN points are excluded from substitutions. (b) Pt and Au neutron OES increments before and after the GSI substitutions. Open symbols require an extrapolated mass. (c)--(f) Ba three-point staggering, same-parity increment, shell-gap difference and averaged increment. Symbols show results from non-extrapolated masses with diagonal standard uncertainties. Symbols in the upper panels are offset horizontally for clarity. In each pair, the upper panel compares WS4, FRDM-2012 and BSkG4 with the data. The lower panel shows the full HFB-27 prediction on a separate vertical scale in keV. The same AME2026 + JYFLTRAP values are repeated at their physical abscissae for comparison. The panels share the horizontal coordinate.}\label{fig:recent}
 \end{figure*}
+\subsection{Evolution of the two-neutron shell gap near $N=90$}
+
+Figure~\ref{fig:K90} places the Ba measurements in the context of neighboring isotopic chains. For a common reference, all panels use AME2026 before the substitutions in Fig.~\ref{fig:recent}. At $N+1/2=90.5$, $K$ is negative from Xe through Pr ($54\leq Z\leq59$) and positive from Nd through Dy ($60\leq Z\leq66$). In particular, $K$ changes from $-191.6\pm8.4$~keV in Ba to $+280.3\pm1.5$~keV in Sm. The sign of $K$ gives the direction of the change in $\delta_{2n}$, whereas its magnitude gives half the size of that change [Eq.~(\ref{eq:Kdelta})].
+
+In Sm, $\delta_{2n}$ falls from $4.8\pm2.2$~keV at $N=88$ to $-542.1\pm2.1$~keV at $N=89$ and rises to $18.4\pm2.2$~keV at $N=90$. This local minimum produces the adjacent values $K(89.5)=-273.4\pm1.5$~keV and $K(90.5)=+280.3\pm1.5$~keV. Both contain $\delta_{2n}(89)$ with opposite coefficients. They therefore describe two sides of the same minimum. The uncertainties quoted here use the diagonal approximation. Including AMDC covariance reduces the two standard uncertainties in Sm to 0.45 and 0.75~keV, respectively. Full covariance is unavailable for Ba at 90.5. The displacement of the extrema along the chains is sensitive to the evolution of binding near the onset of deformation. Mass differences alone cannot determine the intrinsic quadrupole deformation.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.95\textwidth]{K90}
+\caption{Local changes in the two-neutron shell gap near $N=90$. (a) Signed columns and (b) their projection onto the nuclide chart show $K(N+1/2)$ for 130 combinations of non-extrapolated AME2026 masses. The linear color scale in keV is common to all panels. Blank cells lack a complete set of six masses. The outlined rows in (b) correspond to (c) Ba and (d) Sm. Dashed lines mark $N=90$. Error bars show one standard uncertainty propagated from the diagonal mass variances and can be smaller than the symbols.}\label{fig:K90}
+\end{figure*}
+
 \subsection{Changes between evaluations}
 \paragraph{The screen.} Between AME2020 and AME2026, 1632\ clean filter values change because of a new or revised input
 (Fig.~\ref{fig:screen}a). 47{} of them (2.88\%) have $|z_{\rm sys}|>2$, fewer than the 4.55\% of a unit
@@ -1614,7 +1626,7 @@ operators commute, hence $C_{\Delta,n}=(-1)^{N+Z}C_{\Delta,p}$.
 
 \section*{Data availability}
 The filter inputs comprise evaluated masses~\cite{Wang2021,AME2026b} and nuclear-state data~\cite{Audi2017,Kondev2021,NUBASE2026}. The WS4, HFB-27 and FRDM-2012 tables~\cite{WS4,HFB27,FRDM2012} come from RIPL-4~\cite{RIPL4}. A separate table supplies the BSkG4 masses~\cite{BSkG4}.
-Individual mass-filter values, isotopic trends and interactive three-dimensional plots are available on the University of Jyv\"askyl\"a Chart of Nuclides~\cite{JYUchart}.
+The University of Jyv\"askyl\"a Chart of Nuclides~\cite{JYUchart} provides interactive tools for displaying mass filters and isotopic trends. The coordinates for the three-dimensional representation in Fig.~\ref{fig:K90}(a) are $N+1/2$, $Z$, and $K$ in keV, with $K$ also encoded by color.
 
 \begin{thebibliography}{99}
 \bibitem{Lunney2003} D.~Lunney, J.~M.~Pearson, and C.~Thibault, \href{https://doi.org/10.1103/RevModPhys.75.1021}{Rev.\ Mod.\ Phys.~\textbf{75}, 1021} (2003).
@@ -1702,6 +1714,6 @@ Individual mass-filter values, isotopic trends and interactive three-dimensional
 \bibitem{PTD} P. Teixeira-Dias, \href{https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf}{The semi-empirical mass formula}, PH2510, Royal Holloway, University of London, p.~1.
 \bibitem{RG} G. Royer and C. Gautier, \href{https://arxiv.org/abs/nucl-th/0608064}{arXiv:nucl-th/0608064}, Eqs.~(5) and (7).
 \bibitem{RIPL4} \emph{Reference Input Parameter Library {RIPL-4}, nuclear mass tables provided by S.~Goriely}, IAEA Nuclear Data Section (2024).
-\bibitem{JYUchart} Z. Ge, \href{https://users.jyu.fi/~zgexy/CoN_PT/}{Chart of Nuclides and Periodic Table}, University of Jyv\"askyl\"a (accessed 18 December 2026).
+\bibitem{JYUchart} Z. Ge, \href{https://users.jyu.fi/~zgexy/lab/#nuclear-3d-studio}{Chart of Nuclides and Periodic Table}, University of Jyv\"askyl\"a (accessed 18 December 2026).
 \end{thebibliography}
 \end{document}

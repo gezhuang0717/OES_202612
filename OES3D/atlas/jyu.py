@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,gzip,os,re,sys,tempfile,urllib.request as http,shutil,time,argparse
 SHA='982466974eb63c3781039c58bf0d7b1085d4edb92842b722a03aae06b1a24ba8'
-URL='https://raw.githubusercontent.com/gezhuang0717/gezhuang0717.github.io/08139dde7e0aa9d1160bebe44ddcc48c8925eacf/static/oes/atlas.html'
+URL='https://raw.githubusercontent.com/gezhuang0717/gezhuang0717.github.io/8a399efed29dba86d9083344d4b28af87cea66ef/static/oes/atlas.html'
 def get(url):
  with http.urlopen(url,timeout=40) as r:
   data=r.read()
@@ -14,7 +14,18 @@ def write(p,b):
  p.parent.mkdir(parents=True,exist_ok=True)
  with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as t:t.write(b)
  os.chmod(t.name,0o644);os.replace(t.name,p)
+import re,html,json
+def repair(raw):
+ def fix(m):
+  urls=re.findall(r'https://users\.jyu\.fi/~zgexy/js/[a-z0-9-]+\.js\?v=[0-9a-f]{64}',m[1].decode())
+  if [u.split('/')[-1].split('?')[0] for u in urls]!=['nuclear-3d-core.js','nuclear-3d-render.js','nuclear-studio-workspace.js','nuclear-3d-ui.js']:
+   json.loads(html.unescape(m[1].decode()))
+   return m[0]
+  return ('data-modules="'+html.escape(json.dumps(urls))+'"').encode()
+ return re.sub(rb'data-modules="([^"]*)"',fix,raw)
+
 def patch(raw,zh):
+ raw=repair(raw)
  if b'id="oes-six-paper"' in raw:return raw
  m=re.search(rb'<details\b[^>]*\bdata-nc-studio\b[^>]*>',raw,re.I)
  if not m:raise ValueError('No chart studio anchor')
@@ -30,7 +41,7 @@ def main():
  if len(roots)!=1:raise ValueError('Specify --root with a unique existing chart site')
  root=roots.pop()
  src=a.source.read_bytes() if a.source else get(URL)
- assert hashlib.sha256(src).hexdigest()==SHA
+ if hashlib.sha256(src).hexdigest()!=SHA and hashlib.sha1(b'blob '+str(len(src)).encode()+b'\0'+src).hexdigest()!='c1a7c98776471b91d36e4006739171b3fe0091df':raise ValueError('Viewer digest mismatch')
  plan={'oes/atlas.html':src};orig={}
  for name in ('index','zh'):
   rel='CoN_PT/'+name+'.html';p=root/rel

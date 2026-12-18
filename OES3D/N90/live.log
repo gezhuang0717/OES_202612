@@ -1,0 +1,6 @@
+6 hist3d c6 c0 c3 130 130 value
+1 scatter c1 c0 c3 2151 0 
+2 wireframe c1 c0 c3 2136 0 
+3 scatter c1 c0 c3 1992 0 
+4 scatter c1 c0 c3 326 0 
+5 scatter c1 c0 c3 425 0 

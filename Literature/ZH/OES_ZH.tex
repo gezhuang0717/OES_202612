@@ -1274,6 +1274,18 @@ AME2026 中 $^{204}$Pt 基态的质量过剩为 $-18139.544\pm9.688$~keV。文�
 \includegraphics[width=.91\textwidth]{figJ7_recent}
 \caption{对不同质量输入的敏感性。(a) 实测质量过剩减去评价值，误差棒以两项不确定度的平方和开方为参考尺度。TITAN 空心点不参与替换。(b) 代入 GSI 数据前后的 Pt、Au 中子交错增量。空心符号表示含外推质量。(c)--(f) Ba 的三点交错、同奇偶性增量、壳能隙差及平均增量。符号表示使用非外推质量所得的结果，误差棒表示对角近似下的标准不确定度。上图的符号沿横轴略微错开。各组上图比较实验数据与 WS4、FRDM-2012 和 BSkG4 的预言。下图采用独立纵轴（单位为 keV）显示 HFB-27 的完整曲线，并在实际横坐标处重复绘出 AME2026 + JYFLTRAP 的结果，以便对照。上下两图共用横坐标。}\label{fig:recent}
 \end{figure*}
+\subsection{$N=90$ 附近双中子壳隙的演化}
+
+图~\ref{fig:K90} 将钡同位素链与相邻同位素链进行比较。为统一质量输入，各图均采用图~\ref{fig:recent} 中替换前的 AME2026 数据。在 $N+1/2=90.5$ 处，从 Xe 到 Pr（$54\leq Z\leq59$），$K$ 均为负值；从 Nd 到 Dy（$60\leq Z\leq66$），$K$ 均为正值。其中，Ba 和 Sm 的 $K$ 分别为 $-191.6\pm8.4$~keV 和 $+280.3\pm1.5$~keV。由式~(\ref{eq:Kdelta}) 可知，$K$ 的符号给出 $\delta_{2n}$ 的变化方向，其绝对值为壳隙变化量绝对值的一半。
+
+沿 Sm 同位素链，$\delta_{2n}$ 从 $N=88$ 时的 $4.8\pm2.2$~keV 降至 $N=89$ 时的 $-542.1\pm2.1$~keV，随后在 $N=90$ 时回升至 $18.4\pm2.2$~keV。该局域极小值对应于相邻两点 $K(89.5)=-273.4\pm1.5$~keV 和 $K(90.5)=+280.3\pm1.5$~keV。两式中 $\delta_{2n}(89)$ 的系数符号相反，因此这两个数值描述同一极小值的两侧。上述不确定度均采用对角近似。计入 AMDC 协方差后，Sm 的这两个标准不确定度分别降至 0.45 和 0.75~keV。Ba 在 90.5 处缺少完整的协方差。不同同位素链上极值位置的移动反映了形变起始区结合能的演化。仅凭质量差尚不能确定核的内禀四极形变。
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.95\textwidth]{K90}
+\caption{$N=90$ 附近双中子壳隙的局域变化。（a）带符号的三维柱状图及（b）其在核素图上的投影显示由 AME2026 非外推质量构成的 130 个 $K(N+1/2)$ 值。各图共用线性色标，单位为 keV。空白格表示所需的六个质量不齐全。（b）中方框标出的两行分别对应（c）Ba 和（d）Sm 同位素链。虚线标记 $N=90$。误差棒表示由质量方差对角项传播得到的一个标准不确定度，部分误差棒小于数据符号。}\label{fig:K90}
+\end{figure*}
+
 \subsection{跨版评价的变化}
 \paragraph{筛查。} 从 AME2020 到 AME2026，有 1632\ 个合格滤波器值因新增或修订的输入数据而发生变化
 （图~\ref{fig:screen}a）。其中 47{} 个（2.88\%）满足 $|z_{\rm sys}|>2$，少于单位正态分布的 4.55\%，
@@ -1600,7 +1612,7 @@ $C_{\Delta,n}=\tfrac12(-1)^N\delta^2_N[\ME(Z,N)-\tfrac12\ME(Z-1,N)-\tfrac12\ME(Z
 
 \section*{数据可用性}
 滤波计算的输入包括评估质量~\cite{Wang2021,AME2026b}和核态数据~\cite{Audi2017,Kondev2021,NUBASE2026}。WS4、HFB-27 和 FRDM-2012 质量表~\cite{WS4,HFB27,FRDM2012}取自 RIPL-4~\cite{RIPL4}。BSkG4 质量表单独读取~\cite{BSkG4}。
-各核素的质量滤波值、同位素链趋势及交互式三维图可在于韦斯屈莱大学核素图~\cite{JYUchart}中查阅和核对。
+于韦斯屈莱大学核素图~\cite{JYUchart}提供质量滤波值和同位素链趋势的交互绘图工具。图~\ref{fig:K90}（a）的三个坐标分别为 $N+1/2$、$Z$ 和以 keV 为单位的 $K$，颜色也表示 $K$ 值。
 
 \begin{thebibliography}{99}
 \bibitem{Lunney2003} D.~Lunney, J.~M.~Pearson, and C.~Thibault, \href{https://doi.org/10.1103/RevModPhys.75.1021}{Rev.\ Mod.\ Phys.~\textbf{75}, 1021} (2003).
@@ -1688,6 +1700,6 @@ $C_{\Delta,n}=\tfrac12(-1)^N\delta^2_N[\ME(Z,N)-\tfrac12\ME(Z-1,N)-\tfrac12\ME(Z
 \bibitem{PTD} P. Teixeira-Dias, \href{https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf}{The semi-empirical mass formula}, PH2510, Royal Holloway, University of London, p.~1.
 \bibitem{RG} G. Royer and C. Gautier, \href{https://arxiv.org/abs/nucl-th/0608064}{arXiv:nucl-th/0608064}, Eqs.~(5) and (7).
 \bibitem{RIPL4} \emph{Reference Input Parameter Library {RIPL-4}, nuclear mass tables provided by S.~Goriely}, IAEA Nuclear Data Section (2024).
-\bibitem{JYUchart} 葛壮，\href{https://users.jyu.fi/~zgexy/CoN_PT/zh.html}{核素图与元素周期表}，于韦斯屈莱大学（访问日期：2026 年 12 月 18 日）。
+\bibitem{JYUchart} 葛壮，\href{https://users.jyu.fi/~zgexy/lab/#nuclear-3d-studio}{核素图与元素周期表}，于韦斯屈莱大学（访问日期：2026 年 12 月 18 日）。
 \end{thebibliography}
 \end{document}
