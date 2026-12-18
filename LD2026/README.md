@@ -1,5 +1,12 @@
 # Liquid-drop mass fits • 2020 and 2026
 
+## V4.4 · APS manuscripts and liquid-drop analysis | 双语论文及液滴模型
+
+[English paper](../V44/EN/OES_V44_EN.pdf) · [中文论文](../V44/ZH/OES_V44_ZH.pdf) · [Methods and fit history](../V44/EN/LD_guide_EN.pdf) · [中文手册](../V44/ZH/LD_guide_ZH.pdf) · [Data, all editable formats and code](../V44/) · [Reproduction ZIP](../downloads/OES_V44.zip)
+
+The updated guides define each LD5 and LD9 coefficient, work through tin-132, and compare diagonal and AMDC uncertainties. The original reports below remain available.
+
+
 [Report](LD_report.pdf) · [Manual](Manual.pdf) · [Complete package](../downloads/LD2026.zip) · [Scores](results/scores.csv) · [Coefficients](results/coefficients.csv) · [Free exponent](results/free_p.csv)
 
 Both documents also ship as editable TeX, Markdown, HTML and Word. See the manual for source provenance, environment and tests. Run `bash run.sh` after installing the dependencies. Verify original files first with `sha256sum -c SHA256SUMS`.
