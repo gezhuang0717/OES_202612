@@ -60,11 +60,11 @@ number,key,citation_count,source_link
 59,Garvey1966,1,https://doi.org/10.1103/PhysRevLett.16.197
 60,Garvey1969,1,https://doi.org/10.1103/RevModPhys.41.S1
 61,Barea2005,1,https://doi.org/10.1103/PhysRevLett.94.102501
-62,WS4,4,https://doi.org/10.1016/j.physletb.2014.05.049
-63,HFB27,4,https://doi.org/10.1103/PhysRevC.88.061302
-64,FRDM2012,4,https://doi.org/10.1016/j.adt.2015.10.002
-65,BSkG4,4,https://doi.org/10.1140/epja/s10050-025-01503-x
-66,BSkG5,2,https://doi.org/10.1016/j.physletb.2026.140590 https://arxiv.org/abs/2601.05968
+62,WS4,3,https://doi.org/10.1016/j.physletb.2014.05.049
+63,HFB27,3,https://doi.org/10.1103/PhysRevC.88.061302
+64,FRDM2012,3,https://doi.org/10.1016/j.adt.2015.10.002
+65,BSkG4,3,https://doi.org/10.1140/epja/s10050-025-01503-x
+66,BSkG5,1,https://doi.org/10.1016/j.physletb.2026.140590 https://arxiv.org/abs/2601.05968
 67,Sobiczewski2018,1,https://doi.org/10.1016/j.adt.2017.05.001
 68,Qu2025,1,https://doi.org/10.1007/s41365-025-01821-1
 69,Neufcourt2018,1,https://doi.org/10.1103/PhysRevC.98.034318

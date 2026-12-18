@@ -1,12 +1,16 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/ce6556b9f823859db1c3216f12bfba39b39729b6.zip)** · [569-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/02a7993e44f9b7f848d5587fe6d2254210c40d70.zip)** · [576-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+
+[Equation order](Literature/evidence/equations.csv) · [Physics and sequence checks](Literature/evidence/sequence.md) · [Run 1](logs/pass-1.log) · [Run 2](logs/pass-2.log) · [Run 3](logs/pass-3.log)
+
+Equation (8) gives the truncation error for the smooth component. Appendix A 2 derives the coefficients. 实际计算仍直接使用式（7）的质量差分。
 
 The new edition uses the [AME2026 evaluation of ⁸⁰Zr](Literature/evidence/Zr80.md) and derives the mass filters before interpreting them. Both editions passed a clean rebuild of all 14 figures. [28 rendering comparisons](downloads/research/compare-clean.txt) · [Embedded PDF checks](logs/embedded.txt)
 
 新版采用 AME2026 的 ⁸⁰Zr 评价值。第 II 节先定义并推导质量滤波器，再解释物理意义。解压完整包后运行 `bash reproduce.sh`。
 
-## Latest final manuscripts | 最新定稿 · 2026-12-18
+## Latest final manuscripts | 最新定稿 · 2026-12-19
 
 [English PDF](Literature/EN/OES_EN.pdf) · [中文 PDF](Literature/ZH/OES_ZH.pdf) · [EN submission](downloads/OES_bib_EN.zip) · [中文 Mac 版](downloads/OES_bib_ZH.zip) · [Mac instructions](Literature/ZH/MAC.md) · [All 14 checked figures](Literature/plates_ZH.jpg)
 
