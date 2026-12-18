@@ -29,7 +29,7 @@ This study introduces a family of local mass filters to probe the interplay of p
 \end{abstract}
 \maketitle
 \section{Introduction}\label{sec:intro}
-Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers measure the masses of short-lived nuclei with uncertainties of a few keV or better in selected cases~\cite{Lunney2003,Blaum2006,Dilling2018,Ge2026}.
+Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers have measured the masses of short-lived nuclei with uncertainties of a few keV or better~\cite{Lunney2003,Blaum2006,Dilling2018,Ge2026}.
 AME2020~\cite{Huang2021,Wang2021} provides evaluated atomic masses, while NUBASE2020~\cite{Kondev2021} distinguishes ground states and isomers. The corresponding data for the comparison come from AME2026~\cite{AME2026a,AME2026b} and NUBASE2026~\cite{NUBASE2026}, respectively. Two-nucleon separation energies and their differences reveal shell
 closures and their evolution far from stability~\cite{Lunney2003,Sorlin2008,Otsuka2020}. Recent examples are the
 $N=32$ closure in calcium~\cite{Wienholtz2013}, the $N=50$ gap towards $^{78}$Ni~\cite{Hakala2008}, the $N=82$ gap
@@ -39,7 +39,7 @@ below $Z=50$~\cite{Atanasov2015,Knobel2016,Manea2020} and the $N=126$ gap below 
 that the OES is not a pure pairing quantity: it also contains a mean-field contribution set by the single-particle
 level spacing and by deformation~\cite{Satula1998,Dobaczewski2001,Duguet2002b}. Dobaczewski \emph{et al.}\ therefore
 introduced combinations of binding energies, which they called filters, that estimate the pairing strength and the
-level spacing separately~\cite{Dobaczewski2001}. In mean-field calculations for spherical semimagic nuclei, Bender \emph{et al.}\ favoured the five-point estimate~\cite{Bender2000}. For even $N$, Changizi \emph{et al.}\ used $\Delta_C^{(3)}(N)=[B(Z,N)+B(Z,N-2)-2B(Z,N-1)]/2$, centred at the odd neighbour $N-1$, to estimate neutron pairing~\cite{Changizi2015}. The OES has been studied across the
+level spacing separately~\cite{Dobaczewski2001}. In mean-field calculations for spherical semimagic nuclei, Bender \emph{et al.}\ favoured the five-point estimate~\cite{Bender2000}. For even $N$, the three-point indicator $\Delta_C^{(3)}(N)=[B(Z,N)+B(Z,N-2)-2B(Z,N-1)]/2$ is centred at the odd neighbour $N-1$ and estimates the neutron pairing gap~\cite{Changizi2015}. The OES has been studied across the
 chart, including its isospin dependence, and against global models~\cite{Litvinov2005,Bertsch2009,Hove2013}, and new masses keep showing where models
 fail. JYFLTRAP measurements beyond $^{132}$Sn found that the neutron OES drops sharply across $N=82$, with a
 proton-number dependence that the global models of the time did not explain~\cite{Hakala2012}; shell-model
@@ -60,7 +60,7 @@ small residuals have been used to bound the unpredictable part of the binding en
 
 \paragraph{Mass models.} The benchmark includes WS4~\cite{WS4}, HFB-27~\cite{HFB27}, FRDM-2012~\cite{FRDM2012} and BSkG4~\cite{BSkG4}. Table~\ref{tab:modelrms} reports the root-mean-square deviations calculated here. BSkG5 is a subsequent parametrisation~\cite{BSkG5}. Earlier studies benchmarked nuclear masses~\cite{Sobiczewski2018,Qu2025}, modelled separation-energy residuals statistically~\cite{Neufcourt2018} and combined predictions to quantify drip-line uncertainties~\cite{Neufcourt2019,Neufcourt2020}. Other approaches include radial-basis and neural-network corrections~\cite{Niu2016,NiuLiang2018}, machine-learning predictions of masses~\cite{Lovell2022,Mumpower2022} and principal-component analysis of model differences~\cite{Wu2024}. A small mass residual alone does not establish how well a model reproduces a local difference.
 
-\paragraph{Open problems.} Three issues limit how far mass differences can be read as structure.
+\paragraph{Open problems.} Three issues complicate the interpretation of mass differences.
 \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
 \item Each indicator is built for one quantity, but its kernel also responds to others, and indicators used side by
 side share masses. Their rejection properties are rarely stated exactly.
@@ -102,7 +102,7 @@ A positive $\Roes_n$ indicates that $\Dthree_n(N)$ exceeds $\Dthree_n(N-2)$. A c
 Positive $K$ indicates an increase in the two-neutron shell-gap indicator. The maximum of $K$ need not coincide with the closure. Curvature in the staggering amplitude also contributes.
 
 \paragraph{Parity-averaged OES increment $\Ab$.}
-A positive $\Ab$ indicates an increase on average across the two parity sequences. Increments of opposite sign can cancel.
+A positive $\Ab$ indicates an increase on average across the two parity sequences. Opposite signs lead to partial or complete cancellation.
 
 \paragraph{Parity-averaged OES curvature $\Goes$.}
 Positive $\Goes$ indicates that the mean increment increases between successive pairs. This also occurs when a decline slows, even if the slope remains negative.
@@ -132,7 +132,7 @@ differences are used to isolate them because they remove the smooth part to a kn
 \paragraph{Separation energies and shell gaps.} First differences give the separation energies,
 $S_n(N)=B(N)-B(N-1)$ and $S_{2n}(N)=B(N)-B(N-2)$ along an isotopic chain, and $S_p$, $S_{2p}$ along an isotonic
 chain. Terms linear in $Z$ and $N$, among them the conversion between atomic mass excesses and binding energies,
-cancel in every second or higher difference, so the filters below can be written with $\ME$ or with $-B$ alike.
+cancel in every second or higher difference, so the filters below give identical results with $\ME$ or with $-B$ alike.
 $S_{2n}$ decreases smoothly with $N$ and drops after a magic number by an amount set by the shell gap; the
 second difference $\delta_{2n}$ of Sec.~\ref{sec:compare} measures this drop together with the smooth curvature
 of Eq.~\eqref{eq:semf}.
@@ -175,8 +175,7 @@ $\{w_k\}$ fixes its value on any mass table, its uncertainty and the list of mas
 the local deviation of $S_{2n}$ from linearity in $N$. Where $S_{2n}$ falls linearly it vanishes; a shell closure, which
 makes $S_{2n}$ drop, and the staggering of $S_{2n}$ between even and odd $N$ both make it large. The sign factor
 $(-1)^N$ turns the staggering into a smooth quantity: Eq.~\eqref{eq:identity} below shows that $\Roes_n(N)$ is the
-change of the conventional three-point OES between the same-parity neighbours $N-2$ and $N$. A reader can therefore
-follow a feature of a chain from the masses to $S_{2n}$, to $\Dthree$, to $R_n$ and to $\Roes_n$
+change of the conventional three-point OES between the same-parity neighbours $N-2$ and $N$. The same feature appears in successive observables along a chain, from the masses to $S_{2n}$, to $\Dthree$, to $R_n$ and to $\Roes_n$
 (Sec.~\ref{sec:chains}).
 
 \subsection{Central third difference of the mass excess}
@@ -1266,14 +1265,20 @@ new since 2020 & 145 & 498 & 720 & 741 & 616\\
 
 \end{table*}
 
-\subsection{Sensitivity to recent precision measurements}
-Storage-ring measurements of Pt and Au~\cite{FreireFernandez2026} and the JYFLTRAP and TITAN campaigns involving Ba~\cite{RauschBa,YehBa} probe different parts of the mass surface. For a replacement vector $\delta\mathbf m$, the exact change is $\delta\mathbf F=W\delta\mathbf m$, where each row of $W$ contains the combined mass weights. The following benchmarks retain the dated AME2026 inputs and use diagonal standard uncertainties. A replacement requires checking common references and prior inclusion in the evaluation.
-
-At $N=126$ in $^{205}$Au, $2\Dthree_n=3047(29)$~keV and $\Roes_n=879(15)$~keV use only non-extrapolated inputs. The coefficient of $^{204}$Au is unity in the first quantity and zero in the second. The two-neutron shell gap also requires the extrapolated $^{207}$Au mass. In $^{204}$Pt the evaluated mass excess is $-18139.5(97)$~keV. Increasing it alone by 116~keV would lower $S_{2n}$ from 11590 to 11474~keV. This sensitivity calculation leaves the evaluated mass unchanged.
-
-In Ba, $K$ at $N=90.5$ is $-192(8)$~keV and at $93.5$ is $15(12)$~keV. The former probes the change of slope near the onset of deformation. At $90.5$, WS4 and HFB-27 give negative values, whereas FRDM-2012 and BSkG4 give positive values. At $N=90$ the coefficient of $^{146}$Ba in both $\Dthree_n$ and $\Roes_n$ is $-1$. A decrease of 20~keV in this mass alone would raise each indicator by 20~keV. Concurrent changes to neighbouring masses must be propagated together.
-
 \section{AME2026 updates and priorities for precision measurements}\label{sec:editions}
+\subsection{Sensitivity to recent precision measurements}
+Storage-ring measurements of Pt and Au~\cite{FreireFernandez2026} and the JYFLTRAP and TITAN campaigns involving Ba~\cite{RauschBa,YehBa} probe different parts of the mass surface. For a replacement vector $\delta\mathbf m$, the exact change is $\delta\mathbf F=W\delta\mathbf m$, where each row of $W$ contains the combined mass weights. Figure~\ref{fig:recent} compares each campaign with the dated AME2026 baseline. The substitutions use the reported mass excesses and diagonal uncertainties, leaving all other results unchanged. TITAN values serve as a cross-check. Agreement alone does not establish their inclusion in the evaluation.
+
+At $N=126$ in $^{205}$Au, the GSI substitutions raise $2\Dthree_n$ from 3047(29) to 3127(29)~keV and $\Roes_n$ from 879(15) to 909(15)~keV. Both use only non-extrapolated inputs. The $^{204}$Au coefficient is unity in the first quantity and zero in the second. The two-neutron shell gap also requires the extrapolated $^{207}$Au mass. The $^{204}$Pt mass excess changes from $-18139.5(97)$ to $-18023.3(69)$~keV, lowering $S_{2n}$ from 11590(27) to 11474(26)~keV.
+
+In Ba, replacing the $^{146\text{--}151}$Ba masses with JYFLTRAP results changes $K$ at $N=90.5$ from $-192(8)$ to $-170(8)$~keV. WS4 and HFB-27 reproduce the negative sign near the onset of deformation. FRDM-2012 and BSkG4 give positive values. At 93.5 all six inputs come from JYFLTRAP and $K$ increases from 15(12) to 56(8)~keV. The opposite signs distinguish two regions of the separation-energy slope.
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=.90\textwidth]{figJ7_recent}
+\caption{Recent measurement tests. (a) Measured minus evaluated mass excess, with uncertainties added in quadrature as a reference scale. Open TITAN points are excluded from substitutions. (b) Pt and Au neutron OES increments before and after the GSI substitutions. Open symbols require an extrapolated mass. (c)--(f) Ba three-point staggering, same-parity increment, shell-gap difference and averaged increment. Symbols show non-extrapolated inputs with diagonal standard uncertainties, displaced horizontally for clarity. Lines give the four mass models over their full vertical range.}\label{fig:recent}
+\end{figure*}
+\subsection{Changes between evaluations}
 \paragraph{The screen.} Between AME2020 and AME2026, 1632\ clean filter values change because of a new or revised input
 (Fig.~\ref{fig:screen}a). 47{} of them (2.88\%) have $|z_{\rm sys}|>2$, fewer than the 4.55\% of a unit
 normal, and the spread of $z_{\rm sys}$ is 0.81: the core of the distribution is narrower than its nominal width,
@@ -1602,7 +1607,7 @@ operators commute, hence $C_{\Delta,n}=(-1)^{N+Z}C_{\Delta,p}$.
 
 \section*{Data availability}
 The filter inputs comprise evaluated masses~\cite{Wang2021,AME2026b} and nuclear-state data~\cite{Audi2017,Kondev2021,NUBASE2026}. The WS4, HFB-27 and FRDM-2012 tables~\cite{WS4,HFB27,FRDM2012} come from RIPL-4~\cite{RIPL4}. A separate table supplies the BSkG4 masses~\cite{BSkG4}.
-Individual mass-filter values and their variation along isotopic chains can be checked on the University of Jyv\"askyl\"a Chart of Nuclides~\cite{JYUchart}.
+Individual mass-filter values and isotopic trends are available on the University of Jyv\"askyl\"a Chart of Nuclides~\cite{JYUchart}.
 
 \begin{thebibliography}{99}
 \bibitem{Lunney2003} D.~Lunney, J.~M.~Pearson, and C.~Thibault, \href{https://doi.org/10.1103/RevModPhys.75.1021}{Rev.\ Mod.\ Phys.~\textbf{75}, 1021} (2003).
