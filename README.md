@@ -4,6 +4,8 @@
 
 [English PDF](Literature/EN/OES_EN.pdf) · [中文 PDF](Literature/ZH/OES_ZH.pdf) · [EN submission](downloads/OES_bib_EN.zip) · [中文 Mac 版](downloads/OES_bib_ZH.zip) · [Mac instructions](Literature/ZH/MAC.md) · [All 14 checked figures](Literature/plates_ZH.jpg)
 
+[Coordinate audit and score reproduction | 坐标与模型评分复核](Literature/axes/) · [All 14 English figures](Literature/plates_EN.jpg)
+
 [Fig. 11 and six tested JYU tables](OES3D/N90/) · [Live JYU studio](https://users.jyu.fi/~zgexy/lab/#nuclear-3d-studio) · [Analysis and build checks](Literature/README.md)
 
 The current papers include 14 figures per edition (all earlier figures plus the N = 90 plate) and add matched-chain comparisons, whole-chain parity tests and Sb variance budgets. [Verification code](Literature/evidence/recheck.py) · [Results](Literature/evidence/recheck.txt)
@@ -37,7 +39,7 @@ Figure 10 shows all 44 HFB-27 predictions on aligned axes with the substituted B
 
 [3D neutron OES plots | 三维中子奇偶交错图](OES3D/) · [Bilingual citation checks | 双语文献核查](Literature/README.md)
 
-[Manuscript snapshot · ed103fd](https://github.com/gezhuang0717/OES_202612/commit/ed103fd4255eeb7ab3fe87ea0ad0f6e744c95f6e) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
+[Manuscript snapshot · 6a11062](https://github.com/gezhuang0717/OES_202612/commit/6a110625e4155393ea5e278bf1f1d8431e3335f9) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
 
 These are the current author manuscripts. Full-text citation review remains incomplete. Earlier paper editions are preserved below with the analysis files.
 
