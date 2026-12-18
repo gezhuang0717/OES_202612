@@ -2,7 +2,7 @@
 
 [English PDF](EN/OES_EN.pdf) · [中文 PDF](ZH/OES_ZH.pdf) · [English source package](../downloads/OES_bib_EN.zip) · [中文源文件包](../downloads/OES_bib_ZH.zip)
 
-[Source guide](evidence/sources.md) · [86 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [156 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
+[Source guide](evidence/sources.md) · [86 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [158 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
 
 ## Matched chains and parity | 同链与奇偶性检验
 
@@ -16,7 +16,7 @@ From the repository root run python Literature/evidence/recheck.py with NumPy an
 
 Each row of the concordance identifies one reference in one citation group, with line numbers in both TeX files. Context excerpts may include adjacent claims. The scope field describes what each work contributes. A cited source does not establish the authors’ own sample counts, fitted coefficients, window choices or significance tests.
 
-PDFs were located for 60 entries, including preprints and one scanned paper. Eighteen entries have abstract-level evidence, four have bibliographic records only (45, 67, 69, 70), two are teaching passages (82, 83), and two are web resources (85, 86). Ref. 82 uses an earlier passage check. Page terms are navigation aids. Access to a PDF does not imply every assertion has been verified. No third-party papers are redistributed.
+PDFs were located for 62 entries, including preprints and one scanned paper. Sixteen entries have abstract-level evidence, four have bibliographic records only (45, 67, 69, 70), two are teaching passages (82, 83), and two are web resources (85, 86). Ref. 82 uses an earlier passage check. Page terms are navigation aids. Access to a PDF does not imply every assertion has been verified. No third-party papers are redistributed.
 
 [18 direct measurements, uncertainties and original PDF pages](evidence/mass_sources.csv) · [Exact two-dimensional filter test](evidence/test_pn.py) · [Test output](evidence/test_pn.log)
 
@@ -25,6 +25,8 @@ The five GSI inputs, six JYFLTRAP inputs and seven TITAN cross-checks match the 
 ## 核查范围
 
 86 项中已找到 60 项的 PDF（含预印本及一份扫描件），18 项依据摘要，4 项仅核对书目（45、67、69、70），2 项为教学资料片段（82、83），另有 2 项网络资源。第 82 项沿用此前的段落核查结果。取得 PDF 不能代替逐句核实。18 个近期质量过剩及标准不确定度均核对至原表。独立误差假定下的差异仅作参考。双线性项按质量过剩定义，改用正结合能时需改变符号。
+
+[Independent AMDC, LD5, LD9 and 204Pt verification | 独立复核](../Audit/README.md)
 
 ## Reproduction | 复核
 

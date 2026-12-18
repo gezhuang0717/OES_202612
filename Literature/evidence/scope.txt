@@ -3,12 +3,12 @@ Precision mass spectrometry and stored ions. Historical background only for cont
 Penning-trap precision. Abstract reports relative precision beyond 10⁻⁸, corresponding to 0.93 keV at A=100 at 10⁻⁸.
 JYFLTRAP techniques. Application examples include decay energies. A Q-value uncertainty does not establish an absolute-mass uncertainty.
 159Dy ground-state electron-capture Q value 364.73(19) keV. This is a relative mass difference.
-Table I gives uncertainties of 2.8, 2.8, 3.5 and 2.9 keV for 148–151La. The precision claim does not apply to every measurement.
+Table I reports mass-excess uncertainties of 1.4, 0.95, 1.5 and 1.4 keV for 95Ag, 96Ag, 96mAg and 97Ag, respectively.
 AME2020 I. Input selection and adjustment procedures.
 AME2020 II. Atomic mass tables used as the earlier baseline.
 NUBASE2020. State properties and assignments, separate from the mass adjustment.
-AME2026 adjustment and AMDC covariance coverage. Verify the article and mass-network inclusion separately.
-AME2026 mass baseline. The 24 October file header and 204Pt row were checked. Counts are derived.
+Table I records the 204Pt ground state as −19473.6 ± 10.4 micro-u, GS5, input 26Fe.C. The full AMDC covariance file was checked separately.
+2026Fe.C and 2026Fe.B are October communications from D. Freire-Fernández. The July preprint is 2026Fe.1. The released mass table gives −18139.544 ± 9.688 keV for 204Pt.
 Ground-state assignments checked in nubase_1.mas26, including the tentative (0−) for 134Sb. Multiplet membership is interpretive.
 Review of experimental evidence for changes in magic numbers.
 Shell evolution mechanisms and systematics.
