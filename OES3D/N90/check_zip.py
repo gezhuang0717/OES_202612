@@ -2,7 +2,8 @@ from pathlib import Path
 import tempfile,zipfile,subprocess
 for l in ['EN','ZH']:
  z=zipfile.ZipFile(f'../downloads/OES_bib_{l}.zip')
- assert len(z.namelist())==16 and all(z.read(x)==Path(x).read_bytes() for x in z.namelist())
+ expected=21 if l=='ZH' else 16
+ assert len(z.namelist())==expected and all(z.read(x)==Path(x).read_bytes() for x in z.namelist())
  with tempfile.TemporaryDirectory() as d:
   z.extractall(d);p=Path(d)/l;f=f'OES_{l}'
   (p/(f+'.pdf')).unlink()
@@ -10,4 +11,4 @@ for l in ['EN','ZH']:
   def txt(x):return subprocess.check_output(['pdftotext',x,'-'],stderr=-3)
   assert txt(p/(f+'.pdf'))==txt(Path(l)/(f+'.pdf'))
   assert b'lab/#nuclear-3d-studio' in subprocess.check_output(['pdfinfo','-url',p/(f+'.pdf')],stderr=-3)
-  print(l,'16 files, clean rebuild text matches and JYU studio link present',flush=True)
+  print(l,expected,'files, clean rebuild text matches and JYU studio link present',flush=True)

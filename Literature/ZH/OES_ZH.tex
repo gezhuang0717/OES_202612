@@ -1,8 +1,11 @@
+% !TEX TS-program = XeLaTeX
+% !TEX encoding = UTF-8 Unicode
 \documentclass[prc,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
 \usepackage{xeCJK}
-\setCJKmainfont[ItalicFont={Noto Serif CJK SC},BoldItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
-\setCJKsansfont{Noto Sans CJK SC}
-\setCJKmonofont{Noto Sans Mono CJK SC}
+% ! Local SC fonts reproduce the paper without installing system fonts.
+\setCJKmainfont[Path=fonts/,BoldFont=MassPaperSC-Bold.otf,ItalicFont=MassPaperSC-Regular.otf,BoldItalicFont=MassPaperSC-Bold.otf]{MassPaperSC-Regular.otf}
+\setCJKsansfont[Path=fonts/,BoldFont=MassPaperSC-Bold.otf]{MassPaperSC-Regular.otf}
+\setCJKmonofont[Path=fonts/,BoldFont=MassPaperSC-Bold.otf]{MassPaperSC-Regular.otf}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{enumitem}
