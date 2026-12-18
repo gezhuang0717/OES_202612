@@ -582,13 +582,19 @@ $\Delta^{(3)}$ and $\delta_{2n}$, 0.71{} for $\delta_{2n}$ and $K$, and exactly 
 same position (but $\pm1.75$ in overlap one step apart).
 
 \subsection{Controlled perturbations and the mass precision they require}\label{sec:synthetic}
-Table~\ref{tab:synthetic} applies the filters along a synthetic Sn chain: the liquid drop of Eq.~\eqref{eq:semf} at $Z=50$
-with one feature added at a time, each with a stated amplitude. For each feature it gives the largest response along the
-chain and, for local features, the largest equal mass uncertainty $\sigma_{\rm req}$ at which a 50~keV version of the
-feature gives a $2\sigma$ response, $\sigma_{\rm req}=(|F|/a)\times50~\mathrm{keV}/(2\sqrt{\textstyle\sum w^2})$ for amplitude
-$a$. $\sigma_{\rm req}$ scales with the amplitude: 0.4 times for a 20~keV and twice for a 100~keV feature.
+Table~\ref{tab:synthetic} uses a synthetic Sn chain with $Z=50$ and $-B_{\rm LD}$ from Eq.~\eqref{eq:semf} with $\delta_p=0$ and $(a_v,a_s,a_c,a_a)=(15.75,17.8,0.711,23.7)$~MeV. Adding a profile $a\mathbf t$ to the masses changes the filter at centre $N$ by $a\mathbf w_N^T\mathbf t$. For a fixed background and independent inputs of common standard uncertainty $\sigma$, the filter uncertainty is $g\sigma$. The peak absolute change $P$, noise gain $g$ and largest $\sigma$ giving a peak at least twice this uncertainty satisfy
+\begin{equation}
+ P(a)=|a|\max_N|\mathbf w_N^T\mathbf t|,\quad
+ g=\sqrt{\sum_i w_i^2},\quad
+ \sigma_{\rm req}=\frac{P(a)}{2g}.
+\end{equation}
+The limits are evaluated at $a=50$~keV and scale linearly with $|a|$. This local sensitivity criterion assigns no significance to a peak selected from noisy data.
+%
+%
+%
+%
 
-\paragraph{Background and staggering.} On the smooth surface at $A=120$, $\Delta^{(3)}$ leaves 139~keV and
+\paragraph{Background and staggering.} On the smooth surface at $A=120,121$, $\Delta^{(3)}$ leaves 139~keV and
 $\delta_{2n}$ 1114~keV; $\Roes$ and $K$ leave 7{} and 14~keV, $\Ab$ and $\Goes$ less than 1~keV. A
 constant staggering is returned by $\Delta^{(3,4,5)}$ and rejected by $\delta_{2n}$ and by every new filter. A staggering
 whose size grows by 50~keV per neutron gives 100~keV in $\Roes$ and $\Ab$ and nothing in $K$, $\Goes$ and $\delta_{2n}$.
@@ -598,31 +604,31 @@ $\Roes$; $\delta_{2n}$ is the most sensitive indicator of a shell gap even after
 account ($\sigma_{\rm req}=10$ against 4~keV). A 1~MeV rise of $S_{2n}$ spread over about six neutrons,
 like an onset of deformation, gives 311~keV in $\delta_{2n}$ but at most 36~keV in the new filters: they attenuate gradual changes. A Wigner cusp contaminates every filter near $N=Z$.
 
-\paragraph{A single mass.} For the eight one-dimensional filters in Table~\ref{tab:synthetic}, a 50~keV shift of one mass produces peak absolute responses of 37.5--100~keV. Equal independent mass uncertainties of about 14--20~keV give a nominal $2\sigma$ response. A physical shift and a measurement bias of the same magnitude have identical filter responses. Distinguishing them requires independent evidence.
+\paragraph{A single mass.} Increasing the mass at $N=71$ by 50~keV changes each output by 50~keV times the coefficient of that mass. Scanning $62\leq N\leq78$ gives $P=50\max_i|w_i|$ in keV. The smallest peak is 37.5~keV for $\Delta^{(4)}$, $\Delta^{(5)}$ and $\Ab$ (weight magnitude 0.75), and the largest is 100~keV for $\delta_{2n}$ (2). The corresponding limits across all eight filters range from 14.2~keV for $\Ab$ to 20.4~keV for $\Delta^{(3)}$ and $\delta_{2n}$. For example, $\Roes$ gives $50/(2\sqrt{2.5})=15.8$~keV. A bias of the same sign and magnitude produces the identical pattern. An independent mass determination can test this ambiguity.
 
 \begin{table*}[tb]
 \centering\footnotesize\setlength{\tabcolsep}{3.4pt}
-\caption{Response (keV) of each filter to features added to a liquid-drop chain at $Z=50$ (largest absolute value along
-the chain; for the staggering gradient the value common to all positions, -- where a filter returns the local gap), the
-noise gain, and the largest equal mass uncertainty $\sigma_{\rm req}$ (keV) at which a 50~keV version of a local feature
-gives a $2\sigma$ response.}\label{tab:synthetic}
+\caption{Synthetic responses in keV. The first row gives the maximum absolute background output at $N=70,71$. Subsequent rows give absolute changes relative to that background, evaluated at $N=71$ for constant staggering, as the median over $64\leq N\leq76$ for the gradient (dashes denote a position-dependent gap), and as peaks for the four local profiles. The final rows give the dimensionless gain and per-mass limits in keV for each profile rescaled to 50~keV.}\label{tab:synthetic}
+%
+%
+%
 \begin{tabular}{lrrrrrrrr}
 \toprule
 Feature & $\Delta^{(3)}$ & $\Delta^{(4)}$ & $\Delta^{(5)}$ & $\delta_{2n}$ & $\Roes$ & $K$ & $\Ab$ & $G_{\rm OES}$\\
 \midrule
-smooth background, $A=120$ & 139 & 2 & 0.0 & 1114 & 7 & 14 & 0.1 & 0.0\\
+smooth background, $A=120,121$ & 139.2711 & 1.7786 & 0.0291 & 1114.4017 & 7.2358 & 14.2336 & 0.119 & 0.0095\\
 constant staggering, 1~MeV & 1000 & 1000 & 1000 & 0 & 0 & 0 & 0 & 0\\
 staggering gradient, 50~keV/$n$ & -- & -- & -- & 0 & 100 & 0 & 100 & 0\\
 shell gap, 1~MeV & 250 & 125 & 125 & 1000 & 250 & 250 & 125 & 250\\
-deformation onset, 1~MeV & 41 & 5 & 2 & 311 & 19 & 36 & 7 & 8\\
+deformation onset, 1~MeV & 40.917 & 4.892 & 2.014 & 311.223 & 19.158 & 36.312 & 6.701 & 7.703\\
 Wigner cusp, $W=0.5$~MeV & 500 & 250 & 250 & 2000 & 500 & 500 & 250 & 500\\
-single-mass shift, 50~keV & 50 & 38 & 38 & 100 & 50 & 50 & 38 & 62\\
+single-mass shift, 50~keV & 50 & 37.5 & 37.5 & 100 & 50 & 50 & 37.5 & 62.5\\
 \midrule
-noise gain $\sqrt{\sum w^2}$ & 1.22 & 1.12 & 1.05 & 2.45 & 1.58 & 1.73 & 1.32 & 2.12\\
-$\sigma_{\rm req}$, shell gap & 5.1 & 2.8 & 3.0 & 10.2 & 4.0 & 3.6 & 2.4 & 2.9\\
-$\sigma_{\rm req}$, deformation onset & 0.8 & 0.1 & 0.0 & 3.2 & 0.3 & 0.5 & 0.1 & 0.1\\
-$\sigma_{\rm req}$, Wigner cusp & 20.4 & 11.2 & 12.0 & 40.8 & 15.8 & 14.4 & 9.4 & 11.8\\
-$\sigma_{\rm req}$, single-mass shift & 20.4 & 16.8 & 17.9 & 20.4 & 15.8 & 14.4 & 14.2 & 14.7\\
+noise gain $\sqrt{\sum w^2}$ & 1.225 & 1.118 & 1.046 & 2.449 & 1.581 & 1.732 & 1.323 & 2.121\\
+$\sigma_{\rm req}$, shell gap & 5.103 & 2.795 & 2.988 & 10.206 & 3.953 & 3.608 & 2.362 & 2.946\\
+$\sigma_{\rm req}$, deformation onset & 0.835 & 0.109 & 0.048 & 3.176 & 0.303 & 0.524 & 0.127 & 0.091\\
+$\sigma_{\rm req}$, Wigner cusp & 20.412 & 11.18 & 11.952 & 40.825 & 15.811 & 14.434 & 9.449 & 11.785\\
+$\sigma_{\rm req}$, single-mass shift & 20.412 & 16.771 & 17.928 & 20.412 & 15.811 & 14.434 & 14.174 & 14.731\\
 \bottomrule
 \end{tabular}
 
@@ -1261,13 +1267,13 @@ pairing contribution: a Wigner-like term $w|N-Z|$ alone gives $C_n=\pm w$ at $N-
 reaches $N=Z$. The $C_\Delta$ kernel of $^{80}$Y does not respond to such a term. With 1632{} values tested, the list is
 exploratory: a set of priorities for measurements and calculations, not evidence of new physics.
 
-\paragraph{Required precision.} Table~\ref{tab:synthetic} turns the filters into precision requirements. A 50~keV change
-of a shell gap gives a $2\sigma$ response in $\delta_{2n}$ if the masses are known to 10~keV and in $\Roes$ to
-4~keV. A local 50~keV shift of a single nucleus, which no filter distinguishes from an erroneous mass of the
-same size, needs 14--20~keV; a 20~keV shift needs 0.4 times and a 100~keV shift twice these values.
-For the cases discussed above, the Sb recovery and the Tl exceptions are limited by the unknown covariances of existing
-inputs rather than by their precision, and the three candidates need masses of $^{68}$Co, $^{68}$As, $^{80}$Y and their
-neighbours at the 10--20~keV level.
+\paragraph{Required precision.} For a 50~keV drop in $S_{2n}$, the limits are 10.2~keV for $\delta_{2n}$ and 4.0~keV for $\Roes$. A single-mass displacement of 20 or 100~keV scales the corresponding single-mass row by 0.4 or 2. Unknown covariances limit the Sb and Tl comparisons. For $^{68}$Co, $^{68}$As, $^{80}$Y and their neighbours, 10--20~keV is an illustrative planning scale. Each candidate requires propagation of its own input uncertainties and correlations.
+%
+%
+%
+%
+%
+%
 
 \begin{figure*}[tb]
 \centering
@@ -1496,8 +1502,8 @@ parity classes is reproduced by smooth null surfaces. The suppression weakens be
 \item \emph{Models.} WS4 leads the ten global filter scores and has the lowest mass rms on both coverage subsets, but it gives almost no odd-proton recovery after
 $^{132}$Sn and $^{208}$Pb; no model reproduces $\Roes$ in the deformed rare earths.
 \item \emph{Editions and precision.} The AME2020$\to$AME2026 changes are consistent with their uncertainties apart from
-four identified inputs. Local structures of 50~keV require mass uncertainties of 14--20~keV for single nuclei and
-2--10~keV for changes of shell gaps.
+four identified inputs. For independent inputs of equal precision, a 50~keV single-mass shift gives nominal $2\sigma$ limits of 14.2--20.4~keV per mass across the eight filters. A 50~keV shell gap gives 2.4--10.2~keV.
+%
 \end{enumerate}
 
 \paragraph{Outlook.} Three extensions would turn these diagnostics into tests:
