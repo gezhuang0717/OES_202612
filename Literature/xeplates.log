@@ -1,10 +1,10 @@
 1 fig1_kernels 4 86 83 813 324 0.986
-2 figB_comparison 7 86 421 813 340 0.9881
-3 fig2_maps_neutron 10 86 83 813 641 0.9862
+2 figB_comparison 7 86 425 813 345 0.993
+3 fig2_maps_neutron 10 86 83 813 595 0.9899
 4 figC_chains 11 86 94 813 1010 0.991
 5 figC_models 12 86 338 813 506 0.9885
 6 figD6_closures 14 86 83 813 717 0.9891
-7 figE6_parity 16 86 83 813 615 0.9875
+7 figE6_parity 16 86 83 813 617 0.9879
 8 figF6_pn 17 86 202 813 428 0.9964
 9 figG6_odd_proton 20 86 83 813 790 0.9874
 10 figJ7_recent 23 123 83 740 849 0.9935
