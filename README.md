@@ -4,6 +4,10 @@
 
 [English PDF](Literature/EN/OES_EN.pdf) · [中文 PDF](Literature/ZH/OES_ZH.pdf) · [EN submission](downloads/OES_bib_EN.zip) · [中文 Mac 版](downloads/OES_bib_ZH.zip) · [Mac instructions](Literature/ZH/MAC.md) · [All 14 checked figures](Literature/plates_ZH.jpg)
 
+[Fig. 11(b) covariance comparison | 协方差比较](OES3D/N90/Cov/) · [Plot](OES3D/N90/Cov/comparison.png) · [13 chains](OES3D/N90/Cov/chains.csv) · [130 cells](OES3D/N90/Cov/cells.csv)
+
+Covariance table on English p. 25 and Chinese p. 23. Seven complete paired results and six bounded uncertainties. 协方差表见英文第 25 页、中文第 23 页。七条链具备完整矩阵，六条链给出不确定度上下限。
+
 The 89-reference editions compare the Zr transition, the Hg–Pb–Po proton gap and deformed shells near N = 152. [Updated evidence](Literature/evidence/sources.md) · [Fig. 11 paired columns](OES3D/N90/paired.csv) · [Reproduction script](OES3D/N90/paired.py)
 
 中英文新版共 89 篇文献，增加了锆同位素形变、铅区质子壳隙及 N = 152 形变闭壳的比较。文献表已同步更新。图 11 新增两列相加后偶中子数壳隙的比较。

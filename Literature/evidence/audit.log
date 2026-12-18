@@ -1,6 +1,5 @@
-EN 35 pages, Fig. 11 p. 27. ZH 30 pages, Fig. 11 p. 25.
-Each edition has 14 figure inclusions, 89 references and 168 citation-key occurrences.
-All 168 paired source-line links checked in both languages. BibTeX and source keys match.
-Tectonic cached builds. No undefined references, missing characters or overfull boxes. Both ZIP CRC checks passed.
-130 AME2026 gap pairs and K values verified within 1e-6 keV. 13 paired differences reproduced using four mass coefficients. Diagonal uncertainties only.
-Source evidence categories carried forward for the original 86 works. Three additions checked at abstract level.
+English 35 pages, paired covariance table p. 25, Fig. 11 p. 27.
+Chinese 31 pages, paired covariance table p. 23, Fig. 11 p. 25.
+Both PDFs render grouped [1–6]. 89 references, 168 uses per edition checked against source lines.
+Tectonic cached builds, no missing characters, undefined references or overfull boxes. ZIP CRC tests passed.
+Python 3.12.16. AMDC extracted covariance file SHA-256 matched Audit/verify.py. 130 K values and diagonal uncertainties reproduced. 44 published full K errors matched. 13 paired differences and diagonal uncertainties reproduced. 7 complete matrix sums verified independently. 6 bounds conditional on available covariance and missing-mass marginal uncertainties.
