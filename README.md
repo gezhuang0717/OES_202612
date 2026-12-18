@@ -10,9 +10,9 @@ Covariance table on English p. 25 and Chinese p. 23. Seven complete paired resul
 
 [First mentions and caption pages | 图表首次引用与页码](Literature/evidence/order.csv) · [Verification log](Literature/evidence/audit.log)
 
-The 98-reference editions compare the Zr transition, the Hg–Pb–Po proton gap and deformed shells near N = 152. [Updated evidence](Literature/evidence/sources.md) · [Fig. 11 paired columns](OES3D/N90/paired.csv) · [Reproduction script](OES3D/N90/paired.py)
+The 101-reference editions compare the Zr transition, the Hg–Pb–Po proton gap and deformed shells near N = 152. [Updated evidence](Literature/evidence/sources.md) · [Fig. 11 paired columns](OES3D/N90/paired.csv) · [Reproduction script](OES3D/N90/paired.py)
 
-中英文新版共 98 篇文献，增加了锆同位素形变、铅区质子壳隙及 N = 152 形变闭壳的比较。文献表已同步更新。图 11 新增两列相加后偶中子数壳隙的比较。
+中英文新版共 101 篇文献，增加了锆同位素形变、铅区质子壳隙及 N = 152 形变闭壳的比较。文献表已同步更新。图 11 新增两列相加后偶中子数壳隙的比较。
 
 [Coordinate audit and score reproduction | 坐标与模型评分复核](Literature/axes/) · [All 14 English figures](Literature/plates_EN.jpg)
 
@@ -126,3 +126,5 @@ V4.1 is the full working draft. For the earlier short edition, run `python downl
 - [V4 scientific validation](V4/VALIDATION.md) · [reproducibility and source verification](V4/analysis/)
 
 Preserve the exact V3 sources. V4 is a new revision, not a replacement for the historical archive. No submission is authorized by this archive.
+
+[Precision benchmarks / 精度依据](Literature/evidence/precision.md)
