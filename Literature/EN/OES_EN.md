@@ -14,7 +14,7 @@ The three-point odd--even staggering (OES) indicator $\Delta_n^{(3)}$ depends on
 
 # Introduction
 
-Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers measure the masses of short-lived nuclei \[1, 2\]. In selected measurements, Penning traps achieve uncertainties of a few keV or better \[3, 4\]. AME2020 \[5, 6\] provides evaluated atomic masses, while NUBASE2020 \[7\] distinguishes ground states and isomers. The corresponding data for the comparison come from AME2026 \[8, 9\] and NUBASE2026 \[10\], respectively. Two-nucleon separation energies and their differences reveal shell closures and their evolution far from stability \[1, 11, 12\]. Recent examples are the $N=32$ closure in calcium \[13\], the $N=50$ gap towards $^{78}$Ni \[14\], the $N=82$ gap below $Z=50$ \[15, 16, 17\] and the $N=126$ gap below $^{208}$Pb \[18\].
+Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers measure the masses of short-lived nuclei with uncertainties of a few keV or better in selected cases \[1, 2, 3, 4\]. AME2020 \[5, 6\] provides evaluated atomic masses, while NUBASE2020 \[7\] distinguishes ground states and isomers. The corresponding data for the comparison come from AME2026 \[8, 9\] and NUBASE2026 \[10\], respectively. Two-nucleon separation energies and their differences reveal shell closures and their evolution far from stability \[1, 11, 12\]. Recent examples are the $N=32$ closure in calcium \[13\], the $N=50$ gap towards $^{78}$Ni \[14\], the $N=82$ gap below $Z=50$ \[15, 16, 17\] and the $N=126$ gap below $^{208}$Pb \[18\].
 
 #### Odd--even staggering.
 
@@ -1016,7 +1016,7 @@ $C=R^{\mathrm{OES}}(Z,N)-\tfrac{1}{2}[R^{\mathrm{OES}}(Z-1,N)+R^{\mathrm{OES}}(Z
 
 # Data availability {#data-availability .unnumbered}
 
-The filter inputs comprise evaluated masses \[6, 9\] and nuclear-state data \[69, 7, 10\]. The WS4, HFB-27 and FRDM-2012 tables \[46, 47, 48\] come from RIPL-4 \[81\]. A separate table supplies the BSkG4 masses \[49\]. The University of Jyväskylä Chart of Nuclides \[82\] provides interactive plots of the new mass filters along isotopic chains.
+The filter inputs comprise evaluated masses \[6, 9\] and nuclear-state data \[69, 7, 10\]. The WS4, HFB-27 and FRDM-2012 tables \[46, 47, 48\] come from RIPL-4 \[81\]. A separate table supplies the BSkG4 masses \[49\]. Individual mass-filter values and their variation along isotopic chains can be checked on the University of Jyväskylä Chart of Nuclides \[82\].
 
 # References {#references .unnumbered}
 
