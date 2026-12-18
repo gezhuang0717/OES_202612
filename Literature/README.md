@@ -1,5 +1,7 @@
 # Nuclear mass filters | 核质量滤波器
  
+[Uncertainties and provenance | 不确定度与来源](evidence/uncertainties.md) · [Nine-mass contrasts](evidence/contrast.csv) · [Chain uncertainties](evidence/chains_u.csv)
+
 [Logical sequence and tests | 逻辑与核验](evidence/sequence.md) · [Equations | 公式](evidence/equations.csv)
 
 [English PDF](EN/OES_EN.pdf) · [中文 PDF](ZH/OES_ZH.pdf) · [English source package](../downloads/OES_bib_EN.zip) · [中文源文件包](../downloads/OES_bib_ZH.zip)
@@ -8,7 +10,7 @@
 
 Run `python Literature/evidence/check_order.py` from the repository root with Poppler installed. This checks first mentions, labels, PDF captions, citation order, and manuscript ZIP consistency. Reference numbers in historical releases refer to those editions. 核查包括正文首次引用、图表编号、文献顺序以及源文件压缩包的一致性。
 
-[Source guide](evidence/sources.md) · [100 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [177 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
+[Source guide](evidence/sources.md) · [100 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [184 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
 
 ## Matched chains and parity | 同链与奇偶性检验
 

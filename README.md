@@ -1,6 +1,8 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/02a7993e44f9b7f848d5587fe6d2254210c40d70.zip)** · [576-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/bca421fbfd2a0ab925133071a2251c0c9f1bdb63.zip)** · [586-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+
+[Uncertainty propagation | 不确定度传播](Literature/evidence/uncertainties.md) · [3131 contrasts](Literature/evidence/contrast.csv) · [18 chains](Literature/evidence/chains_u.csv) · [Fig. 2 EN](Literature/EN/figures/figB_comparison.pdf) · [图 2 中文](Literature/ZH/figures/figB_comparison.pdf) · [Fig. 2(c) data](Literature/axes/fig2c.csv) · [Score checks](logs/scores.txt) · [Citation contexts](Literature/evidence/claims.csv)
 
 [Equation order](Literature/evidence/equations.csv) · [Physics and sequence checks](Literature/evidence/sequence.md) · [Run 1](logs/pass-1.log) · [Run 2](logs/pass-2.log) · [Run 3](logs/pass-3.log)
 
@@ -16,7 +18,7 @@ The new edition uses the [AME2026 evaluation of ⁸⁰Zr](Literature/evidence/Zr
 
 [Fig. 11(b) covariance comparison | 协方差比较](OES3D/N90/Cov/) · [Plot](OES3D/N90/Cov/comparison.png) · [13 chains](OES3D/N90/Cov/chains.csv) · [130 cells](OES3D/N90/Cov/cells.csv)
 
-Covariance table on English p. 25 and Chinese p. 23. Seven complete paired results and six bounded uncertainties. 协方差表见英文第 25 页、中文第 23 页。七条链具备完整矩阵，六条链给出不确定度上下限。
+Covariance table on English p. 27 and Chinese p. 23. Seven complete paired results and six bounded uncertainties. 协方差表见英文第 27 页、中文第 23 页。七条链具备完整矩阵，六条链给出不确定度上下限。
 
 [First mentions and caption pages | 图表首次引用与页码](Literature/evidence/order.csv) · [Verification log](Literature/evidence/audit.log)
 

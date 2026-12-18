@@ -24,18 +24,18 @@ EN,22,uncertainty propagation,eq:covprop,7
 EN,23,four-point OES,eq:oldoes,8
 EN,24,odd-odd perturbation,,9
 EN,25,precision threshold,,10
-EN,26,closure window,eq:telescope,12
+EN,26,closure window,eq:telescope,13
 EN,27,parity covariance,eq:paritycov,16
-EN,28,Pearson correlation,eq:pearsonKA,16
+EN,28,Pearson correlation,eq:pearsonKA,17
 EN,29,variance contrast,eq:DQ,17
 EN,30,reference surface,eq:refsurf,17
 EN,31,parity components,eq:qdecomp,17
 EN,32,fluctuation covariance,eq:gammas,17
 EN,33,mixed interaction,eq:CDV1,18
-EN,34,replacement errors,,21
-EN,35,paired gaps,eq:Kpair,23
-EN,36,LD5,ldfive,28
-EN,37,LD9,ldnine,28
+EN,34,replacement errors,,22
+EN,35,paired gaps,eq:Kpair,24
+EN,36,LD5,ldfive,27
+EN,37,LD9,ldnine,27
 ZH,1,Pb proton gap,,2
 ZH,2,smooth binding,eq:semf,2
 ZH,3,two-neutron separation energy,eq:s2n,3
@@ -62,13 +62,13 @@ ZH,23,four-point OES,eq:oldoes,7
 ZH,24,odd-odd perturbation,,9
 ZH,25,precision threshold,,9
 ZH,26,closure window,eq:telescope,10
-ZH,27,parity covariance,eq:paritycov,11
+ZH,27,parity covariance,eq:paritycov,14
 ZH,28,Pearson correlation,eq:pearsonKA,14
-ZH,29,variance contrast,eq:DQ,15
-ZH,30,reference surface,eq:refsurf,15
-ZH,31,parity components,eq:qdecomp,15
-ZH,32,fluctuation covariance,eq:gammas,15
-ZH,33,mixed interaction,eq:CDV1,16
+ZH,29,variance contrast,eq:DQ,14
+ZH,30,reference surface,eq:refsurf,14
+ZH,31,parity components,eq:qdecomp,14
+ZH,32,fluctuation covariance,eq:gammas,14
+ZH,33,mixed interaction,eq:CDV1,15
 ZH,34,replacement errors,,19
 ZH,35,paired gaps,eq:Kpair,20
 ZH,36,LD5,ldfive,22

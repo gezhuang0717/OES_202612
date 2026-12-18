@@ -103,11 +103,20 @@ def figB():
     ax.axhline(0, color="0.2", lw=0.6); ax.axvline(4.5, color="0.4", lw=0.6, ls="--", gid="layout-ok")
     ax.set_xticks(range(len(order))); ax.set_xticklabels([LAB[f] for f in order], fontsize=6.8, rotation=45, ha="right", rotation_mode="anchor")
     ax.set_xlim(-0.55, len(order) - 0.45); ax.set_ylim(ymin, 1.32)
-    ax.set_ylabel("$S_\\mu$ " + T("(filled)") + ", $S_0$ " + T("(open)"))
+    cn = a.lang == "zh"
+    ax.set_ylabel("模型评分" if cn else "Model score")
     ax.text(2, 1.18, T("Reference"), ha="center", fontsize=6.6, color="0.3"); ax.text(7, 1.18, T("OES diagnostics"), ha="center", fontsize=6.6, color="0.3")
-    hs = [Line2D([], [], color=MC[m], lw=4, label=m) for m in MODELS]
-    ax.legend(handles=hs, fontsize=6.0, loc="lower left", ncol=1, handlelength=1.0, handletextpad=0.4, borderaxespad=0.3)
-    ax.set_title("(c) " + T("model skill (AME2026)"), loc="left", fontsize=7.5)
+    from matplotlib.patches import Patch
+    from matplotlib.legend_handler import HandlerErrorbar
+    from matplotlib.container import ErrorbarContainer
+    models = [Patch(color=MC[m], label=m) for m in MODELS]
+    lg=ax.legend(handles=models, fontsize=5.8, loc="upper left", bbox_to_anchor=(0.005,0.493), ncol=1, handlelength=0.85, handletextpad=0.35, columnspacing=0.7, borderaxespad=0.15, labelspacing=0.25)
+    ax.add_artist(lg)
+    keys=[Patch(facecolor="0.35",label=r"$S_\mu$ "+("相对均值" if cn else "vs mean")),
+          Line2D([],[],marker="o",mec="0.2",mfc="white",linestyle="none",ms=3.0,label=r"$S_0$ "+("相对零值" if cn else "vs zero")),
+          ax.errorbar([],[],yerr=[],fmt='none',ecolor='0.15',elinewidth=0.65,capsize=1.1,label=("95% 区间 " if cn else "95% CI ")+r"($S_\mu$)")]
+    ax.legend(handles=keys,loc="lower left",bbox_to_anchor=(0.005,0.003),fontsize=6.0,handlelength=0.85,handletextpad=0.55,borderaxespad=0.2,labelspacing=0.35,handler_map={ErrorbarContainer:HandlerErrorbar(yerr_size=0.4)})
+    ax.set_title("(c) " + ("模型评分（AME2026）" if cn else "Model scores (AME2026)"), loc="left", fontsize=7.5)
     fig.tight_layout(w_pad=1.6); P.save(fig, out("figB_comparison"))
 
 

@@ -13,4 +13,6 @@ for l in ['EN','ZH']:
   assert data and any(doc.xref_stream(x).strip()==data for x,_,parent,_ in doc[p-1].get_xobjects() if not parent),(l,i,p,n)
   print(l,i,p,n,hashlib.sha256(data).hexdigest())
  text=' '.join(p.get_text() for p in doc)
- assert 'Hamaker' not in text and '54355.860' in text and '26Er.A' in text
+ assert 'Hamaker' not in text and '54355.860' in text and 'LEBIT' in text and '1.490' in text
+ assert '26Er.A' in Path('Literature/evidence/Zr80.md').read_text()
+ assert not any(token in text for token in ('17:19','26Er.A','26Fe.C','mass_1.mas26','largest difference 0','最大差值为 0'))

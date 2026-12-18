@@ -23,16 +23,16 @@ odd--even staggering and local structure across shell closures}
 \author{Zhuang Ge}
 \email{zhuang.z.ge@jyu.fi}
 \affiliation{Department of Physics, University of Jyv\"askyl\"a, P.O.\ Box 35, FI-40014 Jyv\"askyl\"a, Finland}
-\date{18 December 2026}
+\date{19 December 2026}
 \begin{abstract}
-Along isotopic chains, odd--even staggering (OES) in binding energies decreases on average as $N$ approaches 50, 82, and 126 from below. This evolution is quantified by the two-neutron increment of the three-point indicator, $\Roes_n=\Dthree_n(N)-\Dthree_n(N-2)=(-1)^N R_n$, where $R_n$ is the two-neutron separation-energy residual. Related mass filters measure changes in the two-neutron shell gap, the slope and curvature of the parity-averaged OES, and the evolution of OES differences between neighboring isotopic chains. The same isotopic chains are compared in mirrored intervals on either side of each shell closure using non-extrapolated AME2026 masses. The mean increment rises by 140, 128, and 164~keV across $N=50$, 82, and 126, respectively. Away from shell closures, the standard deviation of the increment at odd $N$ is 1.32 times that at even $N$ (1525 adjacent pairs, 95\% interval 1.08--1.61). In 1002 of 1006 odd-$Z$ cases, neutron OES lies below the mean of the two neighboring even-$Z$ chains. This suppression weakens beyond $^{208}$Pb. Evidence for a similar recovery beyond $^{132}$Sn depends on mass correlations. Complete mass covariances are available for 425 of 2151 increments. For this subset, the median ratio of full to diagonal standard uncertainties is 0.992. Four input masses account for nine large filter changes between AME2020 and AME2026. Of four global mass models, WS4 ranks first for all ten filters but underestimates the recovery in Sb and Bi. Extending a liquid-drop model from five to nine terms reduces the root-mean-square mass error from $3.178\pm0.169$ to $2.446\pm0.134$~MeV. For 2136 OES increments, the corresponding error changes by only $-5.3$~keV (paired 95\% interval $[-34.7,24.4]$~keV). The change in local OES accuracy is thus consistent with zero despite the reduction in global mass error.
+Along isotopic chains, odd--even staggering (OES) in binding energies decreases on average as $N$ approaches 50, 82, and 126 from below. This evolution is quantified by the two-neutron increment of the three-point indicator, $\Roes_n=\Dthree_n(N)-\Dthree_n(N-2)=(-1)^N R_n$, where $R_n$ is the two-neutron separation-energy residual. Related mass filters measure changes in the two-neutron shell gap, the slope and curvature of the parity-averaged OES, and the evolution of OES differences between neighboring isotopic chains. The same isotopic chains are compared in mirrored intervals on either side of each shell closure using non-extrapolated AME2026 masses. The paired changes in the mean increment across $N=50$, 82, and 126 are 140, 128, and 164~keV, respectively, with simultaneous 95\% confidence intervals of $[79,197]$, $[84,173]$, and $[86,238]$~keV. Away from shell closures, the standard deviation of the increment at odd $N$ is 1.32 times that at even $N$ (1525 adjacent pairs, 95\% interval 1.08--1.61). In 1002 of 1006 odd-$Z$ cases, neutron OES lies below the mean of the two neighboring even-$Z$ chains. This suppression weakens beyond $^{208}$Pb. Evidence for a similar recovery beyond $^{132}$Sn depends on mass correlations. Complete mass covariances are available for 425 of 2151 increments. For this subset, the median ratio of full to diagonal standard uncertainties is 0.992. Four input masses account for nine large filter changes between AME2020 and AME2026. Of four global mass models, WS4 has the highest point estimate of the global score for each of the ten filters but underestimates the recovery in Sb and Bi. Extending a liquid-drop model from five to nine terms reduces the root-mean-square mass error from $3.178\pm0.169$ to $2.446\pm0.134$~MeV. For 2136 OES increments, the corresponding error changes by only $-5.3$~keV (paired 95\% interval $[-34.7,24.4]$~keV). The reduction in the global mass error is therefore accompanied by no statistically resolved change in the local OES error.
 
 \end{abstract}
 \maketitle
 \section{Introduction}\label{sec:intro}
 The energy required to remove a neutron reflects both the spacing of single-particle levels and correlations among the nucleons. These contributions vary across the nuclear mass surface. Its smooth variation reflects bulk and surface energies, Coulomb repulsion, and the symmetry energy~\cite{Lunney2003}. Local differences between masses determine particle emission thresholds and weak-decay energies and reveal the additional binding associated with pairing and collective motion.
 
-Penning traps, storage rings, and multi-reflection time-of-flight spectrometers provide precise masses of short-lived nuclei~\cite{Lunney2003,Blaum2006,Dilling2018,Ge2026,Radon1997,Wienholtz2013}. In selected measurements, each technique has achieved mass uncertainties of a few keV/$c^2$ or less. In Penning traps, cyclotron-frequency ratios yield both absolute masses and mass differences, with sub-keV precision attainable for decay energies~\cite{Bollen2006,GeAg2024,GeDy2021}. Storage-ring measurements of revolution times or frequencies have constrained proton binding near $^{65}$As and located the proton drip line in P, S, and Ar~\cite{Tu2011,Yu2024}. In multi-reflection spectrometers, small flight-time differences accumulate over repeated passages between electrostatic mirrors. Recent measurements near $^{84}$Mo and along the neutron-rich Ar chain illustrate the reach of this method on both sides of stability~\cite{Kimura2025,Fu2026}.
+Penning traps, storage rings, and multi-reflection time-of-flight spectrometers provide precise masses of short-lived nuclei~\cite{Lunney2003,Blaum2006,Dilling2018,Ge2026,Radon1997,Wienholtz2013}. In selected measurements, each technique has reached a mass uncertainty of a few keV/$c^2$ or less. In Penning traps, cyclotron-frequency ratios yield both absolute masses and mass differences, with sub-keV precision attainable for decay energies~\cite{Bollen2006,GeAg2024,GeDy2021}. Storage-ring measurements of revolution times or frequencies have constrained proton binding near $^{65}$As and located the proton drip line in P, S, and Ar~\cite{Tu2011,Yu2024}. In multi-reflection spectrometers, small flight-time differences accumulate over repeated passages between electrostatic mirrors. Recent measurements near $^{84}$Mo and along the neutron-rich Ar chain illustrate the reach of this method on both sides of stability~\cite{Kimura2025,Fu2026}.
 
 Two features of the mass surface are particularly useful for tracing shell evolution. The separation energy of a single neutron alternates between successive isotopes, whereas the separation energy of a neutron pair largely suppresses this alternation. Near a shell closure, a change in the spacing of the available orbitals can affect both quantities. Comparing the evolution of the staggering with the change in two-neutron separation energy helps distinguish a shift common to both parity sequences from a change in their separation.
 
@@ -44,7 +44,7 @@ The weakening of the traditional $N=20$ and 28 closures in neutron-rich Mg and S
 
 At $N=50$, masses from Zn to Se trace a reduction of the gap toward Ge and suggest that it persists toward $^{78}$Ni~\cite{Hakala2008}. At $N=82$, the Cd chain illustrates why the reach of a measurement matters. The masses of $^{129\text{--}131}$Cd constrain the one-neutron separation energies on either side of the closure~\cite{Atanasov2015,Knobel2016}. The mass of $^{132}$Cd completed the triplet $^{128,130,132}$Cd needed to determine the two-neutron gap below $Z=50$~\cite{Manea2020}. Farther up the chart, measurements of neutron-rich Pt and Au extend tests of the $N=126$ closure below $^{208}$Pb~\cite{FreireFernandez2026}.
 
-The sign of this curvature is particularly informative between closures. In Zr, the neutron pair that takes $^{98}$Zr to $^{100}$Zr brings the system into a region of rapidly increasing deformation. The mass measurements extending through $^{104}$Zr~\cite{Rinta2004} allow one to follow the trend beyond the transition. In the odd sequence, $S_{2n}(^{101}\mathrm{Zr})$ exceeds $S_{2n}(^{99}\mathrm{Zr})$, giving $\delta_{2n}(Z=40,N=59)\simeq-0.9$~MeV in the present analysis. The corresponding curvatures in Mo and Ru remain positive. Thus a comparison at fixed $N$ distinguishes an abrupt gain in binding from the more gradual evolution only two and four protons away. On the low-$Z$ side, measurements extending to $^{98}$Kr, interpreted with calculations beyond the mean field, suggest that collective correlations persist at $Z=36$~\cite{LunneyKr}. The abruptness of the transition and the extent of the region of collectivity are therefore distinct experimental questions.
+Between shell closures, $\delta_{2n}$ can change sign. In Zr, the neutron pair that takes $^{98}$Zr to $^{100}$Zr brings the system into a region of rapidly increasing deformation. The mass measurements extending through $^{104}$Zr~\cite{Rinta2004} allow one to follow the trend beyond the transition. In the odd sequence, $S_{2n}(^{101}\mathrm{Zr})$ exceeds $S_{2n}(^{99}\mathrm{Zr})$, giving a negative $\delta_{2n}$ at $N=59$. The corresponding values in Mo and Ru are positive. The contrast localizes the abrupt gain in binding to Zr among these three chains. On the low-$Z$ side, measurements extending to $^{98}$Kr, interpreted with calculations beyond the mean field, suggest that collective correlations persist at $Z=36$~\cite{LunneyKr}. The abruptness of the transition and the extent of the region of collectivity are therefore distinct experimental questions.
 
 \paragraph{Proton shells and deformation.} Mass differences at fixed $N$ reveal the sensitivity of an empirical proton gap to the structure of the neighboring nuclei. At $Z=82$ the empirical two-proton gap is
 \begin{equation}
@@ -67,7 +67,7 @@ the measured chains show weaker neutron pairing than predicted by several models
 the chart~\cite{Cakirli2005,Brenner2006} and compared with density-functional theory~\cite{Stoitsov2007}. It is
 dominated by the monopole interaction except near $N=Z$, where isovector proton--neutron pairing and the Wigner
 energy enter~\cite{VanIsacker1995,Satula1997,Qi2012}. Along $N=Z$, $\delta V_{pn}$ splits between odd--odd and even--even
-nuclei~\cite{Wang2024}. For $^{80}$Zr, AME2026 adopts a mass excess of $-54355.860\pm1.490$~keV based on the updated LEBIT Penning-trap measurement reported to the evaluators by private communication (May 2026, 26Er.A)~\cite{AME2026a,AME2026b}. Measurements of As, Se and Br test how the proton--neutron interaction changes away from $N=Z$ near $A=70$~\cite{Mardor2021}. An anomalous proton--neutron interaction has recently been reported in neutron-rich
+nuclei~\cite{Wang2024}. For $^{80}$Zr, AME2026 adopts a mass excess of $-54355.860\pm1.490$~keV based on the updated LEBIT Penning-trap measurement reported to the evaluators by private communication~\cite{AME2026a,AME2026b}. Measurements of As, Se and Br test how the proton--neutron interaction changes away from $N=Z$ near $A=70$~\cite{Mardor2021}. An anomalous proton--neutron interaction has recently been reported in neutron-rich
 Yb~\cite{Brown2026}. The unit-step interaction of the last proton and the last neutron, $V_{1p1n}$, itself shows an odd--even
 staggering between even--odd and odd--even nuclei, which affects Garvey--Kelson relations and mass
 models~\cite{Cheng2015}. Local mass relations of the Garvey--Kelson
@@ -116,15 +116,14 @@ correlations depend on the level density near the Fermi surface, which is low at
 closures tests the interplay of shells and pairing~\cite{Changizi2015}.
 
 \paragraph{Proton--neutron interaction.} The double difference $\delta V_{pn}$ of Sec.~\ref{sec:compare} estimates the
-average interaction of the last two protons with the last two neutrons~\cite{Zhang1989,Cakirli2005,Brenner2006}. It is
-large when the valence protons and neutrons occupy orbits with large spatial overlap, it peaks at $N=Z$, where the
-Wigner energy contributes~\cite{VanIsacker1995,Satula1997}, and it decreases with mass number.
+average interaction of the last two protons with the last two neutrons~\cite{Zhang1989,Cakirli2005,Brenner2006}. It tends to increase with the spatial overlap of the valence orbitals and to decrease with mass number. A peak occurs at $N=Z$, where the
+Wigner energy contributes~\cite{VanIsacker1995,Satula1997}.
 
 \paragraph{Finite differences as filters.} An $m$-th difference along $N$ removes any polynomial of degree below $m$,
 and alternating weights select the staggering $(-1)^N$, the highest frequency on the integer lattice of nucleon
 numbers. Every indicator is therefore a compromise between three properties: the order to which it suppresses the
 smooth background, its response to the structure of interest, and the factor $\sqrt{\sum w^2}$ by which it amplifies
-uncorrelated mass uncertainties. The following subsections state this compromise exactly for each filter.
+uncorrelated mass uncertainties. The noise factor assumes equal standard uncertainties.
 
 \subsection{Mass conventions and the two-neutron separation-energy residual}
 $\ME(Z,N)$ is the atomic mass excess (keV) and $B(Z,N)=Z\,\ME({}^1\mathrm{H})+N\,\ME(n)-\ME(Z,N)$.
@@ -195,7 +194,7 @@ K(N+\tfrac{1}{2})&=R_n(N)+R_n(N+1)\nonumber\\
 &=\tfrac{1}{2}\big[\Dthree(N+1)-\Dthree(N-1)\nonumber\\
 &\qquad+\Dthree(N)-\Dthree(N-2)\big]. \label{eq:Abar}
 \end{align}
-The approximation in Eq.~\eqref{eq:K} neglects differences of the staggering amplitude $A_N$ in $S_{2n}$. The exact cancellation condition is most easily stated for the \emph{mass excess}. For $\delta\ME(N)=-[1+(-1)^N]\Delta(N)/2$ with $\Delta(N)=\Delta_0+b(N-N_0)$, Eq.~\eqref{eq:identity} gives $\Roes_n=2b$. Hence $K=0$ and $\Ab=2b$. A linear trend in $A_N$ need not cancel in $K$.
+The approximation in Eq.~\eqref{eq:K} neglects differences of the staggering amplitude $A_N$ in $S_{2n}$. The cancellation condition is defined for the \emph{mass excess}. For $\delta\ME(N)=-[1+(-1)^N]\Delta(N)/2$ with $\Delta(N)=\Delta_0+b(N-N_0)$, Eq.~\eqref{eq:identity} gives $\Roes_n=2b$. Hence $K=0$ and $\Ab=2b$. A linear trend in $A_N$ need not cancel in $K$.
 For a smooth mass background, $K$ is a third difference of the mass and a second difference of $S_{2n}$, whereas $\Ab$ removes polynomials through degree three.
 Neither rejection is complete. For $x=N-N_0$ with $N_0$ even, $K[x^3]=12$, $K[x^4]=-24$ and $K[(-1)^Nx^2]=8$, while
 $\Ab[x^4]=-12$ and $\Ab[(-1)^Nx^2]=4$, in units of the coefficient of each surface. $K$ therefore responds to the
@@ -246,7 +245,7 @@ carry over unchanged.
 
 \subsection{Further exact identities}\label{sec:identities}
 Three further identities connect the filters to established indicators (proofs in
-App.~\ref{app:newproofs}; each also holds numerically on the full mass table).
+App.~\ref{app:newproofs}).
 
 \paragraph{Shell-gap difference and the two-neutron shell gap.} With the two-neutron shell-gap indicator
 $\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N+2)$,
@@ -278,9 +277,7 @@ Apart from the sign $-(-1)^N$, the nine-point stencil is the outer product $(1,-
 (Table~\ref{tab:kernels}). The neutron and proton forms of $C_\Delta$ are therefore one quantity for odd--odd and
 even--even nuclei and differ only in sign for odd-$A$ nuclei. $C_\Delta$ takes second differences in both directions. By comparison, $\delta V_{pn}$ takes first differences with step two~\cite{Zhang1989}. For an odd--odd
 centre (odd $N$) the stencil weights the mass excess of the odd--odd nucleus by $+1$, its four odd-$A$ neighbours by $-\tfrac12$ and the four
-even--even corners by $+\tfrac14$, i.e.\ it is a difference of the type used to estimate the residual interaction
-between the unpaired proton and the unpaired neutron. On AME2026\
-the identity holds for all 3131\ nuclides where both forms are defined (largest difference 0~keV).
+even--even corners by $+\tfrac14$. This combination probes the extra binding of the odd--odd nucleus relative to its neighbors~\cite{Cheng2015}. Both forms use the same nine masses. After multiplication of the proton form by $(-1)^{N+Z}$, every mass has the same coefficient in both forms. The propagated uncertainty of their difference therefore vanishes for any mass covariance matrix, although each contrast has a nonzero uncertainty. AME2026~\cite{AME2026b} provides all nine masses at 3131 centers, of which 2015 require no extrapolated input.
 
 \paragraph{Cross-shell difference.} For an even neutron shell closure $M$, the two-step sum in Eq.~\eqref{eq:sumrule} gives
 \begin{align}
@@ -377,7 +374,7 @@ $T_n$ & $M\pm1,M\pm2,M\pm3$ & 6 & 3.00 & cross-shell OES difference\\
 ~\cite{AME2026a,AME2026b}: 3723\ ground states, of which 2687\ are not derived from the trend of the mass surface.
 A clean value requires a central $Z\geq8$ and no extrapolated input. Here measured denotes a non-extrapolated evaluated mass, which may be inferred through the mass network. Coverage comparisons use the ground-state files of NUBASE2020~\cite{Kondev2021} and NUBASE2016~\cite{Audi2017}. The liquid-drop calibration also reads AME2020 directly~\cite{Huang2021,Wang2021}.
 Ground-state spins, parities and isomer energies are taken from NUBASE2026~\cite{NUBASE2026};
-they are not used by any mass filter. The AME2026 mass file is \texttt{mass\_1.mas26}, dated 24 October 2026 at 17:19 in its header.
+they are not used by any mass filter.
 
 \paragraph{Models.} The WS4 predictions exclude the radial-basis-function correction. The BSkG5 table was unavailable for this comparison. Table~\ref{tab:modelrms} gives the mass rms on the 2592\ measured masses with
 $N,Z\ge8$ and on the 2591\ masses that all four tables cover.
@@ -401,15 +398,14 @@ measurement variance $\langle\mathbf w^{T}\boldsymbol\Sigma_m\mathbf w\rangle$ f
 mass uncertainty.
 
 \paragraph{Statistics.} Because neighboring filter values share masses, bootstrap confidence intervals~\cite{Efron} are obtained by resampling whole
-isotopic (or isotonic) chains, with 1000--20\,000 replicas; resampling pairs of adjacent chains gives an alternative
-estimate. For the closure windows, which form one family of 14{} comparisons, every window is given with an
+isotopic (or isotonic) chains, with 1000--20\,000 replicates unless otherwise specified; resampling pairs of adjacent chains gives an alternative
+estimate. For the 14 closure windows, each mean is reported with an
 ordinary 95\% interval and a 99.64\% marginal interval (Bonferroni family coverage of at least 95\% for 14 tests under nominal calibration). Correlations are
 given as Pearson coefficients where an identity concerns covariances, and as Spearman (rank) coefficients otherwise;
-partial correlations remove a linear dependence of the ranks on $A$ or on $A$ and $I=(N-Z)/A$. Model skill on a filter
-$F$ is reported in two ways. The zero-reference score $S_0=1-\langle(F_{\exp}-F_m)^2\rangle/\langle F_{\exp}^2\rangle$
-is the fraction of the mean square that a model explains. The mean-reference score
-$S_\mu=1-\langle(F_{\exp}-F_m)^2\rangle/\mathrm{Var}(F_{\exp})$ is the conventional one. For indicators with a large
-mean, such as $\Delta^{(3)}$, $S_0$ is close to one even for a poor model, so $S_\mu$ is the informative score.
+partial correlations remove a linear dependence of the ranks on $A$ or on $A$ and $I=(N-Z)/A$. Model performance for each filter $F$ is evaluated against two constant predictions. The score $S_0=1-\langle(F_{\exp}-F_m)^2\rangle/\langle F_{\exp}^2\rangle$
+compares the model mean squared error with that of a prediction of zero. The score
+$S_\mu=1-\langle(F_{\exp}-F_m)^2\rangle/\mathrm{Var}(F_{\exp})$ uses the mean of the evaluated filter values over the same nuclei as the reference prediction. Negative scores indicate a larger mean squared error than that of the corresponding reference. For indicators with a large
+mean, such as $\Delta^{(3)}$, $S_0$ can approach unity even when the residuals exceed the observed spread. In that case $S_\mu$ distinguishes the models more directly.
 Differences of $S_\mu$ between two models are resampled pairwise on the same chains.
 
 \paragraph{Null surfaces.} To separate what smooth trends, generic parity structure and overlapping kernels can produce,
@@ -464,7 +460,7 @@ mass surface can be computed exactly. The tests apply each filter to seven model
 \end{itemize}
 The characterization of each filter includes its white-noise gain $\sqrt{\sum w^2}$, its frequency response $|H(k)|$
 along a chain, and the cosine between its weights and the weights of every other filter at the same
-stored position. The AME2026 comparison uses the clean-value selection and the four
+nuclide. The AME2026 comparison uses the clean-value selection and the four
 models of Sec.~\ref{sec:data}, using the same chain bootstrap.
 The cosine is the scalar product of the weight vectors divided by the product of their norms.
 
@@ -474,9 +470,7 @@ Bkg., highest polynomial degree in $N$ removed exactly (for the two-dimensional 
 of surfaces removed); $\Delta$, response to a constant staggering, in units of its size; Slope, response
 to a staggering whose size changes by $g$ per neutron, in units of $g$ (for $\Delta^{(4)}$ the local value is at $N-1/2$); Kink, peak response in keV to a
 1~MeV drop of $S_{2n}$, with the number of responding positions in brackets; $\sqrt{\sum w^2}$,
-white-noise gain; $n$, number of clean AME2026 values; $S_\mu$, range of the mean-reference skill of WS4,
-HFB-27, FRDM-2012 and BSkG4. ``lin.\ $N$ or $Z$'': any surface linear in $N$ or in $Z$. $R_n$ is not listed: $R^{\rm OES}=(-1)^N R_n$, so its entries are the same except
-that its slope response alternates in sign ($\pm2$).}
+white-noise gain. The column $n$ counts all eligible AME2026 values. The last column gives the lowest and highest $S_\mu$ scores among WS4, HFB-27, FRDM-2012, and BSkG4 for nuclei covered by all four models. The reference prediction is the mean of the evaluated filter values for these nuclei. ``lin.\ $N$ or $Z$'': any surface linear in $N$ or in $Z$. The relation $R^{\rm OES}=(-1)^N R_n$ preserves the absolute response and noise gain. The slope response of $R_n$ alternates in sign ($\pm2$). The scores shown apply to $R^{\rm OES}$.}
 \label{tab:filters}
 \centering\footnotesize
 {\setlength{\tabcolsep}{3.6pt}\begin{tabular}{llrrrrrrrr}
@@ -512,8 +506,7 @@ that grows by 60~keV per neutron between $N=90$ and 100. $\Delta^{(3)}$ follows 
 to the kink. $\delta_{2n}$ responds to the kink on top of the offset set by the background curvature. $K$
 responds mainly to the kink, and weakly where the slope of the gap changes ($N=90$ and 100). $\bar A$ measures the
 growth of the gap but also responds to the kink. The abscissa is $x=N$ for $\Dthree$ and $\delta_{2n}$ and $x=N+1/2$ for $K$ and $\bar A$.
-(c)~Skill of the four models on AME2026 for each filter: mean-reference score $S_\mu$ (bars, 95\% chain-bootstrap
-intervals) and zero-reference score $S_0$ (open circles).}
+(c)~Model scores for each filter on the same set of nuclei in AME2026. Colors identify the four models. The colored bars give $S_\mu$ relative to the sample mean of each filter. Black lines show 95\% confidence intervals for $S_\mu$ from 500 bootstrap samples of whole isotopic chains. Open circles give $S_0$ relative to zero. A score of 1 denotes perfect agreement and 0 denotes the same mean squared error as the reference prediction. Negative scores indicate larger errors than the reference.}
 \label{fig:compare}
 \end{figure*}
 
@@ -562,7 +555,7 @@ For the odd--odd term, steps of two preserve parity and $\delta V_{pn}=0$. The t
 These cancellations require constant coefficients. Section~\ref{sec:pn} also considers a binding energy that varies with $A$.
 \paragraph{Shared masses.} For equal, uncorrelated mass errors, the correlation between two filter errors is the cosine between their weight vectors. At a common index $N$ this cosine is $(-1)^N\,2/3$ for $\Delta^{(3)}$ and $\delta_{2n}$, $1/\sqrt{2}\simeq0.71$ for $\delta_{2n}$ and $K$, and zero for $K$ and $\Ab$. The one-step overlap of $K$ and $\Ab$ is an unnormalized scalar product.
 
-\subsection{Controlled perturbations and the mass precision they require}\label{sec:synthetic}
+\subsection{Controlled perturbations and the required mass precision}\label{sec:synthetic}
 Table~\ref{tab:synthetic} uses a synthetic Sn chain with $Z=50$ and $-B_{\rm LD}$ from Eq.~\eqref{eq:semf} with $\delta_p=0$ and $(a_v,a_s,a_c,a_a)=(15.75,17.8,0.711,23.7)$~MeV. Adding a profile $a\mathbf t$ to the masses changes the filter at centre $N$ by $a\mathbf w_N^T\mathbf t$. For a fixed background and independent inputs of common standard uncertainty $\sigma$, the filter uncertainty is $g\sigma$. The peak absolute change $P$, noise gain $g$ and largest $\sigma$ giving a peak at least twice this uncertainty satisfy
 \begin{equation}
  P(a)=|a|\max_N|\mathbf w_N^T\mathbf t|,\quad
@@ -633,42 +626,28 @@ the shell gap, which enters $\Roes$ at $M$ and $M+2$ with opposite signs. $K$ tu
 
 \subsection{Six regions}
 Figure~\ref{fig:chains} follows three isotopic chains in each of six regions through the five steps of
-Sec.~\ref{sec:theory}: $S_{2n}$, $\delta_{2n}$, $\Dthree_n$, $R_n$ and $\Roes_n$. Only values whose masses are all
-measured are shown.
+Sec.~\ref{sec:theory}: $S_{2n}$, $\delta_{2n}$, $\Dthree_n$, $R_n$ and $\Roes_n$. All input masses are non-extrapolated. Parentheses denote standard uncertainties in the last quoted digits, propagated with the diagonal approximation unless specified otherwise. For averages, coefficients of shared masses are combined before propagation.
 
 \paragraph{Ca, Ti, Cr ($N=28$, 32, 34).} $S_{2n}$ of Ca drops at $N=28$, 32 and 34, and $\delta_{2n}$ of Ca reaches
-5.7, 3.8 and 2.5~MeV there; in Ti and Cr the drops at $N=32$ and 34 are smaller. $\Dthree$ of Ca peaks at $N=28$
-(2.4~MeV, the gap included). Beyond $N=28$ the odd-$N$ values of Ca are small, 0.6~MeV at $N=29$ and 31 and 0.3~MeV at
-$N=33$, while the even-$N$ value at the subshell closure $N=32$ is 1.4~MeV: at even $N$, $\Dthree$ contains half the
-single-particle spacing. $R_n$ and $\Roes_n$ make the closures a sequence of sign changes of several hundred keV.
+5723(2), 3824(12), and 2460(250)~keV, respectively. The decreases at $N=32$ and 34 are smaller in Ti and Cr. In Ca, $\Dthree$ peaks at 2403.87(6)~keV at $N=28$, where it includes the shell gap contribution. At $N=29$, 31, and 33 it falls to 607.1(8), 595.4(10), and 305(44)~keV, respectively. At the $N=32$ subshell closure it reaches 1406(22)~keV. In the independent-particle limit, half the single-particle spacing contributes at even $N$~\cite{Satula1998,Dobaczewski2001}. Both $R_n$ and $\Roes_n$ change sign near the closures on a scale of several hundred keV.
 
 \paragraph{Ni, Cu, Zn ($N=40$, 50).} The $N=40$ subshell gives only a modest maximum of $\delta_{2n}$ in Ni. The neutron
-OES of Cu lies below that of Ni and Zn along the whole chain, by 280 and 420~keV on average over $N=32$--44: the odd proton
-reduces the neutron OES (Sec.~\ref{sec:pn}). Zn shows the rise of $\delta_{2n}$ at $N=50$ (3.5~MeV).
+OES in Cu is smaller than in Ni and Zn at each $N$ from 32 to 44. The mean differences, Ni minus Cu and Zn minus Cu, are 276.3(12) and 424.1(10)~keV, respectively (Sec.~\ref{sec:pn}). In Zn, $\delta_{2n}$ rises to 3508(6)~keV at $N=50$.
 
 \paragraph{Zr, Mo, Ru ($N=56$, 60).} $\delta_{2n}$ of Zr is large at $N=56$ and 57 and negative at $N=59$
-($-0.9$~MeV): $S_{2n}$ rises across $N=60$, the signature of the sudden onset of deformation. In Mo and Ru the
-transition is gradual and $\delta_{2n}$ stays positive. $\Roes_n$ marks the Zr transition by a single large value of
-about 0.8~MeV.
+as $S_{2n}$ rises across $N=60$. At $N=59$, AME2026~\cite{AME2026b} gives $\delta_{2n}=-864(23)$, $+115(9)$, and $+641(2)$~keV for Zr, Mo, and Ru, respectively, with diagonal standard uncertainties. Full covariance propagation gives uncertainties of 22.6 and 1.3~keV for Zr and Ru, respectively. The Mo covariance block is incomplete. In Zr the abrupt rise, consistent with the onset of deformation, gives $\Roes_n=787(11)$~keV at $N=59$ (diagonal propagation). The transition is more gradual in Mo and Ru.
 
-\paragraph{Sn, Sb, Te ($N=82$).} $\delta_{2n}$ reaches 6.5, 6.2 and 5.5~MeV at $N=82$. Above the closure the neutron
-OES falls from 1.1--1.3~MeV to 0.6--0.7~MeV in Sn and to 0.3--0.6~MeV in Sb, the lowest of the three: the odd
-proton deepens the reduction (Sec.~\ref{sec:cores}). Below the closure $\Roes_n$ is small and slightly negative.
+\paragraph{Sn, Sb, Te ($N=82$).} At $N=82$, $\delta_{2n}$ is 6530(5), 6169(4), and 5454(7)~keV in Sn, Sb, and Te, respectively. In Sn, $\Dthree_n$ spans 1.06--1.33~MeV at $N=76$--81 and 0.62--0.70~MeV at $N=83$--86. In Sb the corresponding ranges are 0.82--1.20 and 0.29--0.57~MeV. Above the closure, Sb has the weakest staggering of the three chains (Sec.~\ref{sec:cores}). All three chains have negative increments at $N=76$--81.
 
-\paragraph{Sm, Gd, Dy ($N=90$).} $\delta_{2n}$ is negative at $N=89$ in all three chains ($-0.5$, $-0.5$ and
-$-0.2$~MeV): $S_{2n}$ rises at the onset of deformation. Over $N=85$--89 $\Roes_n$ is positive, up to 0.28~MeV at
-$N=89$, and at $N=91$ it is negative ($-0.26$ to $-0.28$~MeV): $\Dthree$ rises towards the transition and falls
-after it.
+\paragraph{Sm, Gd, Dy ($N=90$).} At $N=89$, $\delta_{2n}$ is $-542.1(21)$, $-494.0(34)$, and $-246(8)$~keV, respectively. The negative values reflect the rise in $S_{2n}$ near the onset of deformation. In all three chains $\Roes_n$ is positive from $N=85$ to 89. At $N=89$ the increments are 272.5(14), 278(4), and 188(5)~keV. At $N=91$ they are $-281.2(14)$, $-273.3(13)$, and $-258(7)$~keV. Thus $\Dthree_n$ increases before the transition and decreases immediately afterward.
 
-\paragraph{Pb, Bi, Po ($N=126$).} $\delta_{2n}$ reaches 5.0, 4.6 and 4.1~MeV at $N=126$. Over $N=114$--122 $\Roes_n$
-averages $-50$ to $-80$~keV in all three chains: the OES decreases steadily towards the closure. Above it, Bi has
-$\Roes_n$ of 140--180~keV at $N=129$--132, against 15--50~keV for Pb and Po: the neutron OES of Bi recovers fastest.
+\paragraph{Pb, Bi, Po ($N=126$).} At $N=126$, $\delta_{2n}$ is 4983.6(8), 4607(3), and 4067.2(14)~keV in Pb, Bi, and Po, respectively. The mean increments over $N=114$--122 are $-77.1(32)$, $-54.2(21)$, and $-77.1(29)$~keV. Over $N=129$--132 they are $27(7)$, $161(5)$, and $34.6(9)$~keV. The increments in Bi span 136--179~keV, compared with 16--48~keV in Pb and Po. The recovery is strongest in Bi.
 
 \paragraph{Models.} Figure~\ref{fig:chainmodels} compares $\Dthree_n$ and $\Roes_n$ with the four models for one chain
-per region. All models reproduce the large features at the closures. They fail in specific places. In Ca beyond $N=28$
+per region. All models reproduce the large features at the closures. In Ca beyond $N=28$
 they predict odd-$N$ values of $\Dthree$ of 0.76--1.74~MeV, 1.2 to 5.7 times the measured ones. In Sb beyond $N=82$
 they overestimate the reduced OES. At the deformation onset in Gd, the measured
-$\Roes_n=0.28$~MeV at $N=89$ is reproduced by none of them (models from $-0.17$ to 0.10~MeV). HFB-27 adds large
+$\Roes_n=278(4)$~keV at $N=89$ exceeds all four predictions ($-170$ to 100~keV). HFB-27 adds large
 oscillations of $\Roes_n$ below and above $N=82$ and $N=126$ that the data do not show.
 
 \begin{figure*}[p]
@@ -889,9 +868,7 @@ the others.
 
 \paragraph{Two tests of its origin.} The asymmetry does not depend robustly on the parity of $Z$. Standard deviations
 give $1.05$ for even-$Z$ chains and $1.68$ for odd-$Z$ chains, but this split is carried by a few large
-increments; the robust spread gives $1.37$ and $1.24$, and a 95\% trimmed spread $1.41$ and $1.45$. Nor does
-it follow the ground-state spin: for odd-$N$ increments, a change of the NUBASE2026 ground-state $J^\pi$ between $N-2$
-and $N$ raises the spread only insignificantly, by 1.22\ [0.92, 1.65] ($p=0.09$) in even-$Z$ chains
+increments; the robust spread gives $1.37$ and $1.24$, and a 95\% trimmed spread $1.41$ and $1.45$. For odd $N$, the spread of increments for which the NUBASE2026~\cite{NUBASE2026} ground-state $J^\pi$ changes between $N-2$ and $N$ was compared with that for unchanged assignments. Both intervals for the ratio include unity. The estimates are 1.22\ [0.92, 1.65] ($p=0.09$) in even-$Z$ chains
 and 1.07\ [0.72, 1.68] ($p=0.44$) in odd-$Z$ chains.
 
 \begin{figure*}[tb]
@@ -1106,11 +1083,11 @@ $^{215}$Bi & 104 & 15 & 29 & 6.7 & 3.6 & $-$47 & $-$127 & 29 & $-$152\\
 \end{table*}
 
 \section{Global and regional model performance}\label{sec:models}
-\paragraph{Global skill.} Figure~\ref{fig:compare}c and Table~\ref{tab:skill} compare the four models on every filter,
-on all clean values that every model covers. The zero-reference score is high for the established indicators
+\paragraph{Global model performance.} Figure~\ref{fig:compare}c and Table~\ref{tab:skill} compare the four models on every filter,
+on all clean values that every model covers. The score relative to zero is high for the established indicators
 ($S_0=0.90$--$0.98$), but this reflects their large mean (for example $1065$~keV for $\Delta^{(3)}$).
-Relative to the data variance the same indicators separate the models clearly: $S_\mu(\Delta^{(3)})=0.78$ for WS4,
-$0.68$ for FRDM-2012, $0.47$ for BSkG4 and $0.35$ for HFB-27. WS4 has the highest $S_\mu$ on
+With the sample mean as reference, $S_\mu(\Delta^{(3)})=0.78$ for WS4,
+$0.68$ for FRDM-2012, $0.47$ for BSkG4 and $0.35$ for HFB-27. For $\Roes$, the two reference predictions nearly coincide. WS4 gives $S_\mu=0.59$ (95\% interval $[0.52,0.65]$) and $S_0=0.60$. HFB-27 gives $S_\mu=-0.32$ ($[-0.62,-0.10]$), corresponding to a mean squared error 32\% larger than that obtained by predicting the sample mean. WS4 has the highest $S_\mu$ on
 10\ of 10\ filters and HFB-27 the lowest on 9; only for $C_\Delta$ do HFB-27 and BSkG4 swap. On the
 1676{} positions where all ten filters exist, WS4 is again best on every filter.
 
@@ -1120,19 +1097,18 @@ $\Delta S_\mu=S_\mu^{\rm WS4}-S_\mu^{m}$ has a positive lower bound in each of t
 algebraically related, so these 30 comparisons are dependent and the intervals are not simultaneous; they show the same ranking under
 different weightings of the mass surface.
 
-\paragraph{Regional skill.} Table~\ref{tab:regional} splits five filters into mass regions. WS4 is not best everywhere:
+\paragraph{Regional model performance.} Table~\ref{tab:regional} splits five filters into mass regions. WS4 is not best everywhere:
 in 8{} of 25{} cells another model is better, FRDM-2012 for $\Dthree$ above $A=150$ and BSkG4 for $\Roes$ at
-$A=100$--150. In the deformed region $A=150$--200 no model reproduces $\Roes$: the best $S_\mu$ is $-$0.01.
+$A=100$--150. For $\Roes$ at $A=150$--200, the largest $S_\mu$ is $-0.01$. All four models have a larger mean squared error than the regional mean prediction.
 
-\paragraph{Coverage across evaluations.} Among masses covered by all four models, 203 were absent or extrapolated in the 2016 reference file and 145 in the 2020 file. Both samples have non-extrapolated AME2026 values. This criterion does not determine the original measurement date or rule out overlap with model calibration. WS4 and HFB-27 used the 2353-mass calibration sample associated with AME2012~\cite{WS4,HFB27}. FRDM-2012 was adjusted to AME2003~\cite{FRDM2012}. BSkG4 follows the BSkG3 fitting protocol and reports residuals for 2457 AME2020 masses~\cite{BSkG4}. The earlier coverage subset can therefore overlap the BSkG4 calibration. This comparison tests masses. A filter test would require checking every contributing mass. On these sets the rms errors are WS4 439, BSkG4 673, HFB-27 715{} and FRDM-2012
+\paragraph{Coverage across evaluations.} Among masses covered by all four models, 203 were absent or extrapolated in NUBASE2016 and 145 in NUBASE2020. Both samples have non-extrapolated AME2026 values. This criterion does not determine the original measurement date or rule out overlap with model calibration. WS4 and HFB-27 used the 2353-mass calibration sample associated with AME2012~\cite{WS4,HFB27}. FRDM-2012 was adjusted to AME2003~\cite{FRDM2012}. BSkG4 follows the BSkG3 fitting protocol and reports residuals for 2457 AME2020 masses~\cite{BSkG4}. The earlier coverage subset can therefore overlap the BSkG4 calibration. This comparison tests masses. A filter test would require checking every contributing mass. On these sets the rms errors are WS4 439, BSkG4 673, HFB-27 715{} and FRDM-2012
 750~keV, and WS4 498, BSkG4 616, HFB-27 720{} and FRDM-2012 741~keV
 (Table~\ref{tab:predict}). WS4 has the smallest mass rms on both subsets, although its error grows by a factor 1.4--1.6; BSkG4, last on all
 measured masses, is second on the new ones.
 
 \begin{table*}[tb]
 \centering\footnotesize\setlength{\tabcolsep}{2.6pt}
-\caption{Model skill on AME2026: number of clean values, standard deviation of the data (keV), mean-reference skill
-$S_\mu$ and rms error (keV) for each model.}\label{tab:skill}
+\caption{Model performance on nuclei covered by all four models. For each filter, $n$ gives the number of eligible AME2026 values and SD their standard deviation (keV). Each model is characterized by its score $S_\mu$ relative to the sample mean and its rms error (keV).}\label{tab:skill}
 \begin{tabular}{lrrrrrrrrrr}
 \toprule
 Filter & $n$ & SD & \multicolumn{2}{c}{WS4} & \multicolumn{2}{c}{HFB-27} & \multicolumn{2}{c}{FRDM-2012} & \multicolumn{2}{c}{BSkG4}\\
@@ -1178,7 +1154,7 @@ $C_\Delta$ & 0.60 [0.47, 0.75] & 0.12 [0.06, 0.17] & 0.70 [0.62, 0.81]\\
 
 \begin{table*}[tb]
 \centering\footnotesize\setlength{\tabcolsep}{2.6pt}
-\caption{Mean-reference skill $S_\mu$ by mass region; the best model in each row is in bold.}\label{tab:regional}
+\caption{Model scores $S_\mu$ relative to the mean of each filter in each mass region. Boldface marks the highest score in each row.}\label{tab:regional}
 \begin{tabular}{llrrrrr}
 \toprule
 Filter & $A$ & $n$ & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
@@ -1230,7 +1206,7 @@ new since 2020 & 145 & 498 & 720 & 741 & 616\\
 
 \section{AME2026 updates and priorities for precision measurements}\label{sec:editions}
 \subsection{Sensitivity to recent precision measurements}
-Storage-ring measurements of Pt and Au~\cite{FreireFernandez2026} and the JYFLTRAP and TITAN campaigns involving Ba~\cite{RauschBa,YehBa} probe different parts of the mass surface. For a replacement vector $\delta\mathbf m$, the exact change is $\delta\mathbf F=W\delta\mathbf m$, where each row of $W$ contains the combined mass weights. Figure~\ref{fig:recent} compares each campaign with the dated AME2026 baseline. The five GSI inputs are the neutral-atom mass excesses and combined fit and systematic uncertainties in Supplementary Table~3 of Ref.~\cite{FreireFernandez2026}. The six JYFLTRAP masses and seven TITAN cross-checks come from Table~I of each study~\cite{RauschBa,YehBa}. Each substitution retains the other AME2026 entries. For a change in a filter, unchanged inputs cancel. The reference variance is
+Storage-ring measurements of Pt and Au~\cite{FreireFernandez2026} and the JYFLTRAP and TITAN campaigns involving Ba~\cite{RauschBa,YehBa} probe different parts of the mass surface. For a replacement vector $\delta\mathbf m$, the exact change is $\delta\mathbf F=W\delta\mathbf m$, where each row of $W$ contains the combined mass weights. Figure~\ref{fig:recent} compares each campaign with AME2026. The five GSI inputs are the neutral-atom mass excesses and combined fit and systematic uncertainties in Supplementary Table~3 of Ref.~\cite{FreireFernandez2026}. The six JYFLTRAP masses and seven TITAN cross-checks come from Table~I of each study~\cite{RauschBa,YehBa}. Each substitution retains the other AME2026 entries. For a change in a filter, unchanged inputs cancel. The reference variance is
 \begin{equation}
  u^2_{\rm ref}(\delta F)=\sum_{i\in S}w_i^2(u_{i,\rm new}^2+u_{i,\rm AME}^2),
 \end{equation}
@@ -1238,7 +1214,7 @@ where $S$ contains the replaced masses. This diagonal approximation neglects cor
 
 For even $N$, the one-neutron shell gap is $\Delta_{1n}(N)\equiv S_n(N)-S_n(N+1)=2\Dthree_n(N)$. At $N=126$ in $^{205}$Au, the GSI substitutions raise $\Delta_{1n}$ from 3047(29) to 3127(29)~keV and $\Roes_n$ from 879(15) to 909(15)~keV. Both use only non-extrapolated inputs. The $^{204}$Au coefficient is unity in the first quantity and zero in the second. The two-neutron shell gap also requires the extrapolated $^{207}$Au mass.
 
-The $^{204}$Pt ground-state mass excess in AME2026 is $-18139.544\pm9.688$~keV. Table~I of Ref.~\cite{AME2026a} (p.~320) assigns this input to 26Fe.C, an October communication listed as 2026Fe.C in Ref.~\cite{AME2026b} (p.~468). The tabulated $-19473.6\pm10.4~\mu\mathrm{u}$ reproduces the evaluated value. The July preprint instead gives $-18023.27\pm6.92$~keV. Substitution lowers $S_{2n}$ from 11590(27) to 11474(26)~keV. The difference of $+116.27$~keV has a quadrature scale of 11.91~keV. The cross-covariance is unknown, so this comparison tests sensitivity to the input choice. The earlier preprint also quotes preliminary estimates. The preprint extrapolations for $^{205,206}$Pt and $^{207}$Au exceed those in the distributed file by 180, 150 and 250~keV, respectively. These differences between extrapolations are unrelated to the five direct substitutions.
+The $^{204}$Pt ground-state mass excess in AME2026 is $-18139.544\pm9.688$~keV. The evaluation~\cite{AME2026a,AME2026b} incorporates an updated measurement communicated to the evaluators. The July preprint~\cite{FreireFernandez2026} gives $-18023.27\pm6.92$~keV. Substitution lowers $S_{2n}$ from 11590(27) to 11474(26)~keV. The preprint value minus the evaluated mass excess is $+116.27$~keV, with a combined standard uncertainty of 11.91~keV if the inputs are independent. The cross-covariance is unknown, so this comparison tests sensitivity to the input choice. The preliminary extrapolations for $^{205,206}$Pt and $^{207}$Au exceed the AME2026 estimates by 180, 150 and 250~keV, respectively. These differences between extrapolations are unrelated to the five direct substitutions.
 
 In Ba, replacing the $^{146\text{--}151}$Ba masses with JYFLTRAP results changes $K$ at $x=N+1/2=90.5$ from $-192(8)$ to $-170(8)$~keV. WS4 and HFB-27 reproduce the negative sign near the onset of deformation. FRDM-2012 and BSkG4 give positive values. After substitution, $K$ changes sign between $x=91.5$ and $x=92.5$, from $-109(5)$ to $+19(4)$~keV. At $x=93.5$, all six inputs come from JYFLTRAP and $K$ increases from 15(12) to 56(8)~keV. The six substitutions also raise $\Dthree_n$ in $^{146}$Ba from 957(4) to 981(4)~keV.
 
@@ -1264,7 +1240,7 @@ The right-hand side compares two even-$N$ gaps. It is $+13.7\pm3.9$~keV in Sm, c
 
 Complete AMDC covariance matrices are available for 44 of the 130 cells in Fig.~\ref{fig:K90}(b). For these cells the median ratio $u_c/u_d$ is 0.903, with values from 0.078 to 1.056. Only Sm, Eu, Gd and Dy have complete coverage for both columns at 89.5 and 90.5. Cancelling the odd-$N$ masses in Eq.~\eqref{eq:Kpair} allows the same analysis of the even-$N$ difference in Nd, Pm and Tb (Table~\ref{tab:paircov}).
 
-In Sm the net change of $13.655$~keV is small relative to the $560.5$~keV rise from $N=89$ to 90, yet it is well resolved. The off-diagonal terms contribute $-11.93$~keV$^2$ to the variance, leaving $3.03$~keV$^2$. The largest term comes from $^{150}$Sm and $^{152}$Sm. Their covariance of $0.528$~keV$^2$ enters with a factor $2(3)(-3)=-18$. The uncertainty falls from 3.87 to 1.74~keV. In Dy the reduction is less than 1\%. Even the correlation between the two $K$ values changes sign, from $-0.85$ in Eu to $+0.31$ in Dy.
+In Sm, the net change of $13.7(17)$~keV with full covariance is small compared with the 560.5~keV rise from $N=89$ to 90. The off-diagonal terms contribute $-11.93$~keV$^2$ to the variance, leaving $3.03$~keV$^2$. The largest term comes from $^{150}$Sm and $^{152}$Sm. Their covariance of $0.528$~keV$^2$ enters with a factor $2(3)(-3)=-18$. The uncertainty falls from 3.87 to 1.74~keV. In Dy the reduction is less than 1\%. Even the correlation between the two $K$ values changes sign, from $-0.85$ in Eu to $+0.31$ in Dy.
 
 For incomplete chains, let $a$ be the standard uncertainty of the weighted sum of masses covered by AMDC. Combine $a$ and the remaining contributions $|w_j|u_j$ in a list of lengths $\ell$. By the triangle and reverse triangle inequalities, any positive-semidefinite completion gives $u_c$ between $\max(0,2\max\ell-\sum\ell)$ and $\sum\ell$. In Ba even the upper bound of 24.86~keV is small compared with the 416.52~keV decrease. In Xe the upper bound exceeds the magnitude of the change, so the evidence for a decrease is sensitive to the unknown correlations.
 
@@ -1474,7 +1450,7 @@ LD9 & \multicolumn{6}{c}{Table~\ref{ldparam}} & $2.42\pm0.12$ & $2.45\pm0.13$ & 
 \bottomrule\end{tabular}\end{table*}
 Table~\ref{histuq} uses the teaching examples of G. R\"opke (R)~\cite{Ropke} and P. Teixeira-Dias (T)~\cite{PTD}. For G. Royer and C. Gautier (G)~\cite{RG}, the present recalculation omits the shell correction in their Eq.~(7). The LD fits have an in-sample advantage. The three-point residual is half the second difference along $N$, distinct from the OES increment. The historical comparison uses 5000 draws per sample. Small differences from 1000-draw standard errors reflect simulation noise.
 
-Figure~\ref{newendpoint} compares $T_n$ from Eq.~\eqref{eq:crossshell} with the two fitted models. For Sn at $M=82$ the measured change is $-513.29\pm4.06$ keV, compared with $-25.06\pm2.39$ and $-19.03\pm1.38$ keV. Both smooth fits miss the amplitude. For Pb at 126 the corresponding values are $+4.52\pm0.83$, $-12.09\pm1.21$ and $-9.88\pm0.75$ keV. The first error in each triplet uses diagonal experimental propagation. The other two are LD5 and LD9 fit standard errors. Neither endpoint has full covariance. Of 60 chains only six qualify. In Ce at 82 the value stays $-113.01$ keV while its uncertainty falls from 2.97 to 1.67 keV. This example separates a change in experimental precision from the large residual between data and smooth binding.
+Figure~\ref{newendpoint} compares $T_n$ from Eq.~\eqref{eq:crossshell} with the two fitted models. For Sn at $M=82$ the measured change is $-513.29\pm4.06$ keV, compared with $-25.06\pm2.39$ and $-19.03\pm1.38$ keV. Both smooth fits miss the amplitude. For Pb at 126 the corresponding values are $+4.52\pm0.83$, $-12.09\pm1.21$ and $-9.88\pm0.75$ keV. The first error in each triplet uses diagonal experimental propagation. The other two are LD5 and LD9 fit standard errors. Neither endpoint has full covariance. Of 60 chains only six qualify. For Ce at $M=82$, $T_n=-113.01$~keV with diagonal and full standard uncertainties of 2.97 and 1.67~keV, respectively. This example separates a change in experimental precision from the large residual between data and smooth binding.
 
 \begin{figure*}[tb]
 \centering\includegraphics[width=.94\textwidth]{endpoint}
@@ -1493,11 +1469,9 @@ Global agreement also places only a weak constraint on local structure. WS4 lead
 \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
 \item[H1] \emph{The OES valley around closures reflects the weakening of pairing where the single-particle level density
 near the Fermi surface is low.} Because $\Dthree$ also contains a mean-field part~\cite{Satula1998,Dobaczewski2001},
-the valley alone does not separate the two. Test: the same windows computed from HFB tables with the pairing strength
-varied, and from spectroscopic pairing indicators such as the energy of the first excited state of the odd neighbours.
+the valley alone does not separate the two. The pairing contribution can be tested by varying the pairing strength in Hartree--Fock--Bogoliubov (HFB) calculations and recomputing the window means. First excitation energies in neighboring odd nuclei provide a complementary constraint on the low-lying spectrum.
 \item[H2] \emph{The parity contrast measures isotope-to-isotope fluctuations of the energy of the odd neutron relative to
-the reference surface, with an effective scale of about 84~keV, which explicit blocking overestimates and smooth
-pairing terms miss.} The scale depends on the correlation of neighbouring odd nuclei and on the treatment of $S_Z$
+the reference surface, with an effective scale of 84~keV (95\% interval 45--113~keV) for independent fluctuations.} The larger contrast in the self-consistent models may reflect the treatment of blocking. Smooth pairing terms alone may miss these fluctuations. The scale depends on the correlation of neighbouring odd nuclei and on the treatment of $S_Z$
 (Sec.~\ref{sec:KA}). Test: the contrast from mass tables with different blocking treatments (equal filling, exact
 blocking, time-reversal breaking), and the correlation structure from calculations of complete chains.
 \item[H3] \emph{The odd-proton contrast next to $^{132}$Sn recovers as it does next to $^{208}$Pb.} Test: the mass of
@@ -1518,13 +1492,13 @@ deformation at $N=60$ and $N=90$, and the reduced OES of odd-$Z$ chains; the mod
 odd-$N$ OES of Ca beyond $N=28$ and the rise of the OES before the deformation onset in Gd.
 \item \emph{Closures.} Neutron OES decreases below $N=50,82,126$. Within the same chains the mean increment rises across each closure. At $N=126$ the upper mean alone is $27$~keV with simultaneous interval $[-36,92]$~keV. The few matched isotones at $Z=50$ show no recovery.
 \item \emph{Parity contrast.} Odd-$N$ OES increments scatter more than even-$N$ ones, $\sigma_O/\sigma_E=1.32$
-[1.08, 1.61], with similar central estimates after noise subtraction and across uncertainty cuts. The most precise subset gives an interval of $[0.79,1.70]$, which includes unity. This fixes the negative sign of the covariance of $K$ and $\Ab$. As a fluctuation of the odd-neutron energy its effective scale is 84~keV [45, 113] for uncorrelated
+[1.08, 1.61], with similar central estimates after noise subtraction and across uncertainty cuts. The most precise subset gives an interval of $[0.79,1.70]$, which includes unity. In the full sample, the larger odd-$N$ variance implies a negative covariance between $K$ and $\Ab$. As a fluctuation of the odd-neutron energy its effective scale is 84~keV [45, 113] for uncorrelated
 fluctuations; the self-consistent models give a larger contrast, WS4 gives the opposite sign, and the FRDM-2012 interval includes zero.
 \item \emph{Odd-proton contrast.} $C_\Delta$ is a mixed difference of the unit-step proton--neutron interaction and is
 negative at odd $Z$ almost everywhere, as an odd--odd binding term predicts; its association with $\delta V_{pn}$ within
 parity classes is reproduced by smooth null surfaces. The suppression weakens beyond $^{208}$Pb. The significance of the corresponding trend beyond $^{132}$Sn depends on the covariance of the Sb masses.
 \item \emph{Models.} WS4 leads the ten global filter scores and has the lowest mass rms on both coverage subsets, but it gives almost no odd-proton recovery after
-$^{132}$Sn and $^{208}$Pb; no model reproduces $\Roes$ in the deformed rare earths.
+$^{132}$Sn and $^{208}$Pb; none improves on the regional mean for $\Roes$ at $A=150$--200.
 \item \emph{Editions and precision.} Four mass inputs account for all nine changes beyond $3\sigma$ under the adopted screening rule. Shared data limit calibration across evaluations.
 For independent inputs of equal precision, a 50~keV single-mass shift gives nominal $2\sigma$ limits of 14.2--20.4~keV per mass across the eight filters. A 50~keV shell gap gives 2.4--10.2~keV.
 \end{enumerate}
@@ -1597,7 +1571,7 @@ The same steps with $N\leftrightarrow Z$ give $C_{\Delta,p}=-\tfrac14(-1)^Z\delt
 operators commute, hence $C_{\Delta,n}=(-1)^{N+Z}C_{\Delta,p}$.
 
 \section*{Data availability}
-The filter inputs comprise evaluated masses~\cite{Wang2021,AME2026b} and nuclear-state data~\cite{Audi2017,Kondev2021,NUBASE2026}. The WS4, HFB-27 and FRDM-2012 tables~\cite{WS4,HFB27,FRDM2012} come from RIPL-4~\cite{RIPL4}. A separate table supplies the BSkG4 masses~\cite{BSkG4}.
+The filters use evaluated masses~\cite{Wang2021,AME2026b}. Nuclear-state assignments and coverage comparisons use NUBASE~\cite{Audi2017,Kondev2021,NUBASE2026}. The WS4, HFB-27 and FRDM-2012 tables~\cite{WS4,HFB27,FRDM2012} come from RIPL-4~\cite{RIPL4}. A separate table supplies the BSkG4 masses~\cite{BSkG4}.
 The University of Jyv\"askyl\"a Chart of Nuclides~\cite{JYUchart} provides interactive tools for displaying mass filters and isotopic trends. The coordinates for the three-dimensional representation in Fig.~\ref{fig:K90}(a) are $N+1/2$, $Z$, and $K$ in keV, with $K$ also encoded by color.
 
 \begin{thebibliography}{99}
