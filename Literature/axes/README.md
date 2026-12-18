@@ -33,14 +33,14 @@ python outline.py
 python ../OES3D/N90/check_zip.py
 ```
 
-The score check recomputes 1 − MSE / Var(data) and 1 − MSE / mean(data²) from the published analysis rows. Small differences from the stored scores reflect rounding of the archived inputs. It does not re-estimate bootstrap intervals or refit mass models. It counts 1,676 positions with all ten filters. The 8,004 map rows are filter values, not distinct nuclei. The diagram and score checks are separate from a complete literature or independent theory review.
+The score check recomputes 1 − MSE / Var(data) and 1 − MSE / mean(data²) from the published analysis rows. Small differences from the stored scores reflect rounding of the archived inputs. The coordinate check does not refit mass models. It counts 1,676 positions with all ten filters. The 8,004 map rows are filter values, not distinct nuclei. The diagram and score checks are separate from a complete literature or independent theory review.
 
-模型评分按共同样本重算。原始存档精度造成微小舍入差。本轮未重做自助抽样或拟合质量模型。8004 为滤波值总数，同一核素可贡献多个值。十个滤波器共有 1676 个位置。
+模型评分按共同样本重算。原始存档精度造成微小舍入差。坐标核对不重新拟合质量模型。8004 为滤波值总数，同一核素可贡献多个值。十个滤波器共有 1676 个位置。
 
 ### Figure 2(c) | 图 2(c)
 
 [Plotted values](fig2c.csv) · [Verification](../../check_scores.py)
 
-The 40 colored bars show Sμ, the fractional reduction in mean squared error relative to a constant prediction of the evaluated filter mean. The black vertical intervals are the 2.5th and 97.5th percentiles of 500 resamples of whole isotopic chains for Sμ. The 40 open circles show S₀ using the same model residuals with a zero prediction as the reference. No interval for S₀ is plotted. Scores of 1, 0 and below 0 indicate exact agreement, equal squared error to the reference and worse performance, respectively. If the evaluated mean is close to zero, the open circle can overlap the bar end. Colors distinguish WS4, HFB-27, FRDM-2012 and BSkG4 from left to right.
+The left bar (sample-mean reference) and right circle (zero reference) share 5000 whole-chain draws. Black and colored whiskers give the corresponding 95% percentile intervals. The reference mean is recalculated in each draw. These intervals describe variation among chains at fixed model predictions. See [bootstrap_scores.py](bootstrap_scores.py).
 
-柱形表示模型相对于样本均值基准的均方误差降低比例。黑线为整条同位素链重抽样 500 次所得的 95% 区间。空心圆表示以零为基准的评分，图中未给出空心圆的置信区间。若滤波值的均值接近零，空心圆可与柱端重合。评分为负表示模型的均方误差大于相应基准。
+左柱（样本均值基准）和右侧空心圆（零基准）共用 5000 次整链重抽样。黑色和彩色误差棒分别表示两种评分的 95% 百分位区间。每次重算均值，模型预言固定。

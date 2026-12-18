@@ -1,0 +1,16 @@
+EN PDF 36 pages. Link verified in source, Word, HTML, Markdown
+EN 2 11 7
+EN 10 27 7
+EN 11 28 5
+EN 12 29 14
+EN 14 33 2
+link count 553
+ZH PDF 32 pages. Link verified in source, Word, HTML, Markdown
+Decimal differences [] []
+ZH 2 9 7
+ZH 10 24 7
+ZH 11 25 7
+ZH 12 26 18
+ZH 14 29 4
+link count 552
+[('PDF located', 64), ('Abstract', 27), ('Record only', 3), ('Specific passage', 2), ('Web resource', 2), ('PDF scan', 1)]

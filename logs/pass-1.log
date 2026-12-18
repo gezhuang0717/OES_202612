@@ -4,16 +4,16 @@ Full audit 1
 41 -0.6666666666666666 0.7071067811865476 0.0 linear-amplitude tests passed
 Polynomial and alternating-surface responses passed
 Eq. 8 moments 0 through 7, absolute remainder factor and h^2 scaling passed
-EN 33 display blocks, 161 internal references, 190 long blocks with no verbatim duplicates
-ZH 33 display blocks, 161 internal references, 181 long blocks with no verbatim duplicates
+EN 33 display blocks, 162 internal references, 192 long blocks with no verbatim duplicates
+ZH 33 display blocks, 162 internal references, 183 long blocks with no verbatim duplicates
 2. Cross-language section, citation and caption order
 Counter({'paragraph': 80, 'subsection': 36, 'section': 16})
 Counter({'paragraph': 80, 'subsection': 36, 'section': 16})
 3. Rendered numbers 1 through 37 in both editions, all labeled equations precede references
 EN figure 14 first mentions and caption pages sequential. Maximum page distance 5
-EN table 23 first mentions and caption pages sequential. Maximum page distance 4
-ZH figure 14 first mentions and caption pages sequential. Maximum page distance 6
-ZH table 23 first mentions and caption pages sequential. Maximum page distance 6
+EN table 23 first mentions and caption pages sequential. Maximum page distance 5
+ZH figure 14 first mentions and caption pages sequential. Maximum page distance 5
+ZH table 23 first mentions and caption pages sequential. Maximum page distance 5
 complete grids, nonextrapolated, covariance available, max absolute roundoff (keV) 3131 2015 106 7.275957614183426e-12
 Z, N=59, gap (keV), diagonal u, nonextrapolated, covariance u (blank if incomplete) 40 (-864.3409999999858, 22.59098554733724, True) 22.589959665162194
 Z, N=59, gap (keV), diagonal u, nonextrapolated, covariance u (blank if incomplete) 42 (115.12300000000687, 9.245104542405132, True) 
@@ -34,10 +34,56 @@ Zr N, increment (keV), diagonal u, nonextrapolated 63 (24.455500000003667, 13.88
 83 129 (161.06812500000046, 4.888283417072398, '')
 84 114 (-77.10111111111132, 2.855001428617402, '')
 84 129 (34.62175000000025, 0.9082653367133418, '')
+EN D3 2356 2340 0.35--0.78 0.78 0.35 0.68 0.47
+EN D4 2246 2230 0.20--0.72 0.72 0.20 0.61 0.31
+EN D5 2141 2125 0.23--0.72 0.72 0.23 0.62 0.30
+EN d2n 2170 2154 0.81--0.93 0.93 0.81 0.84 0.84
+EN dVpn 2077 2048 0.89--0.96 0.96 0.89 0.91 0.90
+EN Roes 2151 2135 -0.32--0.59 0.59 -0.32 0.38 0.12
+EN K 2040 2024 0.23--0.73 0.73 0.23 0.54 0.40
+EN Abar 2040 2024 -0.75--0.48 0.48 -0.75 0.27 -0.10
+EN G 1848 1832 -0.32--0.57 0.57 -0.32 0.35 0.07
+EN CD 1970 1952 0.11--0.80 0.80 0.21 0.69 0.11
+EN 10 ranges, 40 global and 100 regional scores verified
+ZH D3 2356 2340 0.35--0.78 0.78 0.35 0.68 0.47
+ZH D4 2246 2230 0.20--0.72 0.72 0.20 0.61 0.31
+ZH D5 2141 2125 0.23--0.72 0.72 0.23 0.62 0.30
+ZH d2n 2170 2154 0.81--0.93 0.93 0.81 0.84 0.84
+ZH dVpn 2077 2048 0.89--0.96 0.96 0.89 0.91 0.90
+ZH Roes 2151 2135 -0.32--0.59 0.59 -0.32 0.38 0.12
+ZH K 2040 2024 0.23--0.73 0.73 0.23 0.54 0.40
+ZH Abar 2040 2024 -0.75--0.48 0.48 -0.75 0.27 -0.10
+ZH G 1848 1832 -0.32--0.57 0.57 -0.32 0.35 0.07
+ZH CD 1970 1952 0.11--0.80 0.80 0.21 0.69 0.11
+ZH 10 ranges, 40 global and 100 regional scores verified
+Fig. 2(c): 80 scores and 80 paired chain-bootstrap intervals verified.
+EN Table XXIII: 15 rms errors, 15 bootstrap SEs and odd-N sample verified
+ZH Table XXIII: 15 rms errors, 15 bootstrap SEs and odd-N sample verified
+EN Ref. [100] https://users.jyu.fi/~zgexy/CoN_PT/ verified, page 36
+ZH Ref. [100] https://users.jyu.fi/~zgexy/CoN_PT/ verified, page 32
+27 41 Abar $-$2.508 +1.467 +1.303 +3.325 +1.934
+39 41 CD +2.164 $-$1.795 $-$1.593 $-$1.643 $-$1.019
+33 35 C +1.996 +4.726 +3.243 +4.962 +3.670
+               A  el  n2  n3  dom_dME  was_extrap_2020      J20      J26       ME20      u20       ME26     u26
+dom_Z dom_N                                                                                                    
+26    41      67  Fe   9   3 -306.368            False   (1/2-)   (1/2-) -45708.416    3.819 -46014.784   9.781
+93    150    243  Np   3   3  108.327             True    5/2+#  5/2(-#)  59806.000   32.000  59914.327  10.012
+65    80     145  Tb   3   2  518.841            False  (11/2-)  (11/2-) -66399.693  110.896 -65880.852  27.945
+18    12      30  Ar   1   1 -892.512             True       0+       0+  22071.000  179.000  21178.488  80.911
+31    29      60  Ga   7   0 -425.334             True     (2+)     (2+) -39590.000  200.000 -40015.334  12.909
+21    17      38  Sc   5   0 -407.099             True      2-#      2-#  -4249.000  200.000  -4656.099  14.014
+40    40      80  Zr   5   0  404.140             True       0+       0+ -54760.000  300.000 -54355.860   1.490
+79    126    205  Au   4   0 -499.547             True    3/2+#    3/2+# -18570.000  200.000 -19069.547  13.972
+28    46      74  Ni   3   0  251.978             True       0+       0+ -48700.000  200.000 -48448.022   2.770
+36    35      71  Kr   3   0  271.162            False   (5/2)-   (1/2)- -46327.211  128.769 -46056.049  24.033
+39    38      77   Y   2   0 -468.814             True    5/2+#    5/2+# -46439.000  203.000 -46907.814   3.819
+      40      79   Y   2   0 -185.611            False    5/2+#    5/2+# -57802.935   80.108 -57988.546   0.419
+[[27, 41, 'p', 'Abar', np.float64(-2.5075123793918235), True], [39, 41, 'p', 'CD', np.float64(2.1643681223556377), True], [39, 41, 'n', 'CD', np.float64(2.164368122355619), True], [33, 35, 'n', 'C', np.float64(1.9959705809910564), False]]
+18 source records and reference uncertainties verified
 1. Text, references, equations and table contents
-EN references 100 citation keys used 184 unique DOI links 85 internal cross-references 161 figures 14 pages 35
+EN references 100 citation keys used 317 unique DOI links 85 internal cross-references 162 figures 14 pages 36
 EN contact, affiliation, typesetting and text checks passed
-ZH references 100 citation keys used 184 unique DOI links 85 internal cross-references 161 figures 14 pages 31
+ZH references 100 citation keys used 317 unique DOI links 85 internal cross-references 162 figures 14 pages 32
 ZH contact, affiliation, typesetting and text checks passed
 33 equations matched in English and Chinese
 23 tables matched in English and Chinese
@@ -52,42 +98,42 @@ ZH 3. Word, HTML, and Markdown checks passed
 EN 1602 [1.         0.91459742 0.0068032 ]
 ZH 1602 [1.         0.91465741 0.00683368]
 3. Source and PDF citation sequence, page order, package equality
-EN 35 pages
-161 cross-references, 100 references, 184 citation uses
+EN 36 pages
+162 cross-references, 100 references, 317 citation uses
 figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
 table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
-ZH 31 pages
-161 cross-references, 100 references, 184 citation uses
+ZH 32 pages
+162 cross-references, 100 references, 317 citation uses
 figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
 table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
 EN 1 7 fig1_kernels 97d850e7267d130e41a5726c25c0f20986485e7346df56383174e3c2ce876a3d
-EN 2 11 figB_comparison 38e739c1d07e2671b6257c03b9999fe2717d30e7cb84c5219e114613cf9fcc94
-EN 3 12 fig2_maps_neutron 647f87ce70e84f18c1e8580ac4ba199e4703e4cbca713c6caa7172f479ce6e2b
-EN 4 14 figC_chains c44b1651c3443baa01d7b600303aa90b4ec35df4f4fc6ae4bfd2727b7307a2c9
-EN 5 15 figC_models 6f928b5f650c1379235cda85e95660a07a07286b16328de5da7d4aea234950ef
-EN 6 16 figD6_closures 1717be85d1112721d187c2ed192f5ae1c6fb3e08f83be7629eea7bde4ad50cc9
+EN 2 11 figB_comparison 79fe81ecf3ae5f0d77d2e294a054989dd13feb7773da3eac3476c3cb536f8570
+EN 3 13 fig2_maps_neutron 647f87ce70e84f18c1e8580ac4ba199e4703e4cbca713c6caa7172f479ce6e2b
+EN 4 14 figC_chains e14da5ac28d505130c0902c2fdcc8f086b878fb311b531e257ca6dd7f810fa0a
+EN 5 15 figC_models 263b72974b57b87a89033819bec948ed4c2cd18773d721e4490ab6d1d2e584cc
+EN 6 17 figD6_closures 1717be85d1112721d187c2ed192f5ae1c6fb3e08f83be7629eea7bde4ad50cc9
 EN 7 19 figE6_parity 582af51195fed6f26b07d98c57cbec756d486f34f6d660c00b860ff5a49bfe4e
-EN 8 20 figF6_pn 3086400ddebb13f3432a506faec7a31bd8f15d88fd8280f5a252fd73e7b78cd6
+EN 8 21 figF6_pn 3086400ddebb13f3432a506faec7a31bd8f15d88fd8280f5a252fd73e7b78cd6
 EN 9 23 figG6_odd_proton e3c12044bf1718e7d29937e8bb0a2efd0f37d4b71f4450b9003558bb9c00ffe3
-EN 10 26 figJ7_recent 35d1798a8f64e1647f225cb34fab21b6c795705b7866703204ceaae1e2f738fe
-EN 11 27 K90 f5ad616488f2868868a1dbf841c74d4c77fe3a2a711416de38303a35d930bc25
-EN 12 28 figI6_screen d0432ef2e3af3047d56f91112fa63454c84b4775c137180c35e32685ab37a137
-EN 13 31 LD_cov c7f23530dd22582f069ada0be309005a4b391b16f6f8bd1f265de828c062f186
-EN 14 32 endpoint 199decfeecb07c96c33fb97829f17e43c71fceab70d4d08e0be3f3801a45e904
+EN 10 27 figJ7_recent f7bd043576272c652c16eb70db055a6989c5312d530eddc81a57d2bf03f1d126
+EN 11 28 K90 f5ad616488f2868868a1dbf841c74d4c77fe3a2a711416de38303a35d930bc25
+EN 12 29 figI6_screen 4cc8721130a533227d8552223db438e62faa8852623537da0e121083cd48ce62
+EN 13 32 LD_cov c7f23530dd22582f069ada0be309005a4b391b16f6f8bd1f265de828c062f186
+EN 14 33 endpoint 5bf49e36094ea27f95b85547dcb1b7260911d4fc4237f1bfa10a1c513b56c07e
 ZH 1 6 fig1_kernels f5dcf132409c87ddf337685680c2f050fea0625a48a9d99399c32b888ac82557
-ZH 2 8 figB_comparison 704a5f9b9403427e8e74874087623291efe3146c60b966c22274852766c3f62d
+ZH 2 9 figB_comparison e5beb889b773650e72367bf93d33ac3e62d6f45f4a4b8f783502c6d39e5ee2ea
 ZH 3 11 fig2_maps_neutron 6c7e074d986b6a022a8dc4600a3ec5851e45805cfba0fee40d5f0636c5bead72
-ZH 4 12 figC_chains 56efa9b103c5adfbdfe73431ff6207de568c0d3cae1f9601d753b21e496e643e
-ZH 5 13 figC_models 8532a8daef50618723c955417a589873fc94ecd91930829c690506e27de54a25
+ZH 4 12 figC_chains 4af525ab55d64942b4079ee34e4a6d5bc06c6cef552c606a72adac09fa583440
+ZH 5 13 figC_models 8e9012dc187e34188f71f07cd81a5ff8daab1a0fc56d18b521f388d98fc8128a
 ZH 6 15 figD6_closures 1cab5e8ac092cb3554912bdfd0064d53d89586a17c38686f79fe4b1e5bb6900d
 ZH 7 17 figE6_parity c71a94caa1ef263647b83ed58ce384bf6319e3a20a27e281f1375ef310097487
 ZH 8 18 figF6_pn a3631aa995223ea3e30fab7140c2fa778f61a85d6cf86a5def5b4099d90621ca
 ZH 9 21 figG6_odd_proton 49c1da5a87665f426d4a24483158c7b830491e014f72f0f724a32f3df53aa485
-ZH 10 24 figJ7_recent 905c158b28216aefb43279593ab71434ac61d33611f2c2d5928df4bf411daaf3
+ZH 10 24 figJ7_recent 507e406c2f9b1fe1af641c79a70efa35e60bb42b43607fa7cfd42ce14d7ec15d
 ZH 11 25 K90 f5ad616488f2868868a1dbf841c74d4c77fe3a2a711416de38303a35d930bc25
-ZH 12 26 figI6_screen 4f6007b067eec4c36e429e0035e90e04c724ddcae9d6437ffc454dcccab64a2d
+ZH 12 26 figI6_screen 1b89441d035e1bc793cce981e2c1cb8193dbfc7b45ccfd3b25698e2bba6634a0
 ZH 13 28 LD_cov 020ce09a86201c674e7ee92487e81a17ebbdd76af5666a6828a704a5b0966466
-ZH 14 29 endpoint 37631217be32e777963042f5557e0a14f485ae12963ada6aeab12ec1a53e50de
+ZH 14 29 endpoint 8d7c5722274270d91f5edc558bff92324482e93d730c168eea0712a33ef294fc
 PASS  R kernel == S2 definition                    max dev 4.1e-12 keV
 PASS  Roes == D3(N) - D3(N-2)                      max dev 9.1e-13 keV
 PASS  R kills quadratic + constant OES             max |R| 0.0e+00

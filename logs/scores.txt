@@ -20,4 +20,4 @@ ZH Abar 2040 2024 -0.75--0.48 0.48 -0.75 0.27 -0.10
 ZH G 1848 1832 -0.32--0.57 0.57 -0.32 0.35 0.07
 ZH CD 1970 1952 0.11--0.80 0.80 0.21 0.69 0.11
 ZH 10 ranges, 40 global and 100 regional scores verified
-Figure 2(c): 40 bars and 40 circles recomputed. 40 confidence intervals exported from the chain bootstrap.
+Fig. 2(c): 80 scores and 80 paired chain-bootstrap intervals verified.

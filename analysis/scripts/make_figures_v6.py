@@ -67,6 +67,21 @@ def nuc(Z, N):
 
 
 # ------------------------------------------------------------------------------------------------ C
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from oes import data as massdata,filters as massfilters
+mass=massdata.read_any(str(Path(__file__).resolve().parents[1]/'data/ame2026/mass_1.mas26'))
+def propagated(points,col):
+    u=[]
+    for z,n,y in zip(points.Z,points.N,points[col]):
+        if col=='S2n':
+            k={(0,-2):1,(0,0):-1,(-z,1-n):2}
+        elif col=='d2n':k={(0,-2):1,(0,0):-2,(0,2):1}
+        else:k=massfilters.FILTERS['R' if col=='Rn' else col](z,n,'n')
+        v=massfilters.evaluate(mass,z,n,k)
+        assert v and v[2] and abs(v[0]-y)<.003,(z,n,col,y,v)
+        u.append(v[1])
+    return np.array(u)
 CHN = pd.read_csv(os.path.join(a.results, "v6_chains.csv"))
 REG = [("Ca, Ti, Cr", (20, 22, 24), (24, 38), (28, 32, 34)), ("Ni, Cu, Zn", (28, 29, 30), (30, 52), (40, 50)),
        ("Zr, Mo, Ru", (40, 42, 44), (50, 70), (50, 56, 60)), ("Sn, Sb, Te", (50, 51, 52), (66, 88), (82,)),
@@ -87,7 +102,7 @@ def figC_chains():
             ax = axs[i, j]
             for k, Z in enumerate(Zs):
                 s = E[(E.Z == Z) & (E.N >= n0) & (E.N <= n1) & E[mcol].astype(bool)].sort_values("N")
-                ax.plot(s.N, s[col] * sc, "-", marker=CM[k], color=CC[k], ms=2.4, lw=0.7, label=EL[Z] if i == 0 else None)
+                ax.errorbar(s.N, s[col] * sc, yerr=propagated(s,col)*sc, fmt="-", capsize=1.2, elinewidth=.65, marker=CM[k], color=CC[k], ms=2.4, lw=0.7, label=EL[Z] if i == 0 else None)
             for m_ in mags:
                 ax.axvline(m_ + (0.0 if col in ("S2n",) else 0.0), color="0.6", lw=0.5, ls="--", zorder=0)
             if col not in ("S2n",):
@@ -443,7 +458,7 @@ def figI():
     for yy, r in zip(y, g.itertuples()):
         ax.text(r.n2 + 0.15, yy, f"{r.dME:+.0f}", va="center", fontsize=6.0, color="0.3")
     ax.set_xlim(0, g.n2.max() + 3.2); ax.set_xlabel(("values with $|z|>2$" if a.lang == "en" else "$|z|>2$ 的值个数"))
-    hs = [plt.Rectangle((0, 0), 1, 1, color=P.OKABE["sky"], label=T("first measured")), plt.Rectangle((0, 0), 1, 1, color="0.6", label=T("revised")),
+    hs = [plt.Rectangle((0, 0), 1, 1, color=P.OKABE["sky"], label=("new coverage" if a.lang=="en" else "新增覆盖")), plt.Rectangle((0, 0), 1, 1, color="0.6", label=T("revised")),
           plt.Rectangle((0, 0), 1, 1, color="black", label="$|z|>3$")]
     ax.legend(handles=hs, fontsize=6.0, loc="lower right", handlelength=1.0, borderaxespad=0.3)
     from matplotlib.ticker import MaxNLocator
@@ -451,11 +466,11 @@ def figI():
     ax.set_title("(b) " + ("revised input masses" if a.lang == "en" else "修订的输入质量"), loc="left", fontsize=7.5)
     ax = axs[2]
     cands, seen = [], set()
-    for c in E5["candidates"]:
-        key = (c["Z"], c["N"])
-        if key in seen:
-            continue
-        seen.add(key); cands.append(c)
+    for z,n,f,axis in [(27,41,'Abar','p'),(39,41,'CD','p'),(33,35,'C','n')]:
+        u=SC[(SC.Z==z)&(SC.N==n)&(SC.filt==f)&(SC.axis==axis)].iloc[0]
+        assert bool(u.candidate)==(z!=33)
+        cands.append(dict(Z=z,N=n,filt=f,axis=axis,z_sys=u.z_sys,z_models=[u['z_'+m] for m in MODELS]))
+    ax.axvspan(1.59,2.50,color=".94",zorder=-1)
     for i, c in enumerate(cands):
         ax.plot(i - 0.15, c["z_sys"], "D", color="black", ms=4.2, zorder=5)
         for j, m in enumerate(MODELS):
@@ -470,7 +485,7 @@ def figI():
          [Line2D([], [], ls="none", marker=MMK[m], color=MC[m], ms=3, label=m) for m in MODELS]
     ax.legend(handles=hs, fontsize=6.0, loc="upper left", ncol=2, handlelength=0.8, columnspacing=0.5, borderaxespad=0.3,
               title=("AME2026 relative to" if a.lang == "en" else "AME2026 相对于"), title_fontsize=6.0)
-    ax.set_title("(c) " + ("candidates" if a.lang == "en" else "候选"), loc="left", fontsize=7.5)
+    ax.set_title("(c) " + ("selected cases" if a.lang == "en" else "对比核素"), loc="left", fontsize=7.5)
     fig.tight_layout(w_pad=1.0); P.save(fig, out("figI6_screen"))
 
 

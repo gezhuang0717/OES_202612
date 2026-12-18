@@ -10,7 +10,7 @@
 
 Run `python Literature/evidence/check_order.py` from the repository root with Poppler installed. This checks first mentions, labels, PDF captions, citation order, and manuscript ZIP consistency. Reference numbers in historical releases refer to those editions. 核查包括正文首次引用、图表编号、文献顺序以及源文件压缩包的一致性。
 
-[Source guide](evidence/sources.md) · [100 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [184 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
+[Source guide](evidence/sources.md) · [100 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [317 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
 
 ## Matched chains and parity | 同链与奇偶性检验
 
@@ -40,7 +40,7 @@ The five GSI inputs, six JYFLTRAP inputs and seven TITAN cross-checks match the 
 
 Run Tectonic with --keep-intermediates --keep-logs on OES_EN.tex inside EN and OES_ZH.tex inside ZH. From this directory use Python 3.12 to run companions.py (Pandoc), audit.py (Poppler), claims.py and pages.py (PyMuPDF and Pillow). Each language directory includes the PDF, TeX, HTML, Word, Markdown and 14 vector figures with PNG counterparts. The REVTeX PDFs define the layout.
 
-[University of Jyväskylä chart](https://users.jyu.fi/~zgexy/lab/#nuclear-3d-studio). At Z = 50 and N = 83 the neutron OES increment is −443.479 ± 3.181 keV with diagonal error propagation. The separation-energy contrast has the opposite sign. The shared N = 82 input cancels before uncertainty propagation.
+[University of Jyväskylä chart](https://users.jyu.fi/~zgexy/CoN_PT/). At Z = 50 and N = 83 the neutron OES increment is −443.479 ± 3.181 keV with diagonal error propagation. The separation-energy contrast has the opposite sign. The shared N = 82 input cancels before uncertainty propagation.
 
 在相应语言目录中用 Tectonic 编译，再从本目录运行上述脚本。以排版后的 PDF 为准。锡链示例采用对角误差传播，共用的 N = 82 质量项在传播前抵消。
 

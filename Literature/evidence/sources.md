@@ -103,4 +103,4 @@ Evidence levels refer to individual sources. Numerical results of this study req
 |97|[The semi-empirical mass formula](https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf)|Specific passage|PH2510 p. 1. Fixed teaching example with its own A exponent.|
 |98|[On the coefficients and terms of the liquid drop model and mass formula](https://arxiv.org/abs/nucl-th/0608064)|PDF located|Eqs. (5) and (7). The present comparison removes the shell correction.|
 |99|[Reference Input Parameter Library RIPL-4](https://github.com/IAEA-NDS/RIPL-4)|Web resource|IAEA RIPL-4 repository and local table readmes for WS4, HFB-27 and FRDM-2012 only.|
-|100|[Chart of Nuclides and Periodic Table](https://users.jyu.fi/~zgexy/lab/#nuclear-3d-studio)|Web resource|The JYU chart provides mass filters, chain plots and tools for three-dimensional plotting. The separately rendered 3D examples use manuscript data.|
+|100|[Chart of Nuclides and Periodic Table](https://users.jyu.fi/~zgexy/CoN_PT/)|Web resource|Chart of Nuclides and Periodic Table at the University of Jyväskylä.|

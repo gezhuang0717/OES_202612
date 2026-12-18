@@ -1,6 +1,12 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/bca421fbfd2a0ab925133071a2251c0c9f1bdb63.zip)** · [586-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/9070f20ad9db97bc23669b711ae86b1d9d5c9a83.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+
+[Fig. 14 English](Literature/EN/figures/endpoint.pdf) · [图 14 中文](Literature/ZH/figures/endpoint.pdf) · [60 isotopic chains](Literature/evidence/fig14_chains_keV.csv) · [360 isotope inputs](Literature/evidence/fig14_inputs.csv) · [Table XIX](Literature/evidence/table_XIX.csv) · [Fig. 10 sources](Literature/evidence/mass_sources.csv) · [Ref. 100](https://users.jyu.fi/~zgexy/CoN_PT/)
+
+The AME2020 to AME2026 comparison gives two distinct cases above the follow-up thresholds, ⁶⁸Co and ⁸⁰Y. The ⁶⁸As result (1.996) is shown for comparison. Both scores in Fig. 2(c) use 5000 paired chain draws. See [Table XX validation](screen_check.py), [Table XXIII validation](history_check.py) and [format checks](logs/cross_format.txt).
+
+两版 AME 的比较中，⁶⁸Co 和 ⁸⁰Y 满足筛查判据，⁶⁸As 仅作对照。图 2(c) 两组评分采用相同的 5000 次整链重抽样。图 14 标出全部 60 条同位素链和所用中子数。
 
 [Uncertainty propagation | 不确定度传播](Literature/evidence/uncertainties.md) · [3131 contrasts](Literature/evidence/contrast.csv) · [18 chains](Literature/evidence/chains_u.csv) · [Fig. 2 EN](Literature/EN/figures/figB_comparison.pdf) · [图 2 中文](Literature/ZH/figures/figB_comparison.pdf) · [Fig. 2(c) data](Literature/axes/fig2c.csv) · [Score checks](logs/scores.txt) · [Citation contexts](Literature/evidence/claims.csv)
 
@@ -18,7 +24,7 @@ The new edition uses the [AME2026 evaluation of ⁸⁰Zr](Literature/evidence/Zr
 
 [Fig. 11(b) covariance comparison | 协方差比较](OES3D/N90/Cov/) · [Plot](OES3D/N90/Cov/comparison.png) · [13 chains](OES3D/N90/Cov/chains.csv) · [130 cells](OES3D/N90/Cov/cells.csv)
 
-Covariance table on English p. 27 and Chinese p. 23. Seven complete paired results and six bounded uncertainties. 协方差表见英文第 27 页、中文第 23 页。七条链具备完整矩阵，六条链给出不确定度上下限。
+Covariance table on English p. 26 and Chinese p. 23. Seven complete paired results and six bounded uncertainties. 协方差表见英文第 26 页、中文第 23 页。七条链具备完整矩阵，六条链给出不确定度上下限。
 
 [First mentions and caption pages | 图表首次引用与页码](Literature/evidence/order.csv) · [Verification log](Literature/evidence/audit.log)
 
@@ -28,7 +34,7 @@ The 100-reference editions compare the Zr transition, the Hg–Pb–Po proton ga
 
 [Coordinate audit and score reproduction | 坐标与模型评分复核](Literature/axes/) · [All 14 English figures](Literature/plates_EN.jpg)
 
-Fig. 11(b) · EN p. 27, 中文第 25 页 · [130 gap pairs and uncertainties / 壳隙及不确定度](OES3D/N90/gaps.csv) · [Plot and independent calculation / 作图与复核](OES3D/N90/plate.py)
+Fig. 11(b) · EN p. 28, 中文第 25 页 · [130 gap pairs and uncertainties / 壳隙及不确定度](OES3D/N90/gaps.csv) · [Plot and independent calculation / 作图与复核](OES3D/N90/plate.py)
 
 [Fig. 11 and six tested JYU tables](OES3D/N90/) · [Live JYU studio](https://users.jyu.fi/~zgexy/lab/#nuclear-3d-studio) · [Analysis and build checks](Literature/README.md)
 

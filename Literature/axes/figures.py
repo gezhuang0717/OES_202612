@@ -67,7 +67,7 @@ LAB = {"D4":r"$\Delta^{(4)}$", "D3": "$\\Delta^{(3)}$", "D5": "$\\Delta^{(5)}$",
 # ------------------------------------------------------------------------------------------------ B
 def figB():
     FC = json.load(open(os.path.join(a.results, "filter_comparison.json")))
-    fig, axs = plt.subplots(1, 3, figsize=(P.WIDTH_FULL, 2.8), gridspec_kw=dict(width_ratios=[1.0, 0.95, 1.6]))
+    fig = plt.figure(figsize=(7,4.85)); gs=fig.add_gridspec(2,2,height_ratios=[1,1.08]); axs=[fig.add_subplot(g) for g in (gs[0,0],gs[0,1],gs[1,:])]
     ax = axs[0]; kq = np.array(FC["freq"]["k_over_pi"])
     sty = {"D3": ("0.35", "--"), "D5": ("0.6", "--"), "d2n": (P.OKABE["red"], ":"), "K": (P.OKABE["blue"], "-"),
            "Abar": (P.OKABE["green"], "-"), "Roes": (P.OKABE["orange"], "-")}
@@ -89,33 +89,32 @@ def figB():
     ax.legend(fontsize=6.2, loc="center left", bbox_to_anchor=(0.0, 0.70), ncol=2, handlelength=1.6, columnspacing=0.8)
     ax.set_title("(b) " + T("shell kink + growing pairing"), loc="left", fontsize=7.5)
     ax = axs[2]; order = ["D3", "D4", "D5", "d2n", "dVpn", "Roes", "K", "Abar", "G", "CD"]; wd = 0.19
-    SK = X["skill"]["per_filter"]
-    lo_all = []
-    for i, m in enumerate(MODELS):
-        xs = np.arange(len(order)) + (i - 1.5) * wd
-        smu = np.array([SK[f][m]["Smu"] for f in order]); c95 = np.array([SK[f][m]["Smu_ci95"] for f in order])
-        s0 = np.array([SK[f][m]["S0"] for f in order])
-        ax.bar(xs, smu, wd, color=MC[m], label=m, lw=0)
-        ax.errorbar(xs, smu, yerr=[smu - c95[:, 0], c95[:, 1] - smu], fmt="none", ecolor="0.15", elinewidth=0.6)
-        ax.plot(xs, s0, "o", mfc="white", mec=MC[m], ms=2.6, mew=0.7, zorder=4)
-        lo_all.append(c95[:, 0].min())
-    ymin = min(-0.2, np.floor(min(lo_all) * 10) / 10 - 0.05, -1.35)
-    ax.axhline(0, color="0.2", lw=0.6); ax.axvline(4.5, color="0.4", lw=0.6, ls="--", gid="layout-ok")
-    ax.set_xticks(range(len(order))); ax.set_xticklabels([LAB[f] for f in order], fontsize=6.8, rotation=45, ha="right", rotation_mode="anchor")
-    ax.set_xlim(-0.55, len(order) - 0.45); ax.set_ylim(ymin, 1.32)
-    cn = a.lang == "zh"
-    ax.set_ylabel("模型评分" if cn else "Model score")
-    ax.text(2, 1.18, T("Reference"), ha="center", fontsize=6.6, color="0.3"); ax.text(7, 1.18, T("OES diagnostics"), ha="center", fontsize=6.6, color="0.3")
+    from bootstrap_scores import scores
+    table=scores()
+    cn=a.lang=="zh"
+    wd=.222
+    for i,m in enumerate(MODELS):
+        d=table[table.model==m].set_index("filter").loc[order]
+        x=np.arange(len(order))+(i-1.5)*wd
+        ax.bar(x-.049,d.S_mu,.094,color=MC[m],lw=0,zorder=2)
+        ax.errorbar(x-.049,d.S_mu,yerr=[d.S_mu-d.lower95,d.upper95-d.S_mu],fmt="none",ecolor="0.08",elinewidth=.65,capsize=1,capthick=.65,zorder=3)
+        ax.errorbar(x+.049,d.S_0,yerr=[d.S_0-d.S0_lower95,d.S0_upper95-d.S_0],fmt="o",mfc="white",mec=MC[m],color=MC[m],ms=2.85,mew=.8,elinewidth=.8,capsize=1,zorder=4)
+    low=min(table.lower95.min(),table.S0_lower95.min())
+    ax.set_ylim(min(-1.35,low-.1),1.31)
+    ax.axhline(0,color="0.2",lw=.6);ax.axvline(4.5,color=".55",lw=.6,ls="--")
+    ax.set_xticks(range(len(order)),[LAB[f] for f in order],fontsize=8)
+    ax.set_xlim(-.54,9.54);ax.set_ylabel("模型评分" if cn else "Model score")
+    ax.set_yticks([-1,-.5,0,.5,1]);ax.grid(axis="y",lw=.3,color=".88");ax.set_axisbelow(True)
+    for x,label in [(2,"Reference"),(7,"OES diagnostics")]:
+        ax.text(x,1.16,T(label),ha="center",fontsize=7,color=".3")
     from matplotlib.patches import Patch
-    from matplotlib.legend_handler import HandlerErrorbar
-    from matplotlib.container import ErrorbarContainer
-    models = [Patch(color=MC[m], label=m) for m in MODELS]
-    lg=ax.legend(handles=models, fontsize=5.8, loc="upper left", bbox_to_anchor=(0.005,0.493), ncol=1, handlelength=0.85, handletextpad=0.35, columnspacing=0.7, borderaxespad=0.15, labelspacing=0.25)
+    models=[Patch(color=MC[m],label=m) for m in MODELS]
+    lg=ax.legend(handles=models,loc="lower left",bbox_to_anchor=(0.008,0.015),fontsize=6.8,ncol=2,columnspacing=.85,handlelength=1,handletextpad=.45)
     ax.add_artist(lg)
-    keys=[Patch(facecolor="0.35",label=r"$S_\mu$ "+("相对均值" if cn else "vs mean")),
-          Line2D([],[],marker="o",mec="0.2",mfc="white",linestyle="none",ms=3.0,label=r"$S_0$ "+("相对零值" if cn else "vs zero")),
-          ax.errorbar([],[],yerr=[],fmt='none',ecolor='0.15',elinewidth=0.65,capsize=1.1,label=("95% 区间 " if cn else "95% CI ")+r"($S_\mu$)")]
-    ax.legend(handles=keys,loc="lower left",bbox_to_anchor=(0.005,0.003),fontsize=6.0,handlelength=0.85,handletextpad=0.55,borderaxespad=0.2,labelspacing=0.35,handler_map={ErrorbarContainer:HandlerErrorbar(yerr_size=0.4)})
+    keys=[Patch(facecolor=".35",label=r"$S_\mu$ "+("相对均值" if cn else "vs mean")),
+          Line2D([],[],marker="o",mec=".25",mfc="white",ls="none",ms=3.2,label=r"$S_0$ "+("相对零值" if cn else "vs zero")),
+          ax.errorbar([],[],yerr=[],fmt='none',ecolor='.15',elinewidth=.75,capsize=1.2,label=("95% 置信区间" if cn else "95% CI"))]
+    ax.legend(handles=keys,loc="lower left",bbox_to_anchor=(.275,.012),fontsize=6.6,handlelength=1,handletextpad=.55,labelspacing=.34)
     ax.set_title("(c) " + ("模型评分（AME2026）" if cn else "Model scores (AME2026)"), loc="left", fontsize=7.5)
     fig.tight_layout(w_pad=1.6); P.save(fig, out("figB_comparison"))
 

@@ -20,9 +20,9 @@ All 3,131 neighborhoods have positive individual diagonal standard uncertainties
 
 ## Citation scope | 引文范围
 
-[Claim contexts](claims.csv) pair 184 citation uses in each language with 100 bibliographic records. Source access varies by paper and is recorded in [sources.csv](sources.csv). For the selected few-keV examples see [precision benchmarks](precision.md). The two silver and dysprosium measurements constrain different observables. The latter is a decay energy. Chain averages, algebraic identities and controlled synthetic tests originate in this analysis.
+[Claim contexts](claims.csv) pair 317 citation uses in each language with 100 bibliographic records. Source access varies by paper and is recorded in [sources.csv](sources.csv). For the selected few-keV examples see [precision benchmarks](precision.md). The two silver and dysprosium measurements constrain different observables. The latter is a decay energy. Chain averages, algebraic identities and controlled synthetic tests originate in this analysis.
 
-中英文各有 184 处逐条引文记录，对应 100 项参考文献。来源清单注明各项证据的覆盖范围。银同位素的质量与镝的衰变能是不同观测量。链平均、恒等式和合成检验均来自本文分析。
+中英文各有 317 处逐条引文记录，对应 100 项参考文献。来源清单注明各项证据的覆盖范围。银同位素的质量与镝的衰变能是不同观测量。链平均、恒等式和合成检验均来自本文分析。
 
 ## Model scores | 模型评分
 
