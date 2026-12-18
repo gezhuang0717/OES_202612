@@ -2,6 +2,8 @@ Mass determination and separation-energy systematics. Sign conventions follow th
 Precision mass spectrometry and stored ions. Historical background only for contemporary instruments.
 Penning-trap precision. Abstract reports relative precision beyond 10⁻⁸, corresponding to 0.93 keV at A=100 at 10⁻⁸.
 JYFLTRAP methods and applications. Distinguish Q-value uncertainties from absolute-mass uncertainties.
+High-precision electron-capture energy from a Penning-trap mass difference.
+JYFLTRAP masses of 148–153La and 151Ce and two-neutron separation energies.
 AME2020 I. Input selection and adjustment procedures.
 AME2020 II. Atomic mass tables used as the earlier baseline.
 NUBASE2020. State properties and assignments, separate from the mass adjustment.
