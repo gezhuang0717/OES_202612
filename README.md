@@ -6,6 +6,10 @@ The current papers include 13 figures per edition (the original 12 plus the rece
 
 中英文各含 13 幅图，保留原有 12 幅图并新增近期质量比较，新增同链配对比较、整链奇偶检验和 Sb 方差分解。
 
+[Independent AMDC, LD5, LD9 and 204Pt checks](Audit/README.md) · [Code](Audit/verify.py) · [Results](Audit/log.txt)
+
+AME2026 assigns 204Pt to the October input 26Fe.C. The July preprint is a sensitivity test. Both editions use paired whole-chain filter uncertainties. 铂-204 采用十月评价输入，七月预印本仅用于敏感性分析。两种语言版本均已统一滤波误差的配对整链抽样。
+
 The [Argonne AME2026 file](https://www.anl.gov/sites/www/files/2026-12/mass_1.mas26.txt) matches the header date (24 Oct 2026, 17:19) and the 204Pt mass excess (−18139.544 ± 9.688 keV) used here. The recent-mass examples leave the evaluation unchanged. [All 18 mass excesses and uncertainties](Literature/evidence/mass_sources.csv) match the three experimental tables. The 271 derived comparisons were independently recomputed with diagonal uncertainties. [Bilinear and odd–odd response checks](Literature/evidence/test_pn.py) cover 64,000 cases.
 
 18 项质量过剩及不确定度均核对至原始实验表，独立复算 271 行结果。双线性质量项与奇奇核额外结合的符号通过 64,000 项精确检验。
@@ -23,7 +27,7 @@ Table IV now gives the fractional responses and defines the peak change, noise g
 | English | [PDF](Literature/EN/OES_EN.pdf) | [TEX](Literature/EN/OES_EN.tex) | [DOCX](Literature/EN/OES_EN.docx) | [HTML](Literature/EN/OES_EN.html) | [MD](Literature/EN/OES_EN.md) | [ZIP](downloads/OES_bib_EN.zip) |
 | 中文 | [PDF](Literature/ZH/OES_ZH.pdf) | [TEX](Literature/ZH/OES_ZH.tex) | [DOCX](Literature/ZH/OES_ZH.docx) | [HTML](Literature/ZH/OES_ZH.html) | [MD](Literature/ZH/OES_ZH.md) | [ZIP](downloads/OES_bib_ZH.zip) |
 
-[Manuscript snapshot · 67edfb0](https://github.com/gezhuang0717/OES_202612/commit/67edfb0c81dbc5c3b75e8df8f677c53c138d0b85) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
+[Manuscript snapshot · abade0a](https://github.com/gezhuang0717/OES_202612/commit/abade0adf648fe8aa2818e869ea85f0f2166b99d) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
 
 These are the current author manuscripts. Full-text citation review remains incomplete. Earlier paper editions are preserved below with the analysis files.
 
