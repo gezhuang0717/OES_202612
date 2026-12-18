@@ -38,3 +38,9 @@ python -m playwright install chromium
 [Live checks](live.log) give the example number, mode, X, Y, height, point count, bin count and aggregation. The test used the deployed lab page with local CSV inputs and a test browser proxy. It did not modify the server. [Clean builds](packages.log) compare the extracted PDFs with the release text. The dedicated atlas page requires separate publication. The [incremental installer](../atlas/jyu.py) repairs the malformed module list in the standalone chart where present. Installation requires access to the JYU web root.
 
 在线验证使用实验室网页导入本地 CSV，未修改服务器。日志列出示例、模式、坐标、点数、柱数与统计方式。独立图集页面需另行部署。
+
+### Reading panel (b) | 图（b）的读法
+
+Run `python OES3D/N90/plate.py` from the repository root with NumPy, pandas and Matplotlib. [gaps.csv](gaps.csv) gives the two empirical gaps behind every cell. Each column spans integer boundaries N and N+1. Its centre x=N+½ indexes the sum of two adjacent R values. In terms of shell gaps, 2K(x) is the gap at N minus that at N−1. For example, the column just right of 90 compares gaps at 90 and 89. Hatching masks 13 incomplete combinations. The code checks all 130 gap differences and diagonal standard uncertainties against the direct six-mass calculation within 0.000001 keV. This tolerance checks arithmetic, not measurement precision. Full covariance results where available are in K.csv.
+
+每列位于整数 N 与 N+1 之间，中心坐标 x=N+½ 表示相邻两个 R 值之和的位置。2K(x) 等于 N 处的经验壳隙减去 N−1 处的壳隙。因此 90 右侧首列比较 90 和 89 处的壳隙。斜线表示缺少完整输入的 13 个组合。gaps.csv 给出全部 130 个格子对应的两项壳隙及对角近似下的标准不确定度。程序将结果与六质量公式逐项核对，数值容差为 0.000001 keV。完整协方差可用时的结果见 K.csv。

@@ -2,7 +2,7 @@
 
 [English PDF](EN/OES_EN.pdf) · [中文 PDF](ZH/OES_ZH.pdf) · [English source package](../downloads/OES_bib_EN.zip) · [中文源文件包](../downloads/OES_bib_ZH.zip)
 
-[Source guide](evidence/sources.md) · [86 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [161 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
+[Source guide](evidence/sources.md) · [86 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [165 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
 
 ## Matched chains and parity | 同链与奇偶性检验
 
