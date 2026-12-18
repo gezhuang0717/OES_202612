@@ -1,4 +1,13 @@
 # Liquid-drop mass fits • 2020 and 2026
+
+## Refit the masses | 质量拟合与历史参数比较
+
+[Complete ZIP](../downloads/LD_fit_complete.zip) · [APS supplement](../LD2026/comparison/Fit_EN.pdf) · [中文手册](../LD2026/comparison/Fit_ZH.pdf) · [Four raw files](../LD2026/input/) · [Reader and equations](../LD2026/basis.py) · [Fit](../LD2026/fit.py) · [Iterations](../LD2026/results/iterations.csv) · [Historical test](../LD2026/benchmark.py) · [Results](../LD2026/results/benchmark.csv)
+
+Paper LD5 = Fixed, LD9 = Curvature. The code label LD5 is a separate exponent trial. Run the five commands in the supplement from LD2026. AM20 sets the exponent, AM26 supplies the paper coefficients, NU20 and NU26 are separate ground-state checks. V45/compare.py consumes the saved fits.
+
+正文五项对应 Fixed，九项对应 Curvature。代码中的 LD5 为另一指数试验。请在 LD2026 目录按手册执行五条命令。两版 NUBASE 分别重拟合，正文采用 AME2026 系数。
+
  
 ## V4.5 · APS bilingual OES paper | 奇偶交错与液滴模型
 
