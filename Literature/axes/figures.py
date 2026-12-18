@@ -32,7 +32,7 @@ ZH = {"frequency response": "频率响应", "normalised": "归一化", "neutron 
       "standard deviation": "标准差", "robust (MAD)": "稳健（MAD）", "none": "无",
       "ground-state spin test": "基态自旋检验", "even Z": "偶 Z", "odd Z": "奇 Z", "J^π changed": "J^π 改变", "J^π unchanged": "J^π 不变",
       "σ of odd-N increments (keV)": "奇 N 增量的 σ (keV)", "by parity class": "按核子数奇偶性分类", "parity-aligned sign": "宇称对齐符号",
-      "mass number A": "质量数 A", "odd-proton contrast": "奇质子对比", "worst case": "最坏情形", "core": "核芯",
+      "mass number A": "质量数 A", "Change in OES contrast": "奇质子对比", "worst case": "最坏情形", "core": "核芯",
       "distribution of z_sys": "z_sys 分布", "unit normal": "标准正态", "number of filter values": "滤波值个数",
       "three candidates": "三个候选", "old systematics": "旧系统学", "models": "模型", "observed": "观测",
       "expected": "预期", "AME2026 data": "AME2026 数据", "(filled)": "（实心）", "(open)": "（空心）",
@@ -47,12 +47,12 @@ ZH.update({"neutron number N": "中子数 N", "distance from closure": "与壳�
       "uncertainty cuts": "不确定度截断", "all": "全部", "by parity class": "按核子数奇偶性分类", "data and null surfaces": "数据与零假设质量面",
       "negative at odd Z": "奇 Z 为负", "aligned ρ": "对齐 ρ", "partial ρ | A, I": "偏 ρ | A, I", "AME2026 data": "AME2026 数据",
       "white noise": "白噪声", "pairing": "对能", "odd-odd pn": "奇奇 pn", "shell": "壳", "Wigner": "Wigner", "all five": "五项之和",
-      "LD": "液滴", "odd-proton contrast": "奇质子对比", "model − AME2026": "模型 − AME2026", "core": "核芯",
+      "LD": "液滴", "Change in OES contrast": "奇质子对比", "model − AME2026": "模型 − AME2026", "core": "核芯",
       "distribution of z_sys": "z_sys 分布", "unit normal": "标准正态", "number of filter values": "滤波值个数",
       "values beyond |z| = 2 by revised mass": "按修订质量归类的 |z| > 2 值", "first measured": "首次测量",
       "revised": "修订", "even": "偶", "odd": "奇", "fraction / correlation": "比例 / 相关系数", "worst case": "最坏情形",
       "measured masses only": "仅测量质量", "simultaneous": "联合"})
-ZH.update({'Neutron number':'中子数','Proton number':'质子数','shell-gap difference':'壳隙差分','OES increment':'平均奇偶交错增量','odd-proton contrast':'奇质子对比量','spread by parity':'按中子数奇偶性分组','Reference':'参照指标','OES diagnostics':'奇偶交错诊断量','Filter coordinate':'滤波坐标'})
+ZH.update({'Neutron number':'中子数','Proton number':'质子数','Shell-gap half-difference':'双中子壳隙半差','OES increment':'平均奇偶交错增量','Change in OES contrast':'奇偶交错对比量的变化','spread by parity':'按中子数奇偶性分组','Reference':'参照指标','OES diagnostics':'奇偶交错诊断量','Filter coordinate':'滤波坐标'})
 T = (lambda s: ZH.get(s,s)) if a.lang=='zh' else (lambda s:s)
 V5=X=json.load(open('v5.json'))
 V6=json.load(open('v6.json'))
@@ -115,9 +115,9 @@ def figB():
 def maps(axis, stem):
     lab = "n" if axis == "n" else "p"; x_ = "N" if axis == "n" else "Z"
     specs = [("Roes", f"$R_{lab}^{{\\rm OES}}=\\Delta^{{(3)}}_{lab}({x_})-\\Delta^{{(3)}}_{lab}({x_}-2)$", 600),
-             ("K", f"$K_{lab}$: " + T("shell-gap difference"), 1500),
+             ("K", f"$K_{lab}$: " + T("Shell-gap half-difference"), 1500),
              ("Abar", f"$\\bar A_{lab}$: " + T("OES increment"), 400),
-             ("C", f"$C_{lab}$: " + T("odd-proton contrast" if axis == "n" else "odd-neutron contrast"), 400)]
+             ("C", f"$C_{lab}$: " + T("Change in OES contrast" if axis == "n" else "odd-neutron contrast"), 400)]
     fig, axs = plt.subplots(2, 2, figsize=(P.WIDTH_FULL, 5.15))
     for ax, (filt, title, vlim), pl in zip(axs.flat, specs, "abcd"):
         d = clean(filt, axis)

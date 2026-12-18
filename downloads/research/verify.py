@@ -1,4 +1,4 @@
-"""Run python verify.py [empty_destination] beside the ten archives."""
+"""Run python verify.py [empty_destination] beside the 13 archives."""
 import hashlib,sys,csv,zipfile
 from pathlib import Path
 src=Path(__file__).resolve().parent

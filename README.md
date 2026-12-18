@@ -1,6 +1,10 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-**[11 research ZIPs · 560 files · 数据、代码及全部图件](downloads/research/)** · [File manifest](downloads/research/files.csv) · [Verification](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/ce6556b9f823859db1c3216f12bfba39b39729b6.zip)** · [569-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+
+The new edition uses the [AME2026 evaluation of ⁸⁰Zr](Literature/evidence/Zr80.md) and derives the mass filters before interpreting them. Both editions passed a clean rebuild of all 14 figures. [28 rendering comparisons](downloads/research/compare-clean.txt) · [Embedded PDF checks](logs/embedded.txt)
+
+新版采用 AME2026 的 ⁸⁰Zr 评价值。第 II 节先定义并推导质量滤波器，再解释物理意义。解压完整包后运行 `bash reproduce.sh`。
 
 ## Latest final manuscripts | 最新定稿 · 2026-12-18
 
@@ -12,9 +16,9 @@ Covariance table on English p. 25 and Chinese p. 23. Seven complete paired resul
 
 [First mentions and caption pages | 图表首次引用与页码](Literature/evidence/order.csv) · [Verification log](Literature/evidence/audit.log)
 
-The 101-reference editions compare the Zr transition, the Hg–Pb–Po proton gap and deformed shells near N = 152. [Updated evidence](Literature/evidence/sources.md) · [Fig. 11 paired columns](OES3D/N90/paired.csv) · [Reproduction script](OES3D/N90/paired.py)
+The 100-reference editions compare the Zr transition, the Hg–Pb–Po proton gap and deformed shells near N = 152. [Updated evidence](Literature/evidence/sources.md) · [Fig. 11 paired columns](OES3D/N90/paired.csv) · [Reproduction script](OES3D/N90/paired.py)
 
-中英文新版共 101 篇文献，增加了锆同位素形变、铅区质子壳隙及 N = 152 形变闭壳的比较。文献表已同步更新。图 11 新增两列相加后偶中子数壳隙的比较。
+中英文新版共 100 篇文献，增加了锆同位素形变、铅区质子壳隙及 N = 152 形变闭壳的比较。文献表已同步更新。图 11 新增两列相加后偶中子数壳隙的比较。
 
 [Coordinate audit and score reproduction | 坐标与模型评分复核](Literature/axes/) · [All 14 English figures](Literature/plates_EN.jpg)
 

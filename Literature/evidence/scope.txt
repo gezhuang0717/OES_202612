@@ -2,22 +2,36 @@ Mass determination and separation-energy systematics. Sign conventions follow th
 Precision mass spectrometry and stored ions. Historical background only for contemporary instruments.
 Penning-trap precision. Abstract reports relative precision beyond 10⁻⁸, corresponding to 0.93 keV at A=100 at 10⁻⁸.
 JYFLTRAP techniques. Application examples include decay energies. A Q-value uncertainty does not establish an absolute-mass uncertainty.
-159Dy ground-state electron-capture Q value 364.73(19) keV. This is a relative mass difference.
+Storage-ring Schottky mass spectrometry of cooled proton-rich ions.
+Calcium masses and N=32 closure, reported in the abstract.
+Penning-trap mass measurement of short-lived 38Ca.
 Table I reports mass-excess uncertainties of 1.4, 0.95, 1.5 and 1.4 keV for 95Ag, 96Ag, 96mAg and 97Ag, respectively.
+159Dy ground-state electron-capture Q value 364.73(19) keV. This is a relative mass difference.
+Isochronous storage-ring masses and proton binding near 65As.
+B-rho-defined isochronous spectrometry and the proton drip line in P, S, and Ar.
+RIKEN MR-TOF masses near 84Mo and the ZrNb cycle. This study is cited for reach, not few-keV precision.
+MR-TOF measurements of 48-50Ar, including the first 50Ar mass, and N=32 systematics.
 AME2020 I. Input selection and adjustment procedures.
 AME2020 II. Atomic mass tables used as the earlier baseline.
 NUBASE2020. State properties and assignments, separate from the mass adjustment.
-Part I, p. 21, discussion of Fig. 2 reports 142 newly known masses and 1442 reduced uncertainties. Table I, p. 320 records 204Pt under 26Fe.C. The AMDC covariance counts are computed separately.
-2026Fe.C and 2026Fe.B are October communications from D. Freire-Fernández. The July preprint is 2026Fe.1. The released mass table gives −18139.544 ± 9.688 keV for 204Pt.
+Part I, p. 21, discussion of Fig. 2 reports 142 newly known masses and 1442 reduced uncertainties. Table I, p. 320 records 204Pt under 26Fe.C. The AMDC covariance counts are computed separately. 80Zr input 26Er.A, Table I p. 129. Prior input excluded.
+2026Fe.C and 2026Fe.B are October communications from D. Freire-Fernández. The July preprint is 2026Fe.1. The released mass table gives −18139.544 ± 9.688 keV for 204Pt. 80Zr evaluated mass excess and 2026Er.A private communication, p. 467.
 NUBASE2026 reports ground and isomeric properties. The six spin assignments agree with the state table, including tentative (0−) for 134Sb. The orbital interpretation belongs to the manuscript.
 Review of experimental evidence for changes in magic numbers.
 Shell evolution mechanisms and systematics.
-Calcium masses and N=32 closure, reported in the abstract.
+Two-neutron gap near 3 MeV for K.
+Storage-ring evidence for the Sc subshell at N=32.
+Revised Sc masses locate a maximum of the N=32 gap at Ca.
+TITAN masses of 51-55Ti establish a weak N=32 shell effect.
 Zn-region mass measurements approaching N=50 near nickel.
 Cd masses and N=82 below tin.
 Direct measurements of 129–131Cd, complementary to other Cd studies.
 Cd masses across N=82. The text defines the two-neutron gap as the difference of successive S2n values separated by two neutrons.
 Supplementary Table 3, PDF p. 26. All five neutral-atom excesses and combined fit/systematic uncertainties matched. PDF p. 16 uses different extrapolations for 205,206Pt and 207Au.
+Mass coverage through 104Zr. The N=59 curvature is calculated here.
+Masses and calculations suggest persistent collectivity at Z=36. This is a structure interpretation.
+Deformation of Hg and Po in self-consistent calculations. The 1 MeV example is an algebraic illustration.
+Direct masses of No and Lr and shell effects in the heavy deformed region.
 Periodic contributions to binding. Exact OES weights are specified separately.
 Comparison of three-, four- and five-point indicators in mean-field calculations. Blocking is discussed on p. 4 and the conventional gap scale on p. 8.
 Mean-field and pairing contributions to staggering in deformed nuclei. Half-spacing estimate is approximate.

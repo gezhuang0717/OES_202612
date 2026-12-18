@@ -84,6 +84,6 @@ def panel_label(ax, text, x=0.015, y=0.97):
 
 
 def save(fig,stem):
-    fig.savefig(stem+'.pdf',bbox_inches='tight',pad_inches=.05)
-    fig.savefig(stem+'.png',dpi=300,bbox_inches='tight',pad_inches=.05)
+    fig.savefig(stem+'.pdf',bbox_inches='tight',pad_inches=(.02 if str(stem).endswith("figE6_parity") and "EN" in str(stem) else .05))
+    fig.savefig(stem+'.png',dpi=300,bbox_inches='tight',pad_inches=(.02 if str(stem).endswith("figE6_parity") and "EN" in str(stem) else .05))
     plt.close(fig)

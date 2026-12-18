@@ -1,0 +1,2 @@
+80Zr Z=40 N=40 AME2026 ME = -54355.860 +/- 1.490 keV, 26Er.A
+72 affected filter rows reproduced including diagonal errors and flags; 26 fully measured stencils

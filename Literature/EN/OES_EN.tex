@@ -67,7 +67,7 @@ the measured chains show weaker neutron pairing than predicted by several models
 the chart~\cite{Cakirli2005,Brenner2006} and compared with density-functional theory~\cite{Stoitsov2007}. It is
 dominated by the monopole interaction except near $N=Z$, where isovector proton--neutron pairing and the Wigner
 energy enter~\cite{VanIsacker1995,Satula1997,Qi2012}. Along $N=Z$, $\delta V_{pn}$ splits between odd--odd and even--even
-nuclei~\cite{Wang2024}. The excess binding of $^{80}$Zr has been attributed to both a deformed shell closure at $N=Z=40$ and an enhanced Wigner contribution~\cite{HamakerZr}. Measurements of As, Se and Br test how the enhancement changes away from $N=Z$ near $A=70$~\cite{Mardor2021}. An anomalous proton--neutron interaction has recently been reported in neutron-rich
+nuclei~\cite{Wang2024}. For $^{80}$Zr, AME2026 adopts a mass excess of $-54355.860\pm1.490$~keV based on the updated LEBIT Penning-trap measurement reported to the evaluators by private communication (May 2026, 26Er.A)~\cite{AME2026a,AME2026b}. Measurements of As, Se and Br test how the proton--neutron interaction changes away from $N=Z$ near $A=70$~\cite{Mardor2021}. An anomalous proton--neutron interaction has recently been reported in neutron-rich
 Yb~\cite{Brown2026}. The unit-step interaction of the last proton and the last neutron, $V_{1p1n}$, itself shows an odd--even
 staggering between even--odd and odd--even nuclei, which affects Garvey--Kelson relations and mass
 models~\cite{Cheng2015}. Local mass relations of the Garvey--Kelson
@@ -83,33 +83,6 @@ Two experimental issues enter this comparison. Revising a mass or resolving a gr
 \paragraph{Scope.} Section~\ref{sec:theory} derives the weights, centers, rejection orders, and frequency responses of the filters. Tests on known mass surfaces and controlled perturbations compare their response with that of $\Delta^{(3,4,5)}$, $\delta_{2n}$, and $\delta V_{pn}$ and establish the mass precision required to resolve each signal (Sec.~\ref{sec:compare}). Section~\ref{sec:chains} traces $S_{2n}$ and $\Roes_n$ across six regions. The subsequent analysis examines shell closures, parity-dependent fluctuations, odd-proton suppression, and the regions beyond $^{132}$Sn and $^{208}$Pb (Secs.~\ref{sec:closures}--\ref{sec:cores}). These trends are assessed by resampling entire chains and constructing simultaneous intervals. The global, regional, and predictive tests of the four models (Sec.~\ref{sec:models}) are followed by an analysis of changes from AME2020 to AME2026 and priorities for new measurements (Sec.~\ref{sec:editions}). Section~\ref{ldsec} tests whether improving the smooth part of the mass surface improves local differences. Section~\ref{sec:discussion} examines the proposed interpretations. In particular, it distinguishes correlations imposed by an exact parity identity from those that a smooth mass dependence can generate on synthetic surfaces.
 
 \section{Theory: exact kernels and their meaning}\label{sec:theory}
-
-\subsection{Physical interpretation of the mass filters}
-The filters combine established mass differences along two directions. At fixed $Z$, $\Roes_n$ and $K$ track changes in OES and the shell gap, respectively. The parity averages $\Ab$ and $\Goes$ characterize the slope and curvature of the OES amplitude. At fixed $N$, $C_{\Delta,n}$ compares three adjacent isotopic chains. Its increment $C$ tracks the evolution of that contrast along the chains. These observables share input masses and need not be statistically independent.
-
-\paragraph{Two-neutron separation-energy residual $R_n$.}
-A positive $R_n$ places $S_{2n}(N)$ above the mean of $S_{2n}(N-1)$ and $S_{2n}(N+1)$. Changes in deformation can also produce this curvature.
-
-\paragraph{Same-parity OES increment $\Roes_n$.}
-A positive $\Roes_n$ indicates that $\Dthree_n(N)$ exceeds $\Dthree_n(N-2)$. A constant gap gives zero regardless of its magnitude. Near a shell closure, single-particle spacings also contribute.
-
-\paragraph{Shell-gap half-difference $K$.}
-Positive $K$ indicates an increase in the two-neutron shell-gap indicator. The maximum of $K$ need not coincide with the closure. Curvature in the staggering amplitude also contributes.
-
-\paragraph{Parity-averaged OES increment $\Ab$.}
-A positive $\Ab$ indicates an increase on average across the two parity sequences. Opposite signs lead to partial or complete cancellation.
-
-\paragraph{Parity-averaged OES curvature $\Goes$.}
-Positive $\Goes$ indicates that the mean increment increases between successive pairs. This also occurs when a decline slows, even if the slope remains negative.
-
-\paragraph{Transverse OES contrast $C_\Delta$.}
-At fixed $N$, negative $C_{\Delta,n}$ for odd $Z$ indicates a smaller three-point indicator than the mean for the adjacent even-$Z$ chains. The cusp near $N=Z$ can also contribute.
-
-\paragraph{Change in transverse OES contrast $C$.}
-For a negative initial contrast, positive $C$ indicates weaker suppression or a reversal of sign over two neutron numbers. The increment alone does not determine the final sign.
-
-\paragraph{Cross-shell OES difference $T_n$.}
-At an even closure $M$, define $T_n=\Dthree_n(M+2)-\Dthree_n(M-2)=\Roes_n(M)+\Roes_n(M+2)$. Positive means a larger indicator above the closure. The central value cancels exactly, so the difference cannot determine the height of the central peak.
 
 \subsection{Mass differences and nuclear structure}\label{sec:basics}
 \paragraph{The smooth part of the binding energy.} The binding energy $B(Z,N)$ is dominated by terms that vary slowly
@@ -153,28 +126,21 @@ numbers. Every indicator is therefore a compromise between three properties: the
 smooth background, its response to the structure of interest, and the factor $\sqrt{\sum w^2}$ by which it amplifies
 uncorrelated mass uncertainties. The following subsections state this compromise exactly for each filter.
 
-\subsection{Conventions}
+\subsection{Mass conventions and the two-neutron separation-energy residual}
 $\ME(Z,N)$ is the atomic mass excess (keV) and $B(Z,N)=Z\,\ME({}^1\mathrm{H})+N\,\ME(n)-\ME(Z,N)$.
 Along an isotopic chain, $Z$ is fixed and omitted from the notation:
 \begin{align}
 S_{2n}(N) &= \ME(N-2)+2\ME(n)-\ME(N), \label{eq:s2n}\\
 D(N) &= \ME(N+1)-2\ME(N)+\ME(N-1), \nonumber\\
 \Dthree(N) &= \tfrac{1}{2}(-1)^N D(N), \label{eq:d3}\\
-R_n(N) &= S_{2n}(N)-\tfrac{1}{2}\left[S_{2n}(N-1)+S_{2n}(N+1)\right], \nonumber\\
+R_n(N) &= S_{2n}(N)-\tfrac{1}{2}\left[S_{2n}(N-1)+S_{2n}(N+1)\right], \label{eq:residual}\\
 \Roes_n(N) &= (-1)^N R_n(N). \label{eq:r}
 \end{align}
 Every filter $F$ below is linear, $F(Z,N)=\sum_k w_k\,\ME(Z+\delta z_k,N+\delta n_k)$; its \emph{kernel}
 $\{w_k\}$ fixes its value on any mass table, its uncertainty and the list of masses it uses.
 
-\paragraph{Physical reading.} $R_n(N)$ is the departure of $S_{2n}(N)$ from the mean of its two neighbours, i.e.\
-the local deviation of $S_{2n}$ from linearity in $N$. Where $S_{2n}$ falls linearly it vanishes; a shell closure, which
-makes $S_{2n}$ drop, and the staggering of $S_{2n}$ between even and odd $N$ both make it large. The sign factor
-$(-1)^N$ turns the staggering into a smooth quantity: Eq.~\eqref{eq:identity} below shows that $\Roes_n(N)$ is the
-change of the conventional three-point OES between the same-parity neighbours $N-2$ and $N$. The same feature appears in successive observables along a chain, from the masses to $S_{2n}$, to $\Dthree$, to $R_n$ and to $\Roes_n$
-(Sec.~\ref{sec:chains}).
-
 \subsection{Central third difference of the mass excess}
-Inserting Eq.~\eqref{eq:s2n} into Eq.~\eqref{eq:r}, the $\ME(n)$ terms cancel and $\ME(N-1)$ drops out:
+Substitution of Eq.~\eqref{eq:s2n} into Eq.~\eqref{eq:residual} cancels both the free-neutron mass excess and the term in $\ME(N-1)$, giving
 \begin{align}
 R_n(N)&=\tfrac{1}{2}\big[\ME(N{+}1)-2\ME(N)\nonumber\\
 &\qquad+2\ME(N{-}2)-\ME(N{-}3)\big]\nonumber\\
@@ -193,7 +159,7 @@ $d^3\ME/dN^3$. Two consequences follow: any quadratic background gives exactly z
 term of constant amplitude, $(-1)^N a$, because $\sum_j w_j(-1)^j=0$.
 
 \subsection{Identity with the three-point indicator}
-Multiplying Eq.~\eqref{eq:rkernel} by $(-1)^N=(-1)^{N-2}$:
+Since $N$ and $N-2$ have the same parity, multiplication of Eq.~\eqref{eq:rkernel} by $(-1)^N$ and use of Eq.~\eqref{eq:d3} give
 \begin{equation}
 \boxed{\;\Roes_n(N)=\Dthree(N)-\Dthree(N-2)\;}
 \label{eq:identity}
@@ -214,29 +180,6 @@ level density. Comparing the two subsequences is a physics test, not a consisten
 
 \paragraph{Example at $^{133}$Sn.}
 At $Z=50$, $\Dthree_n$ falls from $1059.738\pm2.228$ keV at $N=81$ to $616.259\pm2.666$ keV at $N=83$. Thus $\Roes_n(83)=-443.479\pm3.181$ keV, whereas $R_n(83)=+443.479\pm3.181$ keV. The shared $N=82$ mass cancels. Adding the two quoted variances would count it twice. Here the errors use diagonal propagation. The conservative bound on the increment uncertainty is 5.995 keV.
-
-\subsection{Frequency response}
-For a kernel $\{w_j\}$ along $N$ the response to $\ME\propto e^{ikN}$ is $H(k)=\sum_j w_j e^{ikj}$.
-For the second difference and for $R_n$ (centred at $N-1$),
-\begin{align}
-|H_D(k)|&=4\sin^2\tfrac{k}{2},\nonumber\\
-|H_R(k)|&=2|\sin k|\,(1-\cos k)=4|\sin k|\sin^2\tfrac{k}{2}.
-\end{align}
-At small $k$, $|H_D|\simeq k^2$ and $|H_R|\simeq k^3$; at $k=\pi$ (a pure odd--even pattern) $|H_D|=4$ while
-$|H_R|=0$ (Fig.~\ref{fig:kernels}). Writing the staggering part as $(-1)^N a(N)$ moves its spectrum to
-$k=\pi+q$, where $|H_R(\pi+q)|=4|\sin q|\cos^2(q/2)\simeq4|q|$: in the ``staggering frame'' $R_n$ acts as a first
-derivative of the amplitude, which is Eq.~\eqref{eq:identity} again.
-
-\begin{figure*}[tb]
-\centering
-\includegraphics[width=\textwidth]{fig1_kernels}
-\caption{(a) Kernel weights on $\ME(N+j)$ for $\Dthree$, $R_n$, $K$, $\Ab$ and $\Goes$ (odd $N$ or $N_0$;
-weights of $\Dthree$, $\Ab$ and $\Goes$ flip sign for even parity).
-(b) Frequency response $|H(k)|$ for $0.01\leq k\leq0.995\pi$. The logarithmic scale excludes the zeros at $\pi$. Low-$k$ slopes give the order of background rejection
-($\Dthree\propto k^2$, $R_n,K\propto k^3$, $\Ab\propto k^4$, $\Goes\propto k^5$); all filters except $\Dthree$
-vanish at $k=\pi$, so a constant staggering amplitude gives zero response.}
-\label{fig:kernels}
-\end{figure*}
 
 \subsection{Shell-gap differences and OES increments}
 Write $S_{2n}(N)=g(N)+(-1)^N A(N)$ with a slowly varying background $g$ and staggering amplitude $A$. This is a
@@ -343,6 +286,63 @@ centre (odd $N$) the stencil weights the mass excess of the odd--odd nucleus by 
 even--even corners by $+\tfrac14$, i.e.\ it is a difference of the type used to estimate the residual interaction
 between the unpaired proton and the unpaired neutron. On AME2026\
 the identity holds for all 3131\ nuclides where both forms are defined (largest difference 0~keV).
+
+\paragraph{Cross-shell difference.} For an even neutron shell closure $M$, the two-step sum in Eq.~\eqref{eq:sumrule} gives
+\begin{align}
+T_n(M)&=\Dthree_n(M+2)-\Dthree_n(M-2)\nonumber\\
+&=\Roes_n(M)+\Roes_n(M+2).
+\label{eq:crossshell}
+\end{align}
+
+\subsection{Frequency response}
+For a kernel $\{w_j\}$ along $N$ the response to $\ME\propto e^{ikN}$ is $H(k)=\sum_j w_j e^{ikj}$.
+For the second difference and for $R_n$ (centred at $N-1$),
+\begin{align}
+|H_D(k)|&=4\sin^2\tfrac{k}{2},\nonumber\\
+|H_R(k)|&=2|\sin k|\,(1-\cos k)=4|\sin k|\sin^2\tfrac{k}{2}.
+\end{align}
+At small $k$, $|H_D|\simeq k^2$ and $|H_R|\simeq k^3$; at $k=\pi$ (a pure odd--even pattern) $|H_D|=4$ while
+$|H_R|=0$ (Fig.~\ref{fig:kernels}). Writing the staggering part as $(-1)^N a(N)$ moves its spectrum to
+$k=\pi+q$, where $|H_R(\pi+q)|=4|\sin q|\cos^2(q/2)\simeq4|q|$: in the ``staggering frame'' $R_n$ acts as a first
+derivative of the amplitude, which is Eq.~\eqref{eq:identity} again.
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig1_kernels}
+\caption{(a) Kernel weights on $\ME(N+j)$ for $\Dthree$, $R_n$, $K$, $\Ab$ and $\Goes$ (odd $N$ or $N_0$;
+weights of $\Dthree$, $\Ab$ and $\Goes$ flip sign for even parity).
+(b) Frequency response $|H(k)|$ for $0.01\leq k\leq0.995\pi$. The logarithmic scale excludes the zeros at $\pi$. Low-$k$ slopes give the order of background rejection
+($\Dthree\propto k^2$, $R_n,K\propto k^3$, $\Ab\propto k^4$, $\Goes\propto k^5$); all filters except $\Dthree$
+vanish at $k=\pi$, so a constant staggering amplitude gives zero response.}
+\label{fig:kernels}
+\end{figure*}
+
+\subsection{Physical interpretation of the mass filters}
+The filters combine established mass differences along two directions. At fixed $Z$, $\Roes_n$ and $K$ track changes in OES and the shell gap, respectively. The parity averages $\Ab$ and $\Goes$ characterize the slope and curvature of the OES amplitude. At fixed $N$, $C_{\Delta,n}$ compares three adjacent isotopic chains. Its increment $C$ tracks the evolution of that contrast along the chains. These observables share input masses and need not be statistically independent.
+
+\paragraph{Two-neutron separation-energy residual $R_n$.}
+Equation~\eqref{eq:residual} gives $R_n=0$ wherever $S_{2n}$ varies linearly with $N$. A positive $R_n$ places $S_{2n}(N)$ above the mean of $S_{2n}(N-1)$ and $S_{2n}(N+1)$. A shell closure, a change in deformation, or an alternating component of $S_{2n}$ can produce this curvature. Section~\ref{sec:chains} traces these contributions along individual chains.
+
+\paragraph{Same-parity OES increment $\Roes_n$.}
+A positive $\Roes_n$ indicates that $\Dthree_n(N)$ exceeds $\Dthree_n(N-2)$. By Eq.~\eqref{eq:identity}, a constant three-point indicator gives zero regardless of its magnitude. Near a shell closure, single-particle spacings also contribute.
+
+\paragraph{Shell-gap half-difference $K$.}
+Positive $K$ indicates an increase in the two-neutron shell-gap indicator. The maximum of $K$ need not coincide with the closure. Curvature in the staggering amplitude also contributes.
+
+\paragraph{Parity-averaged OES increment $\Ab$.}
+A positive $\Ab$ indicates an increase on average across the two parity sequences. Opposite signs lead to partial or complete cancellation.
+
+\paragraph{Parity-averaged OES curvature $\Goes$.}
+Positive $\Goes$ indicates that the mean increment increases between successive pairs. This also occurs when a decline slows, even if the slope remains negative.
+
+\paragraph{Transverse OES contrast $C_\Delta$.}
+At fixed $N$, negative $C_{\Delta,n}$ for odd $Z$ indicates a smaller three-point indicator than the mean for the adjacent even-$Z$ chains. The cusp near $N=Z$ can also contribute.
+
+\paragraph{Change in transverse OES contrast $C$.}
+For a negative initial contrast, positive $C$ indicates weaker suppression or a reversal of sign over two neutron numbers. The increment alone does not determine the final sign.
+
+\paragraph{Cross-shell OES difference $T_n$.}
+A positive $T_n$ indicates stronger staggering above the closure. The central value cancels exactly in Eq.~\eqref{eq:crossshell}, so the difference cannot determine the height of the central peak.
 
 \subsection{Uncertainties}
 For any filter the variance is $w^{\mathsf T}Cw$ with $C$ the mass covariance matrix, reducing to
@@ -1724,7 +1724,6 @@ The University of Jyv\"askyl\"a Chart of Nuclides~\cite{JYUchart} provides inter
 \bibitem{Satula1997} W.~Satu{\l}a \emph{et al.}, \href{https://doi.org/10.1016/S0370-2693(97)00711-9}{Phys.\ Lett.\ B~\textbf{407}, 103} (1997).
 \bibitem{Qi2012} C.~Qi, \href{https://doi.org/10.1016/j.physletb.2012.10.011}{Phys.\ Lett.\ B~\textbf{717}, 436} (2012).
 \bibitem{Wang2024} Y.~P.~Wang \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.132.232501}{Phys.\ Rev.\ Lett.~\textbf{132}, 232501} (2024).
-\bibitem{HamakerZr} A.~Hamaker \emph{et al.}, \href{https://doi.org/10.1038/s41567-021-01395-w}{Nat.\ Phys.~\textbf{17}, 1408} (2021).
 \bibitem{Mardor2021} I.~Mardor \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.103.034319}{Phys.\ Rev.\ C~\textbf{103}, 034319} (2021).
 \bibitem{Brown2026} C.~L.~Brown \emph{et al.}, \href{https://arxiv.org/abs/2603.08908}{arXiv:2603.08908} [nucl-ex] (2026).
 \bibitem{Cheng2015} Y.~Y.~Cheng, Y.~M.~Zhao, and A.~Arima, \href{https://doi.org/10.1103/PhysRevC.91.024314}{Phys.\ Rev.\ C~\textbf{91}, 024314} (2015).

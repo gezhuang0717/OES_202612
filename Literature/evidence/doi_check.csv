@@ -54,49 +54,48 @@ number,key,url,status,title_similarity,registered_title
 53,Satula1997,https://doi.org/10.1016/S0370-2693(97)00711-9,matched DOI,1.0,On the origin of the Wigner energy
 54,Qi2012,https://doi.org/10.1016/j.physletb.2012.10.011,matched DOI,1.0,Double binding energy differences: Mean-field or pairing effect?
 55,Wang2024,https://doi.org/10.1103/PhysRevLett.132.232501,matched DOI,1.0,Abnormal Bifurcation of the Double Binding Energy Differences and Proton-Neutron Pairing: Nuclei Close to N = Z Line from Ni to Rb
-56,HamakerZr,https://doi.org/10.1038/s41567-021-01395-w,matched DOI,1.0,Precision mass measurement of lightweight self-conjugate nucleus 80Zr
-57,Mardor2021,https://doi.org/10.1103/PhysRevC.103.034319,matched DOI,1.0,"Mass measurements of As, Se, and Br nuclei, and their implication on the proton-neutron interaction strength toward the N=Z line"
-58,Brown2026,https://arxiv.org/abs/2603.08908,non-DOI,,
-59,Cheng2015,https://doi.org/10.1103/PhysRevC.91.024314,matched DOI,1.0,Odd-even staggering in the neutron-proton interaction and nuclear mass models
-60,Garvey1966,https://doi.org/10.1103/PhysRevLett.16.197,matched DOI,1.0,New Nuclidic Mass Relationship
-61,Garvey1969,https://doi.org/10.1103/RevModPhys.41.S1,matched DOI,1.0,Set of Nuclear-Mass Relations and a Resultant Mass Table
-62,Barea2005,https://doi.org/10.1103/PhysRevLett.94.102501,matched DOI,1.0,Nuclear Masses Set Bounds on Quantum Chaos
-63,WS4,https://doi.org/10.1016/j.physletb.2014.05.049,matched DOI,1.0,Surface diffuseness correction in global mass formula
-64,HFB27,https://doi.org/10.1103/PhysRevC.88.061302,matched DOI,1.0,Hartree-Fock-Bogoliubov nuclear mass model with 0.50 MeV accuracy based on standard forms of Skyrme and pairing functionals
-65,FRDM2012,https://doi.org/10.1016/j.adt.2015.10.002,matched DOI,1.0,Nuclear ground-state masses and deformations: FRDM(2012)
-66,BSkG4,https://doi.org/10.1140/epja/s10050-025-01503-x,matched DOI,1.0,Skyrme–Hartree–Fock–Bogoliubov mass models on a 3D mesh: IV. Improved description of the isospin dependence of pairing
-67,BSkG5,https://doi.org/10.1016/j.physletb.2026.140590,matched DOI,1.0,Skyrme-Hartree-Fock-Bogoliubov mass models on a 3D mesh: V. The N2LO extension of the Skyrme EDF
-68,Sobiczewski2018,https://doi.org/10.1016/j.adt.2017.05.001,matched DOI,1.0,Detailed illustration of the accuracy of currently used nuclear-mass models
-69,Qu2025,https://doi.org/10.1007/s41365-025-01821-1,matched DOI,1.0,Benchmarking nuclear energy density functionals with new mass data
-70,Neufcourt2018,https://doi.org/10.1103/PhysRevC.98.034318,matched DOI,1.0,Bayesian approach to model-based extrapolation of nuclear observables
-71,Neufcourt2019,https://doi.org/10.1103/PhysRevLett.122.062502,matched DOI,1.0,Neutron Drip Line in the Ca Region from Bayesian Model Averaging
-72,Neufcourt2020,https://doi.org/10.1103/PhysRevC.101.044307,matched DOI,1.0,Quantified limits of the nuclear landscape
-73,Niu2016,https://doi.org/10.1103/PhysRevC.94.054315,matched DOI,1.0,Improved radial basis function approach with odd-even corrections
-74,NiuLiang2018,https://doi.org/10.1016/j.physletb.2018.01.002,matched DOI,1.0,Nuclear mass predictions based on Bayesian neural network approach with pairing and shell effects
-75,Lovell2022,https://doi.org/10.1103/PhysRevC.106.014305,matched DOI,1.0,Nuclear masses learned from a probabilistic neural network
-76,Mumpower2022,https://doi.org/10.1103/PhysRevC.106.L021301,matched DOI,1.0,Physically interpretable machine learning for nuclear masses
-77,Wu2024,https://doi.org/10.1007/s11433-023-2342-4,matched DOI,1.0,Principal components of nuclear mass models
-78,Orford2020,https://doi.org/10.1103/PhysRevC.102.011303,matched DOI,1.0,"Spin-trap isomers in deformed, odd-odd nuclei in the light rare-earth region near N=98"
-79,Canete2024,https://doi.org/10.1016/j.physletb.2024.138663,matched DOI,1.0,Long-sought isomer turns out to be the ground state of 76Cu
-80,Hukkanen2023,https://doi.org/10.1103/PhysRevC.107.014306,matched DOI,1.0,Odd-odd neutron-rich rhodium isotopes studied with the double Penning trap JYFLTRAP
-81,ManeaPhD2014,https://theses.hal.science/tel-01093204,non-DOI,,
-82,JariesLa2025,https://doi.org/10.1103/PhysRevLett.134.042501,matched DOI,1.0,Prominent Bump in the Two-Neutron Separation Energies of Neutron-Rich Lanthanum Isotopes Revealed by High-Precision Mass Spectrometry
-83,Weizsacker1935,https://doi.org/10.1007/BF01337700,matched DOI,1.0,Zur Theorie der Kernmassen
-84,BohrMottelson1969,https://cir.nii.ac.jp/crid/1971712334830817292,non-DOI,,
-85,RingSchuck1980,https://link.springer.com/book/9783540212065,non-DOI,,
-86,LDI19,https://doi.org/10.1088/1674-1137/43/1/014104,matched DOI,1.0,Empirical pairing gaps and neutron-proton correlations
-87,Audi2017,https://doi.org/10.1088/1674-1137/41/3/030001,matched DOI,1.0,The NUBASE2016 evaluation of nuclear properties
-88,Efron,https://doi.org/10.1214/aos/1176344552,matched DOI,1.0,Bootstrap Methods: Another Look at the Jackknife
-89,HeydeWood2011,https://doi.org/10.1103/RevModPhys.83.1467,matched DOI,1.0,Shape coexistence in atomic nuclei
-90,Marsh2018,https://doi.org/10.1038/s41567-018-0292-8,matched DOI,1.0,Characterization of the shape-staggering effect in mercury nuclei
-91,Simpson2026,https://arxiv.org/abs/2607.05647,non-DOI,,
-92,RauschBa,https://arxiv.org/abs/2612.07157,non-DOI,,
-93,YehBa,https://arxiv.org/abs/2608.05476,non-DOI,,
-94,LDB36,https://doi.org/10.1103/RevModPhys.8.82,matched DOI,1.0,Nuclear Physics A. Stationary States of Nuclei
-95,LDM66,https://doi.org/10.1016/0029-5582(66)90639-0,matched DOI,1.0,Nuclear masses and deformations
-96,LDR08,https://doi.org/10.1016/j.nuclphysa.2008.04.002,matched DOI,1.0,On the coefficients of the liquid drop model mass formulae and nuclear radii
-97,Ropke,https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf,non-DOI,,
-98,PTD,https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf,non-DOI,,
-99,RG,https://arxiv.org/abs/nucl-th/0608064,non-DOI,,
-100,RIPL4,https://github.com/IAEA-NDS/RIPL-4,non-DOI,,
-101,JYUchart,https://users.jyu.fi/~zgexy/lab/#nuclear-3d-studio,non-DOI,,
+56,Mardor2021,https://doi.org/10.1103/PhysRevC.103.034319,matched DOI,1.0,"Mass measurements of As, Se, and Br nuclei, and their implication on the proton-neutron interaction strength toward the N=Z line"
+57,Brown2026,https://arxiv.org/abs/2603.08908,non-DOI,,
+58,Cheng2015,https://doi.org/10.1103/PhysRevC.91.024314,matched DOI,1.0,Odd-even staggering in the neutron-proton interaction and nuclear mass models
+59,Garvey1966,https://doi.org/10.1103/PhysRevLett.16.197,matched DOI,1.0,New Nuclidic Mass Relationship
+60,Garvey1969,https://doi.org/10.1103/RevModPhys.41.S1,matched DOI,1.0,Set of Nuclear-Mass Relations and a Resultant Mass Table
+61,Barea2005,https://doi.org/10.1103/PhysRevLett.94.102501,matched DOI,1.0,Nuclear Masses Set Bounds on Quantum Chaos
+62,WS4,https://doi.org/10.1016/j.physletb.2014.05.049,matched DOI,1.0,Surface diffuseness correction in global mass formula
+63,HFB27,https://doi.org/10.1103/PhysRevC.88.061302,matched DOI,1.0,Hartree-Fock-Bogoliubov nuclear mass model with 0.50 MeV accuracy based on standard forms of Skyrme and pairing functionals
+64,FRDM2012,https://doi.org/10.1016/j.adt.2015.10.002,matched DOI,1.0,Nuclear ground-state masses and deformations: FRDM(2012)
+65,BSkG4,https://doi.org/10.1140/epja/s10050-025-01503-x,matched DOI,1.0,Skyrme–Hartree–Fock–Bogoliubov mass models on a 3D mesh: IV. Improved description of the isospin dependence of pairing
+66,BSkG5,https://doi.org/10.1016/j.physletb.2026.140590,matched DOI,1.0,Skyrme-Hartree-Fock-Bogoliubov mass models on a 3D mesh: V. The N2LO extension of the Skyrme EDF
+67,Sobiczewski2018,https://doi.org/10.1016/j.adt.2017.05.001,matched DOI,1.0,Detailed illustration of the accuracy of currently used nuclear-mass models
+68,Qu2025,https://doi.org/10.1007/s41365-025-01821-1,matched DOI,1.0,Benchmarking nuclear energy density functionals with new mass data
+69,Neufcourt2018,https://doi.org/10.1103/PhysRevC.98.034318,matched DOI,1.0,Bayesian approach to model-based extrapolation of nuclear observables
+70,Neufcourt2019,https://doi.org/10.1103/PhysRevLett.122.062502,matched DOI,1.0,Neutron Drip Line in the Ca Region from Bayesian Model Averaging
+71,Neufcourt2020,https://doi.org/10.1103/PhysRevC.101.044307,matched DOI,1.0,Quantified limits of the nuclear landscape
+72,Niu2016,https://doi.org/10.1103/PhysRevC.94.054315,matched DOI,1.0,Improved radial basis function approach with odd-even corrections
+73,NiuLiang2018,https://doi.org/10.1016/j.physletb.2018.01.002,matched DOI,1.0,Nuclear mass predictions based on Bayesian neural network approach with pairing and shell effects
+74,Lovell2022,https://doi.org/10.1103/PhysRevC.106.014305,matched DOI,1.0,Nuclear masses learned from a probabilistic neural network
+75,Mumpower2022,https://doi.org/10.1103/PhysRevC.106.L021301,matched DOI,1.0,Physically interpretable machine learning for nuclear masses
+76,Wu2024,https://doi.org/10.1007/s11433-023-2342-4,matched DOI,1.0,Principal components of nuclear mass models
+77,Orford2020,https://doi.org/10.1103/PhysRevC.102.011303,matched DOI,1.0,"Spin-trap isomers in deformed, odd-odd nuclei in the light rare-earth region near N=98"
+78,Canete2024,https://doi.org/10.1016/j.physletb.2024.138663,matched DOI,1.0,Long-sought isomer turns out to be the ground state of 76Cu
+79,Hukkanen2023,https://doi.org/10.1103/PhysRevC.107.014306,matched DOI,1.0,Odd-odd neutron-rich rhodium isotopes studied with the double Penning trap JYFLTRAP
+80,ManeaPhD2014,https://theses.hal.science/tel-01093204,non-DOI,,
+81,JariesLa2025,https://doi.org/10.1103/PhysRevLett.134.042501,matched DOI,1.0,Prominent Bump in the Two-Neutron Separation Energies of Neutron-Rich Lanthanum Isotopes Revealed by High-Precision Mass Spectrometry
+82,Weizsacker1935,https://doi.org/10.1007/BF01337700,matched DOI,1.0,Zur Theorie der Kernmassen
+83,BohrMottelson1969,https://cir.nii.ac.jp/crid/1971712334830817292,non-DOI,,
+84,RingSchuck1980,https://link.springer.com/book/9783540212065,non-DOI,,
+85,LDI19,https://doi.org/10.1088/1674-1137/43/1/014104,matched DOI,1.0,Empirical pairing gaps and neutron-proton correlations
+86,Audi2017,https://doi.org/10.1088/1674-1137/41/3/030001,matched DOI,1.0,The NUBASE2016 evaluation of nuclear properties
+87,Efron,https://doi.org/10.1214/aos/1176344552,matched DOI,1.0,Bootstrap Methods: Another Look at the Jackknife
+88,HeydeWood2011,https://doi.org/10.1103/RevModPhys.83.1467,matched DOI,1.0,Shape coexistence in atomic nuclei
+89,Marsh2018,https://doi.org/10.1038/s41567-018-0292-8,matched DOI,1.0,Characterization of the shape-staggering effect in mercury nuclei
+90,Simpson2026,https://arxiv.org/abs/2607.05647,non-DOI,,
+91,RauschBa,https://arxiv.org/abs/2612.07157,non-DOI,,
+92,YehBa,https://arxiv.org/abs/2608.05476,non-DOI,,
+93,LDB36,https://doi.org/10.1103/RevModPhys.8.82,matched DOI,1.0,Nuclear Physics A. Stationary States of Nuclei
+94,LDM66,https://doi.org/10.1016/0029-5582(66)90639-0,matched DOI,1.0,Nuclear masses and deformations
+95,LDR08,https://doi.org/10.1016/j.nuclphysa.2008.04.002,matched DOI,1.0,On the coefficients of the liquid drop model mass formulae and nuclear radii
+96,Ropke,https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf,non-DOI,,
+97,PTD,https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf,non-DOI,,
+98,RG,https://arxiv.org/abs/nucl-th/0608064,non-DOI,,
+99,RIPL4,https://github.com/IAEA-NDS/RIPL-4,non-DOI,,
+100,JYUchart,https://users.jyu.fi/~zgexy/lab/#nuclear-3d-studio,non-DOI,,
