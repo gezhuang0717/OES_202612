@@ -2,6 +2,10 @@
 
 ## Latest final manuscripts | 最新定稿 · 2026-12-18
 
+Table IV now gives the fractional responses and defines the peak change, noise gain and nominal per-mass precision limit. The ranges compare eight synthetic sensitivities.
+
+表 IV 保留非整数响应，定义峰值变化、噪声增益和单个质量的名义精度上限。所列范围来自八种滤波器的合成灵敏度比较。
+
 **Start with the PDFs in `Literature/`.** Each source ZIP contains the corresponding TeX file, typeset PDF and all 12 vector figures.
 
 **请优先阅读以下中英文定稿。** 每个压缩包均含对应的 TeX 源文件、排版 PDF 和 12 幅矢量图。
@@ -11,7 +15,7 @@
 | English | [PDF](Literature/EN/OES_EN.pdf) | [TEX](Literature/EN/OES_EN.tex) | [DOCX](Literature/EN/OES_EN.docx) | [HTML](Literature/EN/OES_EN.html) | [MD](Literature/EN/OES_EN.md) | [ZIP](downloads/OES_bib_EN.zip) |
 | 中文 | [PDF](Literature/ZH/OES_ZH.pdf) | [TEX](Literature/ZH/OES_ZH.tex) | [DOCX](Literature/ZH/OES_ZH.docx) | [HTML](Literature/ZH/OES_ZH.html) | [MD](Literature/ZH/OES_ZH.md) | [ZIP](downloads/OES_bib_ZH.zip) |
 
-[Manuscript snapshot · f26ffe5](https://github.com/gezhuang0717/OES_202612/commit/f26ffe59686125b8efbcf256de58a97007d9f979) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [82 sources](Literature/evidence/sources.md) · [143 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
+[Manuscript snapshot · 8053b9e](https://github.com/gezhuang0717/OES_202612/commit/8053b9e531719ff5a21b77dc14295554dc0a35fb) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [82 sources](Literature/evidence/sources.md) · [143 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
 
 These are the current author manuscripts. Full-text citation review remains incomplete. Earlier paper editions are preserved below with the analysis files.
 
