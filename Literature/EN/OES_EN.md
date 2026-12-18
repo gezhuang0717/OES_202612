@@ -159,7 +159,7 @@ For a kernel $\{w_j\}$ along $N$ the response to $\mathrm{ME}\propto e^{ikN}$ is
 
 ![image](figures/fig1_kernels.png){width="5.8in"}
 
-**Figure 1.** (a) Kernel weights on $\mathrm{ME}(N+j)$ for $\Delta^{(3)}$, $R_n$, $K$, $\bar{A}$ and $G_{\mathrm{OES}}$ (odd $N$ or $N_0$; weights of $\Delta^{(3)}$, $\bar{A}$ and $G_{\mathrm{OES}}$ flip sign for even parity). (b) Frequency response $|H(k)|$ for smooth input. Low-$k$ slopes give the order of background rejection ($\Delta^{(3)}\propto k^2$, $R_n,K\propto k^3$, $\bar{A}\propto k^4$, $G_{\mathrm{OES}}\propto k^5$); all filters except $\Delta^{(3)}$ vanish at $k=\pi$, so a constant staggering amplitude gives zero response.
+**Figure 1.** (a) Kernel weights on $\mathrm{ME}(N+j)$ for $\Delta^{(3)}$, $R_n$, $K$, $\bar{A}$ and $G_{\mathrm{OES}}$ (odd $N$ or $N_0$; weights of $\Delta^{(3)}$, $\bar{A}$ and $G_{\mathrm{OES}}$ flip sign for even parity). (b) Frequency response $|H(k)|$ for $0.01\leq k\leq0.995\pi$. The logarithmic scale excludes the zeros at $\pi$. Low-$k$ slopes give the order of background rejection ($\Delta^{(3)}\propto k^2$, $R_n,K\propto k^3$, $\bar{A}\propto k^4$, $G_{\mathrm{OES}}\propto k^5$); all filters except $\Delta^{(3)}$ vanish at $k=\pi$, so a constant staggering amplitude gives zero response.
 
 ## Shell-gap differences and OES increments
 
@@ -795,7 +795,7 @@ In Ba, replacing the $^{146\text{--}151}$Ba masses with JYFLTRAP results changes
 
 ![image](figures/figJ7_recent.png){width="5.8in"}
 
-**Figure 10.** Sensitivity to alternative mass inputs. (a) Measured minus evaluated mass excess, with uncertainties added in quadrature as a reference scale. Open TITAN points are excluded from substitutions. (b) Pt and Au neutron OES increments before and after the GSI substitutions. Open symbols require an extrapolated mass. (c)--(f) Ba three-point staggering, same-parity increment, shell-gap difference and averaged increment. Symbols show non-extrapolated inputs with diagonal standard uncertainties, displaced horizontally for clarity. Lines show model predictions. Upward and downward triangles mark HFB-27 predictions above and below the plotted ranges. The corresponding pairs (horizontal coordinate, prediction in keV) are (c) $(88,1339)$, $(90,1332.5)$, $(91,1539)$, $(92,1452.5)$; (d) $(88,231.5)$, $(91,458)$, $(93,-579)$, $(94,-470)$; (e) $(90.5,-464.5)$, $(91.5,-338)$, $(92.5,699)$; (f) $(90.5,225.75)$, $(91.5,289)$, $(93.5,-524.5)$.
+**Figure 10.** Sensitivity to alternative mass inputs. (a) Measured minus evaluated mass excess, with uncertainties added in quadrature as a reference scale. Open TITAN points are excluded from substitutions. (b) Pt and Au neutron OES increments before and after the GSI substitutions. Open symbols require an extrapolated mass. (c)--(f) Ba three-point staggering, same-parity increment, shell-gap difference and averaged increment. Symbols show results from non-extrapolated masses with diagonal standard uncertainties. Symbols in the upper panels are offset horizontally for clarity. In each pair, the upper panel compares WS4, FRDM-2012 and BSkG4 with the data. The lower panel shows the full HFB-27 prediction on a separate vertical scale in keV. The same AME2026 + JYFLTRAP values are repeated at their physical abscissae for comparison. The panels share the horizontal coordinate.
 
 ## Changes between evaluations
 
@@ -813,7 +813,7 @@ For a 50 keV drop in $S_{2n}$, the limits are 10.2 keV for $\delta_{2n}$ and 4
 
 ![image](figures/figI6_screen.png){width="5.8in"}
 
-**Figure 11.** AME2020 $\to$ AME2026. (a) Distribution of $z_{\mathrm sys}$ for 1632 filter values with a new or revised input, compared with a unit normal (counts expected in brackets). (b) The values beyond $|z_{\mathrm sys}|=2$ grouped by the input mass that dominates them, with its change in keV; blue: new coverage, grey: revised; black: values beyond $|z_{\mathrm sys}|=3$. (c) The three values that pass the follow-up criteria: AME2026 relative to AME2020 (diamond) and to the four models.
+**Figure 11.** AME2020 $\to$ AME2026. (a) Distribution of $z_{\mathrm sys}$ for 1632 filter values with a new or revised input, compared with a unit normal (expected counts in parentheses). The curve spans bins with at least one expected count. (b) The values beyond $|z_{\mathrm sys}|=2$ grouped by the input mass that dominates them, with its change in keV; blue: new coverage, grey: revised; black: values beyond $|z_{\mathrm sys}|=3$. (c) The three values that pass the follow-up criteria: AME2026 relative to AME2020 (diamond) and to the four models.
 
 **Table XVIII.** Input masses behind the filter values with $|z_{\mathrm sys}|>2$: number of values, change of the mass excess and the NUBASE ground-state $J^\pi$ in the two editions.
 
