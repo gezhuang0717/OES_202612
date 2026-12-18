@@ -10,13 +10,13 @@ Correspondence <zhuang.z.ge@jyu.fi>
 
 # Abstract {#abstract .unnumbered}
 
-The three-point odd--even staggering (OES) indicator $\Delta_n^{(3)}$ depends on both pairing and shell structure. Along an isotopic chain, the change in $\Delta_n^{(3)}$ from $N-2$ to $N$ equals $(-1)^N R_n$, where $R_n$ is the deviation of the two-neutron separation energy from the mean of its two nearest neighbours. The sum of two adjacent residuals gives half the difference between successive two-neutron shell gaps. The analysis compares filter values obtained from non-extrapolated AME2026 masses with predictions from four global mass models. Across 1525 adjacent pairs away from shell closures, the ratio of odd- to even-neutron standard deviations of the increments is 1.32 (95% interval 1.08--1.61). In 1002 of 1006 odd-$Z$ cases the neutron OES is smaller than the mean of the two adjacent even-$Z$ chains. The suppression weakens beyond $^{208}$Pb. The evidence beyond $^{132}$Sn depends more strongly on mass correlations. Extending the liquid-drop model from five to nine terms reduces the mass rms error from $3.178\pm0.169$ to $2.446\pm0.134$ MeV. For 2136 neutron OES increments the difference in rms errors, LD9 minus LD5, is $-5.3$ keV (paired 95% interval $[-34.7,24.4]$ keV). The gain in global accuracy therefore does not establish an overall improvement in local OES increments.
+The three-point odd--even staggering (OES) indicator $\Delta_n^{(3)}$ depends on both pairing and shell structure. Along an isotopic chain, the change in $\Delta_n^{(3)}$ from $N-2$ to $N$ equals $(-1)^N R_n$, where $R_n$ is the deviation of the two-neutron separation energy from the mean of its two nearest neighbours. The sum of two adjacent residuals gives half the difference between successive two-neutron shell gaps. Filter values derived from non-extrapolated AME2026 masses provide a benchmark for four global mass models. Across 1525 adjacent pairs away from shell closures, the ratio of odd- to even-neutron standard deviations of the increments is 1.32 (95% interval 1.08--1.61). In 1002 of 1006 odd-$Z$ cases the neutron OES is smaller than the mean of the two adjacent even-$Z$ chains. The suppression weakens beyond $^{208}$Pb. The evidence beyond $^{132}$Sn depends more strongly on mass correlations. Extending the liquid-drop model from five to nine terms reduces the mass rms error from $3.178\pm0.169$ to $2.446\pm0.134$ MeV. For 2136 neutron OES increments the difference in rms errors, LD9 minus LD5, is $-5.3$ keV (paired 95% interval $[-34.7,24.4]$ keV). The gain in global accuracy therefore does not establish an overall improvement in local OES increments.
 
 # Introduction
 
 Values and isotopic trends of the new mass filters can be explored on the University of Jyväskylä Chart of Nuclides \[1\].
 
-Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers measure the masses of short-lived nuclei \[2, 3\]. In selected measurements, Penning traps achieve uncertainties of a few keV or better \[4, 5\]. AME2020 \[6, 7\] provides evaluated atomic masses, while NUBASE2020 \[8\] distinguishes ground states and isomers. The analysis compares these evaluations with AME2026 \[9, 10\] and NUBASE2026 \[11\], respectively. Two-nucleon separation energies and their differences reveal shell closures and their evolution far from stability \[2, 12, 13\]. Recent examples are the $N=32$ closure in calcium \[14\], the $N=50$ gap towards $^{78}$Ni \[15\], the $N=82$ gap below $Z=50$ \[16, 17, 18\] and the $N=126$ gap below $^{208}$Pb \[19\].
+Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers measure the masses of short-lived nuclei \[2, 3\]. In selected measurements, Penning traps achieve uncertainties of a few keV or better \[4, 5\]. AME2020 \[6, 7\] provides evaluated atomic masses, while NUBASE2020 \[8\] distinguishes ground states and isomers. The corresponding data for the comparison come from AME2026 \[9, 10\] and NUBASE2026 \[11\], respectively. Two-nucleon separation energies and their differences reveal shell closures and their evolution far from stability \[2, 12, 13\]. Recent examples are the $N=32$ closure in calcium \[14\], the $N=50$ gap towards $^{78}$Ni \[15\], the $N=82$ gap below $Z=50$ \[16, 17, 18\] and the $N=126$ gap below $^{208}$Pb \[19\].
 
 #### Odd--even staggering.
 
@@ -262,7 +262,7 @@ The comparison uses four global mass tables, WS4 \[47\] (without the radial-bas
 
 #### Uncertainties.
 
-Filter uncertainties are propagated from the diagonal mass uncertainties, $\sigma_F^2=\sum_i w_i^2\sigma_i^2$. AME2026 publishes covariances only for its primary nuclides \[9\], so the full covariance $\boldsymbol\Sigma_F=\mathbf W\boldsymbol\Sigma_m\mathbf W^{T}$ of the filters is not available. Where a conclusion rests on a few values, the analysis also reports the bound $\sigma_{\max}=\sum_i|w_i|\sigma_i$, which holds for any correlation of the input masses. Where a variance of filter values is interpreted, the analysis subtracts the mean propagated measurement variance $\langle\mathbf w^{T}\boldsymbol\Sigma_m\mathbf w\rangle$ and repeats the calculation with cuts on the mass uncertainty.
+Filter uncertainties are propagated from the diagonal mass uncertainties, $\sigma_F^2=\sum_i w_i^2\sigma_i^2$. AME2026 publishes covariances only for its primary nuclides \[9\], so the full covariance $\boldsymbol\Sigma_F=\mathbf W\boldsymbol\Sigma_m\mathbf W^{T}$ of the filters is not available. Where a conclusion rests on a few values, a conservative uncertainty bound is $\sigma_{\max}=\sum_i|w_i|\sigma_i$, which holds for any correlation of the input masses. The estimate of intrinsic variance subtracts the mean propagated measurement variance $\langle\mathbf w^{T}\boldsymbol\Sigma_m\mathbf w\rangle$ from the observed variance. Sensitivity tests impose upper limits on the mass uncertainty.
 
 #### Statistics.
 
@@ -467,7 +467,7 @@ Figure 5 compares $\Delta^{(3)}_n$ and $R^{\mathrm{OES}}_n$ with the four model
 The mean of $R^{\mathrm{OES}}$ over a window of four positions is an endpoint difference of $\Delta^{(3)}$. For the window $M+3\ldots M+6$ above a closure $M$, $$\begin{aligned}
 \tfrac14\sum_{N=M+3}^{M+6}R^{\mathrm{OES}}(N)&=\tfrac14\big[\Delta^{(3)}(M{+}6)+\Delta^{(3)}(M{+}5)\\
 &\qquad-\Delta^{(3)}(M{+}2)-\Delta^{(3)}(M{+}1)\big],
-\end{aligned}$$ so the four values within a chain are correlated. The analysis first averages the four values within each complete chain and then averages over chains with equal weight. The comparison pairs the window above each closure with the window $M-5\ldots M-2$ below it. Neither window contains $\Delta^{(3)}(M)$ itself.
+\end{aligned}$$ so the four values within a chain are correlated. Each complete chain contributes the mean of its four values. All chain means carry equal weight. The comparison pairs the window above each closure with the window $M-5\ldots M-2$ below it. Neither window contains $\Delta^{(3)}(M)$ itself.
 
 #### Result.
 
@@ -638,7 +638,7 @@ Table XI and Fig. 8b apply both filters to synthetic surfaces at the same posi
 
 # Local structure next to $^{132}$Sn and $^{208}$Pb
 
-Figure 9 follows $C_{\Delta,n}$ for the odd-$Z$ neighbours of $^{56}$Ni, $^{132}$Sn and $^{208}$Pb, with the models and their residuals. One neutron beyond $^{132}$Sn and $^{208}$Pb the contrast of Sb and Bi reaches about $-400$ keV and then recovers. The reduction of the neutron OES beyond $^{132}$Sn and its dependence on $Z$ were observed in JYFLTRAP masses \[29\]. TITAN reported measurements of $^{137,138}$Sb \[74\]. The analysis uses the evaluated AME2026 masses for these two nuclei without adding the published values as independent inputs. Next to $^{56}$Ni the contrast of Cu is deepest at $N=29$, where $^{58}$Cu has $N=Z$, and that of Co at $N=27$ ($^{54}$Co, also $N=Z$): the Wigner energy enters, and these values should not be compared directly with Sb and Bi.
+Figure 9 follows $C_{\Delta,n}$ for the odd-$Z$ neighbours of $^{56}$Ni, $^{132}$Sn and $^{208}$Pb, with the models and their residuals. One neutron beyond $^{132}$Sn and $^{208}$Pb the contrast of Sb and Bi reaches about $-400$ keV and then recovers. The reduction of the neutron OES beyond $^{132}$Sn and its dependence on $Z$ were observed in JYFLTRAP masses \[29\]. TITAN reported measurements of $^{137,138}$Sb \[74\]. For both nuclei, the AME2026 values enter the filters once. The TITAN results are not added as independent inputs. Next to $^{56}$Ni the contrast of Cu is deepest at $N=29$, where $^{58}$Cu has $N=Z$, and that of Co at $N=27$ ($^{54}$Co, also $N=Z$): the Wigner energy enters, and these values should not be compared directly with Sb and Bi.
 
 #### Configurations.
 
@@ -803,7 +803,7 @@ Table IV turns the filters into precision requirements. A 50 keV change of a s
 
 # Smooth binding and local structure
 
-The liquid-drop picture relates binding to nuclear size and composition. The early work of von Weizsäcker and Bethe and Bacher \[67, 75\] preceded the separation of macroscopic energy and shell corrections \[76\]. Royer studied alternative surface, isospin and charge terms \[77\]. The analysis fits two reference models without shell corrections to test whether an improvement in mass also transfers to local differences.
+The liquid-drop picture relates binding to nuclear size and composition. The early work of von Weizsäcker and Bethe and Bacher \[67, 75\] preceded the separation of macroscopic energy and shell corrections \[76\]. Royer studied alternative surface, isospin and charge terms \[77\]. Two liquid-drop fits without shell corrections test whether smaller global mass errors imply smaller errors in local mass differences.
 
 ## Two complete binding-energy formulas
 
@@ -947,7 +947,7 @@ Calibration overlap is possible even for the coverage subsets in Sec. X. The ma
 
 The two liquid-drop references in Sec. XII show why mass and local errors must be reported separately. At fixed inputs, covariance changes the uncertainty of a filter. Selecting only complete matrices also changes the nuclei being compared.
 
-The curvature residual of $S_{2n}$ generates a family of local mass filters with analytically determined kernels, rejection orders, frequency responses and centres. Controlled perturbations compare these filters with $\Delta^{(3,4,5)}$, $\delta_{2n}$ and $\delta V_{pn}$. The analysis resolves the AME2026 results and four model predictions by nucleon-number parity.
+The curvature residual of $S_{2n}$ generates a family of local mass filters with analytically determined kernels, rejection orders, frequency responses and centres. Controlled perturbations compare these filters with $\Delta^{(3,4,5)}$, $\delta_{2n}$ and $\delta V_{pn}$. Separate comparisons for odd and even nucleon numbers quantify the agreement between AME2026 and the four global models.
 
 1.  *Chains.* Followed from $S_{2n}$ to $R^{\mathrm{OES}}_n$, the filters show the closures, the subshells of Ca, the onsets of deformation at $N=60$ and $N=90$, and the reduced OES of odd-$Z$ chains; the models fail in specific places, such as the odd-$N$ OES of Ca beyond $N=28$ and the rise of the OES before the deformation onset in Gd.
 
@@ -1018,7 +1018,7 @@ $C=R^{\mathrm{OES}}(Z,N)-\tfrac{1}{2}[R^{\mathrm{OES}}(Z-1,N)+R^{\mathrm{OES}}(Z
 
 # Data availability {#data-availability .unnumbered}
 
-The analysis uses evaluated masses \[7, 10\] and nuclear-state data \[70, 8, 11\]. The WS4, HFB-27 and FRDM-2012 tables \[47, 48, 49\] come from RIPL-4 \[82\]. A separate table supplies the BSkG4 masses \[50\].
+The filter inputs comprise evaluated masses \[7, 10\] and nuclear-state data \[70, 8, 11\]. The WS4, HFB-27 and FRDM-2012 tables \[47, 48, 49\] come from RIPL-4 \[82\]. A separate table supplies the BSkG4 masses \[50\].
 
 # References {#references .unnumbered}
 

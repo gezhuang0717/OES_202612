@@ -194,12 +194,11 @@ where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub><annotation encoding="application/x-tex">R_n</annotation></semantics></math>
 is the deviation of the two-neutron separation energy from the mean of
 its two nearest neighbours. The sum of two adjacent residuals gives half
-the difference between successive two-neutron shell gaps. The analysis
-compares filter values obtained from non-extrapolated AME2026 masses
-with predictions from four global mass models. Across 1525 adjacent
-pairs away from shell closures, the ratio of odd- to even-neutron
-standard deviations of the increments is 1.32 (95% interval 1.08–1.61).
-In 1002 of 1006
+the difference between successive two-neutron shell gaps. Filter values
+derived from non-extrapolated AME2026 masses provide a benchmark for
+four global mass models. Across 1525 adjacent pairs away from shell
+closures, the ratio of odd- to even-neutron standard deviations of the
+increments is 1.32 (95% interval 1.08–1.61). In 1002 of 1006
 odd-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 cases the neutron OES is smaller than the mean of the two adjacent
 even-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
@@ -226,11 +225,11 @@ the University of Jyväskylä Chart of Nuclides [1].</p>
 spectrometers measure the masses of short-lived nuclei [2, 3]. In
 selected measurements, Penning traps achieve uncertainties of a few keV
 or better [4, 5]. AME2020 [6, 7] provides evaluated atomic masses, while
-NUBASE2020 [8] distinguishes ground states and isomers. The analysis
-compares these evaluations with AME2026 [9, 10] and NUBASE2026 [11],
-respectively. Two-nucleon separation energies and their differences
-reveal shell closures and their evolution far from stability [2, 12,
-13]. Recent examples are the
+NUBASE2020 [8] distinguishes ground states and isomers. The
+corresponding data for the comparison come from AME2026 [9, 10] and
+NUBASE2026 [11], respectively. Two-nucleon separation energies and their
+differences reveal shell closures and their evolution far from
+stability [2, 12, 13]. Recent examples are the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">N=32</annotation></semantics></math>
 closure in calcium [14], the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math>
@@ -1189,13 +1188,13 @@ AME2026 publishes covariances only for its primary nuclides [9], so the
 full covariance
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚺</mi><mi>F</mi></msub><mo>=</mo><mi>𝐖</mi><msub><mi>𝚺</mi><mi>m</mi></msub><msup><mi>𝐖</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\boldsymbol\Sigma_F=\mathbf W\boldsymbol\Sigma_m\mathbf W^{T}</annotation></semantics></math>
 of the filters is not available. Where a conclusion rests on a few
-values, the analysis also reports the bound
+values, a conservative uncertainty bound is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mo>max</mo></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><msub><mi>σ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_{\max}=\sum_i|w_i|\sigma_i</annotation></semantics></math>,
-which holds for any correlation of the input masses. Where a variance of
-filter values is interpreted, the analysis subtracts the mean propagated
-measurement variance
+which holds for any correlation of the input masses. The estimate of
+intrinsic variance subtracts the mean propagated measurement variance
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>𝐰</mi><mi>T</mi></msup><msub><mi>𝚺</mi><mi>m</mi></msub><mi>𝐰</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle\mathbf w^{T}\boldsymbol\Sigma_m\mathbf w\rangle</annotation></semantics></math>
-and repeats the calculation with cuts on the mass uncertainty.</p>
+from the observed variance. Sensitivity tests impose upper limits on the
+mass uncertainty.</p>
 <h4 id="statistics.">Statistics.</h4>
 <p>The bootstrap [71] treats each chain as a sampling unit. Neighbouring
 filter values share masses, so confidence intervals come from resampling
@@ -2195,10 +2194,9 @@ above a closure
 \tfrac14\sum_{N=M+3}^{M+6}R^{\mathrm{OES}}(N)&amp;=\tfrac14\big[\Delta^{(3)}(M{+}6)+\Delta^{(3)}(M{+}5)\\
 &amp;\qquad-\Delta^{(3)}(M{+}2)-\Delta^{(3)}(M{+}1)\big],
 \end{aligned}</annotation></semantics></math> so the four values within
-a chain are correlated. The analysis first averages the four values
-within each complete chain and then averages over chains with equal
-weight. The comparison pairs the window above each closure with the
-window
+a chain are correlated. Each complete chain contributes the mean of its
+four values. All chain means carry equal weight. The comparison pairs
+the window above each closure with the window
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>5</mn><mi>…</mi><mi>M</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">M-5\ldots M-2</annotation></semantics></math>
 below it. Neither window contains
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta^{(3)}(M)</annotation></semantics></math>
@@ -3426,8 +3424,8 @@ and its dependence on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 were observed in JYFLTRAP masses [29]. TITAN reported measurements of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mn>137</mn><mo>,</mo><mn>138</mn></mrow></msup><annotation encoding="application/x-tex">^{137,138}</annotation></semantics></math>Sb [74].
-The analysis uses the evaluated AME2026 masses for these two nuclei
-without adding the published values as independent inputs. Next to
+For both nuclei, the AME2026 values enter the filters once. The TITAN
+results are not added as independent inputs. Next to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>56</mn></msup><annotation encoding="application/x-tex">^{56}</annotation></semantics></math>Ni
 the contrast of Cu is deepest at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>29</mn></mrow><annotation encoding="application/x-tex">N=29</annotation></semantics></math>,
@@ -4548,9 +4546,9 @@ structure</h1>
 composition. The early work of von Weizsäcker and Bethe and Bacher [67,
 75] preceded the separation of macroscopic energy and shell
 corrections [76]. Royer studied alternative surface, isospin and charge
-terms [77]. The analysis fits two reference models without shell
-corrections to test whether an improvement in mass also transfers to
-local differences.</p>
+terms [77]. Two liquid-drop fits without shell corrections test whether
+smaller global mass errors imply smaller errors in local mass
+differences.</p>
 <h2 id="two-complete-binding-energy-formulas">Two complete
 binding-energy formulas</h2>
 <p>Let
@@ -5598,8 +5596,8 @@ perturbations compare these filters with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">\delta_{2n}</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mi>V</mi><mrow><mi>p</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta V_{pn}</annotation></semantics></math>.
-The analysis resolves the AME2026 results and four model predictions by
-nucleon-number parity.</p>
+Separate comparisons for odd and even nucleon numbers quantify the
+agreement between AME2026 and the four global models.</p>
 <ol>
 <li><p><em>Chains.</em> Followed from
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">S_{2n}</annotation></semantics></math>
@@ -5817,7 +5815,7 @@ give
 the difference operators commute, hence
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>N</mi><mo>+</mo><mi>Z</mi></mrow></msup><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{\Delta,n}=(-1)^{N+Z}C_{\Delta,p}</annotation></semantics></math>.</p>
 <h1 class="unnumbered" id="data-availability">Data availability</h1>
-<p>The analysis uses evaluated masses [7, 10] and nuclear-state
+<p>The filter inputs comprise evaluated masses [7, 10] and nuclear-state
 data [70, 8, 11]. The WS4, HFB-27 and FRDM-2012 tables [47, 48, 49] come
 from RIPL-4 [82]. A separate table supplies the BSkG4 masses [50].</p>
 <h1 class="unnumbered" id="references">References</h1>
