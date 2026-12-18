@@ -197,10 +197,9 @@ and its evolution
 Applied to non-extrapolated AME2026 masses, these filters reveal a
 decline in neutron OES approaching
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math>,
-82 and 126 from below and a recovery above
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math>
-and 82. For 1525 adjacent pairs away from closures, the standard
-deviation of
+82 and 126 from below and a rise in the mean increment across all three
+closures within the same isotopic chains. For 1525 adjacent pairs away
+from closures, the standard deviation of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><annotation encoding="application/x-tex">R^{\mathrm{OES}}_n</annotation></semantics></math>
 at odd
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
@@ -957,8 +956,14 @@ C_\Delta(Z,N)&amp;=\Delta^{(3)}_n(Z,N)\\
 C(Z,N)&amp;=R^{\mathrm{OES}}_n(Z,N)\\
 &amp;\quad-\tfrac{1}{2}\left[R^{\mathrm{OES}}_n(Z-1,N)+R^{\mathrm{OES}}_n(Z+1,N)\right]\\
 &amp;=C_\Delta(Z,N)-C_\Delta(Z,N-2). 
-\end{aligned}</annotation></semantics></math> The last equality follows
-from Eq. (7) by linearity. For odd
+\end{aligned}</annotation></semantics></math> In the convention of
+Ishkhanov <em>et al.</em> [69], the Madland–Nix indicator satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>Z</mi><mo>+</mo><mn>1</mn></mrow></msup><msub><mi>δ</mi><mrow><mi>n</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{\Delta,n}=(-1)^{Z+1}\delta_{np}</annotation></semantics></math>.
+The nine-point combination is therefore established. Its two-neutron
+difference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+tracks the evolution of this contrast. The last equality follows from
+Eq. (7) by linearity. For odd
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>Δ</mi></msub><annotation encoding="application/x-tex">C_\Delta</annotation></semantics></math>
 measures how much the odd proton quenches the neutron
@@ -1164,9 +1169,11 @@ trend of the mass surface. A clean value requires a central
 and no extrapolated input. Here measured denotes a non-extrapolated
 evaluated mass, which may be inferred through the mass network. Coverage
 comparisons use the ground-state files of NUBASE2020 [7] and
-NUBASE2016 [69]. The liquid-drop calibration also reads AME2020
+NUBASE2016 [70]. The liquid-drop calibration also reads AME2020
 directly [5, 6]. Ground-state spins, parities and isomer energies are
-taken from NUBASE2026 [10]; they are not used by any mass filter.</p>
+taken from NUBASE2026 [10]; they are not used by any mass filter. The
+AME2026 mass file is <code>mass_1.mas26</code>, dated 24 October 2026 at
+17:19 in its header.</p>
 <h4 id="models.">Models.</h4>
 <p>The comparison uses four global mass tables, WS4 [46] (without the
 radial-basis-function correction), HFB-27 [47], FRDM-2012 [48] and
@@ -1223,7 +1230,7 @@ intrinsic variance subtracts the mean propagated measurement variance
 from the observed variance. Sensitivity tests impose upper limits on the
 mass uncertainty.</p>
 <h4 id="statistics.">Statistics.</h4>
-<p>The bootstrap [70] treats each chain as a sampling unit. Neighbouring
+<p>The bootstrap [71] treats each chain as a sampling unit. Neighbouring
 filter values share masses, so confidence intervals come from resampling
 whole isotopic (or isotonic) chains, with 1000–20 000 replicas;
 resampling pairs of adjacent chains gives an alternative estimate. For
@@ -2281,7 +2288,7 @@ below it. Neither window contains
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta^{(3)}(M)</annotation></semantics></math>
 itself.</p>
 <h4 id="result.">Result.</h4>
-<p>Figure 6 and Table V give all 14 windows with ordinary and
+<p>Figure 6 and Table VI give all 14 windows with ordinary and
 simultaneous intervals. Below
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math>,
 82 and 126 the mean is negative even with simultaneous intervals, and
@@ -2296,17 +2303,11 @@ example
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>62 keV
 per two neutrons below
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">N=82</annotation></semantics></math>).
-Above
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">N=82</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">Z=28</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">Z=50</annotation></semantics></math>
+The independently selected windows above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn><mo>,</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">N=50,82</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">Z=82</annotation></semantics></math>
-the mean is positive even with simultaneous intervals:
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\Delta^{(3)}</annotation></semantics></math>
-<em>recovers</em> over the first nuclei after the closure (61, 56, 156,
-66 and 85 keV). Above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>28</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">Z=28,50,82</annotation></semantics></math>
+have positive means (61, 56, 156, 66 and 85 keV). Above
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">N=28</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=126</annotation></semantics></math>,
@@ -2319,6 +2320,122 @@ outside all closure regions average
 [<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>27,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>9]
 for neutrons and 17 keV [5, 28] for protons.</p>
+<h4 id="matched-chains.">Matched chains.</h4>
+<p>For each chain complete on both sides, subtract its lower-window mean
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msup><annotation encoding="application/x-tex">R^{\mathrm{OES}}</annotation></semantics></math>
+from its upper-window mean (Table V). The mirrored choice reflects the
+endpoints of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\Delta^{(3)}</annotation></semantics></math>
+about the closure. Resampling paired chains 100 000 times gives
+Bonferroni intervals for seven closures within each window choice. For
+the mirrored comparison at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn><mo>,</mo><mn>82</mn><mo>,</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=50,82,126</annotation></semantics></math>
+the rises are 140, 128 and 164 keV, with simultaneous intervals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>79</mn><mo>,</mo><mn>197</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[79,197]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>84</mn><mo>,</mo><mn>173</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[84,173]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>86</mn><mo>,</mo><mn>238</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[86,238]</annotation></semantics></math> keV.
+A rise across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=126</annotation></semantics></math>
+is compatible with an upper mean consistent with zero. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">Z=50</annotation></semantics></math>
+the five common chains
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>67</mn></mrow><annotation encoding="application/x-tex">N=67</annotation></semantics></math>–71)
+give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">-100</annotation></semantics></math> keV.
+Neither window choice supports a recovery there.</p>
+<p><strong>Table V.</strong> <span>Matched chains across closures. Each
+column gives the number of chains complete on both sides, the mean
+paired change (above minus below, keV) and its 95% percentile interval.
+Both comparisons use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M+3</annotation></semantics></math>
+through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">M+6</annotation></semantics></math>
+above the closure. The lower windows start at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">M-5</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">M-4</annotation></semantics></math>,
+respectively, and span four positions. The small proton samples describe
+only the listed subsets.</span></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Closure</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">Original</th>
+<th style="text-align: right;">95%</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th style="text-align: right;">Mirrored</th>
+<th style="text-align: right;">95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">N=28</annotation></semantics></math></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>44</mn><mo>,</mo><mn>412</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[44,412]</annotation></semantics></math></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>32</mn><mo>,</mo><mn>301</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-32,301]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>58</mn><mo>,</mo><mn>166</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[58,166]</annotation></semantics></math></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>96</mn><mo>,</mo><mn>184</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[96,184]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">N=82</annotation></semantics></math></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>49</mn><mo>,</mo><mn>106</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[49,106]</annotation></semantics></math></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>96</mn><mo>,</mo><mn>161</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[96,161]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=126</annotation></semantics></math></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>75</mn><mo>,</mo><mn>178</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[75,178]</annotation></semantics></math></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>107</mn><mo>,</mo><mn>219</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[107,219]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">Z=28</annotation></semantics></math></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>145</mn><mo>,</mo><mn>311</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[145,311]</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>178</mn><mo>,</mo><mn>283</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[178,283]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">Z=50</annotation></semantics></math></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">-15</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>87</mn><mo>,</mo><mn>39</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-87,39]</annotation></semantics></math></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">-100</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>152</mn><mo>,</mo><mi>−</mi><mn>48</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-152,-48]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">Z=82</annotation></semantics></math></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>101</mn><mo>,</mo><mn>169</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[101,169]</annotation></semantics></math></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>180</mn><mo>,</mo><mn>207</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[180,207]</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
 <h4 id="robustness.">Robustness.</h4>
 <p>Dropping any one chain moves no window mean across zero; the largest
 change is for
@@ -2333,8 +2450,9 @@ keeps the sign of every window below
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math>,
 82,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">Z=28</annotation></semantics></math>,
-50, 82 (Table VI). Chains of even and odd spectator number give the same
-sign in each of these windows; their sizes can differ, for example above
+50, 82 (Table VII). Chains of even and odd spectator number give the
+same sign in each of these windows; their sizes can differ, for example
+above
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">N=82</annotation></semantics></math>:
 83 keV for even
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
@@ -2353,8 +2471,8 @@ where the isotonic means average 90 keV, against
 for the other 7 chains; within the window the increments at Ir, Au and,
 for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mn>106</mn></mrow><annotation encoding="application/x-tex">N\ge106</annotation></semantics></math>,
-Hg are positive, those at Pt negative. Shape coexistence [71] and the
-shape staggering observed in neutron-deficient Hg [72] suggest that
+Hg are positive, those at Pt negative. Shape coexistence [72] and the
+shape staggering observed in neutron-deficient Hg [73] suggest that
 deformation may affect the proton OES near
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">Z=82</annotation></semantics></math>.
 The mass differences alone cannot isolate this effect. The window is
@@ -2389,8 +2507,10 @@ is outlined in red. (c) The four proton OES increments of each isotonic
 chain in the window below
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">Z=82</annotation></semantics></math>
 and their mean; the shaded band is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>102</mn></mrow><annotation encoding="application/x-tex">N=102</annotation></semantics></math>–114.</span></p>
-<p><strong>Table V.</strong> <span>Chain-balanced means of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>102</mn></mrow><annotation encoding="application/x-tex">N=102</annotation></semantics></math>–114.
+Panel (b) selects chains separately on each side. Table V compares the
+same chains.</span></p>
+<p><strong>Table VI.</strong> <span>Chain-balanced means of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msup><annotation encoding="application/x-tex">R^{\mathrm{OES}}</annotation></semantics></math>
 (keV) below and above each closure, over the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
@@ -2511,7 +2631,7 @@ intervals.</span></p>
 </tr>
 </tbody>
 </table>
-<p><strong>Table VI.</strong> <span>Robustness of the closure windows
+<p><strong>Table VII.</strong> <span>Robustness of the closure windows
 (keV): chain-balanced mean, range of the leave-one-chain-out means,
 windows shifted one position away from (outward) or towards (inward) the
 closure, windows of two and six positions, and chains of even and odd
@@ -2739,7 +2859,7 @@ equal to the directly computed value
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>0.10]);
 the Spearman coefficient is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>0.32.
-Table VII gives the same quantities for the models. The anticorrelation
+Table VIII gives the same quantities for the models. The anticorrelation
 of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
 and
@@ -2750,15 +2870,22 @@ which motivates a direct comparison of the two parities.</p>
 <p>In AME2026,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>O</mi></msub><mi>/</mi><msub><mi>σ</mi><mi>E</mi></msub><mo>=</mo><mn>1.32</mn></mrow><annotation encoding="application/x-tex">\sigma_O/\sigma_E=1.32</annotation></semantics></math>,
 with 95% interval [1.08, 1.61] from resampling chains and [1.16, 1.52]
-from resampling pairs of chains. Exchanging
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>
-at random within the pairs produces a ratio this large only rarely
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.0005</mn></mrow><annotation encoding="application/x-tex">p=0.0005</annotation></semantics></math>
-from 4000 permutations), and the ratio of median absolute deviations,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.29</mn><annotation encoding="application/x-tex">1.29</annotation></semantics></math>,
-shows that a few outliers do not cause it.</p>
+from resampling pairs of chains. The median absolute deviation ratio is
+1.29. Of 1525 pairs, 1395 share an increment with the next pair.
+Counting each increment once gives 1655 values and a ratio of 1.37.
+Randomly exchanging parity labels for entire chains gives a one-sided
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.0018</mn></mrow><annotation encoding="application/x-tex">p=0.0018</annotation></semantics></math>
+(177 exceedances in 100 000 draws, with a plus-one correction). Pairs
+starting at even and odd
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+analysed separately to avoid repeated increments within each subset,
+give 1.27 and 1.37. Of 76 chains with at least four distinct increments
+of each parity, 68 have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>O</mi></msub><mo>&gt;</mo><msub><mi>σ</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_O&gt;\sigma_E</annotation></semantics></math>
+(one-sided sign test,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p=2.8\times10^{-13}</annotation></semantics></math>
+under independent equiprobable signs). Shared calibration errors can
+correlate chains.</p>
 <h4 id="a-signed-variance-contrast.">A signed variance contrast.</h4>
 <p>The signed contrast is
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo>=</mo><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>σ</mi><mi>O</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>σ</mi><mi>E</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><msqrt><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">D_{\mathrm OES}=\tfrac23\left(\sigma_O^2-\sigma_E^2\right),\qquad Q_{\mathrm OES}=\mathrm{sgn}(D_{\mathrm OES})\sqrt{|D_{\mathrm OES}|}.</annotation></semantics></math>
@@ -2841,9 +2968,9 @@ scale depends on the correlation of neighbouring odd nuclei.</h4>
 For an AR(1) correlation
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mn>2</mn></msub><mo>=</mo><msubsup><mi>ρ</mi><mn>1</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\rho_2=\rho_1^2</annotation></semantics></math>),
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mn>1</mn></msub><mo>=</mo><mi>−</mi><mn>0.3</mn></mrow><annotation encoding="application/x-tex">\rho_1=-0.3</annotation></semantics></math>,
-0.3, 0.5 and 0.7 give 70, 106, 130 and 175 keV (Table VIII, Fig. 7c).
-If, in addition, the curvature term is uncorrelated from one position to
-the next, the covariance of adjacent
+0.3, 0.5 and 0.7 give 70, 106, 130 and 175 keV (Table IX, Fig. 7c). If,
+in addition, the curvature term is uncorrelated from one position to the
+next, the covariance of adjacent
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>
@@ -2960,7 +3087,7 @@ of neighbouring odd nuclei [Eq. (27), AR(1)], with the moment estimates
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>O</mi></msub><mi>/</mi><msub><mi>σ</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_O/\sigma_E</annotation></semantics></math>
 when every mass in a pair is known to better than the stated
 uncertainty; numbers are pairs.</span></p>
-<p><strong>Table VII.</strong> <span>Spreads of
+<p><strong>Table VIII.</strong> <span>Spreads of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msup><annotation encoding="application/x-tex">R^{\mathrm{OES}}</annotation></semantics></math>
 at even
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>)
@@ -3063,7 +3190,7 @@ correlation, and the signed contrast of Eq. (24).</span></p>
 </tr>
 </tbody>
 </table>
-<p><strong>Table VIII.</strong> <span>Fluctuation scale
+<p><strong>Table IX.</strong> <span>Fluctuation scale
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>q</mi></msub><annotation encoding="application/x-tex">s_q</annotation></semantics></math>
 implied by the AME2026 contrast for an AR(1) correlation
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\rho_1</annotation></semantics></math>
@@ -3121,7 +3248,7 @@ is negative in 99.6% of the 1006 clean
 odd-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 values (mean
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>308 keV).
-Table IX lists the 4 exceptions.
+Table X lists the 4 exceptions.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>15</mn></msup><annotation encoding="application/x-tex">^{15}</annotation></semantics></math>F
 lies beyond the proton drip line.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mn>182</mn><mo>,</mo><mn>183</mn><mo>,</mo><mn>184</mn></mrow></msup><annotation encoding="application/x-tex">^{182,183,184}</annotation></semantics></math>Tl
@@ -3153,7 +3280,7 @@ its pooled rank correlation with
 nearly cancels,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.006</mn></mrow><annotation encoding="application/x-tex">\rho=0.006</annotation></semantics></math>
 over 1857 common positions. Within each parity class it is strong
-(Fig. 8a, Table X):
+(Fig. 8a, Table XI):
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.70</mn></mrow><annotation encoding="application/x-tex">\rho=0.70</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.68</mn><annotation encoding="application/x-tex">0.68</annotation></semantics></math>
@@ -3175,7 +3302,7 @@ and 0.37 given
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>.</p>
 <h4 id="null-surfaces.-1">Null surfaces.</h4>
-<p>Table XI and Fig. 8b apply both filters to synthetic surfaces at the
+<p>Table XII and Fig. 8b apply both filters to synthetic surfaces at the
 same positions. White noise of 100 keV gives no association
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>ρ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">|\rho|\le0.04</annotation></semantics></math>),
 so overlapping kernels do not create it. The liquid drop, the standard
@@ -3232,7 +3359,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>,
 for the data and for synthetic surfaces evaluated at the same
 positions.</span></p>
-<p><strong>Table IX.</strong> <span>The
+<p><strong>Table X.</strong> <span>The
 odd-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 values with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C_{\Delta,n}&gt;0</annotation></semantics></math>
@@ -3318,7 +3445,7 @@ in keV, NUBASE2026), and the model values.</span></p>
 </tr>
 </tbody>
 </table>
-<p><strong>Table X.</strong> <span>Spearman correlation of
+<p><strong>Table XI.</strong> <span>Spearman correlation of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">C_{\Delta,n}</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mi>V</mi><mrow><mi>p</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\delta V_{pn}</annotation></semantics></math>
@@ -3392,7 +3519,7 @@ odd
 </tr>
 </tbody>
 </table>
-<p><strong>Table XI.</strong>
+<p><strong>Table XII.</strong>
 <span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">C_{\Delta,n}</annotation></semantics></math>
 on the data and on synthetic surfaces at the same positions: percentage
 of negative values at odd
@@ -3502,9 +3629,22 @@ and then recovers. The reduction of the neutron OES beyond
 and its dependence on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 were observed in JYFLTRAP masses [28]. TITAN reported measurements of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mn>137</mn><mo>,</mo><mn>138</mn></mrow></msup><annotation encoding="application/x-tex">^{137,138}</annotation></semantics></math>Sb [73].
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mn>137</mn><mo>,</mo><mn>138</mn></mrow></msup><annotation encoding="application/x-tex">^{137,138}</annotation></semantics></math>Sb [74].
 For both nuclei, the AME2026 values enter the filters once. The TITAN
-results are not added as independent inputs. Next to
+results are not added as independent inputs. The mass table alone does
+not establish which TITAN inputs entered the evaluation. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+in Sb at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>85</mn></mrow><annotation encoding="application/x-tex">N=85</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>136</mn></msup><annotation encoding="application/x-tex">^{136}</annotation></semantics></math>Sn
+contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>29.156</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>10.614</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>47</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">(29.156/4)^2/(10.614)^2=47\%</annotation></semantics></math>
+of the diagonal variance. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>86</mn></mrow><annotation encoding="application/x-tex">N=86</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>138</mn></msup><annotation encoding="application/x-tex">^{138}</annotation></semantics></math>Sb
+contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>67.068</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>37.383</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>80</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">(67.068/2)^2/(37.383)^2=80\%</annotation></semantics></math>.
+Both inputs were extrapolated in AME2020. Next to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>56</mn></msup><annotation encoding="application/x-tex">^{56}</annotation></semantics></math>Ni
 the contrast of Cu is deepest at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>29</mn></mrow><annotation encoding="application/x-tex">N=29</annotation></semantics></math>,
@@ -3592,8 +3732,8 @@ central value.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
 measures the change in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">C_{\Delta,n}</annotation></semantics></math>
-over two neutrons (Table XII). Its uncertainty follows from the combined
-mass weights after cancellation of shared terms. For Bi at
+over two neutrons (Table XIII). Its uncertainty follows from the
+combined mass weights after cancellation of shared terms. For Bi at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>130</mn></mrow><annotation encoding="application/x-tex">N=130</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>136</mn><mo>±</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">C=136\pm6</annotation></semantics></math> keV
 with diagonal propagation and
@@ -3653,7 +3793,7 @@ bounds the propagated standard uncertainty for any admissible mass
 correlations. Bands are centred on the AME2026 values in the upper two
 rows and on zero in the residual panels. They carry no assigned
 confidence level. Vertical scales vary by panel.</span></p>
-<p><strong>Table XII.</strong> <span>Same-parity change
+<p><strong>Table XIII.</strong> <span>Same-parity change
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
 (keV) of the odd-proton contrast after
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>132</mn></msup><annotation encoding="application/x-tex">^{132}</annotation></semantics></math>Sn
@@ -3766,7 +3906,7 @@ AME2026</td>
 <h1 id="global-and-regional-model-performance">Global and regional model
 performance</h1>
 <h4 id="global-skill.">Global skill.</h4>
-<p>Figure 2c and Table XIII compare the four models on every filter, on
+<p>Figure 2c and Table XIV compare the four models on every filter, on
 all clean values that every model covers. The zero-reference score is
 high for the established indicators
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">S_0=0.90</annotation></semantics></math>–<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.98</mn><annotation encoding="application/x-tex">0.98</annotation></semantics></math>),
@@ -3794,13 +3934,13 @@ significance of model differences.</h4>
 <p>Resampled pairwise on the same chains, the difference
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>S</mi><mi>μ</mi></msub><mo>=</mo><msubsup><mi>S</mi><mi>μ</mi><mrow><mi mathvariant="normal">W</mi><mi>S</mi><mn>4</mn></mrow></msubsup><mo>−</mo><msubsup><mi>S</mi><mi>μ</mi><mi>m</mi></msubsup></mrow><annotation encoding="application/x-tex">\Delta S_\mu=S_\mu^{\mathrm WS4}-S_\mu^{m}</annotation></semantics></math>
 has a positive lower bound in each of the 30 marginal 95% intervals
-(Table XIV); the smallest lower bound, 0.03, is against FRDM-2012. The
+(Table XV); the smallest lower bound, 0.03, is against FRDM-2012. The
 ten filters share masses and are algebraically related, so these 30
 comparisons are dependent and the intervals are not simultaneous; they
 show the same ranking under different weightings of the mass
 surface.</p>
 <h4 id="regional-skill.">Regional skill.</h4>
-<p>Table XV splits five filters into mass regions. WS4 is not best
+<p>Table XVI splits five filters into mass regions. WS4 is not best
 everywhere: in 8 of 25 cells another model is better, FRDM-2012 for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\Delta^{(3)}</annotation></semantics></math>
 above
@@ -3822,12 +3962,16 @@ is
 extrapolated in the 2016 reference file and 145 in the 2020 file. Both
 samples have non-extrapolated AME2026 values. This criterion does not
 determine the original measurement date or rule out overlap with model
-calibration. On these sets the rms errors are WS4 439, BSkG4 673, HFB-27
-715 and FRDM-2012 750 keV, and WS4 498, BSkG4 616, HFB-27 720 and
-FRDM-2012 741 keV (Table XVI). WS4 has the smallest mass rms on both
+calibration. The mass fits used AME2012 for WS4 and HFB-27 [46, 47],
+AME2003 for FRDM-2012 [48] and AME2020 for BSkG4 [49]. The earlier
+coverage subset can therefore overlap the BSkG4 calibration. This
+comparison tests masses. A filter test would require checking every
+contributing mass. On these sets the rms errors are WS4 439, BSkG4 673,
+HFB-27 715 and FRDM-2012 750 keV, and WS4 498, BSkG4 616, HFB-27 720 and
+FRDM-2012 741 keV (Table XVII). WS4 has the smallest mass rms on both
 subsets, although its error grows by a factor 1.4–1.6; BSkG4, last on
 all measured masses, is second on the new ones.</p>
-<p><strong>Table XIII.</strong> <span>Model skill on AME2026: number of
+<p><strong>Table XIV.</strong> <span>Model skill on AME2026: number of
 clean values, standard deviation of the data (keV), mean-reference skill
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>μ</mi></msub><annotation encoding="application/x-tex">S_\mu</annotation></semantics></math>
 and rms error (keV) for each model.</span></p>
@@ -3987,7 +4131,7 @@ and rms error (keV) for each model.</span></p>
 </tr>
 </tbody>
 </table>
-<p><strong>Table XIV.</strong> <span>Paired differences
+<p><strong>Table XV.</strong> <span>Paired differences
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>S</mi><mi>μ</mi></msub><mo>=</mo><msubsup><mi>S</mi><mi>μ</mi><mrow><mi mathvariant="normal">W</mi><mi>S</mi><mn>4</mn></mrow></msubsup><mo>−</mo><msubsup><mi>S</mi><mi>μ</mi><mi>m</mi></msubsup></mrow><annotation encoding="application/x-tex">\Delta S_\mu=S_\mu^{\mathrm WS4}-S_\mu^{m}</annotation></semantics></math>
 with 95% chain-bootstrap intervals.</span></p>
 <table>
@@ -4068,7 +4212,7 @@ BSkG4</th>
 </tr>
 </tbody>
 </table>
-<p><strong>Table XV.</strong> <span>Mean-reference skill
+<p><strong>Table XVI.</strong> <span>Mean-reference skill
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>μ</mi></msub><annotation encoding="application/x-tex">S_\mu</annotation></semantics></math>
 by mass region; the best model in each row is in bold.</span></p>
 <table>
@@ -4311,7 +4455,7 @@ by mass region; the best model in each row is in bold.</span></p>
 </tr>
 </tbody>
 </table>
-<p><strong>Table XVI.</strong> <span>Mass rms (keV) on all measured
+<p><strong>Table XVII.</strong> <span>Mass rms (keV) on all measured
 masses that every table covers and on masses newly covered relative to
 the 2016 and 2020 evaluations.</span></p>
 <table>
@@ -4352,6 +4496,66 @@ the 2016 and 2020 evaluations.</span></p>
 </tr>
 </tbody>
 </table>
+<h2 id="sensitivity-to-recent-precision-measurements">Sensitivity to
+recent precision measurements</h2>
+<p>Storage-ring measurements of Pt and Au [18] and the JYFLTRAP and
+TITAN campaigns involving Ba [75, 76] probe different parts of the mass
+surface. For a replacement vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>𝐦</mi></mrow><annotation encoding="application/x-tex">\delta\mathbf m</annotation></semantics></math>,
+the exact change is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>𝐅</mi><mo>=</mo><mi>W</mi><mi>δ</mi><mi>𝐦</mi></mrow><annotation encoding="application/x-tex">\delta\mathbf F=W\delta\mathbf m</annotation></semantics></math>,
+where each row of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+contains the combined mass weights. The following benchmarks retain the
+dated AME2026 inputs and use diagonal standard uncertainties. A
+replacement requires checking common references and prior inclusion in
+the evaluation.</p>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=126</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>205</mn></msup><annotation encoding="application/x-tex">^{205}</annotation></semantics></math>Au,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mn>3047</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>29</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\Delta^{(3)}_n=3047(29)</annotation></semantics></math> keV
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mo>=</mo><mn>879</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R^{\mathrm{OES}}_n=879(15)</annotation></semantics></math> keV
+use only non-extrapolated inputs. The coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>204</mn></msup><annotation encoding="application/x-tex">^{204}</annotation></semantics></math>Au
+is unity in the first quantity and zero in the second. The two-neutron
+shell gap also requires the extrapolated
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>207</mn></msup><annotation encoding="application/x-tex">^{207}</annotation></semantics></math>Au
+mass. In
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>204</mn></msup><annotation encoding="application/x-tex">^{204}</annotation></semantics></math>Pt
+the evaluated mass excess is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>18139.5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>97</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-18139.5(97)</annotation></semantics></math> keV.
+Increasing it alone by 116 keV would lower
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">S_{2n}</annotation></semantics></math>
+from 11590 to 11474 keV. This sensitivity calculation leaves the
+evaluated mass unchanged.</p>
+<p>In Ba,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>90.5</mn></mrow><annotation encoding="application/x-tex">N=90.5</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>192</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-192(8)</annotation></semantics></math> keV
+and at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>93.5</mn><annotation encoding="application/x-tex">93.5</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">15(12)</annotation></semantics></math> keV.
+The former probes the change of slope near the onset of deformation. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>90.5</mn><annotation encoding="application/x-tex">90.5</annotation></semantics></math>,
+WS4 and HFB-27 give negative values, whereas FRDM-2012 and BSkG4 give
+positive values. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">N=90</annotation></semantics></math>
+the coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>146</mn></msup><annotation encoding="application/x-tex">^{146}</annotation></semantics></math>Ba
+in both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\Delta^{(3)}_n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><annotation encoding="application/x-tex">R^{\mathrm{OES}}_n</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>.
+A decrease of 20 keV in this mass alone would raise each indicator by
+20 keV. Concurrent changes to neighbouring masses must be propagated
+together.</p>
 <h1 id="ame2026-updates-and-priorities-for-precision-measurements">AME2026
 updates and priorities for precision measurements</h1>
 <h4 id="the-screen.">The screen.</h4>
@@ -4367,7 +4571,7 @@ omits the covariance of the shared inputs. The tail is wider: 9 values
 (0.55%) have
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|&gt;3</annotation></semantics></math>,
 against 0.27% expected. One revised mass changes several filter values,
-so each value is traced to its dominant input (Table XVII, Fig. 10b).
+so each value is traced to its dominant input (Table XVIII, Fig. 10b).
 The 9 values beyond
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|=3</annotation></semantics></math>
 come from 4 revisions: new non-extrapolated values for
@@ -4384,13 +4588,12 @@ the excitation energy of the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><msup><mn>2</mn><mo>+</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3/2^+)</annotation></semantics></math>
 isomer also changed. The 47 values beyond
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|=2</annotation></semantics></math>
-come from 13 revisions. The
-AME2020<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>AME2026
-changes are therefore consistent with their uncertainties except for a
-handful of identified inputs.</p>
+come from 13 revisions. The remaining cases show no excess of large
+discrepancies under this prescription. Shared inputs and unavailable
+cross-edition covariances preclude a definitive calibration test.</p>
 <h4 id="candidates.">Candidates.</h4>
-<p>Three values pass the follow-up criteria (Table XVIII, Fig. 10c).
-Only for
+<p>Three values pass the follow-up criteria (Table XIX, Fig. 10c). Only
+for
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>n</mi></msub><annotation encoding="application/x-tex">C_n</annotation></semantics></math>
 at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>68</mn></msup><annotation encoding="application/x-tex">^{68}</annotation></semantics></math>As
@@ -4453,7 +4656,7 @@ blue: new coverage, grey: revised; black: values beyond
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|=3</annotation></semantics></math>.
 (c) The three values that pass the follow-up criteria: AME2026 relative
 to AME2020 (diamond) and to the four models.</span></p>
-<p><strong>Table XVII.</strong> <span>Input masses behind the filter
+<p><strong>Table XVIII.</strong> <span>Input masses behind the filter
 values with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|&gt;2</annotation></semantics></math>:
 number of values, change of the mass excess and the NUBASE ground-state
@@ -4592,8 +4795,8 @@ in the two editions.</span></p>
 </tr>
 </tbody>
 </table>
-<p><strong>Table XVIII.</strong> <span>Three distinct candidates pass
-the follow-up criteria. At
+<p><strong>Table XIX.</strong> <span>Three distinct candidates pass the
+follow-up criteria. At
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>80</mn></msup><annotation encoding="application/x-tex">^{80}</annotation></semantics></math>Y
 the neutron and proton contrasts coincide by Eq. (18), so a single row
 represents both.</span></p>
@@ -4651,9 +4854,9 @@ represents both.</span></p>
 structure</h1>
 <p>The liquid-drop picture relates binding to nuclear size and
 composition. The early work of von Weizsäcker and Bethe and Bacher [66,
-74] preceded the separation of macroscopic energy and shell
-corrections [75]. Royer studied alternative surface, isospin and charge
-terms [76]. Two liquid-drop fits without shell corrections test whether
+77] preceded the separation of macroscopic energy and shell
+corrections [78]. Royer studied alternative surface, isospin and charge
+terms [79]. Two liquid-drop fits without shell corrections test whether
 smaller global mass errors imply smaller errors in local mass
 differences.</p>
 <h2 id="two-complete-binding-energy-formulas">Two complete
@@ -4684,7 +4887,7 @@ B_9={}&amp;a_v A-a_s A^{2/3}-a_c Z(Z-1)A^{-1/3}\\
  &amp;-a_a A\,I^2+a_p P A^{-p}+a_{ss} A^{2/3} I^2\\
  &amp;-a_W |I|+a_d Z^2/A-a_k A^{1/3}.
 \end{aligned}</annotation></semantics></math></p>
-<p><strong>Table XIX.</strong> <span>AME2026 coefficients and a worked
+<p><strong>Table XX.</strong> <span>AME2026 coefficients and a worked
 example. Each term is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>j</mi></msub><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a_j X_j</annotation></semantics></math>.
 LD5 and LD9 refer to separate fits of Eqs. (29) and (30). A dash means
@@ -4794,7 +4997,7 @@ expansion</td>
 </tr>
 </tbody>
 </table>
-<p>Use one column of Table XIX throughout a calculation. The five common
+<p>Use one column of Table XX throughout a calculation. The five common
 coefficients are refitted. Nine counts linear terms, with a separate
 pairing exponent. Near constant density, radius scales as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">A^{1/3}</annotation></semantics></math>
@@ -4891,7 +5094,7 @@ excluding fitted-parameter uncertainty and model discrepancy.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>≡</mo><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>,</mo><msup><mi>R</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msup><mo>,</mo><mi>K</mi><mo>,</mo><mover><mi>A</mi><mo accent="true">‾</mo></mover><mo>,</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo>,</mo><msub><mi>C</mi><mi>Δ</mi></msub><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">D_3\equiv\Delta^{(3)},R^{\mathrm OES},K,\bar{A},G_{\mathrm OES},C_\Delta,C</annotation></semantics></math>
 in both directions have full covariance. Requiring central
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">Z\geq8</annotation></semantics></math>
-gives 3229/27063 for those filters. Table XX expands the set to 57662
+gives 3229/27063 for those filters. Table XXI expands the set to 57662
 rows with 10461 complete matrices. Rows overlap and include sign-related
 observables. The separation energies include the neutron or hydrogen
 reference mass.
@@ -4902,8 +5105,8 @@ The nine-point contrast
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">C_{\Delta,n}</annotation></semantics></math>
 equals
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>Z</mi><mo>+</mo><mn>1</mn></mrow></msup><msub><mi>δ</mi><mrow><mi>n</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(-1)^{Z+1}\delta_{np}</annotation></semantics></math>
-in the convention of Ref. [77].</p>
-<p><strong>Table XX.</strong> <span>AME2026 filter comparison in keV.
+in the convention of Ref. [69].</p>
+<p><strong>Table XXI.</strong> <span>AME2026 filter comparison in keV.
 Axis
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
 varies neutron number and
@@ -5468,13 +5671,13 @@ keV at odd
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
 Only the even subset excludes zero in these marginal comparisons. No
 multiple-testing adjustment was applied.</p>
-<p><strong>Table XXI.</strong> <span>Fixed historical parameters and
+<p><strong>Table XXII.</strong> <span>Fixed historical parameters and
 present refits. The first five columns of coefficients are in MeV. The
 exponent is dimensionless. The last three columns give mass rms in MeV
 and odd-centred three-point rms in keV (1185 AME2026 centres), with
 chain standard errors. Literature inputs are fixed as printed, with no
 assigned uncertainty. The fitted coefficients appear in
-Table XIX.</span></p>
+Table XX.</span></p>
 <table>
 <thead>
 <tr class="header">
@@ -5529,22 +5732,22 @@ Table XIX.</span></p>
 </tr>
 <tr class="even">
 <td style="text-align: left;">LD5</td>
-<td colspan="6" style="text-align: center;">Table XIX</td>
+<td colspan="6" style="text-align: center;">Table XX</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.08</mn><mo>±</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">3.08\pm0.15</annotation></semantics></math></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.18</mn><mo>±</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">3.18\pm0.16</annotation></semantics></math></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>354.9</mn><mo>±</mo><mn>21.1</mn></mrow><annotation encoding="application/x-tex">354.9\pm21.1</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">LD9</td>
-<td colspan="6" style="text-align: center;">Table XIX</td>
+<td colspan="6" style="text-align: center;">Table XX</td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.42</mn><mo>±</mo><mn>0.13</mn></mrow><annotation encoding="application/x-tex">2.42\pm0.13</annotation></semantics></math></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.45</mn><mo>±</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">2.45\pm0.12</annotation></semantics></math></td>
 <td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>333.3</mn><mo>±</mo><mn>18.8</mn></mrow><annotation encoding="application/x-tex">333.3\pm18.8</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
-<p>Table XXI uses the teaching examples of G. Röpke (R) [78] and P.
-Teixeira-Dias (T) [79]. For G. Royer and C. Gautier (G) [80], the
+<p>Table XXII uses the teaching examples of G. Röpke (R) [80] and P.
+Teixeira-Dias (T) [81]. For G. Royer and C. Gautier (G) [82], the
 present recalculation omits the shell correction in their Eq. (7). The
 LD fits have an in-sample advantage. The three-point residual is half
 the second difference along
@@ -5614,15 +5817,13 @@ identities such as Eq. (22) and from smooth scaling with
 <p>Five findings follow from the mass differences and model
 comparisons.</p>
 <ol>
-<li><p>The empirical OES decreases over the last isotopes below
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math>,
-82 and 126 and recovers over the first nuclei above
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N=50</annotation></semantics></math>,
-82 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">Z=28</annotation></semantics></math>,
-50, 82, with simultaneous intervals; below
+<li><p>The mean neutron OES increment rises across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn><mo>,</mo><mn>82</mn><mo>,</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=50,82,126</annotation></semantics></math>
+within matched chains. A corresponding recovery at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">Z=50</annotation></semantics></math>
+is unsupported. Below
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">Z=82</annotation></semantics></math>
-the increase is concentrated among deformed mid-shell isotones
+the increase is concentrated at mid-shell and depends on the window
 (Sec. VI).</p></li>
 <li><p>Odd-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
 OES increments scatter about a third more than
@@ -5636,7 +5837,7 @@ exceptions are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>15</mn></msup><annotation encoding="application/x-tex">^{15}</annotation></semantics></math>F
 and three neutron-deficient Tl isotopes (Sec. VIII).</p></li>
 <li><p>WS4 has the highest global point score on the ten filters in
-Table XIII. HFB-27 ranks last on nine. Every model has local
+Table XIV. HFB-27 ranks last on nine. Every model has local
 discrepancies in identifiable places, including WS4 after
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>132</mn></msup><annotation encoding="application/x-tex">^{132}</annotation></semantics></math>Sn
 and
@@ -5724,30 +5925,27 @@ odd-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics
 OES of Ca beyond
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">N=28</annotation></semantics></math>
 and the rise of the OES before the deformation onset in Gd.</p></li>
-<li><p><em>Closures.</em> The simultaneous intervals support a decline
-below
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn><mo>,</mo><mn>82</mn><mo>,</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=50,82,126</annotation></semantics></math>
-and recovery above
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn><mo>,</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">N=50,82</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>28</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">Z=28,50,82</annotation></semantics></math>.
-Below
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>82</mn></mrow><annotation encoding="application/x-tex">Z=82</annotation></semantics></math>
-the increase is concentrated among deformed mid-shell isotones. Above
+<li><p><em>Closures.</em> Neutron OES decreases below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>50</mn><mo>,</mo><mn>82</mn><mo>,</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=50,82,126</annotation></semantics></math>.
+Within the same chains the mean increment rises across each closure. At
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>126</mn></mrow><annotation encoding="application/x-tex">N=126</annotation></semantics></math>
-the mean is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>27</mn><annotation encoding="application/x-tex">27</annotation></semantics></math>
-keV with a simultaneous interval of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>36</mn><mo>,</mo><mn>92</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-36,92]</annotation></semantics></math>
-keV. Its sign depends on the window.</p></li>
+the upper mean alone is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>27</mn><annotation encoding="application/x-tex">27</annotation></semantics></math> keV
+with simultaneous interval
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>36</mn><mo>,</mo><mn>92</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-36,92]</annotation></semantics></math> keV.
+The few matched isotones at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">Z=50</annotation></semantics></math>
+show no recovery.</p></li>
 <li><p><em>Parity contrast.</em>
 Odd-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
 OES increments scatter more than
 even-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
 ones,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>O</mi></msub><mi>/</mi><msub><mi>σ</mi><mi>E</mi></msub><mo>=</mo><mn>1.32</mn></mrow><annotation encoding="application/x-tex">\sigma_O/\sigma_E=1.32</annotation></semantics></math>
-[1.08, 1.61], robust to measurement noise and uncertainty cuts. This
-fixes the negative sign of the covariance of
+[1.08, 1.61], with similar central estimates after noise subtraction and
+across uncertainty cuts. The most precise subset gives an interval of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.79</mn><mo>,</mo><mn>1.70</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.79,1.70]</annotation></semantics></math>,
+which includes unity. This fixes the negative sign of the covariance of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar{A}</annotation></semantics></math>.
@@ -5778,10 +5976,11 @@ and
 no model reproduces
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msup><annotation encoding="application/x-tex">R^{\mathrm{OES}}</annotation></semantics></math>
 in the deformed rare earths.</p></li>
-<li><p><em>Editions and precision.</em> The
-AME2020<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\to</annotation></semantics></math>AME2026
-changes are consistent with their uncertainties apart from four
-identified inputs. For independent inputs of equal precision, a 50 keV
+<li><p><em>Editions and precision.</em> Four mass inputs account for all
+nine changes beyond
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">3\sigma</annotation></semantics></math>
+under the adopted screening rule. Shared data limit calibration across
+evaluations. For independent inputs of equal precision, a 50 keV
 single-mass shift gives nominal
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">2\sigma</annotation></semantics></math>
 limits of 14.2–20.4 keV per mass across the eight filters. A 50 keV
@@ -5927,11 +6126,11 @@ the difference operators commute, hence
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>N</mi><mo>+</mo><mi>Z</mi></mrow></msup><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{\Delta,n}=(-1)^{N+Z}C_{\Delta,p}</annotation></semantics></math>.</p>
 <h1 class="unnumbered" id="data-availability">Data availability</h1>
 <p>The filter inputs comprise evaluated masses [6, 9] and nuclear-state
-data [69, 7, 10]. The WS4, HFB-27 and FRDM-2012 tables [46, 47, 48] come
-from RIPL-4 [81]. A separate table supplies the BSkG4 masses [49].
+data [70, 7, 10]. The WS4, HFB-27 and FRDM-2012 tables [46, 47, 48] come
+from RIPL-4 [83]. A separate table supplies the BSkG4 masses [49].
 Individual mass-filter values and their variation along isotopic chains
 can be checked on the University of Jyväskylä Chart of
-Nuclides [82].</p>
+Nuclides [84].</p>
 <h1 class="unnumbered" id="references">References</h1>
 <p>[1] D. Lunney, J. M. Pearson, and C. Thibault, <a href="https://doi.org/10.1103/RevModPhys.75.1021">Rev. Mod. Phys. <strong>75</strong>,
 1021</a> (2003).</p>
@@ -6070,36 +6269,40 @@ Jyv<span>ä</span>skyl<span>ä</span>, 2025, <a href="https://urn.fi/URN:ISBN:97
 Single-Particle Motion</em> (W. A. Benjamin, New York, 1969).</p>
 <p>[68] P. Ring and P. Schuck, <em>The Nuclear Many-Body Problem</em>
 (Springer, Berlin, 1980).</p>
-<p>[69] G. Audi <em>et al.</em>, <a href="https://doi.org/10.1088/1674-1137/41/3/030001">Chin. Phys. C <strong>41</strong>,
+<p>[69] B. S. Ishkhanov et al., <a href="https://doi.org/10.1088/1674-1137/43/1/014104">Chin. Phys. C
+<strong>43</strong>, 014104 (2019)</a>, Eq. (19).</p>
+<p>[70] G. Audi <em>et al.</em>, <a href="https://doi.org/10.1088/1674-1137/41/3/030001">Chin. Phys. C <strong>41</strong>,
 030001</a> (2017).</p>
-<p>[70] B. Efron, <a href="https://doi.org/10.1214/aos/1176344552">Ann.
+<p>[71] B. Efron, <a href="https://doi.org/10.1214/aos/1176344552">Ann.
 Stat. <strong>7</strong>, 1 (1979)</a>.</p>
-<p>[71] K. Heyde and J. L. Wood, <a href="https://doi.org/10.1103/RevModPhys.83.1467">Rev. Mod. Phys. <strong>83</strong>,
+<p>[72] K. Heyde and J. L. Wood, <a href="https://doi.org/10.1103/RevModPhys.83.1467">Rev. Mod. Phys. <strong>83</strong>,
 1467</a> (2011).</p>
-<p>[72] B. A. Marsh <em>et al.</em>, <a href="https://doi.org/10.1038/s41567-018-0292-8">Nat. Phys. <strong>14</strong>,
+<p>[73] B. A. Marsh <em>et al.</em>, <a href="https://doi.org/10.1038/s41567-018-0292-8">Nat. Phys. <strong>14</strong>,
 1163</a> (2018).</p>
-<p>[73] R. Simpson <em>et al.</em>, <a href="https://arxiv.org/abs/2607.05647">arXiv:2607.05647</a> [nucl-ex]
+<p>[74] R. Simpson <em>et al.</em>, <a href="https://arxiv.org/abs/2607.05647">arXiv:2607.05647</a> [nucl-ex]
 (2026).</p>
-<p>[74] H. A. Bethe and R. F. Bacher, <a href="https://doi.org/10.1103/RevModPhys.8.82">Rev. Mod. Phys.
+<p>[75] S. Rausch <em>et al.</em>, <a href="https://arxiv.org/abs/2612.07157">arXiv:2612.07157</a> [nucl-ex]
+(2026).</p>
+<p>[76] T.-H. Yeh <em>et al.</em>, <a href="https://arxiv.org/abs/2608.05476">arXiv:2608.05476</a> [nucl-ex]
+(2026).</p>
+<p>[77] H. A. Bethe and R. F. Bacher, <a href="https://doi.org/10.1103/RevModPhys.8.82">Rev. Mod. Phys.
 <strong>8</strong>, 82 (1936)</a>.</p>
-<p>[75] W. D. Myers and W. J. Swiatecki, <a href="https://doi.org/10.1016/0029-5582(66)90639-0">Nucl. Phys.
+<p>[78] W. D. Myers and W. J. Swiatecki, <a href="https://doi.org/10.1016/0029-5582(66)90639-0">Nucl. Phys.
 <strong>81</strong>, 1 (1966)</a>.</p>
-<p>[76] G. Royer, <a href="https://doi.org/10.1016/j.nuclphysa.2008.04.002">On the
+<p>[79] G. Royer, <a href="https://doi.org/10.1016/j.nuclphysa.2008.04.002">On the
 coefficients of the liquid drop model mass formulae and nuclear
 radii</a>, Nucl. Phys. A <strong>807</strong>, 105 (2008).</p>
-<p>[77] B. S. Ishkhanov et al., <a href="https://doi.org/10.1088/1674-1137/43/1/014104">Chin. Phys. C
-<strong>43</strong>, 014104 (2019)</a>, Eq. (19).</p>
-<p>[78] G. Röpke, <a href="https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf">Karpacz
+<p>[80] G. Röpke, <a href="https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf">Karpacz
 lectures, Part II</a> (2021), slide 5.</p>
-<p>[79] P. Teixeira-Dias, <a href="https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf">The
+<p>[81] P. Teixeira-Dias, <a href="https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf">The
 semi-empirical mass formula</a>, PH2510, Royal Holloway, University of
 London, p. 1.</p>
-<p>[80] G. Royer and C. Gautier, <a href="https://arxiv.org/abs/nucl-th/0608064">arXiv:nucl-th/0608064</a>,
+<p>[82] G. Royer and C. Gautier, <a href="https://arxiv.org/abs/nucl-th/0608064">arXiv:nucl-th/0608064</a>,
 Eqs. (5) and (7).</p>
-<p>[81] <em>Reference Input Parameter Library <span>RIPL-4</span>,
+<p>[83] <em>Reference Input Parameter Library <span>RIPL-4</span>,
 nuclear mass tables provided by S. Goriely</em>, IAEA Nuclear Data
 Section (2024).</p>
-<p>[82] Z. Ge, <a href="https://users.jyu.fi/~zgexy/CoN_PT/">Chart of
+<p>[84] Z. Ge, <a href="https://users.jyu.fi/~zgexy/CoN_PT/">Chart of
 Nuclides and Periodic Table</a>, University of Jyväskylä (accessed 18
 December 2026).</p>
 </body>

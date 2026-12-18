@@ -16,5 +16,5 @@ with open('evidence/claims.csv','w') as f:
     assert k==j
     r=src[k];count+=1
     w.writerow([r['number'],k,r['evidence'],r['scope'],r['primary_url'],a,b,x,y])
- assert count==sum(int(v['uses']) for v in src.values())==143 and len(src)==82
+ assert count==sum(int(v['uses']) for v in src.values())==151 and len(src)==84
  print(count,'aligned citation uses')

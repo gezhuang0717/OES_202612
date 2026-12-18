@@ -2,17 +2,25 @@
 
 [English PDF](EN/OES_EN.pdf) · [中文 PDF](ZH/OES_ZH.pdf) · [English source package](../downloads/OES_bib_EN.zip) · [中文源文件包](../downloads/OES_bib_ZH.zip)
 
-[Source guide](evidence/sources.md) · [82 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [143 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
+[Source guide](evidence/sources.md) · [84 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [151 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
+
+## Matched chains and parity | 同链与奇偶性检验
+
+[Python](evidence/recheck.py) · [Output](evidence/recheck.txt)
+
+From the repository root run python Literature/evidence/recheck.py with NumPy and pandas. Each closure row lists the axis, closure, lower-window start relative to the closure, paired count, mean change in keV, ordinary and Bonferroni interval endpoints, and matched chain labels. The parity exchange uses one random swap per whole chain. The Sb fractions assume diagonal errors. The last rows are AME2026 benchmarks. The header date identifies the input file. No alternative evaluation or external mass replacement is assumed.
+
+在仓库根目录运行上述脚本。各行依次给出方向、闭壳点、下方窗口起始偏移、配对链数、平均变化（keV）、普通与联合区间端点及链编号。奇偶标签按整链交换。Sb 方差占比采用对角近似。末行给出 AME2026 基准，文件日期取自表头。未替换外部质量值。
 
 ## Reading the evidence
 
 Each row of the concordance identifies one reference in one citation group, with line numbers in both TeX files. Context excerpts may include adjacent claims. The scope field describes what each work contributes. A cited source does not establish the authors’ own sample counts, fitted coefficients, window choices or significance tests.
 
-48 source texts were available, including preprints, 4 more works were checked at specific passages, 24 at abstract level including the AMDC index check, and 2 as web resources. For 43, 65, 67 and 68 only bibliographic or catalogue evidence was obtained. Full passage verification is still open for these and abstract-only claims. PDF search hits in sources.csv are navigation aids, not proof of support. No third-party papers are redistributed.
+48 source texts were available, including preprints, 4 more works were checked at specific passages, 24 at abstract level including the AMDC index check, and 2 as web resources. For 43, 65, 67, 68, 75 and 76 only bibliographic or catalogue evidence was obtained. Full passage verification is still open for these and abstract-only claims. PDF search hits in sources.csv are navigation aids, not proof of support. No third-party papers are redistributed.
 
 ## 核查范围
 
-引文表按每次引用逐条列出中英文源文件行号、上下文和文献适用范围。48 项可取得全文（含预印本），4 项核对了特定段落，24 项以摘要为依据，另有 2 项网站资源。第 43、65、67、68 项仅核对了书目信息。摘要及目录不能代替原文逐句核查。检索页码仅供定位。本文的统计结果须依据计算数据检验。
+引文表按每次引用逐条列出中英文源文件行号、上下文和文献适用范围。48 项可取得全文（含预印本），4 项核对了特定段落，24 项以摘要为依据，另有 2 项网站资源。第 43、65、67、68、75、76 项仅核对了书目信息。摘要及目录不能代替原文逐句核查。检索页码仅供定位。本文的统计结果须依据计算数据检验。
 
 ## Reproduction | 复核
 

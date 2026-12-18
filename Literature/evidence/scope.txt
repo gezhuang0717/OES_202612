@@ -66,15 +66,17 @@ Rare-earth mass spectroscopy and HIBISCUS commissioning. Thesis catalogue record
 Historical mass formula. Current LD basis choices belong to this paper.
 Single-particle and pairing background. Edition confirmed, precise page still required.
 Many-body pairing background. Publisher link points to a later printing. Original edition page still required.
+Eq. (19) for pairing convention. Distinguish sign in binding from sign in mass.
 NUBASE2016 historical state comparison.
 Bootstrap principle. Chain resampling and intervals are implementation choices here.
 General review of shape coexistence.
 Hg shape staggering. Evidence does not establish causality for the full Pt–Au–Hg sample.
 TITAN measurements of 137,138Sb. No assumption of independence from AME2026.
+Measurement campaign only. Replacement inputs require full-text verification.
+Measurement campaign only. Replacement inputs require full-text verification.
 Section 30, p. 165, discusses Weizsäcker’s semiempirical formulae.
 Macroscopic mass description with deformation and shell effects.
 Alternative charge and surface terms in liquid-drop fits.
-Eq. (19) for pairing convention. Distinguish sign in binding from sign in mass.
 Lecture slide 5. Fixed example coefficients, no reported parameter covariance used.
 PH2510 p. 1. Fixed teaching example with its own A exponent.
 Eqs. (5) and (7). Omitting the shell term is a modification by the present authors.
