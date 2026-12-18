@@ -1,9 +1,21 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-## APS manuscripts and citation review | 双语论文及文献核查
+## Latest final manuscripts | 最新定稿 · 2026-12-18
 
-[English paper](Literature/EN/OES_EN.pdf) · [中文论文](Literature/ZH/OES_ZH.pdf) · [English ZIP](downloads/OES_bib_EN.zip) · [中文 ZIP](downloads/OES_bib_ZH.zip) · [82 sources](Literature/evidence/sources.md) · [Citation concordance](Literature/evidence/claims.csv) · [Checks and limits](Literature/)
+**Start with the PDFs in `Literature/`.** Each source ZIP contains the corresponding TeX file, typeset PDF and all 12 vector figures.
 
+**请优先阅读以下中英文定稿。** 每个压缩包均含对应的 TeX 源文件、排版 PDF 和 12 幅矢量图。
+
+| Language | Paper | Source | Word | Web | Markdown | Source package |
+|---|---|---|---|---|---|---|
+| English | [PDF](Literature/EN/OES_EN.pdf) | [TEX](Literature/EN/OES_EN.tex) | [DOCX](Literature/EN/OES_EN.docx) | [HTML](Literature/EN/OES_EN.html) | [MD](Literature/EN/OES_EN.md) | [ZIP](downloads/OES_bib_EN.zip) |
+| 中文 | [PDF](Literature/ZH/OES_ZH.pdf) | [TEX](Literature/ZH/OES_ZH.tex) | [DOCX](Literature/ZH/OES_ZH.docx) | [HTML](Literature/ZH/OES_ZH.html) | [MD](Literature/ZH/OES_ZH.md) | [ZIP](downloads/OES_bib_ZH.zip) |
+
+[Manuscript snapshot · f26ffe5](https://github.com/gezhuang0717/OES_202612/commit/f26ffe59686125b8efbcf256de58a97007d9f979) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [82 sources](Literature/evidence/sources.md) · [143 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
+
+These are the current author manuscripts. Full-text citation review remains incomplete. Earlier paper editions are preserved below with the analysis files.
+
+以上为当前作者定稿，部分引文尚待全文核查。下方保留历次稿件及分析资料。
 
 ## Earlier manuscripts | 早期论文
 
