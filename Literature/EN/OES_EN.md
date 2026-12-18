@@ -10,7 +10,7 @@ Correspondence <zhuang.z.ge@jyu.fi>
 
 # Abstract {#abstract .unnumbered}
 
-The three-point odd--even staggering (OES) indicator $\Delta_n^{(3)}$ depends on both pairing and shell structure. Along an isotopic chain, the change in $\Delta_n^{(3)}$ from $N-2$ to $N$ equals $(-1)^N R_n$, where $R_n$ is the deviation of the two-neutron separation energy from the mean of its two nearest neighbours. The sum of two adjacent residuals gives half the difference between successive two-neutron shell gaps. Filter values derived from non-extrapolated AME2026 masses provide a benchmark for four global mass models. Across 1525 adjacent pairs away from shell closures, the ratio of odd- to even-neutron standard deviations of the increments is 1.32 (95% interval 1.08--1.61). In 1002 of 1006 odd-$Z$ cases the neutron OES is smaller than the mean of the two adjacent even-$Z$ chains. The suppression weakens beyond $^{208}$Pb. The evidence beyond $^{132}$Sn depends more strongly on mass correlations. Extending the liquid-drop model from five to nine terms reduces the mass rms error from $3.178\pm0.169$ to $2.446\pm0.134$ MeV. For 2136 neutron OES increments the difference in rms errors, LD9 minus LD5, is $-5.3$ keV (paired 95% interval $[-34.7,24.4]$ keV). The gain in global accuracy therefore does not establish an overall improvement in local OES increments.
+This study introduces a family of local mass filters to probe the interplay of pairing and shell structure through changes in nuclear odd--even staggering (OES). The two-neutron separation-energy residual $R_n$ determines the same-parity increment $R^{\mathrm{OES}}_n=(-1)^N R_n=\Delta^{(3)}_n(N)-\Delta^{(3)}_n(N-2)$. Related filters track changes in the two-neutron shell gap ($K$), the parity-averaged OES slope and curvature ($\bar{A}$, $G_{\mathrm{OES}}$), and the contrast between neighbouring isotopic chains ($C_{\Delta,n}$) and its evolution ($C$). Applied to non-extrapolated AME2026 masses, these filters reveal a decline in neutron OES approaching $N=50$, 82 and 126 from below and a recovery above $N=50$ and 82. For 1525 adjacent pairs away from closures, the standard deviation of $R^{\mathrm{OES}}_n$ at odd $N$ is 1.32 times that at even $N$ (95% interval 1.08--1.61). In 1002 of 1006 odd-$Z$ cases, neutron OES is smaller than the mean of the neighbouring even-$Z$ chains. The suppression weakens beyond $^{208}$Pb. Evidence for recovery beyond $^{132}$Sn depends on mass correlations. Complete covariance matrices are available for 425 of 2151 neutron OES increments, with a median ratio of covariance-based to diagonal uncertainties of 0.992. Comparison with AME2020 traces nine large filter changes to four mass inputs. Among four global models, WS4 leads the ten global filter scores but underestimates the recovery in Sb and Bi. Extending the liquid-drop model from five to nine terms reduces the root-mean-square mass error from $3.178\pm0.169$ to $2.446\pm0.134$ MeV. For 2136 neutron OES increments, the corresponding change is $-5.3$ keV (paired 95% interval $[-34.7,24.4]$ keV). Improved global mass accuracy therefore does not guarantee more accurate local OES predictions.
 
 # Introduction
 
@@ -42,7 +42,7 @@ Doctoral work at the trap facilities has studied pairing and quadrupole correlat
 
 #### Scope.
 
-Starting from the curvature residual $R_n$ of $S_{2n}$, the analysis proceeds in six steps.
+A large three-point gap can persist along an isotopic chain or change abruptly at a shell closure. The same-parity increment $R^{\mathrm{OES}}_n$ distinguishes these behaviours. The related filters compare the two neutron-number parities and test whether a local feature persists in neighbouring chains. The analysis proceeds in six steps.
 
 1.  The derivation gives exact kernels, rejection orders, frequency responses and centres for a family of filters, including their limits (Sec. II);
 
@@ -62,7 +62,7 @@ Two correlations arise from parity structure and the smooth mass dependence of t
 
 ## Physical interpretation of the mass filters
 
-Several observables are exact combinations of established mass differences. Each name identifies the physical quantity being compared.
+The filters combine established mass differences along two directions. At fixed $Z$, $R^{\mathrm{OES}}_n$ and $K$ track changes in OES and the shell gap, respectively. The parity averages $\bar{A}$ and $G_{\mathrm{OES}}$ characterize the slope and curvature of the OES amplitude. At fixed $N$, $C_{\Delta,n}$ compares three adjacent isotopic chains. Its increment $C$ tracks the evolution of that contrast along the chains. These observables share input masses and need not be statistically independent.
 
 #### Two-neutron separation-energy residual $R_n$.
 
@@ -349,9 +349,9 @@ $\delta_{2n}$ rejects a constant staggering and a linear slope, but it removes o
 
 The comparison gives three results that hold on exact test surfaces.
 
-#### The staggering is suppressed without a model.
+#### Response to constant staggering.
 
-Every new filter returns zero for any constant staggering and for smooth backgrounds up to degree 2 ($R^{\mathrm{OES}}$, $K$), 3 ($\bar{A}$) or 4 ($G_{\mathrm{OES}}$). Changes of the staggering and of shell structure therefore appear without first fitting a smooth mass formula. Their rms values on AME2026 are 245 keV for $\bar{A}$, 340 keV for $R^{\mathrm{OES}}$ and 480 keV for $K$, compared with 1192 keV for $\Delta^{(3)}$. The suppression has the limits given in Sec. II: curved backgrounds and curved staggering amplitudes leak.
+The four longitudinal filters $R^{\mathrm{OES}}$, $K$, $\bar{A}$ and $G_{\mathrm{OES}}$ vanish for staggering of constant amplitude and for smooth backgrounds up to degree 2 ($R^{\mathrm{OES}}$, $K$), 3 ($\bar{A}$) or 4 ($G_{\mathrm{OES}}$). Changes of the staggering and of shell structure therefore appear without first fitting a smooth mass formula. Their rms values on AME2026 are 245 keV for $\bar{A}$, 340 keV for $R^{\mathrm{OES}}$ and 480 keV for $K$, compared with 1192 keV for $\Delta^{(3)}$. The suppression has the limits given in Sec. II: curved backgrounds and curved staggering amplitudes leak.
 
 #### The slope of the staggering is measured directly.
 
@@ -408,7 +408,7 @@ For the eight one-dimensional filters in Table IV, a 50 keV shift of one mass 
 
 On the data, the established indicators and the new filters rank the four models in nearly the same way (Fig. 2c and Sec. X). Measured against the variance of the data, every filter separates the models: $S_\mu$ ranges from 0.20 to 0.96 for the established indicators and from $-$`<!-- -->`{=html}0.75 to 0.80 for the new filters. The new filters are not better discriminators; their value is that they show which components of the mass surface a model fails to reproduce.
 
-The new filters come at a cost. They need 4--9 masses instead of 3--5, which reduces the number of clean values by up to a fifth ($\Delta^{(3)}$: 2356; $G_{\mathrm{OES}}$: 1848). Their noise gains, 1.32--2.12, lie between those of $\Delta^{(3)}$ (1.22) and $\delta_{2n}$ (2.45).
+The five new filters in the model comparison require 4--9 masses, compared with 3--5 for the established indicators. The additional increment $C$ requires 12 distinct masses after cancellation of shared terms and is outside this benchmark. The number of usable values falls from 2356 for $\Delta^{(3)}$ to 1848 for $G_{\mathrm{OES}}$, a reduction of 21.6%. The five filters have white-noise gains of 1.32--2.12, between those of $\Delta^{(3)}$ (1.22) and $\delta_{2n}$ (2.45).
 
 # Isotopic chains: from masses to $R^{\mathrm{OES}}_n$
 
@@ -601,7 +601,7 @@ Table XI and Fig. 8b apply both filters to synthetic surfaces at the same posi
 
 **Figure 8.** (a) $C_{\Delta,n}$ versus $\delta V_{pn}$ at 1857 common clean positions, by parity of $Z$ (colour) and $N$ (marker), with the Spearman correlation of each class; $\delta V_{pn}$ is on a logarithmic scale. All points appear at their calculated values. (b) Fraction of negative $C_{\Delta,n}$ at odd $Z$, parity-aligned correlation and partial correlation given $A$ and $I$, for the data and for synthetic surfaces evaluated at the same positions.
 
-**Table IX.** The odd-$Z$ values with $C_{\Delta,n}>0$ (keV): value and diagonal uncertainty, worst-case bound, $N-Z$, ground-state $J^\pi$, states below 300 keV of the nuclides in the stencil (excitation energy in keV, NUBASE2026), and the model values.
+**Table IX.** The odd-$Z$ values with $C_{\Delta,n}>0$ (keV): value and diagonal uncertainty, correlation-independent upper bound, $N-Z$, ground-state $J^\pi$, states below 300 keV of the nuclides in the stencil (excitation energy in keV, NUBASE2026), and the model values.
 
   Nucleus        $C_{\Delta,n}$   $\sigma_{\max}$                   $N-Z$ $J^\pi$     states below 300 keV in the stencil                                                                                                    WS4                    HFB-27                      FRDM   BSkG4
   ------------ ---------------- ----------------- ----------------------- ----------- ---------------------------------------------------------------------------------------------------------------- ------------------------- ------------------------- ------------------------- -------
@@ -644,9 +644,13 @@ The distinction between the local minimum and its magnitude is most apparent in 
 
 The odd nucleons beyond the two cores occupy well-identified orbitals. The ground states of $^{133}$Sn ($7/2^-$) and $^{133}$Sb ($7/2^+$) are the $\nu f_{7/2}$ and $\pi g_{7/2}$ single-particle states, and those of $^{209}$Pb ($9/2^+$) and $^{209}$Bi ($9/2^-$) the $\nu g_{9/2}$ and $\pi h_{9/2}$ states; the odd--odd ground states of $^{134}$Sb $(0^-)$ and $^{210}$Bi $(1^-)$ are members of the $\pi g_{7/2}\nu f_{7/2}$ and $\pi h_{9/2}\nu g_{9/2}$ multiplets \[10\]. The deep minimum at $N=N_c+1$ coincides with these first odd--odd nuclei beyond the cores, in which a single proton--neutron pair outside the core contributes its interaction energy; $-C_{\Delta,n}$ measures the corresponding reduction of the neutron OES. That the contrast recovers as neutrons are added is consistent with this pair energy being diluted as pairing correlations among the added neutrons develop; a quantitative account needs shell-model calculations.
 
-#### The recovery.
+#### Sensitivity to mass correlations.
 
-It is measured by $C$, the same-parity change of $C_\Delta$ (Table XII). For Bi it is unambiguous: $C=136\pm6$ keV at $N=130$, still $13.5\sigma$ under the worst-case correlation. For Sb, $C=53\pm11$ keV at $N=85$ and $115\pm37$ keV at $N=86$: $5.0$ and $3.1$ standard deviations with diagonal errors, but only $2.0$ and $1.7$ under the worst-case bound. The Sb recovery is therefore probable but not established until the covariance of the Sb inputs is known.
+Complete AMDC covariance submatrices are available for 10 of the 60 AME2026 contrasts in Fig. 9. The same two uncertainty measures are shown for all chains to permit comparison. For $^{134}$Sb, $C_{\Delta,n}=-396.77$ keV, with a diagonal standard uncertainty of 3.85 keV and an upper bound of 9.29 keV. The bound follows from $|\mathrm{Cov}(m_i,m_j)|\leq\sigma_i\sigma_j$. It tests sensitivity to unknown correlations without changing the central value.
+
+#### Recovery beyond the closure.
+
+The increment $C$ measures the change in $C_{\Delta,n}$ over two neutrons (Table XII). Its uncertainty follows from the combined mass weights after cancellation of shared terms. For Bi at $N=130$, $C=136\pm6$ keV with diagonal propagation and $C/\sigma_{\max}=13.5$. For Sb at $N=85$ and 86, the corresponding increments are $53\pm11$ and $115\pm37$ keV. Their ratios to the diagonal uncertainties are 5.0 and 3.1, whereas the conservative ratios $C/\sigma_{\max}$ are 2.0 and 1.7. Thus the evidence for recovery in Sb is more sensitive to the unknown correlations than in Bi.
 
 #### The models.
 
@@ -654,9 +658,9 @@ WS4, the best model globally (Sec. X), underestimates the recovery after both c
 
 ![image](figures/figG6_odd_proton.png){width="5.8in"}
 
-**Figure 9.** The neutron OES contrast $C_{\Delta,n}$ around $^{56}$Ni, $^{132}$Sn and $^{208}$Pb. The abscissa is the neutron number relative to the closed shell (dotted line). Top panels show AME2026 values for $Z_c-1$ (open squares) and $Z_c+1$ (filled circles), where $Z_c$ is the core proton number. Bars show diagonal uncertainties. Middle panels compare the $Z_c+1$ chain with all four models. Bottom panels show model minus AME2026. Shading indicates the upper bound on the mass-induced uncertainty, centred on zero in the residual panels. Vertical scales vary by panel.
+**Figure 9.** The neutron OES contrast $C_{\Delta,n}$ around $^{56}$Ni, $^{132}$Sn and $^{208}$Pb. The abscissa is the neutron number relative to the closed shell (dotted line). Top panels show AME2026 values for $Z_c-1$ (open squares) and $Z_c+1$ (filled circles), where $Z_c$ is the core proton number. Bars show standard uncertainties propagated with zero off-diagonal covariances. Middle panels compare the $Z_c+1$ chain with all four models. Bottom panels show model minus AME2026. The shaded half-width $\sigma_{\max}=\sum_i |w_i|\sigma_i$ bounds the propagated standard uncertainty for any admissible mass correlations. Bands are centred on the AME2026 values in the upper two rows and on zero in the residual panels. They carry no assigned confidence level. Vertical scales vary by panel.
 
-**Table XII.** Same-parity change $C$ (keV) of the odd-proton contrast after $^{132}$Sn and $^{208}$Pb, with the diagonal uncertainty $\sigma$, the worst-case bound $\sigma_{\max}$, and the model residuals.
+**Table XII.** Same-parity change $C$ (keV) of the odd-proton contrast after $^{132}$Sn and $^{208}$Pb, with the diagonal uncertainty $\sigma$, the correlation-independent upper bound $\sigma_{\max}$, and the model residuals.
 
   ------------ ----- ---------- ----------------- ------------ ------------------- ------------------------- ------------------------- ------------------------- -------------------------
                                                                                            model $-$ AME2026                                                     
@@ -915,11 +919,11 @@ The signed endpoint change in Fig. 12 $T_n=\Delta_n^{(3)}(M+2)-\Delta_n^{(3)}(M
 
 The filters are exact linear operators with known rejection orders, frequency responses and centres. They suppress chosen components of the mass surface; they do not decompose the binding energy into independent pairing, shell and proton--neutron parts. $K$ is a second difference of $S_{2n}$ and a third difference of the mass, and it responds to a cubic background and to staggering whose amplitude varies quadratically. $\bar{A}$ leaks quartic backgrounds. Correlations between filters follow from identities such as Eq. (21) and from smooth scaling with $A$ (Sec. VIII), and must be read with both in mind.
 
-#### Established.
+#### Empirical results.
 
-Five results do not depend on an interpretation.
+Five findings follow from the mass differences and model comparisons.
 
-1.  The empirical OES decreases over the last isotopes below $N=50$, 82 and 126 and recovers over the first nuclei above $N=50$, 82 and $Z=28$, 50, 82, with simultaneous intervals; below $Z=82$ it increases, because of the deformed mid-shell isotones (Sec. VI).
+1.  The empirical OES decreases over the last isotopes below $N=50$, 82 and 126 and recovers over the first nuclei above $N=50$, 82 and $Z=28$, 50, 82, with simultaneous intervals; below $Z=82$ the increase is concentrated among deformed mid-shell isotones (Sec. VI).
 
 2.  Odd-$N$ OES increments scatter about a third more than even-$N$ ones. The self-consistent HFB-27 and BSkG4 tables give a larger variance contrast; WS4 reverses it and FRDM-2012 shows none (Sec. VII).
 
@@ -947,7 +951,7 @@ Calibration overlap is possible even for the coverage subsets in Sec. X. The ma
 
 The two liquid-drop references in Sec. XII show why mass and local errors must be reported separately. At fixed inputs, covariance changes the uncertainty of a filter. Selecting only complete matrices also changes the nuclei being compared.
 
-The curvature residual of $S_{2n}$ generates a family of local mass filters with analytically determined kernels, rejection orders, frequency responses and centres. Controlled perturbations compare these filters with $\Delta^{(3,4,5)}$, $\delta_{2n}$ and $\delta V_{pn}$. Separate comparisons for odd and even nucleon numbers quantify the agreement between AME2026 and the four global models.
+The new filters resolve changes in OES along isotopic chains and differences between neighbouring chains. Their kernels, rejection orders, frequency responses and centres follow analytically from finite differences of the masses. Tests with controlled perturbations establish how their responses differ from those of $\Delta^{(3,4,5)}$, $\delta_{2n}$ and $\delta V_{pn}$. The new and established filters give similar overall rankings of the four models. The parity-resolved comparisons identify local discrepancies that the global rankings obscure.
 
 1.  *Chains.* Followed from $S_{2n}$ to $R^{\mathrm{OES}}_n$, the filters show the closures, the subshells of Ca, the onsets of deformation at $N=60$ and $N=90$, and the reduced OES of odd-$Z$ chains; the models fail in specific places, such as the odd-$N$ OES of Ca beyond $N=28$ and the rise of the OES before the deformation onset in Gd.
 
@@ -955,7 +959,7 @@ The curvature residual of $S_{2n}$ generates a family of local mass filters with
 
 3.  *Parity contrast.* Odd-$N$ OES increments scatter more than even-$N$ ones, $\sigma_O/\sigma_E=1.32$ \[1.08, 1.61\], robust to measurement noise and uncertainty cuts. This fixes the negative sign of the covariance of $K$ and $\bar{A}$. As a fluctuation of the odd-neutron energy its effective scale is 84 keV \[45, 113\] for uncorrelated fluctuations; the self-consistent models give a larger contrast, WS4 gives the opposite sign, and the FRDM-2012 interval includes zero.
 
-4.  *Odd-proton contrast.* $C_\Delta$ is a mixed difference of the unit-step proton--neutron interaction and is negative at odd $Z$ almost everywhere, as an odd--odd binding term predicts; its association with $\delta V_{pn}$ within parity classes is reproduced by smooth null surfaces. Next to $^{208}$Pb the odd-proton reduction recovers unambiguously; next to $^{132}$Sn the recovery is probable but needs the covariance of the Sb inputs.
+4.  *Odd-proton contrast.* $C_\Delta$ is a mixed difference of the unit-step proton--neutron interaction and is negative at odd $Z$ almost everywhere, as an odd--odd binding term predicts; its association with $\delta V_{pn}$ within parity classes is reproduced by smooth null surfaces. The suppression weakens beyond $^{208}$Pb. The significance of the corresponding trend beyond $^{132}$Sn depends on the covariance of the Sb masses.
 
 5.  *Models.* WS4 leads the ten global filter scores and has the lowest mass rms on both coverage subsets, but it gives almost no odd-proton recovery after $^{132}$Sn and $^{208}$Pb; no model reproduces $R^{\mathrm{OES}}$ in the deformed rare earths.
 

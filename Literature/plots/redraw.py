@@ -59,6 +59,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--results", required=True)
 ap.add_argument("--out", required=True); ap.add_argument("--lang", default="en", choices=["en", "zh"])
 
+ap.add_argument("--fig9",action="store_true")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 P.use_style()
@@ -86,7 +87,7 @@ ZH = {"neutron number N": "中子数 N", "distance from closure": "与壳闭合�
       "LD": "液滴", "odd-proton contrast": "奇质子对比", "model − AME2026": "模型 − AME2026", "core": "核芯",
       "distribution of z_sys": "z_sys 分布", "unit normal": "标准正态", "number of filter values": "滤波值个数",
       "values beyond |z| = 2 by revised mass": "按修订质量归类的 |z| > 2 值", "first measured": "首次测量",
-      "revised": "修订", "even": "偶", "odd": "奇", "fraction / correlation": "比例 / 相关系数", "worst case": "最坏情形",
+      "revised": "修订", "even": "偶", "odd": "奇", "fraction / correlation": "比例 / 相关系数", "upper bound": "上界",
       "measured masses only": "仅测量质量", "simultaneous": "联合"}
 T = (lambda s: ZH.get(s, s)) if a.lang == "zh" else (lambda s: s)
 V5 = json.load(open(os.path.join(a.results, "v5.json")))
@@ -318,11 +319,12 @@ def figG():
     hs = [Line2D([], [], ls="-", marker="o", color="black", ms=3, lw=0.8, label=T("core") + " $Z+1$"),
           Line2D([], [], ls="-", marker="s", color="0.45", mfc="white", ms=3, lw=0.8, label=T("core") + " $Z-1$")] + \
          [Line2D([], [], color=MC[m], lw=1.0, ls=MLS[m], marker=MMK[m], ms=2.6, label=m) for m in MODELS] + \
-         [plt.Rectangle((0, 0), 1, 1, color="0.4", alpha=0.18, label=T("worst case"))]
+         [plt.Rectangle((0, 0), 1, 1, color="0.4", alpha=0.18, label=T("upper bound")+r" $\pm\sigma_{\max}$")]
     fig.legend(handles=hs, fontsize=6.3, loc="lower center", ncol=7, frameon=False, bbox_to_anchor=(0.5, -0.005), columnspacing=0.8)
     fig.tight_layout(h_pad=0.5, w_pad=0.8, rect=(0, 0.045, 1, 1)); P.save(fig, out("figG6_odd_proton"))
 
 figG()
-figC_models()
-figD()
-figF()
+if not a.fig9:
+    figC_models()
+    figD()
+    figF()
