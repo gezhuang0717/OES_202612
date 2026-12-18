@@ -1,0 +1,128 @@
+1. Text, references, equations and table contents
+EN references 101 citation keys used 181 unique DOI links 86 internal cross-references 150 figures 14 pages 35
+EN contact, affiliation, typesetting and text checks passed
+ZH references 101 citation keys used 181 unique DOI links 86 internal cross-references 150 figures 14 pages 31
+ZH contact, affiliation, typesetting and text checks passed
+32 equations matched in English and Chinese
+23 tables matched in English and Chinese
+2. Captions, graphics and cross-format coverage
+EN 1. Complete text scanned for unresolved placeholders and first-person wording
+EN 2. 37 captions linked, 14 distinct single-page graphics rendered
+EN 3. Word, HTML, and Markdown checks passed
+ZH 1. Complete text scanned for unresolved placeholders and first-person wording
+ZH 2. 37 captions linked, 14 distinct single-page graphics rendered
+ZH 3. Word, HTML, and Markdown checks passed
+37 caption numeral sets agree, including Chinese four-point wording.
+EN 1602 [1.         0.91459742 0.0068032 ]
+ZH 1602 [1.         0.91461103 0.00694817]
+3. Source and PDF citation sequence, page order, package equality
+EN 35 pages
+150 cross-references, 101 references, 181 citation uses
+figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
+table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
+ZH 31 pages
+150 cross-references, 101 references, 181 citation uses
+figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
+table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
+Filter-model pairs 40 maximum score differences {'diff_mu': 1.2587652808981886e-07, 'diff_0': 1.24150367764031e-07}
+Common model sample 20864 distinct anchors across all filters 2384
+Map rows 8004 maximum difference (keV) 5.000001692678779e-07
+Map counts {'Abar': 2040, 'C': 1773, 'K': 2040, 'Roes': 2151}
+EN 14 figures, no half-integer nuclear counts assigned
+ZH 14 figures, no half-integer nuclear counts assigned
+PASS  R kernel == S2 definition                    max dev 4.1e-12 keV
+PASS  Roes == D3(N) - D3(N-2)                      max dev 9.1e-13 keV
+PASS  R kills quadratic + constant OES             max |R| 0.0e+00
+PASS  R of 2N^3 equals 12 (= d3ME/dN3)             value 12.0
+PASS  K . Abar kernels orthogonal                  dot 0.0
+PASS  G == 1/2 sum of same-parity d2(D3)           max dev 1.8e-12 keV
+PASS  kernel norms                                 {'CD': 2.25, 'D3': 1.5, 'R': 2.5, 'K': 3.0, 'Abar': 1.75, 'G': 4.5, 'C': 3.75}
+PASS  mass_1 reader (synthetic line)               {(50, 82): Entry(me=-76546.6, sigma=2.0, extrapolated=False)}
+PASS  C == CD(N) - CD(N-2)                         max dev 1.8e-12 keV
+PASS  k_CD kernel == CD definition                 max dev 9.1e-13 keV
+PASS  K == [d2n(N) - d2n(N-1)]/2                   max dev 2.7e-12 keV
+PASS  Delta5 == [D3(N-1)+2D3(N)+D3(N+1)]/4         max dev 4.5e-13 keV
+PASS  NUBASE token reader == fixed columns (2020)  3558 nuclides
+PASS  C_Dn = (-1)^(N+Z) C_Dp  (random surface)     max dev 3.6e-11 keV
+PASS  C_Dn = -(1/4)(-1)^N d2_N d2_Z ME             max dev 3.6e-11 keV
+PASS  A1 R^OES decomposition (eq:roesdecomp)                                        max dev 4.72e-11 keV
+PASS  A2 K decomposition, corrected coefficient 1/2                                 max dev 1.17e-10 keV
+PASS  A3 earlier printed coefficients are wrong                                     max dev of the old form 847 keV
+PASS  A3b example A=(0,1,0,0): R_n(N)=1, R_n(N+1)=-1/2, K=1/2                       R_n(N)=1.0, R_n(N+1)=-0.5, K=0.5
+PASS  A4 Abar background -(1/4)(-1)^N (D2g_N - D2g_{N+1})                           max dev 4.34e-11 keV
+PASS  A4b Abar = (3/4)(A_N+A_{N+1}) + (1/4)(A_{N-1}+A_{N+2}) + background           max dev 5.50e-11 keV
+PASS  A5 K and Abar weights as printed; scalar product 0                            K [0.5, -0.5, -1.0, 1.0, 0.5, -0.5]; Abar [-0.25, 0.75, -0.5, -0.5, 0.75, -0.25]; dot 0.0
+PASS  A6 C = C_Delta(N) - C_Delta(N-2); C: 12 masses, sum w^2 3.75; G: sum w^2 4.5  dev 5.1e-11; C 12 masses, 3.75; G 4.5
+PASS  A7 C_Delta,n = (-1)^N/4 d_N^2 d_Z^2 B                                         max dev 2.91e-11 keV
+PASS  A8 C_Delta,n = (-1)^(Z+1) delta_np (Madland-Nix, Ishkhanov Eq. 19)            max dev 4.35e-10 keV
+10/10 passed
+44 130 0.07773334823531128 0.9027687926897485 1.0556399860462935
+7 13 0.4497398637036561 0.8735930563904122 0.9910326337984251
+13 coverage checks and 7 independent scalar sums passed
+475e2b8e092ccb12855a2e0f56e51bbc72af797aaa385f173ad5afb4ec0ebe45 0                                                     DATE 24 Oct 2026 TIME 17:19
+n 28 -5 6 223 [ 44 412 -17 478] [19, 20, 21, 22, 23, 24]
+n 28 -4 7 126 [-32 301 -82 365] [19, 20, 21, 22, 23, 24, 25]
+n 50 -5 9 116 [ 58 166  35 178] [34, 35, 36, 37, 38, 39, 40, 41, 42]
+n 50 -4 9 140 [ 96 184  79 197] [34, 35, 36, 37, 38, 39, 40, 41, 42]
+n 82 -5 10 80 [ 49 106  36 114] [53, 54, 55, 56, 57, 58, 59, 60, 61, 62]
+n 82 -4 11 128 [ 96 161  84 173] [53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 65]
+n 126 -5 8 126 [ 75 178  57 198] [82, 83, 84, 85, 86, 87, 88, 89]
+n 126 -4 9 164 [107 219  86 238] [82, 83, 84, 85, 86, 87, 88, 89, 91]
+p 28 -5 2 228 [145 311 145 311] [34, 36]
+p 28 -4 3 226 [178 283 178 283] [34, 36, 38]
+p 50 -5 4 -15 [ -87   39 -118   52] [67, 68, 69, 70]
+p 50 -4 5 -100 [-152  -48 -173  -41] [67, 68, 69, 70, 71]
+p 82 -5 4 135 [101 169  89 169] [114, 115, 116, 117]
+p 82 -4 5 195 [180 207 175 213] [114, 115, 116, 117, 118]
+pairs and overlaps 1525 1395
+0 1.272888240132668
+1 1.3729831612180898
+1655 76 68 2.8164537624032045e-13
+unique ratio, whole-chain exchange 1.3660759819830701 177 0.0017799822001779981
+Sb 85 0.4716054016062022
+Sb 86 0.8046735314371912
+baseline 78 126 S2 1 11590.05214 26.95143493
+baseline 79 126 D3 2 3047.196 29.18638246
+baseline 79 126 Roes 1 878.688 15.06883148
+baseline 56 90 K 1 -191.626 8.424564039
+baseline 56 93 K 1 14.601 11.53843618
+official vs working mass rows 3723 4
+[((1, 0), (7288.97108, 1e-05, False), (7288.971083, 8e-06, False)), ((1, 1), (13135.72291, 1e-05, False), (13135.722914, 1.3e-05, False)), ((1, 2), (14949.81099, 2e-05, False), (14949.810991, 2.5e-05, False)), ((2, 1), (14931.21892, 2e-05, False), (14931.218921, 2.2e-05, False))]
+20 2457 missing ground states 0
+26 2592 missing ground states 0
+LD9 p 0.3649550476745751 CV 2.6629850176387633 LD5 CV 3.3570239922731466
+9 AM20 2457 rms 2.4174413066563436 condition 1377.5154239575368
+new coverage 146 2.9182723207538612
+independent fixed residual rms SE 0.12336106690992531
+9 AM26 2592 rms 2.44569746169587 condition 1331.251577100825
+independent fixed residual rms SE 0.12484921553376854
+5 AM20 2457 rms 3.078469672886525 condition 133.79880562325505
+new coverage 146 4.620280505713966
+independent fixed residual rms SE 0.15415396387338168
+5 AM26 2592 rms 3.1782593062015514 condition 128.34214041886727
+independent fixed residual rms SE 0.16551450234455392
+rows 57662 {'missing': 47201, 'full': 10461}
+measured max abs diff 4.000014087068848e-06
+LD9 max abs diff 5.016661816625856e-06
+LD5 max abs diff 5.090751074021682e-06
+diag max abs diff 3.798083980655065e-07
+full max abs diff 4.4557296519087686e-08
+ratio max abs diff 4.998550462431695e-10
+axis filter  total  covered  med_diag  med_full   median  ld_n  ld_covered       rms5       rms9   matched5   matched9
+   n   Roes   2151      425  3.712133  3.645644 0.992313  2136         424 318.748417 313.421481 313.951386 319.190672
+   p   Roes   1945      280  5.044852  4.824794 0.996266  1910         277 350.995595 344.723039 300.796877 275.938434
+replay RMS SE Curvature AM20 0.1243081670782473
+coverage RMS SE Curvature 0.253737961539439
+replay RMS SE Curvature AM26 0.13372836442425534
+replay RMS SE Fixed AM20 0.1487001468466508
+coverage RMS SE Fixed 0.6926560181084881
+replay RMS SE Fixed AM26 0.1691742518414613
+paired all [17.23699528 17.88322874] [-34.69920523  24.43660164]
+paired covered [26.75610057 26.94571228] [-26.23339419  32.44687537]
+paired even [22.65591034 15.88823232] [-75.65382506 -10.80600948]
+paired odd [14.23673709 30.58745683] [-1.30062295 95.02123835]
+204Pt AME (-18139.544, 9.688, False) 26Fe.C input converted from micro-u -18139.54355288611 9.687538665168
+GSI v1 minus AME in keV 116.27400000000125 11.905618169586996
+All paired checks passed
+OES enumeration 2151 425 median ratio 0.9923127379716747 ratio of medians 0.9820888215485315
+PASS

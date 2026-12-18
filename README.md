@@ -1,5 +1,7 @@
 # OES nuclear-mass diagnostics (AME2026)
 
+**[11 research ZIPs · 560 files · 数据、代码及全部图件](downloads/research/)** · [File manifest](downloads/research/files.csv) · [Verification](downloads/research/replay.log)
+
 ## Latest final manuscripts | 最新定稿 · 2026-12-18
 
 [English PDF](Literature/EN/OES_EN.pdf) · [中文 PDF](Literature/ZH/OES_ZH.pdf) · [EN submission](downloads/OES_bib_EN.zip) · [中文 Mac 版](downloads/OES_bib_ZH.zip) · [Mac instructions](Literature/ZH/MAC.md) · [All 14 checked figures](Literature/plates_ZH.jpg)
@@ -36,9 +38,9 @@ Table IV now gives the fractional responses and defines the peak change, noise g
 
 表 IV 保留非整数响应，定义峰值变化、噪声增益和单个质量的名义精度上限。所列范围来自八种滤波器的合成灵敏度比较。
 
-**Start with the PDFs in `Literature/`.** Each source ZIP contains the corresponding TeX file, typeset PDF and all 13 vector figures.
+**Start with the PDFs in `Literature/`.** Each source ZIP contains the corresponding TeX file, typeset PDF and all 14 vector figures.
 
-**请优先阅读以下中英文定稿。** 每个压缩包均含对应的 TeX 源文件、排版 PDF 和 13 幅矢量图。
+**请优先阅读以下中英文定稿。** 每个压缩包均含对应的 TeX 源文件、排版 PDF 和 14 幅矢量图。
 
 | Language | Paper | Source | Word | Web | Markdown | Source package |
 |---|---|---|---|---|---|---|
