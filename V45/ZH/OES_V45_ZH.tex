@@ -1,0 +1,1667 @@
+\documentclass[prc,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+\usepackage{xeCJK}
+\setCJKmainfont[ItalicFont={Noto Serif CJK SC},BoldItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={按核子数奇偶性分辨的原子核质量滤波器：AME2026 中跨越壳闭合的奇偶交错与局域结构}}
+
+\graphicspath{{figures/}}
+\newcommand{\ME}{\mathrm{ME}}
+\newcommand{\Dthree}{\Delta^{(3)}}
+\newcommand{\Roes}{R^{\mathrm{OES}}}
+\newcommand{\Goes}{G_{\mathrm{OES}}}
+\newcommand{\Ab}{\bar{A}}
+\setlist{leftmargin=1.3em,itemsep=1pt,topsep=2pt}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\appendixname}{附录}
+\renewcommand{\acknowledgmentsname}{致谢}
+\makeatletter\def\Dated@name{日期：}\makeatother
+\renewcommand{\today}{\number\year~年~\number\month~月~\number\day~日}
+
+\begin{document}
+\title{按核子数奇偶性分辨的原子核质量滤波器：\\
+AME2026 中跨越壳闭合的奇偶交错与局域结构}
+\author{葛壮（Zhuang Ge）}
+\date{2026 年 12 月 18 日}
+\begin{abstract}
+原子核质量的有限差分把精密质量测量与对关联、壳结构以及质子--中子相互作用联系起来。本文对一族由 $S_{2n}$ 的
+曲率残差 $R_n$ 构造的局域滤波器给出严格的权重核、抑制阶数、频率响应与中心，在受控扰动上将其与 $\Delta^{(3,4,5)}$、
+$\delta_{2n}$ 和 $\delta V_{pn}$ 比较，并按奇偶性将其应用于 AME2026\ 的 3723\ 个基态以及 WS4、HFB-27、FRDM-2012 和
+BSkG4 质量表。沿同位素链，$R_n$ 与 $\Roes_n$ 显示出主要壳闭合、Ca 的子壳、$N=60$ 与 90 处的形变起始，以及奇 $Z$
+链中子奇偶交错的减小。（i）经验奇偶交错（OES）在 $N=50$、82、126 下方的最后若干同位素上减小，并在 $N=50$、82 和
+$Z=28$、50、82 上方恢复，全部 14{} 个窗口均给出联合区间；在 $Z=82$ 下方它反而增大，追随形变的壳中部同中子素。
+（ii）奇 $N$ 奇偶交错增量的离散大于偶 $N$ 的，$\sigma_O/\sigma_E=1.32$ [1.08, 1.61]，且对测量
+噪声和不确定度截断稳健；这严格确定了壳能隙差分 $K$ 与奇偶交错增量 $\Ab$ 的反相关，并且在相邻奇核互不相关时对应
+84~keV 的有效奇中子涨落。自洽质量表高估了这一对比，宏观--微观质量表则不能再现它。（iii）在 99.6\% 的
+奇 $Z$ 情形中中子奇偶交错减小，与奇--奇结合项的预言一致；它在奇偶性类别内与 $\delta V_{pn}$ 的关联可由光滑的零假设质量面
+再现。在 $^{208}$Pb 近旁这一减小明确恢复；在 $^{132}$Sn 近旁，在最坏情形的相关下恢复仅达两倍标准差。（iv）WS4
+对每个滤波器以及在样本外都最好，但在 $^{132}$Sn 和 $^{208}$Pb 之后几乎不给出恢复。AME2020$\to$AME2026 中超过三倍
+标准差的变化可追溯到 4{} 个输入质量；以两倍标准差识别单核 50~keV 的质量偏移需要 14--20~keV 的
+质量不确定度。
+从五项到九项液滴模型，质量均方根误差由 3.178 降至 2.446 MeV，奇中子数位置的增量误差却由 222 增至 268 keV。2151 个中子残差中，425 个具备完整的质量协方差。
+\end{abstract}
+\maketitle
+\section{引言}\label{sec:intro}
+\noindent\textbf{交互式数据与图。}读者可打开于韦斯屈莱大学（JYU）的\href{https://users.jyu.fi/~zgexy/CoN_PT/zh.html}{核素图与元素周期表}~\cite{JYUchart}，选择核素并查看同位素链。若要复核本文的质量差分，请打开\href{https://gezhuang0717.github.io/oes/}{质量滤波器计算器}，输入 $Z=50$、$N=83$，选择中子奇偶交错增量，即可查看各输入质量、权重和链图。可切换 AMDC 协方差选项，缺项时请核对覆盖状态。该例的中心值为 $-443.479$ keV。完整的\href{https://github.com/gezhuang0717/OES_202612/blob/main/V45/data/filters.csv}{逐核数据表}保留本文所用数值。
+
+Penning 阱、储存环和多次反射飞行时间谱仪如今能够以几 keV 的精度测量短寿命原子核的
+质量~\cite{Lunney2003,Blaum2006,Dilling2018,Ge2026}。原子质量评估将这些输入数据汇编为一张一致的表：
+AME2020~\cite{Huang2021,Wang2021,Kondev2021}，以及自 2026 年起的
+AME2026~\cite{AME2026a,AME2026b,NUBASE2026}。然而，大多数结构结论并非取自质量本身，
+而是取自质量的有限差分。双核子分离能及其差分揭示了壳闭合
+及其在远离稳定线区域的演化~\cite{Lunney2003,Sorlin2008,Otsuka2020}。近期的例子有：
+钙中的 $N=32$ 壳闭合~\cite{Wienholtz2013}、$N=50$ 壳能隙（趋向 $^{78}$Ni）~\cite{Hakala2008}、$N=82$ 壳能隙
+（$Z=50$ 以下）~\cite{Atanasov2015,Knobel2016,Manea2020}，以及 $N=126$ 壳能隙（$^{208}$Pb 以下）~\cite{FreireFernandez2026}。
+
+\paragraph{奇偶交错。} 奇偶交错（OES）指标度量对关联。其中最常用的是三点、四点和
+五点公式 $\Delta^{(3,4,5)}$~\cite{Jensen1984,Bender2000}。人们早已知道，
+奇偶交错并非纯粹的对关联量：它还包含由单粒子
+能级间距和形变决定的平均场贡献~\cite{Satula1998,Dobaczewski2001,Duguet2002b}。
+因此，Dobaczewski \emph{et al.}\ 引入了若干结合能组合（他们称之为滤波器），分别估计对关联强度和
+能级间距~\cite{Dobaczewski2001}。Bender \emph{et al.}\ 将三点、四点和五点能隙与
+平均场模型给出的对关联矩阵元进行了比较，发现五点能隙最为稳健~\cite{Bender2000}。
+Changizi \emph{et al.}\ 发现，适当选取中心的三点公式是
+偶 $N$ 核中子对关联的最佳度量~\cite{Changizi2015}。奇偶交错已在整个
+核素图范围内得到研究（包括其同位旋依赖性），并与全局模型进行了对比~\cite{Litvinov2005,Bertsch2009,Hove2013}，而新的质量数据不断揭示模型
+失效之处。JYFLTRAP 在 $^{132}$Sn 以外区域的测量发现，中子奇偶交错在跨越 $N=82$ 时急剧下降，
+且呈现出当时的全局模型无法解释的质子数依赖性~\cite{Hakala2012}；壳模型
+计算后来重现了这一趋势~\cite{Coraggio2013}。在稀土区，
+由质量得到的中子对关联弱于质量模型的预言~\cite{Vilen2018}。
+奇 $Z$ 核中中子奇偶交错的减小及其对中子过剩的依赖性，早期已基于质量
+系统学进行过讨论~\cite{Vogel1984}，并已成为全局唯象描述的一部分~\cite{Hove2013}。
+
+\paragraph{双重差分与局域质量关系。} 跨 $N$ 和 $Z$ 的双重差分度量最后的质子与中子之间的
+相互作用。指标 $\delta V_{pn}$~\cite{Zhang1989} 已在整个
+核素图上得到描绘~\cite{Cakirli2005,Brenner2006}，并与密度泛函理论进行了比较~\cite{Stoitsov2007}。
+除 $N=Z$ 附近外，它主要由单极相互作用主导；在该区域，同位旋矢量质子--中子对关联和 Wigner
+能也参与其中~\cite{VanIsacker1995,Satula1997,Qi2012}。沿 $N=Z$ 线，$\delta V_{pn}$ 在奇--奇核与偶--偶核之间
+出现分裂~\cite{Wang2024}，而在奇--奇 $N=Z$ 核中观测到的增强在
+$N-Z$ 的两个单位之内逐渐消退~\cite{Mardor2021}。最近有报道称，在丰中子
+Yb 中存在反常的质子--中子相互作用~\cite{Brown2026}。最后一个质子与最后一个中子之间的单位步长相互作用 $V_{1p1n}$ 本身即在
+偶--奇核与奇--偶核之间呈现奇偶交错，这会影响 Garvey--Kelson 关系和
+质量模型~\cite{Cheng2015}。Garvey--Kelson
+型局域质量关系~\cite{Garvey1966,Garvey1969} 是为消去独立粒子项而构造的线性组合，其
+微小残差已被用来为结合能中不可预测的部分设定界限~\cite{Barea2005}。
+
+\paragraph{质量模型。} 全局模型以
+0.3--0.6~MeV 的均方根偏差重现已知质量（WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4}；BSkG
+系列的最新成员是 BSkG5~\cite{BSkG5}）。这些模型的
+比较大多基于质量~\cite{Sobiczewski2018,Qu2025}或分离能，其中包括贝叶斯模型
+平均~\cite{Neufcourt2018,Neufcourt2019,Neufcourt2020}。统计学与机器学习修正（其中一些含有显式的
+对关联项和壳项）进一步降低了质量残差~\cite{Niu2016,NiuLiang2018,Lovell2022,Mumpower2022}，
+模型间差异的主成分也已得到分析~\cite{Wu2024}。然而，在所有这些比较中，
+质量面上承载结构信息的部分只占被最小化的残差的一小部分。
+
+\paragraph{待解决的问题。} 有三个问题限制了质量差分能够在多大程度上被解读为结构信息。
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item 每个指标都是为某一个物理量构造的，但其权重核也会对其他量产生响应，而且并列
+使用的指标共用质量。它们的抑制特性很少被精确地给出。
+\item 结果通常沿少数几条链展示，而缺少全核素图范围的背景、奇偶性结构，以及
+相邻滤波器值所携带的相关不确定度。
+\item 滤波器值在不同质量评估之间的变化，既可能源于新的结构，也可能源于基态或
+同质异能态指认的改变~\cite{Orford2020,Canete2024,Hukkanen2023}。
+\end{enumerate}
+在离子阱装置上开展的博士研究工作已基于质量研究了对关联和四极关联~\cite{ManeaPhD2014}，
+并将测量区域扩展到远离稳定线的区域，例如稀土区~\cite{JariesPhD2025}。
+
+\paragraph{本工作。} 从 $S_{2n}$ 的曲率残差 $R_n$ 出发，我们
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item 给出一族滤波器的精确权重核、抑制阶数、频率响应和中心，并包括其
+局限（第~\ref{sec:theory}~节）；
+\item 在精确的检验质量面和受控扰动上，将其与 $\Delta^{(3,4,5)}$、$\delta_{2n}$ 和 $\delta V_{pn}$ 进行比较，
+并把它们的响应换算为对质量精度的要求（第~\ref{sec:compare}~节）；
+\item 在核素图的六个区域中逐链追踪从 $S_{2n}$ 到 $\Roes_n$ 的变化（第~\ref{sec:chains}~节）；
+\item 按奇偶性类别逐一分析 AME2026，给出基于链重抽样的区间和联合区间，并与四个模型族的最新可用质量表对照：
+跨越壳闭合的奇偶交错（第~\ref{sec:closures}~节）、其涨落的奇偶性依赖（第~\ref{sec:KA}~节）、奇质子抑制
+（第~\ref{sec:pn}~节）、$^{132}$Sn 与 $^{208}$Pb 近旁的结构（第~\ref{sec:cores}~节），以及模型的全局、分区和
+预测表现（第~\ref{sec:models}~节）；
+\item 把 AME2020$\to$AME2026 的变化追溯到其输入质量，并据此给出精密测量的优先次序（第~\ref{sec:editions}~节）；
+\item 说明哪些结论已经确立、哪些仍是假设，并给出相应的检验（第~\ref{sec:discussion}~节）。
+\end{enumerate}
+这类滤波器产生的两个相关性分别源于奇偶性结构和随质量的光滑标度，而非相互耦合的机制；我们严格推导前者，并用零假设
+质量面检验后者。
+\section{理论：精确权重核及其含义}\label{sec:theory}
+
+\subsection{质量差分与原子核结构}\label{sec:basics}
+\paragraph{结合能的光滑部分。} 结合能 $B(Z,N)$ 主要由在核素图上缓慢变化的各项决定。在半经验质量公式~\cite{Weizsacker1935,BohrMottelson1969}
+\begin{equation}
+B_{\rm LD}=a_vA-a_sA^{2/3}-a_c\frac{Z(Z-1)}{A^{1/3}}-a_a\frac{(N-Z)^2}{A}+\delta_p
+\label{eq:semf}
+\end{equation}
+中，体积项、表面项、库仑项与对称能项每增加一个核子就变化数 MeV，但它们沿链的曲率很小。以对称能项为例，
+$\partial_N^2[a_a(N-Z)^2/A]=2a_a(1-I)^2/A$，其中 $I=(N-Z)/A$；取 $a_a\approx23$~MeV，在 $A\approx120$
+处约为数百 keV。对关联、壳能隙以及剩余质子--中子相互作用叠加在这一背景之上，大小约为 0.1 至 2~MeV。
+之所以用质量差分来分离它们，是因为差分能以已知的阶次去除光滑部分。
+
+\paragraph{分离能与壳能隙。} 一阶差分给出分离能：沿同位素链为 $S_n(N)=B(N)-B(N-1)$ 和 $S_{2n}(N)=B(N)-B(N-2)$，
+沿同中子素链为 $S_p$ 与 $S_{2p}$。$Z$ 与 $N$ 的线性项（包括原子质量过剩与结合能之间的换算）在任何二阶或更高阶差分中都会抵消，
+因此下文的滤波器既可用 $\ME$ 写出，也可用 $-B$ 写出。$S_{2n}$ 随 $N$ 光滑减小，并在幻数之后下降，降幅由壳能隙决定；
+第~\ref{sec:compare}~节的二阶差分 $\delta_{2n}$ 度量的是这一降幅连同式~\eqref{eq:semf} 的光滑曲率。
+
+\paragraph{对关联与奇偶交错。} 中子（或质子）数为奇数的原子核，其结合比相邻偶数核的平均值弱。在对关联的 BCS 描述中，
+奇核子占据（阻塞）一个单粒子能级，不参与对散射。其能量代价约为一个准粒子能量，至少等于对能隙
+$\Delta$~\cite{BohrMottelson1969,RingSchuck1980}；经验上 $\Delta\approx12/\sqrt{A}$~MeV，在中等质量核中约为
+1~MeV~\cite{BohrMottelson1969}。这种奇偶交错（OES）的有限差分指标（如 $\Dthree$）并不是纯粹的对关联：费米面处单粒子能级的间距
+以及奇核子引起的形状极化也有贡献~\cite{Satula1998,Dobaczewski2001,Bertsch2009}。由于对关联依赖于费米面附近的能级密度，
+而闭壳处能级密度较低，壳闭合附近的奇偶交错可用来检验壳结构与对关联之间的相互作用~\cite{Changizi2015}。
+
+\paragraph{质子--中子相互作用。} 第~\ref{sec:compare}~节的双差分 $\delta V_{pn}$ 估计最后两个质子与最后两个中子之间的平均相互作用~\cite{Zhang1989,Cakirli2005,Brenner2006}。
+当价质子与价中子占据空间重叠较大的轨道时它较大；它在 $N=Z$ 处出现峰值，此处 Wigner 能量有贡献~\cite{VanIsacker1995,Satula1997}；
+并且它随质量数增大而减小。
+
+\paragraph{作为滤波器的有限差分。} 沿 $N$ 的 $m$ 阶差分可去除任何次数低于 $m$ 的多项式，而正负交替的权重则选出交错项
+$(-1)^N$，即核子数整数格点上的最高频率。因此，每个指标都是三种性质之间的折中：它对光滑背景的抑制阶数、它对所关心结构的响应，
+以及它放大不相关质量不确定度的因子 $\sqrt{\sum w^2}$。以下各小节对每个滤波器精确给出这一折中。
+
+\subsection{约定}
+$\ME(Z,N)$ 为原子质量过剩（keV），且 $B(Z,N)=Z\,\ME({}^1\mathrm{H})+N\,\ME(n)-\ME(Z,N)$。
+沿同位素链时我们略去 $Z$：
+\begin{align}
+S_{2n}(N) &= \ME(N-2)+2\ME(n)-\ME(N), \label{eq:s2n}\\
+D(N) &= \ME(N+1)-2\ME(N)+\ME(N-1), \nonumber\\
+\Dthree(N) &= \tfrac{1}{2}(-1)^N D(N), \label{eq:d3}\\
+R_n(N) &= S_{2n}(N)-\tfrac{1}{2}\left[S_{2n}(N-1)+S_{2n}(N+1)\right], \nonumber\\
+\Roes_n(N) &= (-1)^N R_n(N). \label{eq:r}
+\end{align}
+下文中的每个滤波器 $F$ 都是线性的，$F(Z,N)=\sum_k w_k\,\ME(Z+\delta z_k,N+\delta n_k)$；其\emph{权重核}
+$\{w_k\}$ 决定了它在任意质量表上的取值、它的不确定度以及它所用到的质量列表。
+
+\paragraph{物理含义。} $R_n(N)$ 是 $S_{2n}(N)$ 偏离其两个近邻平均值的程度，即 $S_{2n}$ 在局域上偏离 $N$ 的线性
+变化的程度。$S_{2n}$ 线性下降处它为零；使 $S_{2n}$ 骤降的壳闭合，以及 $S_{2n}$ 在偶数与奇数 $N$ 之间的交错，都会使它
+变大。符号因子 $(-1)^N$ 把交错变为光滑量：下文的式~\eqref{eq:identity} 表明，$\Roes_n(N)$ 是常规三点奇偶交错在
+同奇偶性近邻 $N-2$ 与 $N$ 之间的变化。因此，读者可以沿一条链把某一特征从质量依次追踪到 $S_{2n}$、$\Dthree$、$R_n$
+和 $\Roes_n$（第~\ref{sec:chains}~节）。
+
+\subsection{$R_n$ 的权重核是中心三阶导数}
+将式~\eqref{eq:s2n} 代入式~\eqref{eq:r}，$\ME(n)$ 项相互抵消，且 $\ME(N-1)$ 不再出现：
+\begin{align}
+R_n(N)&=\tfrac{1}{2}\big[\ME(N{+}1)-2\ME(N)\nonumber\\
+&\qquad+2\ME(N{-}2)-\ME(N{-}3)\big]\nonumber\\
+&=\tfrac{1}{2}\left[D(N)-D(N-2)\right].
+\label{eq:rkernel}
+\end{align}
+相对于 $N-1$，权重核 $(+\tfrac{1}{2},-1,+1,-\tfrac{1}{2})$ 位于偏移 $(+2,+1,-1,-2)$ 处，且是
+反对称的，因此关于 $N-1$ 的所有偶数阶矩均为零。奇数阶矩为 $\sum w j^3=6$ 和
+$\sum w j^5=30$，因此 Taylor 展开给出（附录~\ref{app:taylor}）
+\begin{equation}
+R_n(N)=\ME'''(N-1)+\tfrac{1}{4}\ME^{(5)}(N-1)+\mathcal{O}(\ME^{(7)}).
+\label{eq:taylor}
+\end{equation}
+因此，式~\eqref{eq:rkernel} 正是教科书中
+$d^3\ME/dN^3$ 的二阶中心差分模板。由此得到两个推论：任何二次背景给出的结果严格为零；任何
+振幅恒定的奇偶项 $(-1)^N a$ 亦然，因为 $\sum_j w_j(-1)^j=0$。
+
+\subsection{与三点指标的恒等式}
+将式~\eqref{eq:rkernel} 乘以 $(-1)^N=(-1)^{N-2}$：
+\begin{equation}
+\boxed{\;\Roes_n(N)=\Dthree(N)-\Dthree(N-2)\;}
+\label{eq:identity}
+\end{equation}
+$\Roes$ 是 $\Dthree$ 跨两个中子的同奇偶性梯度。它与对能隙的接近程度恰好与
+$\Dthree$ 相同，不会更接近。$\Roes$ 较大或上升意味着 $\Dthree$ 随 $N$ 变化很快，而不是
+奇偶交错很大。对式~\eqref{eq:identity} 求和，得到伸缩求和规则
+\begin{equation}
+\sum_{k=1}^{m}\Roes_n(N+2k)=\Dthree(N+2m)-\Dthree(N),
+\label{eq:sumrule}
+\end{equation}
+它将 $\Roes$ 沿同奇偶性子序列的任意平均与 $\Dthree$ 的端点值联系起来。
+这两个关系在完整的 AME2026\ 表上均在浮点舍入误差范围内成立（最大偏差分别为 7e-12\ 和
+7e-12~keV；权重核形式与 $S_{2n}$ 定义的一致程度达到 1e-11~keV）。
+
+$N$ 的奇偶性在物理上是重要的。在奇数 $N$ 处，$\Dthree$ 由对关联主导；在偶数 $N$ 处，它还包含
+费米面处单粒子能级间距的约一半~\cite{Satula1998}。
+因此，$\Roes$ 在奇数 $N$ 处追踪对能隙的变化，而在偶数 $N$ 处它还追踪
+能级密度的变化。比较这两个子序列是一种物理检验，而不是一致性检查。
+
+\subsection{频率响应}
+对于权重核 $\{w_j\}$（沿 $N$ 方向），其对 $\ME\propto e^{ikN}$ 的响应为 $H(k)=\sum_j w_j e^{ikj}$。
+对于二阶差分以及 $R_n$（以 $N-1$ 为中心），
+\begin{align}
+|H_D(k)|&=4\sin^2\tfrac{k}{2},\nonumber\\
+|H_R(k)|&=2|\sin k|\,(1-\cos k)=4|\sin k|\sin^2\tfrac{k}{2}.
+\end{align}
+在小 $k$ 处，$|H_D|\simeq k^2$ 而 $|H_R|\simeq k^3$；在 $k=\pi$（纯奇偶模式）处，$|H_D|=4$，而
+$|H_R|=0$（图~\ref{fig:kernels}）。将交错部分写成 $(-1)^N a(N)$，会把其谱移至
+$k=\pi+q$，此处 $|H_R(\pi+q)|=4|\sin q|\cos^2(q/2)\simeq4q$：在“交错参考系”中，$R_n$ 的作用相当于振幅的一阶
+导数，这又回到了式~\eqref{eq:identity}。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig1_kernels}
+\caption{（a）作用于 $\ME(N+j)$ 的权重核，分别对应 $\Dthree$、$R_n$、$K$、$\Ab$ 和 $\Goes$（奇数 $N$ 或 $N_0$；
+对于偶奇偶性，$\Dthree$、$\Ab$ 和 $\Goes$ 的权重核变号）。
+（b）光滑输入下的频率响应 $|H(k)|$。低 $k$ 处的斜率给出背景剔除的阶数
+（$\Dthree\propto k^2$，$R_n,K\propto k^3$，$\Ab\propto k^4$，$\Goes\propto k^5$）；除 $\Dthree$ 外，所有滤波器
+在 $k=\pi$ 处均为零，即它们对大小恒定的奇偶交错没有响应。}
+\label{fig:kernels}
+\end{figure*}
+
+\subsection{壳能隙差分与奇偶交错增量}
+记 $S_{2n}(N)=g(N)+(-1)^N A(N)$，其中 $g$ 为缓变背景，$A$ 为交错振幅。这是一种
+尺度分离近似，而非唯一的分解：尖锐的壳闭合、形变、Wigner 项以及
+变化的奇偶交错都会对两部分产生贡献。于是（附录~\ref{app:decomp}）
+\begin{equation}
+\Roes_n(N)=A_N+\tfrac{1}{2}(A_{N-1}+A_{N+1})-\tfrac{1}{2}(-1)^N\Delta^2 g_N .
+\label{eq:roesdecomp}
+\end{equation}
+背景以交替的符号进入，因此相邻值的和与差对两部分的加权不同。
+我们在半整数位置上定义
+\begin{align}
+K(N+\tfrac{1}{2})&=R_n(N)+R_n(N+1)\nonumber\\
+&\simeq-\tfrac{1}{2}\left(\Delta^2g_N+\Delta^2g_{N+1}\right), \label{eq:K}\\
+\Ab(N+\tfrac{1}{2})&=\tfrac{1}{2}\left[\Roes_n(N)+\Roes_n(N+1)\right] \nonumber\\
+&=\tfrac{1}{2}\big[\Dthree(N+1)-\Dthree(N-1)\nonumber\\
+&\qquad+\Dthree(N)-\Dthree(N-2)\big]. \label{eq:Abar}
+\end{align}
+我们称 $K$ 为\emph{抑制奇偶交错的壳能隙差分}：它剔除任何恒定或线性变化的交错
+振幅（交错参考系响应 $\simeq 4q^2$），并且它是 $S_{2n}$ 的二阶差分，也是
+质量的三阶差分。我们称 $\Ab$ 为\emph{抑制背景的奇偶交错增量}：它消除直至三次
+阶的光滑质量背景（光滑参考系响应 $\simeq k^4/2$），并且返回 $2g$，此时振幅每个中子变化 $g$。
+两种剔除都不完全。对于 $x=N-N_0$ 且 $N_0$ 为偶数，$K[x^3]=12$、$K[x^4]=-24$ 且 $K[(-1)^Nx^2]=8$，而
+$\Ab[x^4]=-12$ 且 $\Ab[(-1)^Nx^2]=4$，均以各曲面的系数为单位。因此，$K$ 会对
+光滑背景的曲率以及弯曲的交错振幅产生响应，而 $\Ab$ 会对四次背景产生响应。
+
+两个权重核在同一位置上正交，$\sum_k w^K_k w^{\Ab}_k=0$，因为 $K$ 权重核是
+反对称的，而 $\Ab$ 权重核是对称的，二者均相对于 $N-\tfrac{1}{2}$ 而言（附录~\ref{app:ortho}）。因此，相等且互不相关的
+质量误差在同一位置上不会在 $K$ 与 $\Ab$ 之间产生相关。在相邻位置上，
+重叠为 $\pm1.75$，并且正交性并不意味着这些取值在统计上相互独立：第~\ref{sec:KA}~节
+表明，$\mathrm{Cov}(K,\Ab)$ 由 $\Roes$ 在偶数与奇数 $N$ 处的离散度严格确定。
+
+\paragraph{中心。}\label{sec:centres} 位置以标签形式存储：$R_n$ 和 $\Roes_n$ 位于 $N$，$K$ 和 $\Ab$ 位于
+$N+\tfrac12$（$S_{2n}$ 残差的参考位置），$\Goes$ 位于其第一个位置 $N_0$。在质量面上，$K$ 和 $\Ab$ 的六个
+质量跨越 $N-3\ldots N+2$，因此它们的中心为 $N-\tfrac12$；$R_n$ 的四个质量跨越
+$N-3\ldots N+1$（中心为 $N-1$），而 $\Goes$ 的八个质量跨越 $N_0-3\ldots N_0+4$（中心为 $N_0+\tfrac12$）。所有
+图和表均使用存储的标签；与谱学位置进行比较时应使用质量中心。
+
+\subsection{奇偶性平衡窗口 $\Goes$}
+$\Goes(N_0)=\tfrac{1}{2}[\Roes(N_0+2)+\Roes(N_0+3)-\Roes(N_0)-\Roes(N_0+1)]$ 将较后一对的平均 $\Roes$
+与较前一对进行比较。根据式~\eqref{eq:identity}，
+\begin{align}
+\Goes(N_0)&=\Ab(N_0+\tfrac{5}{2})-\Ab(N_0+\tfrac{1}{2})\nonumber\\
+&=\tfrac{1}{2}\left[\delta_2^2\Dthree(N_0)+\delta_2^2\Dthree(N_0+1)\right],
+\label{eq:G}\\
+\delta_2^2f(N)&=f(N+2)-2f(N)+f(N-2). \nonumber
+\end{align}
+$\Goes$ 是对两种奇偶性求和的 $\Dthree$ 的曲率：$\Goes>0$ 意味着 $\Dthree$
+在加速变化。其权重核跨越八个核素 $\ME(N_0-3)\ldots\ME(N_0+4)$，权重核为
+$(-\tfrac{1}{4},\tfrac{3}{4},-\tfrac{1}{4},-\tfrac{5}{4},\tfrac{5}{4},\tfrac{1}{4},-\tfrac{3}{4},\tfrac{1}{4})$，适用于奇数 $N_0$（对于偶数
+$N_0$，所有符号翻转）。
+
+\subsection{奇核子猝灭及其梯度}
+未配对质子会改变中子奇偶指标。我们定义 $\Dthree$ 及其
+梯度的奇核子对比，
+\begin{align}
+C_\Delta(Z,N)&=\Dthree_n(Z,N)\nonumber\\
+&\quad-\tfrac{1}{2}\left[\Dthree_n(Z-1,N)+\Dthree_n(Z+1,N)\right], \label{eq:CD}\\
+C(Z,N)&=\Roes_n(Z,N)\nonumber\\
+&\quad-\tfrac{1}{2}\left[\Roes_n(Z-1,N)+\Roes_n(Z+1,N)\right]\nonumber\\
+&=C_\Delta(Z,N)-C_\Delta(Z,N-2). \label{eq:C}
+\end{align}
+最后一个等式由式~\eqref{eq:identity} 根据线性性得出。对于奇数 $Z$，$C_\Delta$ 度量
+奇质子对中子 $\Dthree$ 的猝灭程度（相对于其偶 $Z$ 近邻），而 $C$ 度量这种
+猝灭随中子数变化的快慢。交换 $N\leftrightarrow Z$ 即得到奇中子的对应量。
+
+\subsection{质子对应量}
+交换 $N\leftrightarrow Z$ 并令 $\ME(n)\to\ME({}^1\mathrm{H})$，即可沿同中子素链得到基于 $S_{2p}$ 的 $R_p$、
+$\Roes_p(Z)=\Dthree_p(Z)-\Dthree_p(Z-2)$、$K_p$、$\Ab_p$、$G_p$ 和 $C_p$。所有恒等式
+均可不加修改地沿用。
+
+\subsection{其他精确恒等式}\label{sec:identities}
+另外三个恒等式将这些滤波器与已有指标联系起来（证明见
+附录~\ref{app:newproofs}；每个恒等式在完整质量表上也在数值上成立）。
+
+\paragraph{壳能隙差分与双中子壳能隙。} 利用双中子壳能隙指标
+$\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N+2)$，
+\begin{equation}
+K(N+\tfrac12)=\tfrac12\left[\delta_{2n}(N)-\delta_{2n}(N-1)\right].
+\label{eq:Kdelta}
+\end{equation}
+$K$ 是壳能隙的步长为一的差分：壳闭合会在 $K$ 中产生一个偶极结构，因为 $\delta_{2n}$ 在该处达到峰值。
+
+\paragraph{五点指标。} 结合能约定下的五点奇偶指标，
+\begin{multline*}
+\Delta^{(5)}(N)=\tfrac{(-1)^N}{8}\big[B(N+2)-4B(N+1)\\
++6B(N)-4B(N-1)+B(N-2)\big],
+\end{multline*}
+是经过平滑的三点指标，
+\begin{equation}
+\Delta^{(5)}(N)=\tfrac14\left[\Dthree(N-1)+2\Dthree(N)+\Dthree(N+1)\right],
+\label{eq:d5}
+\end{equation}
+因此 $\Delta^{(5)}$ 的差分是 $\Roes$ 的平滑版本，不携带超出后者的任何信息。
+
+\paragraph{奇核子猝灭是混合四阶差分。} 记 $\delta^2_x f(x)=f(x+1)-2f(x)+f(x-1)$，
+\begin{align}
+C_{\Delta,n}(Z,N)&=-\tfrac14(-1)^N\,\delta^2_N\delta^2_Z\,\ME(Z,N),\nonumber\\
+C_{\Delta,n}(Z,N)&=(-1)^{N+Z}\,C_{\Delta,p}(Z,N).
+\label{eq:CDmixed}
+\end{align}
+该九点差分模板为外积 $(1,-2,1)\otimes(1,-2,1)/4$，由此得到 $\sum w^2=2.25$
+（表~\ref{tab:kernels}）。因此，$C_\Delta$ 的中子形式与质子形式对于奇奇核和
+偶偶核是同一个量，对于奇 $A$ 核则仅相差一个符号。$C_\Delta$ 是
+质子--中子相互作用指标 $\delta V_{pn}$ 的单位步长对应量，后者使用的步长为二~\cite{Zhang1989}。对于奇奇
+中心（奇数 $N$），该差分模板对奇奇核的质量过剩赋予权重 $+1$，对其四个奇 $A$ 近邻赋予 $-\tfrac12$，对四个
+偶偶角点赋予 $+\tfrac14$，即它是用于估计未配对质子与未配对中子之间剩余相互作用的
+那一类差分。在 AME2026\
+上，该恒等式对两种形式均有定义的全部 3131\ 个核素成立（最大差值为 0~keV）。
+
+\subsection{不确定度}
+对于任意滤波器，方差为 $w^{\mathsf T}Cw$，其中 $C$ 为质量协方差矩阵；在没有相关性时，它约化为
+$\sum_k w_k^2\sigma_k^2$。相邻的滤波器值共享质量（每个 $\ME$ 进入四个
+$R_n$ 值），因此组合量必须通过其自身的权重核进行传播，绝不能将其所组合的
+$R_n$ 值的方差相加；对于质量误差相等的 $\Goes$，朴素求和会使 $\sigma$ 被低估，相差因子
+$\sqrt{4.5/2.5}=1.34$。表~\ref{tab:kernels} 列出了各权重核。
+
+\begin{table*}[tb]
+\centering\small
+\caption{各滤波器的权重核（针对同位素链给出）。$n$：质量的个数；当各质量误差相等且为
+$\sigma_m$ 时，滤波器的不确定度为 $\sigma_m\sqrt{\sum w^2}$。}
+\label{tab:kernels}
+\begin{tabular}{llccl}
+\toprule
+滤波器 & 所用质量 & $n$ & $\sum w^2$ & 测量对象\\
+\midrule
+$\Delta^{(3)}$ & $N\!-\!1,N,N\!+\!1$ & 3 & 1.50 & 奇偶指标（对关联 $+$ 平均场）\\
+$R_n,\;R_n^{\mathrm{OES}}$ & $N\!+\!1,N,N\!-\!2,N\!-\!3$ & 4 & 2.50 & $\Delta^{(3)}$ 隔两个中子的梯度\\
+$K$ & $N\!+\!2\ldots N\!-\!3$ & 6 & 3.00 & 壳能隙差分\\
+$\bar A$ & $N\!+\!2\ldots N\!-\!3$ & 6 & 1.75 & 奇偶交错增量\\
+$G_{\mathrm{OES}}$ & $N_0\!-\!3\ldots N_0\!+\!4$ & 8 & 4.50 & $\Delta^{(3)}$ 的曲率\\
+$C$ & 12 个核素，3 条链 & 12 & 3.75 & 梯度的奇核子对比\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\section{数据、模型与统计方法}\label{sec:data}
+\subsection{数据、模型与统计}\label{sec:datamodels}
+\paragraph{质量。}主要数据为 AME2026%
+~\cite{AME2026a,AME2026b} 中未经舍入的原子质量过剩：共 3723\ 个基态，其中 2687\ 个并非由质量面的趋势推导得出。
+若某个滤波器值的权重核中每个质量均为测量的，且 $Z\ge8$，则称该滤波器值为“洁净”的。AME2020~\cite{Huang2021,Wang2021}
+与 AME2016 通过 NUBASE2020~\cite{Kondev2021} 和 NUBASE2016~\cite{Audi2017} 引入，且仅用于版本比较和
+预测检验。基态自旋、奇偶性以及同质异能态激发能取自 NUBASE2026~\cite{NUBASE2026}；
+任何质量滤波器均不使用它们。
+
+\paragraph{模型。}对每个模型族，我们采用能够以文件形式获得的最新质量表：
+WS4~\cite{WS4}（不含径向基函数修正）、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和
+BSkG4~\cite{BSkG4}。BSkG5 此后已经发表~\cite{BSkG5pub}，但本工作未能获得其质量表，
+因此未对其进行基准检验。表~\ref{tab:modelrms}给出了在 2592\ 个
+$N,Z\ge8$ 的测量质量上以及在四个质量表共同覆盖的 2591\ 个质量上的质量 rms。
+
+\begin{table}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{四个模型质量表相对于 $N,Z\ge8$ 的 AME2026 测量质量的质量 rms（keV）：分别基于各表所覆盖的
+全部质量（括号内为质量个数）以及由 2591\ 个质量组成的共同集合。}\label{tab:modelrms}
+\begin{tabular}{lrrrr}
+\toprule
+ & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+各自集合 & 309\ (2592) & 533\ (2592) & 614\ (2592) & 632\ (2591)\\
+共同集合 & 307 & 532 & 613 & 632\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{不确定度。}滤波器不确定度由对角质量不确定度传播得到，
+$\sigma_F^2=\sum_i w_i^2\sigma_i^2$。AME2026 仅公布其主核素的协方差~\cite{AME2026a}，因此
+无法得到滤波器的完整协方差 $\boldsymbol\Sigma_F=\mathbf W\boldsymbol\Sigma_m\mathbf W^{T}$。当
+某一结论依赖于少数几个值时，我们还给出界 $\sigma_{\max}=\sum_i|w_i|\sigma_i$，该界对输入质量之间的
+任意相关性均成立。在对滤波器值的方差进行解释时，我们扣除平均的传播测量方差
+$\langle\mathbf w^{T}\boldsymbol\Sigma_m\mathbf w\rangle$，并在对质量不确定度施加截断的条件下
+重复该分析。
+
+\paragraph{统计。}相邻的滤波器值共用质量，因此置信区间通过对整条
+同位素链（或同中子素链）进行重抽样得到，重抽样副本数为 1000--20\,000；对相邻链对进行重抽样可给出
+另一种估计。壳闭合窗口构成一个包含 14{} 次比较的比较族，对其中每个窗口，我们既给出普通的
+95\% 区间，也给出 99.64\% 的联合区间（对全部 14\ 次比较作 Bonferroni 校正）。当某一恒等式
+涉及协方差时，相关性以 Pearson 相关系数给出，其余情况下以 Spearman（秩）相关系数给出；
+偏相关去除了秩对 $A$ 或对 $A$ 和 $I=(N-Z)/A$ 的线性依赖。模型在滤波器
+$F$ 上的技能以两种方式给出。零参考得分 $S_0=1-\langle(F_{\exp}-F_m)^2\rangle/\langle F_{\exp}^2\rangle$
+是模型所解释的均方的比例。均值参考得分
+$S_\mu=1-\langle(F_{\exp}-F_m)^2\rangle/\mathrm{Var}(F_{\exp})$ 则是常规定义。对于均值较大的
+指标，例如 $\Delta^{(3)}$，即使模型较差，$S_0$ 也接近 1，因此 $S_\mu$ 才是有信息量的得分。
+两个模型之间 $S_\mu$ 的差值在相同的链上进行配对重抽样。
+
+\paragraph{零假设质量面。}为了区分光滑趋势、一般性的奇偶性结构以及相互重叠的权重核各自能够产生什么，
+我们还将滤波器应用于合成质量面，这些质量面恰好在数据所用的位置上取值：白噪声、
+式~\eqref{eq:semf} 的液滴项、对关联项、示意性的壳项、Wigner 项、奇--奇结合项，
+以及它们的总和（第~\ref{sec:pn}~节）。
+
+\paragraph{版本比较。}对于每个含有新 AME2026 输入的滤波器值，$z_{\rm sys}=(F_{2026}-F_{2020})/
+\sqrt{\sigma_{2026}^2+\sigma_{2020}^2}$ 将新值与旧值进行比较，而
+$z_m=(F_{2026}-F_m)/\sqrt{\sigma_{2026}^2+r_m^2}$ 将其与模型 $m$ 进行比较，其中 $r_m$ 为该模型在此
+滤波器上的 rms。$z_{\rm sys}$ 的分母略去了两个版本之间的协方差，而这两个版本共享大部分输入数据。对每个
+满足 $|z_{\rm sys}|>2$ 的值，我们都追溯到其修订对该值起主导作用的输入质量。若
+$|z_{\rm sys}|>2$、四个 $z_m$ 全部同号，且 $\min_m|z_m|>1$，则将该值列入待后续跟进的清单。
+
+\section{与已有质量滤波器的比较}\label{sec:compare}
+
+局域质量滤波器由来已久，第~\ref{sec:theory}~节中的滤波器应当以它们为参照
+加以评判。常用的有三类。
+
+\paragraph{奇偶指标。} 三点、四点和五点公式
+\begin{align}
+\Delta^{(3)}(N) &= \tfrac12(-1)^N\big[\ME(N{+}1)-2\ME(N)\nonumber\\
+&\qquad+\ME(N{-}1)\big], \nonumber\\
+\Delta^{(4)}(N) &= \tfrac14(-1)^N\big[\ME(N{+}1)-3\ME(N)\nonumber\\
+&\qquad+3\ME(N{-}1)-\ME(N{-}2)\big], \label{eq:oldoes}\\
+\Delta^{(5)}(N) &= \tfrac18(-1)^{N+1}\big[\ME(N{+}2)\nonumber\\
+&\quad-4\ME(N{+}1)\nonumber\\
+&\quad+6\ME(N)-4\ME(N{-}1)\nonumber\\
+&\quad+\ME(N{-}2)\big] \nonumber
+\end{align}
+旨在度量对能隙~\cite{Jensen1984,Satula1998,Bender2000}。每个公式对纯交错质量面均给出 $\Delta$，
+该质量面取为 $\ME=-\Delta[1+(-1)^N]/2$（此处采用的归一化）；而点数较多的公式能
+去除更多的光滑背景。在偶 $N$ 处，$\Delta^{(3)}$ 还包含 Fermi 面附近
+单粒子能级的间距~\cite{Satula1998,Dobaczewski2001}。
+
+\paragraph{壳能隙指标。} 双中子壳能隙
+$\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N{+}2)=\ME(N{-}2)-2\ME(N)+\ME(N{+}2)$~\cite{Lunney2003} 是在
+同一奇偶性的原子核上取的二阶差分，因此对任何恒定交错均无响应。它在幻数处出现峰值。
+
+\paragraph{双重差分。} 双重差分
+$\delta V_{pn}(Z,N)=-\tfrac14[\ME(Z,N)-\ME(Z,N{-}2)-\ME(Z{-}2,N)+\ME(Z{-}2,N{-}2)]$~\cite{Zhang1989}
+估计最后两个质子与最后两个中子之间的平均相互作用。
+
+\subsection{检验方案}
+表~\ref{tab:filters} 中的每个滤波器都是质量的固定线性组合，因此其对任意
+质量面的响应都可以精确计算。我们将每个滤波器作用于七种模型质量面：
+\begin{itemize}
+\item 关于 $N$ 的多项式背景；
+\item 大小为 $\Delta$ 的恒定交错；
+\item 幅度沿链线性变化的交错，$\Delta(N)=\Delta_0+g(N-N_0)$（“斜率”）；
+\item 幅度按二次方变化的交错，$\Delta(N)=\Delta_0+\tfrac c2(N-N_0)^2$（“曲率”）；
+\item 壳拐折，即 $S_{2n}$ 在 $N=M$ 处下降 1~MeV；
+\item 光滑的质子--中子项 $aNZ$；
+\item 奇--奇交错 $\varepsilon$，即 $N$ 和 $Z$ 均为奇数的原子核所具有的额外结合。
+\end{itemize}
+对每个滤波器，我们还给出其白噪声增益 $\sqrt{\sum w^2}$、沿链的频率响应 $|H(k)|$，
+以及在同一存储位置上其权重核与其他每个滤波器权重核之间的
+余弦。随后，我们在 AME2026 上采用洁净值选取和
+第~\ref{sec:datamodels}~节的四个模型，以同样的链自助抽样对所有滤波器进行比较。
+响应、权重核余弦、相关性和解释方差的完整表格见
+补充材料。
+
+\begin{table*}[tb]
+\caption{已有（上部）与新（下部）质量滤波器。各列：$n_m$，质量个数；
+本底，被精确去除的 $N$ 的最高多项式次数（对二维滤波器，为被去除的
+质量面类别）；$\Delta$，对恒定交错的响应，以其大小为单位；斜率，对幅度
+每个中子变化 $g$ 的交错的响应，以 $g$ 为单位（对能隙指标而言，该响应体现在局域值 $\Delta(N)$ 中）；拐折，对
+$S_{2n}$ 下降 1~MeV 的峰值响应（单位为 keV），括号内为有响应的位置数；$\sqrt{\sum w^2}$，
+白噪声增益；$n$，AME2026 洁净值的个数；$S_\mu$，WS4、
+HFB-27、FRDM-2012 和 BSkG4 的均值参考技能的范围。“$N$ 或 $Z$ 线性”：任何关于 $N$ 或关于 $Z$ 为线性的质量面。$R_n$ 未列出：$R^{\rm OES}=(-1)^N R_n$，因此其各项相同，
+只是其斜率响应的符号交替变化（$\pm2$）。}
+\label{tab:filters}
+\centering\footnotesize
+{\setlength{\tabcolsep}{3.6pt}\begin{tabular}{llrrrrrrrr}
+\toprule
+滤波器 & 测量量 & $n_m$ & 本底 & $\Delta$ & 斜率 & 拐折 & $\sqrt{\sum w^2}$ & $n$ & $S_\mu$\\
+\midrule
+$\Delta^{(3)}$~\cite{Satula1998,Bender2000} & 对能隙 & 3 & 1 & 1 & $\Delta(N)$ & 250 (1) & 1.22 & 2356 & 0.35--0.78\\
+$\Delta^{(4)}$~\cite{Jensen1984,Bender2000} & 对能隙 & 4 & 2 & 1 & $\Delta(N)$ & 125 (2) & 1.12 & 2246 & 0.20--0.72\\
+$\Delta^{(5)}$~\cite{Jensen1984,Bender2000} & 对能隙 & 5 & 3 & 1 & $\Delta(N)$ & 125 (3) & 1.05 & 2141 & 0.23--0.72\\
+$\delta_{2n}$~\cite{Lunney2003} & 壳能隙（单一奇偶性） & 3 & 1 & 0 & 0 & 1000 (3) & 2.45 & 2170 & 0.81--0.93\\
+$\delta V_{pn}$~\cite{Zhang1989} & 平滑 $pn$ 相互作用 & 4 & $f(N){+}g(Z)$ & 0 & 0 & 0 & 0.50 & 2077 & 0.89--0.96\\
+\midrule
+$R^{\rm OES}$ & 奇偶交错斜率 & 4 & 2 & 0 & $+2$ & 250 (2) & 1.58 & 2151 & $-$0.32--0.59\\
+$K$ & 壳能隙差分 & 6 & 2 & 0 & 0 & 250 (4) & 1.73 & 2040 & 0.23--0.73\\
+$\bar A$ & 奇偶交错增量，$\perp K$ & 6 & 3 & 0 & $+2$ & 125 (4) & 1.32 & 2040 & $-$0.75--0.48\\
+$G_{\rm OES}$ & $\Delta^{(3)}$ 的曲率 & 8 & 4 & 0 & 0 & 250 (6) & 2.12 & 1848 & $-$0.32--0.57\\
+$C_\Delta$ & 奇核子 OES 对比 & 9 & $N$ 或 $Z$ 线性 & 0 & 0 & 0 & 1.50 & 1970 & 0.11--0.80\\
+\bottomrule
+\end{tabular}}
+
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figB_comparison}
+\caption{已有滤波器与新滤波器的对比。
+（a）~沿链的频率响应，各自按其最大值归一化。已有的奇偶
+指标在 $k=\pi$ 处通过，该频率即对应交错本身。$\delta_{2n}$ 在 $k=\pi/2$ 处达到峰值。新滤波器
+在 $k=\pi$ 处为零，且为带通型。
+（b）~一条合成链，包含类液滴的光滑背景、位于 $N=82$ 的壳拐折，以及
+在 $N=90$ 与 100 之间每个中子增大 60~keV 的对能隙。$\Delta^{(3)}$ 跟随能隙变化，同时也
+对拐折有响应。$\delta_{2n}$ 在由背景曲率造成的偏移之上对拐折产生响应。$K$
+主要对拐折有响应，在能隙斜率改变处（$N=90$ 和 100）有微弱响应。$\bar A$ 度量能隙的增长，但也对拐折有响应。
+（c）~针对每个滤波器，四个模型在 AME2026 上的技能：均值参考得分 $S_\mu$（柱，95\% 链自助抽样
+区间）和零参考得分 $S_0$（空心圆）。}
+\label{fig:compare}
+\end{figure*}
+
+\subsection{已有滤波器度量的是什么}
+奇偶指标度量的是能隙本身。对恒定交错，它们精确给出 $\Delta$；
+它们在 AME2026 上的值的均方根为 1192~keV（$\Delta^{(3)}$），在远离壳闭合处的中位数为 992~keV。
+因此，能隙沿链的变化（即本工作的研究对象）只能以两个大数值之间的
+小差值的形式出现。在壳闭合处，$\Delta^{(3)}$ 还会对拐折产生响应，幅度为
+250~keV，对应于 $S_{2n}$ 每下降 1~MeV，这正是已知的对关联贡献与平均场
+贡献的混合~\cite{Satula1998,Dobaczewski2001}。在实验数据上，$\Delta^{(3)}$ 与 $\Delta^{(5)}$ 几乎是
+冗余的（Spearman $\rho$~=~0.87）。
+
+$\delta_{2n}$ 能抑制恒定交错和线性斜率，但只能去除线性背景。
+因此，质量面的光滑曲率会留下一个偏移：在远离壳闭合处，$\delta_{2n}$ 的中位数
+为 692~keV，与之相比，$-$9~keV 为 $K$ 的相应值。由于 $\delta_{2n}$ 每次只使用一种
+奇偶性，幅度沿链弯曲的交错会不均匀地泄漏到其中：泄漏量为 $-4c$（偶
+$N$ 处）和 $0$（奇 $N$ 处），因此不会被平均掉。式~\eqref{eq:Kdelta} 表明，
+$K=\tfrac12[\delta_{2n}(N)-\delta_{2n}(N{-}1)]$ 是 $\delta_{2n}$ 跨两种奇偶性的导数。
+它能去除二次背景，仍能抑制恒定交错和线性交错，并且其来自
+曲率的泄漏 $\pm2c$ 在相邻位置之间变号，平均后相互抵消。
+
+\subsection{新滤波器增添了什么}
+比较给出了在精确检验质量面上成立的三个结果。
+
+\paragraph{无需模型即可抑制交错。} 对于任何恒定交错，以及次数至多为~2（$\Roes$、$K$）、3~（$\Ab$）或 4~（$\Goes$）的
+光滑背景，每个新滤波器都给出零。因此，交错的变化和
+壳结构的变化无需先拟合光滑质量公式即可显现。它们在 AME2026 上的均方根值分别为
+245~keV（$\Ab$）、340~keV（$\Roes$）和 480~keV（$K$），相比之下为 1192~keV（$\Delta^{(3)}$）。
+这种抑制存在第~\ref{sec:theory}~节给出的局限：弯曲的背景和弯曲的交错幅度会产生泄漏。
+
+\paragraph{交错的斜率可被直接测量。} 对于幅度变化的交错，$\Roes$ 和 $\Ab$ 给出 $2g$，其中
+幅度每个中子变化 $g$；对同一质量面，$K$ 和 $\Goes$ 给出零。在已有滤波器中，只有
+两个 $\Delta^{(3)}$ 值之差能度量这一斜率，而该差值恰恰就是 $\Roes$ 本身。在频域中
+（图~\ref{fig:compare}a），缓慢变化的交错会填充 $k=\pi$ 附近的边带。在该处，$\Roes$
+和 $\Ab$ 的响应随与 $k=\pi$ 的距离线性增长，而 $K$ 的响应则按二次方增长。在
+图~\ref{fig:compare}b 的合成链中：
+\begin{itemize}
+\item $K$ 主要在拐折处产生响应（$\pm$250~keV）；
+\item $\Ab$ 在能隙增长处给出 $2g=120$~keV；
+\item $\Ab$ 也对拐折产生 125~keV 的响应，因此在壳闭合附近，两个滤波器都不能单独分离出某一种效应。
+\end{itemize}
+
+\paragraph{奇--奇交错与光滑 $pn$ 项的权重不同。} $\delta V_{pn}$ 给出 $-a$
+（对双线性项 $aNZ$），且对奇--奇交错 $\varepsilon$ 无响应。$C_\Delta$ 对 $aNZ$ 无响应，并给出
+$\pm\varepsilon$。这一表述仅针对这两个检验质量面；第~\ref{sec:pn}~节以零假设质量面为对照，在实验数据上检验这两个
+量之间的关联。
+
+\paragraph{共用质量。} 联合使用的滤波器会共用质量。它们权重核之间的余弦为
+0.67{}（$\Delta^{(3)}$ 与 $\delta_{2n}$）、0.71{}（$\delta_{2n}$ 与 $K$），以及恰为 0{}（$K$ 与 $\Ab$，位于
+同一位置；但相距一步时，重叠部分为 $\pm1.75$）。
+
+\subsection{受控扰动及其所需的质量精度}\label{sec:synthetic}
+表~\ref{tab:synthetic} 将各滤波器作用于一条合成 Sn 链：即在 $Z=50$ 处取式~\eqref{eq:semf} 的液滴质量面，
+每次只加入一种特征，且每种特征都有给定的幅度。对每种特征，该表给出沿链的最大响应；对局域特征，还给出在所有
+质量取相同不确定度的条件下，使幅度为 50~keV 的该特征仍能给出 $2\sigma$ 响应的最大质量不确定度 $\sigma_{\rm req}$，对幅度
+$a$ 有 $\sigma_{\rm req}=(|F|/a)\times50~\mathrm{keV}/(2\sqrt{\textstyle\sum w^2})$。
+$\sigma_{\rm req}$ 与幅度成正比：对 20~keV 的特征为上述值的 0.4 倍，对 100~keV 的特征为其两倍。
+
+\paragraph{背景与交错。} 在 $A=120$ 处的光滑质量面上，$\Delta^{(3)}$ 留下 139~keV 的残余，
+$\delta_{2n}$ 留下 1114~keV；$\Roes$ 和 $K$ 分别留下 7{} 和 14~keV，$\Ab$ 和 $\Goes$ 留下的不足 1~keV。
+恒定交错由 $\Delta^{(3,4,5)}$ 给出，而被 $\delta_{2n}$ 和每个新滤波器所抑制。幅度每个中子增大
+50~keV 的交错在 $\Roes$ 和 $\Ab$ 中给出 100~keV，而在 $K$、$\Goes$ 和 $\delta_{2n}$ 中不产生任何响应。
+
+\paragraph{局域结构与大范围结构。} $S_{2n}$ 下降 1~MeV 在 $\delta_{2n}$ 中给出 1000~keV，在
+$\Roes$ 中给出 250~keV；即使考虑到其较大的噪声增益，$\delta_{2n}$ 仍是壳能隙最灵敏的指标
+（$\sigma_{\rm req}=10$，而后者为 4~keV）。分布在约六个中子上的 $S_{2n}$ 升高 1~MeV
+（类似于形变起始）在 $\delta_{2n}$ 中给出 311~keV，而在新滤波器中至多给出 36~keV：按构造，
+新滤波器对渐变无响应。在 $N=Z$ 附近，Wigner 尖点会污染每个滤波器。
+
+\paragraph{单个质量。} 将单个质量平移 50~keV，会在每个滤波器中产生 38--100~keV 的响应。没有任何滤波器能够区分
+单个原子核真实的能量移动与同样大小的错误质量；只有质量不确定度能够区分二者，而要产生 2$\sigma$
+响应，所需精度为 14--20~keV。因此，新滤波器增加的是选择性，而非灵敏度：它们
+去除了光滑背景和恒定交错，使剩余部分可归因于交错的变化或
+壳结构的变化。
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\caption{各滤波器对 $Z=50$ 液滴链上所加特征的响应（单位为 keV；取沿链的最大绝对值；对交错梯度，取所有位置
+共同的值，若滤波器给出局域能隙则记为 --）、噪声增益，以及在所有质量取相同不确定度的条件下，使 50~keV 的
+局域特征给出 $2\sigma$ 响应的最大质量不确定度 $\sigma_{\rm req}$（keV）。}\label{tab:synthetic}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+特征 & $\Delta^{(3)}$ & $\Delta^{(4)}$ & $\Delta^{(5)}$ & $\delta_{2n}$ & $\Roes$ & $K$ & $\Ab$ & $G_{\rm OES}$\\
+\midrule
+光滑背景，$A=120$ & 139 & 2 & 0.0 & 1114 & 7 & 14 & 0.1 & 0.0\\
+恒定交错，1~MeV & 1000 & 1000 & 1000 & 0 & 0 & 0 & 0 & 0\\
+交错梯度，50~keV/$n$ & -- & -- & -- & 0 & 100 & 0 & 100 & 0\\
+壳能隙，1~MeV & 250 & 125 & 125 & 1000 & 250 & 250 & 125 & 250\\
+形变开始，1~MeV & 41 & 5 & 2 & 311 & 19 & 36 & 7 & 8\\
+Wigner 尖点，$W=0.5$~MeV & 500 & 250 & 250 & 2000 & 500 & 500 & 250 & 500\\
+单个质量偏移，50~keV & 50 & 38 & 38 & 100 & 50 & 50 & 38 & 62\\
+\midrule
+噪声增益 $\sqrt{\sum w^2}$ & 1.22 & 1.12 & 1.05 & 2.45 & 1.58 & 1.73 & 1.32 & 2.12\\
+$\sigma_{\rm req}$，壳能隙 & 5.1 & 2.8 & 3.0 & 10.2 & 4.0 & 3.6 & 2.4 & 2.9\\
+$\sigma_{\rm req}$，形变开始 & 0.8 & 0.1 & 0.0 & 3.2 & 0.3 & 0.5 & 0.1 & 0.1\\
+$\sigma_{\rm req}$，Wigner 尖点 & 20.4 & 11.2 & 12.0 & 40.8 & 15.8 & 14.4 & 9.4 & 11.8\\
+$\sigma_{\rm req}$，单个质量偏移 & 20.4 & 16.8 & 17.9 & 20.4 & 15.8 & 14.4 & 14.2 & 14.7\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\subsection{模型区分}
+在实验数据上，已有指标与新滤波器对四个模型的排序几乎相同
+（图~\ref{fig:compare}c 和第~\ref{sec:models}~节）。以数据方差为基准衡量，每个滤波器都能区分
+这些模型：$S_\mu$ 的范围为 0.20{} 至 0.96{}（已有指标）和 $-$0.75{} 至
+0.80{}（新滤波器）。新滤波器并不是更好的区分手段；其价值在于能够显示模型未能重现
+质量面的哪些成分。
+
+新滤波器也有代价。它们需要 4--9 个质量，而非 3--5 个，这使洁净值的数量最多减少
+五分之一（$\Delta^{(3)}$：2356；$\Goes$：1848）。它们的噪声增益为 1.32--2.12，介于 $\Delta^{(3)}$
+（1.22）与 $\delta_{2n}$（2.45）之间。
+
+\section{同位素链：从质量到 $\Roes_n$}\label{sec:chains}
+\subsection{核素图}
+图~\ref{fig:mapn}展示了四个中子滤波器在核素图上的分布%
+；质子分布图与之相似，在补充材料中给出%
+。幻数在 $\Roes$ 中表现为成对的极值条纹，这是因为偶数幻数处的 $\Dthree$ 包含
+壳能隙，而壳能隙以相反符号进入 $\Roes$，分别位于 $M$ 和 $M+2$ 处。$K$ 将每个壳闭合转化为一个偶极
+（式~\eqref{eq:Kdelta}），并在 $N\approx60$ 和 $N\approx90$ 附近的形变起始处显示出较弱的条带。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig2_maps_neutron}
+\caption{AME2026\ 核素图上的中子滤波器（仅含测量质量）：（a）$\Roes_n$，（b）$K_n$ 和（c）$\Ab_n$
+（绘于存储位置 $N+\tfrac{1}{2}$，见第~\ref{sec:centres}~节），（d）奇质子对比 $C_n$。色标
+在所示数值处截断；灰色标示表中滤波器无定义或使用了
+外推质量的核素；点线标示幻数。}
+\label{fig:mapn}
+\end{figure*}
+
+\subsection{六个区域}
+图~\ref{fig:chains}在六个区域中各选取三条同位素链，沿第~\ref{sec:theory}~节的五个步骤加以追踪：
+$S_{2n}$、$\delta_{2n}$、$\Dthree_n$、$R_n$ 和 $\Roes_n$。图中仅给出其质量全部为
+测量值的那些值。
+
+\paragraph{Ca、Ti、Cr（$N=28$、32、34）。}Ca 的 $S_{2n}$ 在 $N=28$、32 和 34 处下降，Ca 的 $\delta_{2n}$ 在这些位置分别达到
+5.7、3.8 和 2.5~MeV；在 Ti 和 Cr 中，$N=32$ 和 34 处的下降较小。Ca 的 $\Dthree$ 在 $N=28$ 处达到峰值
+（2.4~MeV，包含壳能隙）。在 $N=28$ 之后，Ca 的奇 $N$ 值较小，在 $N=29$ 和 31 处为 0.6~MeV，在
+$N=33$ 处为 0.3~MeV，而子壳闭合 $N=32$ 处的偶 $N$ 值为 1.4~MeV：在偶 $N$ 处，$\Dthree$ 包含单粒子
+能级间距的一半。$R_n$ 和 $\Roes_n$ 使这些壳闭合表现为一系列幅度为数百 keV 的符号变化。
+
+\paragraph{Ni、Cu、Zn（$N=40$、50）。}$N=40$ 子壳在 Ni 中只给出 $\delta_{2n}$ 的一个不大的极大值。Cu 的中子
+奇偶交错在整条链上都低于 Ni 和 Zn，在 $N=32$--44 范围内平均分别低 280 和 420~keV：奇质子
+减弱了中子奇偶交错（第~\ref{sec:pn}~节）。Zn 显示出 $\delta_{2n}$ 在 $N=50$ 处的上升（3.5~MeV）。
+
+\paragraph{Zr、Mo、Ru（$N=56$、60）。}Zr 的 $\delta_{2n}$ 在 $N=56$ 和 57 处较大，而在 $N=59$ 处为负
+（$-0.9$~MeV）：$S_{2n}$ 在跨越 $N=60$ 时上升，这是形变突然起始的标志。在 Mo 和 Ru 中，这一
+转变是渐进的，$\delta_{2n}$ 保持为正。$\Roes_n$ 以一个约 0.8~MeV 的单个大值标示出
+Zr 的转变。
+
+\paragraph{Sn、Sb、Te（$N=82$）。}$\delta_{2n}$ 在 $N=82$ 处分别达到 6.5、6.2 和 5.5~MeV。在壳闭合上方，中子
+奇偶交错在 Sn 中从 1.1--1.3~MeV 降至 0.6--0.7~MeV，在 Sb 中降至 0.3--0.6~MeV，为三者中最低：奇
+质子加深了这种减弱（第~\ref{sec:cores}~节）。在壳闭合下方，$\Roes_n$ 较小且略为负值。
+
+\paragraph{Sm、Gd、Dy（$N=90$）。}在全部三条链中，$\delta_{2n}$ 在 $N=89$ 处均为负（$-0.5$、$-0.5$ 和
+$-0.2$~MeV）：$S_{2n}$ 在形变起始处上升。在 $N=85$--89 范围内，$\Roes_n$ 为正，在
+$N=89$ 处最高达 0.28~MeV，而在 $N=91$ 处为负（$-0.26$ 至 $-0.28$~MeV）：$\Dthree$ 朝转变处上升，
+并在转变之后下降。
+
+\paragraph{Pb、Bi、Po（$N=126$）。}$\delta_{2n}$ 在 $N=126$ 处分别达到 5.0、4.6 和 4.1~MeV。在 $N=114$--122 范围内，
+三条链中 $\Roes_n$ 的平均值均为 $-50$ 至 $-80$~keV：奇偶交错朝壳闭合方向稳步减小。在壳闭合上方，
+Bi 在 $N=129$--132 处的 $\Roes_n$ 为 140--180~keV，而 Pb 和 Po 仅为 15--50~keV：Bi 的中子奇偶交错恢复得最快。
+
+\paragraph{模型。}图~\ref{fig:chainmodels}针对每个区域的一条链，将 $\Dthree_n$ 和 $\Roes_n$ 与四个模型进行
+比较。所有模型都再现了壳闭合处的主要特征。它们在一些特定位置失效。在 Ca 中 $N=28$ 之后，
+它们预言的奇 $N$ 的 $\Dthree$ 值为 0.76--1.74~MeV，是测量值的 1.2 至 5.7 倍。在 Sb 中 $N=82$ 之后
+（图~\ref{fig:oddproton}），它们高估了减弱后的奇偶交错。在 Gd 的形变起始处，$N=89$ 处的测量值
+$\Roes_n=0.28$~MeV 未被任何模型再现（模型值为 $-0.17$ 至 0.10~MeV）。HFB-27 在 $N=82$ 和 $N=126$ 的
+下方和上方额外给出了 $\Roes_n$ 的大幅振荡，而数据中并没有这种振荡。
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figC_chains}
+\caption{六个区域（列）中各三条同位素链，仅使用测量质量：$S_{2n}$、$\delta_{2n}$、
+$\Dthree_n$、$R_n$ 和 $\Roes_n$（行）。虚线标示正文中讨论的中子数。}
+\label{fig:chains}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figC_models}
+\caption{每个区域一条链的 $\Dthree_n$（上）和 $\Roes_n$（下）：AME2026（数据点）和四个模型
+（线，各用不同线型）；边框处的箭头标示超出范围的模型值。}
+\label{fig:chainmodels}
+\end{figure*}
+
+\section{跨越壳闭合的奇偶交错}\label{sec:closures}
+$\Roes$ 在包含四个位置的窗口上的均值是 $\Dthree$ 的端点差。对于窗口
+$M+3\ldots M+6$（位于壳闭合 $M$ 上方），有
+\begin{align}
+\tfrac14\sum_{N=M+3}^{M+6}\Roes(N)&=\tfrac14\big[\Dthree(M{+}6)+\Dthree(M{+}5)\nonumber\\
+&\qquad-\Dthree(M{+}2)-\Dthree(M{+}1)\big],
+\label{eq:telescope}
+\end{align}
+因此一条链上的四个值并非相互独立的观测。为此，我们先在每条具备全部四个值的链内求平均，
+再对各链求平均；并将每个壳闭合上方的窗口与其下方相匹配的窗口
+$M-5\ldots M-2$ 进行比较。两个窗口均不包含 $\Dthree(M)$ 本身。
+
+\paragraph{结果。}图~\ref{fig:closures}和表~\ref{tab:closures}给出了全部 14{} 个窗口，附普通区间与
+联合区间。在 $N=50$、82 和 126 下方，即使采用联合区间，均值仍为负；在
+$N=28$ 和 $Z=28$ 下方，均值在 95\% 置信水平下为负：$\Dthree$ 在这些壳闭合前的最后几个同位素上\emph{减小}（例如在
+$N=82$ 下方为每两个中子 $-$62~keV）。在 $N=50$、$N=82$、$Z=28$、$Z=50$ 和 $Z=82$ 上方，即使采用联合区间，均值仍
+为正：$\Dthree$ 在壳闭合后的最初几个同位素上\emph{恢复}
+（分别为 61、56、156、66\ 和 85~keV）。在 $N=28$ 和 $N=126$ 上方以及 $Z=50$ 下方，区间
+包含零。作为对比，所有壳闭合区域之外的 $\Roes$ 洁净值，其平均值对中子为 $-$19~keV
+[$-$27, $-$9]，对质子为 17~keV [5, 28]。
+
+\paragraph{稳健性。}剔除任意一条链都不会使任何窗口均值越过零；变化最大的是 $N=28$ 下方的窗口：
+[$-$191, $-$110]~keV。将窗口平移一个位置，或改用两个或六个位置，
+$N=50$、82、126 下方以及 $N=50$、82、$Z=28$、50、82 上方每个窗口的符号均保持不变（表~\ref{tab:closrobust}）。
+旁观核子数为偶数和奇数的链在上述每个窗口中给出相同的符号；但其大小可能不同，例如
+在 $N=82$ 上方：偶 $Z$ 为 83~keV，奇 $Z$ 为 31~keV。
+
+\paragraph{$Z=82$ 下方的窗口。}有一个窗口的符号相反：在 $Z=82$ 下方，均值为正，
+58~keV [30, 86]，且在联合区间下仍为正。图~\ref{fig:closures}c
+给出了其背后的各条链。正的均值来自中子壳中部 $N=102$--114，该处各同中子素链均值的平均为
+90~keV，而其余链的平均为 $-$2~keV（共 7{} 条）；在该窗口内，Ir、Au
+以及（$N\ge106$ 时）Hg 处的增量为正，Pt 处的增量为负。在这一区域，缺中子的 Pt、Au 和 Hg 同位素是形变的，并表现出形状共存
+和形状交错~\cite{HeydeWood2011,Marsh2018}，因此趋近 $Z=82$ 时的质子奇偶交错反映的是
+形变的变化，而非趋近球形壳闭合。该窗口也不如其他窗口稳健：向壳闭合方向移近一个
+位置（$Z=78$--81）时，其均值为 $-$25~keV [$-$46, $-$4]。
+
+\paragraph{模型。}各模型仅部分再现了这一规律（图~\ref{fig:closures}b）。在 $N=28$、50、82 和 $Z=28$、50 上方，
+HFB-27 和 BSkG4 预测的壳闭合后上升大于观测值，最多可达观测值的五倍。总体而言，WS4 最为
+接近。FRDM-2012 在 $N=50$、82 和 126 上方不给出上升。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figD6_closures}
+\caption{壳闭合附近的 $\Roes$。(a) 在距中子壳闭合的每个距离处对各链求得的均值，附 95\% 区间；
+三角形标示超出坐标轴范围的值，条带为壳闭合区域之外的参考值，灰色区域为
+(b) 子图中的窗口。(b) 各壳闭合下方（空心）与上方（实心）的窗口均值，对具有完整
+窗口的链求平均，附 95\%（粗线）与联合（细线，14{} 个窗口）区间以及模型均值（短线）；$Z=82$
+下方的窗口以红色勾勒。(c) $Z=82$ 下方窗口内每条同中子素链的四个质子奇偶交错增量
+及其均值；阴影带为 $N=102$--114。}
+\label{fig:closures}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.1pt}
+\caption{各壳闭合下方与上方 $\Roes$ 的链平衡均值（keV），基于具备全部四个值的 $n$ 条链，
+附普通 95\% 区间与联合（99.64\%）区间。}\label{tab:closures}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{下方，$M-5\ldots M-2$} & \multicolumn{4}{c}{上方，$M+3\ldots M+6$}\\
+壳闭合 & $n$ & 均值 & 95\% & 联合 & $n$ & 均值 & 95\% & 联合\\
+\midrule
+$N$$=28$ & 10 & $-$156 & [$-$282, $-$37] & [$-$342, 11] & 12 & 42 & [$-$2, 93] & [$-$19, 120]\\
+$N$$=50$ & 14 & $-$78 & [$-$112, $-$37] & [$-$125, $-$14] & 17 & 61 & [49, 72] & [43, 77]\\
+$N$$=82$ & 15 & $-$62 & [$-$81, $-$43] & [$-$91, $-$33] & 19 & 56 & [35, 76] & [25, 87]\\
+$N$$=126$ & 12 & $-$68 & [$-$83, $-$48] & [$-$89, $-$37] & 10 & 27 & [$-$16, 71] & [$-$36, 92]\\
+$Z$$=28$ & 14 & $-$68 & [$-$136, $-$4] & [$-$171, 23] & 13 & 156 & [104, 212] & [86, 238]\\
+$Z$$=50$ & 21 & $-$24 & [$-$50, 3] & [$-$64, 15] & 21 & 66 & [39, 94] & [25, 108]\\
+$Z$$=82$ & 20 & 58 & [30, 86] & [18, 100] & 20 & 85 & [58, 109] & [45, 118]\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{1.8pt}
+\caption{壳闭合窗口的稳健性（keV）：链平衡均值、留一链均值的范围、沿远离壳闭合方向（外移）或朝向壳闭合方向（内移）
+平移一个位置的窗口、两个和六个位置的窗口，以及旁观核子数为偶数和奇数的链。短横线表示内移会进入紧邻
+壳闭合的排除位置。}\label{tab:closrobust}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+窗口 & 均值 & 留一 & 外移 & 内移 & 2 位 & 6 位 & 偶旁观 & 奇旁观\\
+\midrule
+$N$$=28$, 下方 & $-$156 & $-$191/$-$110 & $-$319 & $-$95 & $-$138 & $-$181 & $-$228 & $-$84\\
+$N$$=28$, 上方 & 42 & 24/53 & 60 & -- & 118 & 42 & 39 & 45\\
+$N$$=50$, 下方 & $-$78 & $-$91/$-$71 & $-$77 & $-$68 & $-$50 & $-$60 & $-$99 & $-$56\\
+$N$$=50$, 上方 & 61 & 59/65 & 58 & -- & 35 & 35 & 68 & 54\\
+$N$$=82$, 下方 & $-$62 & $-$68/$-$56 & $-$54 & $-$91 & $-$60 & $-$59 & $-$64 & $-$61\\
+$N$$=82$, 上方 & 56 & 51/61 & 81 & -- & 45 & 58 & 83 & 31\\
+$N$$=126$, 下方 & $-$68 & $-$75/$-$64 & $-$55 & $-$119 & $-$77 & $-$74 & $-$65 & $-$71\\
+$N$$=126$, 上方 & 27 & 12/41 & $-$7 & -- & 44 & 0 & 38 & 17\\
+$Z$$=28$, 下方 & $-$68 & $-$83/$-$48 & $-$353 & $-$26 & $-$125 & $-$183 & $-$22 & $-$114\\
+$Z$$=28$, 上方 & 156 & 140/166 & 128 & -- & 105 & 107 & 193 & 113\\
+$Z$$=50$, 下方 & $-$24 & $-$29/$-$18 & $-$26 & 2 & 64 & $-$7 & $-$27 & $-$19\\
+$Z$$=50$, 上方 & 66 & 59/72 & 72 & -- & 104 & 59 & 81 & 53\\
+$Z$$=82$, 下方 & 58 & 51/63 & 64 & $-$25 & 84 & 56 & 70 & 42\\
+$Z$$=82$, 上方 & 85 & 80/92 & 52 & -- & 105 & 62 & 90 & 80\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\section{奇偶交错的奇偶性相关涨落}\label{sec:KA}
+\subsection{协方差、相关性与两种奇偶性}
+令 $E$ 和 $O$ 分别为一对相邻中子数中偶数中子数和奇数中子数处的 $\Roes$ 值。由
+式~\eqref{eq:K}和~\eqref{eq:Abar}可严格得到
+\begin{align}
+K=E-O,&\qquad \Ab=\tfrac12(E+O),\nonumber\\
+\mathrm{Cov}(K,\Ab)&=\tfrac12\left[\mathrm{Var}(E)-\mathrm{Var}(O)\right].
+\label{eq:paritycov}
+\end{align}
+这就是和差恒等式，对任意两个方差有限的变量均成立；无论 $E$ 与 $O$ 的协方差取何值，它都从式中
+消去。式~\eqref{eq:paritycov} 确定了协方差，从而确定了相关的符号，但并不确定其秩相关形式。Pearson 系数可由离散度和
+$\mathrm{Cov}(E,O)$ 严格得出：
+\begin{equation}
+\rho_P(K,\Ab)=\frac{\sigma_E^2-\sigma_O^2}{\sqrt{(\sigma_E^2+\sigma_O^2)^2-4\,\mathrm{Cov}(E,O)^2}}.
+\label{eq:pearsonKA}
+\end{equation}
+对于远离壳闭合的 1525{} 个相邻对，$\mathrm{Cov}(E,O)=5473$~keV$^2$（相关系数 0.30），
+式~\eqref{eq:pearsonKA} 给出 $\rho_P=$-$0.285$，与直接计算的值 $-$0.285{}（95\% 区间
+[$-$0.46, $-$0.10]）相等；Spearman 相关系数为 $-$0.32。表~\ref{tab:parity}给出了各模型的
+相应量。因此，$K$ 与 $\Ab$ 的反相关正是 $\sigma_O>\sigma_E$ 这一陈述，我们因而直接研究
+两种奇偶性。
+
+在 AME2026 中，$\sigma_O/\sigma_E=1.32$，其 95\% 区间为 [1.08, 1.61]（对链重抽样）和
+[1.16, 1.52]（对链对重抽样）。在各对内随机交换 $E$ 与 $O$，
+只有极少数情况会产生如此大的比值（$p=0.0005$，基于 4000{} 次置换），而中位数绝对
+偏差之比 $1.29$ 表明，这并非由少数离群值引起。
+
+\paragraph{带符号的方差对比。}我们定义
+\begin{equation}
+D_{\rm OES}=\tfrac23\left(\sigma_O^2-\sigma_E^2\right),\qquad Q_{\rm OES}=\mathrm{sgn}(D_{\rm OES})\sqrt{|D_{\rm OES}|}.
+\label{eq:DQ}
+\end{equation}
+$D_{\rm OES}$ 是方差对比，$Q_{\rm OES}$ 是带符号的能量尺度；二者均不依赖任何模型假设。AME2026 给出
+$Q_{\rm OES}=84$~keV [45, 113]。自洽质量表给出更大的对比：$D_{\rm OES}$ 为数据的
+2.9{} 倍（HFB-27）和 2.3{} 倍（BSkG4）。WS4 给出负的对比，$Q_{\rm OES}=$-$82$~keV，
+即层级反转；FRDM-2012 给出与零相容的对比（图~\ref{fig:parity}b）。反转或
+消失的对比表明某质量表未能再现测量到的层级；但并不表明该质量表
+不含奇中子涨落。
+
+\subsection{该对比度量的是什么}
+\paragraph{参考面。}沿固定 $Z$ 的同位素链，将质量过剩写为
+\begin{equation}
+\ME(Z,N)=S_Z(N)+\eta_N\,q_n(Z,N),
+\label{eq:refsurf}
+\end{equation}
+其中 $\eta_N=\tfrac12[1-(-1)^N]$ 选出奇 $N$，$S_Z$ 是穿过该链偶 $N$ 成员的光滑质量面，
+$q_n$ 是奇中子相对于该面的额外能量。对于偶 $Z$，偶 $N$ 成员是偶--偶核。对于奇 $Z$，它们是奇 $A$ 核，因此
+$S_Z$ 包含奇质子的阻塞能，而 $q_n$ 除奇中子的能量外，还包含
+奇--奇核中奇质子与奇中子之间的剩余相互作用。于是
+\begin{align}
+\Roes(N_{\rm odd})&=q_n(N)-q_n(N-2)\nonumber\\
+&\quad-\tfrac12\left[\delta^2S_Z(N)-\delta^2S_Z(N-2)\right],\nonumber\\
+\Roes(N_{\rm even})&=\tfrac12\left[q_n(N+1)-q_n(N-3)\right]\nonumber\\
+&\quad+\tfrac12\left[\delta^2S_Z(N)-\delta^2S_Z(N-2)\right].
+\label{eq:qdecomp}
+\end{align}
+平滑变化的 $q_n$ 以及 $S_Z$ 曲率的任何变化对两种奇偶性的贡献相同。$q_n$ 中
+随奇同位素逐个变化的部分则不然：奇 $N$ 增量完整地包含该部分，而偶 $N$ 增量
+仅包含其在两个相邻核上的平均。设该部分的方差为 $\gamma_0=s_q^2$，协方差为
+$\gamma_1=\mathrm{Cov}[q_n(N),q_n(N-2)]$ 和 $\gamma_2=\mathrm{Cov}[q_n(N),q_n(N-4)]$，并设其与
+曲率相互独立。于是
+\begin{equation}
+\mathrm{Var}(O)-\mathrm{Var}(E)=\tfrac32\gamma_0-2\gamma_1+\tfrac12\gamma_2,
+\label{eq:gammas}
+\end{equation}
+从而 $s_q^2=(\sigma_O^2-\sigma_E^2)/(1.5-2\rho_1+0.5\rho_2)$，其中 $\rho_i=\gamma_i/\gamma_0$。
+
+\paragraph{该尺度取决于相邻奇核之间的相关。}对于不相关的涨落，
+$s_q=Q_{\rm OES}=84$~keV。对于 AR(1) 相关（$\rho_2=\rho_1^2$），$\rho_1=-0.3$、0.3、0.5 和 0.7 分别给出
+70、106、130{} 和 175~keV（表~\ref{tab:sens}，图~\ref{fig:parity}c）。若进一步假设曲率
+项在相邻位置之间不相关，则相邻 $E$ 与 $O$ 值的协方差为
+$\tfrac12\gamma_0(1-\rho_1^2)$，它与式~\eqref{eq:gammas} 联立给出矩估计
+$\rho_1=0.36$ [$-$0.15, 0.90] 和 $s_q=108$~keV [84, 236]（扣除
+测量协方差后，90\% 的自助抽样样本有解）。同一估计量对 HFB-27 给出 $\rho_1=0.59$、
+$s_q=249$~keV，对 BSkG4 给出 $\rho_1=0.23$、$s_q=151$~keV。沿各链，相距两个中子的
+$\Roes$ 之间的相关在奇数和偶数 $N$ 处分别为 $-$0.05{} 和 $-$0.05{}，接近于零，这一简单
+模型无法再现这一点；相关的曲率项可能是原因。因此，我们将 $Q_{\rm OES}=84$~keV 理解为
+不相关涨落的有效尺度；在合理的相关下，该尺度约介于 70 与
+240~keV 之间，其微观解释取决于相关性以及对 $S_Z$ 的处理方式。当对所有质量表采用同一估计量时，
+与模型的比较不依赖于这一选择：在每种情形下，自洽质量表的对比均超过数据的对比。
+
+\paragraph{测量噪声与不确定度截断。}传播得到的测量方差在偶数和奇数 $N$ 处的平均值分别为
+932~keV$^2$ 和 1694~keV$^2$，与 $\sigma_E^2$ 和 $\sigma_O^2$ 相比很小。扣除该方差后得到
+$\sigma_O/\sigma_E=1.32$ 和 $Q_{\rm OES}=81$~keV。将相邻对限制为其中每个质量的已知精度均在
+100、50、20、10 或 5~keV 以内者，分别给出 $\sigma_O/\sigma_E=1.35$、1.36、1.30、1.28{} 和 1.14{}
+（图~\ref{fig:parity}d）；最后一项包含 366{} 个相邻对，其区间为 [0.79, 1.70]，与其他所有结果
+均相容。
+
+\paragraph{关于其起源的两项检验。}该不对称与 $Z$ 的奇偶性之间不存在稳健的依赖关系。标准差
+给出 $1.05$（偶 $Z$ 链）和 $1.68$（奇 $Z$ 链），但这一差异由少数几个较大的
+增量所主导；稳健离散度给出 $1.37$ 和 $1.24$，95\% 截尾离散度给出 $1.41$ 和 $1.45$。该不对称
+也不随基态自旋而变：对于奇 $N$ 增量，NUBASE2026 基态 $J^\pi$ 在 $N-2$
+与 $N$ 之间发生变化，只会使离散度不显著地增大，增大倍数为 1.22\ [0.92, 1.65]（$p=0.09$，偶 $Z$ 链）
+和 1.07\ [0.72, 1.68]（$p=0.44$，奇 $Z$ 链）。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figE6_parity}
+\caption{远离壳闭合处按奇偶性区分的奇偶交错增量。(a) 相邻对中 $\Roes$ 在奇数与偶数 $N$ 处的离散度对比，
+附 95\% 链自助抽样区间；虚线为恒定的 $Q_{\rm OES}$（单位 keV）。(b) 式~\eqref{eq:DQ} 的带符号对比
+$Q_{\rm OES}$，附 95\% 区间；负值表示 $\sigma_O<\sigma_E$。(c) 由各对比推得的涨落尺度
+$s_q$ 随相邻奇核之间相关系数 $\rho_1$ 的变化
+（式~\eqref{eq:gammas}，AR(1)），以及矩估计（空心符号）。(d) 相邻对中每个质量的已知精度均优于所示
+不确定度时的 $\sigma_O/\sigma_E$；数字为相邻对的数目。}
+\label{fig:parity}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{远离壳闭合的 1525\ 个相邻对中 $\Roes$ 在偶数（$E$）与奇数（$O$）$N$ 处的离散度、$E$ 与 $O$ 的协方差、
+直接计算及由式~\eqref{eq:pearsonKA} 得到的 $K$ 与 $\Ab$ 的 Pearson 相关系数、Spearman
+相关系数，以及式~\eqref{eq:DQ} 的带符号对比。}
+\label{tab:parity}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+质量表 & $\sigma_E$ & $\sigma_O$ & $\mathrm{Cov}(E,O)$ & $\rho_P(K,\Ab)$ & $\rho_P^{\rm (21)}$ & $\rho_S(K,\Ab)$ & $D_{\rm OES}$ & $Q_{\rm OES}$ [95\%]\\
+ & keV & keV & $10^3$keV$^2$ & & & & $10^3$keV$^2$ & keV\\
+\midrule
+AME2026 & 118 & 157 & 5.5 & $-$0.285 & $-$0.285 & $-$0.32 & 7.0 & 84 [45, 113]\\
+WS4 & 146 & 106 & $-$0.9 & 0.308 & 0.308 & 0.44 & $-$6.7 & $-$82 [$-$113, $-$36]\\
+HFB-27 & 178 & 250 & 20.3 & $-$0.361 & $-$0.361 & $-$0.36 & 20.5 & 143 [127, 160]\\
+FRDM-2012 & 151 & 136 & 2.1 & 0.102 & 0.102 & 0.02 & $-$2.8 & $-$53 [$-$86, 32]\\
+BSkG4 & 118 & 196 & 10.8 & $-$0.512 & $-$0.512 & $-$0.44 & 16.2 & 127 [108, 148]\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{在相邻奇核之间为 AR(1) 相关 $\rho_1$ 时，由 AME2026 对比推得的涨落尺度 $s_q$，
+分别给出未扣除与扣除测量方差的结果。}
+\label{tab:sens}
+\begin{tabular}{lrrrrr}
+\toprule
+$\rho_1$ & $-$0.3 & 0.0 & 0.3 & 0.5 & 0.7\\
+\midrule
+$s_q$ (keV) & 70 & 84 & 106 & 130 & 175\\
+扣除噪声 & 68 & 81 & 102 & 125 & 168\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\section{奇质子抑制与质子--中子关联}\label{sec:pn}
+$C_\Delta$ 是质量面的混合差分（式~\eqref{eq:CDmixed}）。利用最后一个质子与最后一个中子之间的单位步长经验
+相互作用 $V_{1p1n}(Z,N)=-[\ME(Z,N)-\ME(Z,N{-}1)-\ME(Z{-}1,N)+\ME(Z{-}1,N{-}1)]$，它可写为
+\begin{equation}
+C_{\Delta,n}(Z,N)=\tfrac{(-1)^N}{4}\,\nabla^+_Z\nabla^+_N V_{1p1n}(Z,N),
+\label{eq:CDV1}
+\end{equation}
+即 Cheng \emph{et al.}~\cite{Cheng2015} 曾研究其奇偶交错的那个量的混合差分。奇 $Z$ 核中中子奇偶交错的减弱已从全局
+系统学中为人所知~\cite{Vogel1984,Hove2013}。这里我们在整个核素图范围内对其进行定量，并检验其成因。
+
+\paragraph{符号。} $C_{\Delta,n}$ 有 99.6\% 为负（统计范围为全部 1006{} 个奇 $Z$ 洁净值；均值为
+$-$308~keV）。表~\ref{tab:exceptions} 列出了 4{} 个例外。$^{15}$F 位于质子滴线之外。
+$^{182,183,184}$Tl 位于 $Z=82$ 下方的中子壳中部，即第~\ref{sec:closures}~节所述的形状共存区；
+它们的差分模板包含低位同质异能态，而对于 $^{184}$Tl，NUBASE2026 给出的一个 $(7^+)$ 态位于所采用的 $2^-$ 基态\emph{下方}
+$50\pm30$~keV 处，因此基态指认直接影响结果。BSkG4 对全部三个 Tl 同位素给出正值，HFB-27 对其中两个给出接近零的值，
+而 WS4 和 FRDM-2012 给出 $-200$ 至
+$-290$~keV。
+
+\paragraph{与 $\delta V_{pn}$ 的关联。} 由于 $C_{\Delta,n}$ 的符号随 $Z$ 的奇偶性而变，它与 $\delta V_{pn}$ 的
+合并秩相关几乎相互抵消：$\rho=0.006$（基于 1857{} 个共同位置）。在每个
+奇偶性类别内部，相关都很强（图~\ref{fig:pn}a，表~\ref{tab:pn}）：$\rho=0.70$ 和 $0.68$（偶 $Z$），以及
+$-$0.68{} 和 $-$0.68{}（奇 $Z$）。采用奇偶性对齐的符号 $(-1)^ZC_{\Delta,n}$ 时，$\rho=0.69$；给定 $A$ 时
+偏相关为 0.29{}，给定 $A$ 和 $I$ 时为 0.37{}。
+
+\paragraph{零假设质量面。} 表~\ref{tab:null} 和图~\ref{fig:pn}b 将这两个滤波器应用于相同位置上的合成质量面。
+100~keV 的白噪声不产生关联（$|\rho|\le0.04$），因此相互重叠的权重核本身不会造成这种关联。液滴项、
+标准对关联项、示意性的壳项和 Wigner 项仅在约一半的情形下于奇 $Z$ 处给出负的
+$C_{\Delta,n}$。只有奇--奇核的额外结合才使 $C_{\Delta,n}$
+在奇 $Z$ 处处处为负（100\%），因为它降低奇 $Z$ 链的中子奇偶交错，而使偶 $Z$
+近邻保持不变。五项之和既再现了符号，也在每个类别内再现了接近 1 的秩相关：$A$ 和 $I$ 的两个光滑函数
+几乎完全秩相关，而仅去除秩的线性趋势的偏相关仍达 0.72{}。因此，奇偶性类别内部的关联本身并不能证明，
+在奇--奇结合与 $\delta V_{pn}$ 随质量的光滑标度之外，还存在局域的微观联系。数据所
+确立的是符号：正如奇--奇结合项所预言的，中子奇偶交错在奇 $Z$ 核中几乎处处减弱；
+而由式~\eqref{eq:CDV1}，这一减弱是单位步长质子--中子相互作用的混合差分。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figF6_pn}
+\caption{（a）1857\ 个共同洁净位置上 $C_{\Delta,n}$ 对 $\delta V_{pn}$ 的分布，按 $Z$ 的奇偶性（颜色）和 $N$ 的奇偶性
+（标记）分类，并给出各类别的 Spearman 相关系数；$\delta V_{pn}$ 采用对数坐标，边框处的三角形表示
+超出范围的值。（b）奇 $Z$ 处负 $C_{\Delta,n}$ 所占比例、奇偶性对齐的相关系数以及
+给定 $A$ 和 $I$ 时的偏相关，分别针对数据和在相同位置上计算的合成质量面。}
+\label{fig:pn}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{$C_{\Delta,n}>0$ 的奇 $Z$ 值（keV）：数值及对角不确定度、最坏情形界、$N-Z$、
+基态 $J^\pi$、差分模板中各核素低于 300~keV 的态（激发能，单位 keV，取自 NUBASE2026），以及
+模型值。}\label{tab:exceptions}
+\begin{tabular}{lrrrlp{4.6cm}rrrr}
+\toprule
+核素 & $C_{\Delta,n}$ & $\sigma_{\max}$ & $N-Z$ & $J^\pi$ & 差分模板中 300 keV 以下的态 & WS4 & HFB-27 & FRDM & BSkG4\\
+\midrule
+$^{15}$F & 93(31) & 63 & $-$3 & 1/2$^{+}$ & 无 & -- & -- & -- & --\\
+$^{182}$Tl & 71(18) & 49 & 20 & (4$^{-}$) & \mbox{$^{181}$Hg~210}; \mbox{$^{182}$Tl~50}; \mbox{$^{183}$Pb~89} & $-$251 & $-$12 & $-$285 & 74\\
+$^{183}$Tl & 70(16) & 45 & 21 & 1/2$^{+}$ & \mbox{$^{181}$Hg~210}; \mbox{$^{183}$Hg~201}; \mbox{$^{182}$Tl~50}; \mbox{$^{184}$Tl~$-$50}; \mbox{$^{183}$Pb~89}; \mbox{$^{185}$Pb~70} & $-$199 & 4 & $-$288 & 57\\
+$^{184}$Tl & 48(18) & 47 & 22 & 2$^{-}$ & \mbox{$^{183}$Hg~201}; \mbox{$^{184}$Tl~$-$50}; \mbox{$^{185}$Pb~70} & $-$206 & $-$118 & $-$230 & 23\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize
+\caption{按奇偶性类别给出的 $C_{\Delta,n}$ 与 $\delta V_{pn}$ 的 Spearman 相关系数。}\label{tab:pn}
+\begin{tabular}{lrrrr}
+\toprule
+类别 & $n$ & $\rho_S(C_{\Delta,n},\delta V_{pn})$ & 偏相关（给定 $A$）\\
+\midrule
+偶 $Z$、偶 $N$ & 462 & +0.70 & +0.33\\
+偶 $Z$、奇 $N$ & 469 & +0.68 & +0.22\\
+奇 $Z$、偶 $N$ & 465 & $-$0.68 & $-$0.22\\
+奇 $Z$、奇 $N$ & 461 & $-$0.68 & $-$0.37\\
+合并 & 1857 & +0.006 & --\\
+合并，$(-1)^Z C_{\Delta,n}$ & 1857 & +0.69 & +0.29\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\caption{数据及相同位置上合成质量面的 $C_{\Delta,n}$：奇 $Z$ 处负值所占百分比、其均值、
+与 $\delta V_{pn}$ 的奇偶性对齐秩相关系数，以及给定 $A$ 和
+$I$ 时的偏相关。}\label{tab:null}
+\begin{tabular}{lrrrr}
+\toprule
+质量面 & 奇 $Z$ 为负 (\%) & 均值 (keV) & $\rho$ 对齐 & $\rho\,|\,A,I$\\
+\midrule
+AME2026 数据 & 99.6 & $-$308 & 0.69 & 0.37\\
+白噪声，100 keV & 50.1 & 0 & 0.00 & 0.00\\
+液滴 & 51.1 & 0 & 0.00 & 0.00\\
+对能，$\pm12/\sqrt{A}$~MeV & 51.1 & 0 & $-$1.00 & $-$1.00\\
+壳（Myers--Swiatecki） & 54.9 & 0 & $-$0.02 & $-$0.02\\
+Wigner，$47|N-Z|/A$~MeV & 50.3 & $-$34 & 0.15 & 0.30\\
+奇奇结合，$20/A$~MeV & 100.0 & $-$214 & 0.08 & $-$0.78\\
+五项之和 & 100.0 & $-$248 & 1.00 & 0.72\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\section{$^{132}$Sn 和 $^{208}$Pb 附近的局域结构}\label{sec:cores}
+图~\ref{fig:oddproton} 追踪了 $^{56}$Ni、$^{132}$Sn 和 $^{208}$Pb 的奇 $Z$ 近邻核的 $C_{\Delta,n}$，
+并给出各模型及其残差。在 $^{132}$Sn 和 $^{208}$Pb 之外多一个中子处，Sb 和 Bi 的对比达到
+约 $-400$~keV，随后恢复。$^{132}$Sn 之外中子奇偶交错的减弱及其对 $Z$ 的依赖，
+最早是在 JYFLTRAP 测得的质量中观察到的~\cite{Hakala2012}。TITAN 对 $^{137,138}$Sb 的测量~\cite{Simpson2026}（已纳入
+AME2026）延伸了 Sb 链，该文献借助 HFB 计算对偶 $Z$ 核的情形进行了解释，而奇 $Z$
+的情形则被描述为更难解释。在 $^{56}$Ni 附近，Cu 的对比在 $N=29$ 处最深，此处 $^{58}$Cu 满足
+$N=Z$；Co 的对比在 $N=27$ 处最深（$^{54}$Co，同样满足 $N=Z$）：Wigner 能量参与其中，这些值不应与
+Sb 和 Bi 直接比较。
+
+\paragraph{组态。} 两个核芯之外的奇核子占据已明确认定的轨道。
+$^{133}$Sn（$7/2^-$）和 $^{133}$Sb（$7/2^+$）的基态分别是 $\nu f_{7/2}$ 和 $\pi g_{7/2}$ 单粒子态，
+$^{209}$Pb（$9/2^+$）和 $^{209}$Bi（$9/2^-$）的基态分别是 $\nu g_{9/2}$ 和 $\pi h_{9/2}$ 态；
+$^{134}$Sb $(0^-)$ 和 $^{210}$Bi $(1^-)$ 的奇--奇基态分别属于 $\pi g_{7/2}\nu f_{7/2}$ 和 $\pi h_{9/2}\nu g_{9/2}$
+多重态~\cite{NUBASE2026}。$N=N_c+1$ 处的深极小恰好对应于核芯之外的这些首个奇--奇核，
+其中核芯外的单个质子--中子对贡献了其相互作用能；$-C_{\Delta,n}$ 度量的是
+中子奇偶交错相应的减弱。随着中子增加，对比逐渐恢复，这与该对能量随新增中子之间
+对关联的发展而被稀释的图像一致；定量描述则需要壳模型
+计算。
+
+\paragraph{恢复。} 恢复程度用 $C$ 来度量，即 $C_\Delta$ 的同奇偶性变化（表~\ref{tab:sbbi}）。对 Bi 而言，恢复是
+明确的：$C=136\pm6$~keV（$N=130$ 处），在最坏情形关联下仍达 $13.5\sigma$。对 Sb，
+$C=53\pm11$~keV（$N=85$ 处）和 $115\pm37$~keV（$N=86$ 处）：采用对角误差时为 $5.0$ 和 $3.1$ 个标准差，
+但在最坏情形界下仅为 $2.0$ 和 $1.7$ 个。因此，Sb 的恢复很可能存在，
+但在 Sb 输入数据的协方差已知之前尚不能确立。
+
+\paragraph{模型。} WS4 是全局最优的模型（第~\ref{sec:models}~节），但它低估了两个
+核芯之后的恢复：对全部六个核，其 $C$ 值比数据低 50--150~keV，因此几乎不给出恢复。HFB-27
+对 Sb 预言了错误的符号，对 $^{212,213}$Bi 给出的值则约大五倍。FRDM-2012 和 BSkG4 对 Sb 与数据的偏差在
+30--90~keV 以内，但它们对 Bi 的残差达到 $-137$~keV（FRDM-2012，$^{212}$Bi）和 $-152$~keV（BSkG4，
+$^{215}$Bi）。因此，局域滤波器揭示了被
+全局排序所掩盖的失效。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figG6_odd_proton}
+\caption{上图：奇 $Z$ 链（分别位于 $^{56}$Ni、$^{132}$Sn 和
+$^{208}$Pb 两侧；仅使用测量的质量）的奇质子对比 $C_{\Delta,n}$，附对角不确定度（误差棒）和最坏情形不确定度（阴影），以及
+核芯上方链的模型结果（曲线；边框处的箭头表示超出范围的值）。下图：核芯上方链的模型值减 AME2026 值，
+所用范围包含全部模型值；阴影带为最坏情形不确定度。}
+\label{fig:oddproton}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\caption{$^{132}$Sn 和 $^{208}$Pb 之后奇质子对比的同奇偶性变化 $C$（keV），并给出对角
+不确定度 $\sigma$、最坏情形界 $\sigma_{\max}$ 以及模型残差。}\label{tab:sbbi}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & & & & & & \multicolumn{4}{c}{模型 $-$ AME2026}\\
+核素 & $C$ & $\sigma$ & $\sigma_{\max}$ & $C/\sigma$ & $C/\sigma_{\max}$ & WS4 & HFB-27 & FRDM & BSkG4\\
+\midrule
+$^{136}$Sb & 53 & 11 & 26 & 5.0 & 2.0 & $-$57 & $-$571 & 65 & 90\\
+$^{137}$Sb & 115 & 37 & 67 & 3.1 & 1.7 & $-$107 & $-$488 & $-$30 & $-$41\\
+$^{212}$Bi & 125 & 2 & 4 & 72.6 & 31.2 & $-$123 & 604 & $-$137 & $-$58\\
+$^{213}$Bi & 136 & 6 & 10 & 22.9 & 13.5 & $-$143 & 476 & $-$84 & $-$11\\
+$^{214}$Bi & 155 & 12 & 21 & 12.9 & 7.5 & $-$145 & $-$87 & $-$23 & $-$83\\
+$^{215}$Bi & 104 & 15 & 29 & 6.7 & 3.6 & $-$47 & $-$127 & 29 & $-$152\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\section{模型的全局与分区表现}\label{sec:models}
+\paragraph{全局技能。} 图~\ref{fig:compare}c 和表~\ref{tab:skill} 在每个滤波器上比较了四个模型，
+所用为每个模型均覆盖的全部洁净值。对于已确立的指标，零参考得分很高
+（$S_0=0.90$--$0.98$），但这反映的是它们较大的均值（例如 $1065$~keV，对应 $\Delta^{(3)}$）。
+相对于数据方差，同样这些指标能清楚地区分各模型：$S_\mu(\Delta^{(3)})=0.78$（WS4）、
+$0.68$（FRDM-2012）、$0.47$（BSkG4）和 $0.35$（HFB-27）。WS4 的 $S_\mu$ 在
+10\ 个滤波器上最高（共 10\ 个滤波器），HFB-27 则在 9\ 个滤波器上最低；只有对 $C_\Delta$，HFB-27 与 BSkG4 的次序互换。在
+全部十个滤波器均有定义的 1676{} 个位置上，WS4 同样在每个滤波器上最优。
+
+\paragraph{这一优势是否显著？} 在相同的链上进行成对重抽样，差值
+$\Delta S_\mu=S_\mu^{\rm WS4}-S_\mu^{m}$ 对每个滤波器和每个其他模型均在 95\% 置信水平下为正
+（表~\ref{tab:dskill}）；最小的下限 0.03{} 出现在与 FRDM-2012 的比较中。这十个滤波器共用质量且
+在代数上相互关联，因此这十项比较并非相互独立的证据；它们显示的是在
+对质量面不同加权下的同一排序。
+
+\paragraph{分区技能。} 表~\ref{tab:regional} 将五个滤波器按质量区域划分。WS4 并非处处最优：
+有 8{} 个单元（共 25{} 个）由其他模型更优，即 $A=150$ 以上的 $\Dthree$ 由 FRDM-2012 更优，
+$A=100$--150 的 $\Roes$ 由 BSkG4 更优。在形变区 $A=150$--200，没有模型能再现 $\Roes$：最佳 $S_\mu$ 仅为 $-$0.01{}。
+
+\paragraph{预测检验。} 在 AME2016 之后首次测量的质量（203{} 个核素）在拟合 WS4、
+HFB-27 和 FRDM-2012 时尚不可得，而在 AME2020 之后首次测量的质量（145{} 个）对
+四个模型均不可得。在这两个集合上，均方根误差分别为 WS4 439{}、BSkG4 673{}、HFB-27 715{} 和 FRDM-2012
+750~keV，以及 WS4 498{}、BSkG4 616{}、HFB-27 720{} 和 FRDM-2012 741~keV
+（表~\ref{tab:predict}）。WS4 在样本外仍为最优，尽管其误差增大了 1.4--1.6 倍；BSkG4 在全部
+测量质量上排名最后，而在新质量上排名第二。
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{基于 AME2026 的模型技能：洁净值数目、数据的标准差（keV），以及各模型的均值参考技能
+$S_\mu$ 和均方根误差（keV）。}\label{tab:skill}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+滤波器 & $n$ & 标准差 & \multicolumn{2}{c}{WS4} & \multicolumn{2}{c}{HFB-27} & \multicolumn{2}{c}{FRDM-2012} & \multicolumn{2}{c}{BSkG4}\\
+ & &  & $S_\mu$ & RMSE & $S_\mu$ & RMSE & $S_\mu$ & RMSE & $S_\mu$ & RMSE\\
+\midrule
+$\Delta^{(3)}$ & 2340 & 463 & 0.78 & 218 & 0.35 & 374 & 0.68 & 260 & 0.47 & 336\\
+$\Delta^{(4)}$ & 2230 & 385 & 0.72 & 205 & 0.20 & 345 & 0.61 & 241 & 0.31 & 320\\
+$\Delta^{(5)}$ & 2125 & 370 & 0.72 & 197 & 0.23 & 324 & 0.62 & 229 & 0.30 & 310\\
+$\delta_{2n}$ & 2154 & 1433 & 0.93 & 387 & 0.81 & 620 & 0.84 & 567 & 0.84 & 575\\
+$\delta V_{pn}$ & 2048 & 335 & 0.96 & 69 & 0.89 & 111 & 0.91 & 103 & 0.90 & 107\\
+\midrule
+$\Roes$ & 2135 & 318 & 0.59 & 203 & $-$0.32 & 366 & 0.38 & 249 & 0.12 & 298\\
+$K$ & 2024 & 445 & 0.73 & 233 & 0.23 & 390 & 0.54 & 303 & 0.40 & 343\\
+$\Ab$ & 2024 & 230 & 0.48 & 166 & $-$0.75 & 304 & 0.27 & 197 & $-$0.10 & 241\\
+$\Goes$ & 1832 & 377 & 0.57 & 248 & $-$0.32 & 433 & 0.35 & 303 & 0.07 & 364\\
+$C_\Delta$ & 1952 & 381 & 0.80 & 169 & 0.21 & 340 & 0.69 & 214 & 0.11 & 360\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\caption{配对差 $\Delta S_\mu=S_\mu^{\rm WS4}-S_\mu^{m}$ 及其 95\% 链自助抽样区间。}\label{tab:dskill}
+\begin{tabular}{lrrr}
+\toprule
+滤波器 & WS4 $-$ HFB-27 & WS4 $-$ FRDM-2012 & WS4 $-$ BSkG4\\
+\midrule
+$\Delta^{(3)}$ & 0.43 [0.35, 0.52] & 0.10 [0.06, 0.14] & 0.31 [0.20, 0.45]\\
+$\Delta^{(4)}$ & 0.52 [0.42, 0.65] & 0.11 [0.06, 0.17] & 0.41 [0.26, 0.63]\\
+$\Delta^{(5)}$ & 0.49 [0.38, 0.61] & 0.10 [0.05, 0.16] & 0.42 [0.24, 0.65]\\
+$\delta_{2n}$ & 0.11 [0.09, 0.15] & 0.08 [0.06, 0.11] & 0.09 [0.06, 0.12]\\
+$\delta V_{pn}$ & 0.07 [0.05, 0.08] & 0.05 [0.03, 0.07] & 0.06 [0.04, 0.08]\\
+$\Roes$ & 0.91 [0.69, 1.21] & 0.21 [0.14, 0.28] & 0.47 [0.26, 0.79]\\
+$K$ & 0.49 [0.37, 0.67] & 0.19 [0.13, 0.24] & 0.32 [0.18, 0.52]\\
+$\Ab$ & 1.22 [0.89, 1.67] & 0.21 [0.12, 0.32] & 0.58 [0.32, 0.94]\\
+$G_{\rm OES}$ & 0.89 [0.63, 1.23] & 0.21 [0.13, 0.30] & 0.50 [0.25, 0.84]\\
+$C_\Delta$ & 0.60 [0.47, 0.75] & 0.12 [0.06, 0.17] & 0.70 [0.62, 0.81]\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{按质量区域给出的均值参考技能 $S_\mu$；每行中最优的模型以粗体标出。}\label{tab:regional}
+\begin{tabular}{llrrrrr}
+\toprule
+滤波器 & $A$ & $n$ & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+$\Delta^{(3)}$ & 0--60 & 314 & \textbf{0.81} & 0.23 & 0.57 & 0.34\\
+$\Delta^{(3)}$ & 60--100 & 408 & \textbf{0.70} & 0.25 & 0.67 & 0.17\\
+$\Delta^{(3)}$ & 100--150 & 604 & \textbf{0.63} & 0.05 & 0.57 & 0.35\\
+$\Delta^{(3)}$ & 150--200 & 594 & 0.47 & 0.00 & \textbf{0.49} & 0.45\\
+$\Delta^{(3)}$ & 200-- & 420 & 0.53 & $-$0.65 & \textbf{0.55} & 0.14\\
+$\delta_{2n}$ & 0--60 & 277 & \textbf{0.91} & 0.68 & 0.74 & 0.69\\
+$\delta_{2n}$ & 60--100 & 377 & \textbf{0.87} & 0.76 & 0.67 & 0.80\\
+$\delta_{2n}$ & 100--150 & 566 & 0.87 & 0.70 & 0.78 & \textbf{0.89}\\
+$\delta_{2n}$ & 150--200 & 558 & \textbf{0.57} & 0.06 & 0.48 & 0.40\\
+$\delta_{2n}$ & 200-- & 376 & 0.83 & 0.70 & \textbf{0.86} & 0.56\\
+$\delta V_{pn}$ & 0--60 & 250 & \textbf{0.91} & 0.78 & 0.80 & 0.73\\
+$\delta V_{pn}$ & 60--100 & 356 & \textbf{0.85} & 0.63 & 0.62 & 0.75\\
+$\delta V_{pn}$ & 100--150 & 536 & \textbf{0.54} & $-$0.12 & 0.02 & 0.44\\
+$\delta V_{pn}$ & 150--200 & 544 & 0.54 & 0.06 & 0.48 & \textbf{0.59}\\
+$\delta V_{pn}$ & 200-- & 362 & \textbf{0.69} & $-$0.45 & 0.30 & 0.35\\
+$\Roes$ & 0--60 & 269 & \textbf{0.61} & $-$0.57 & 0.31 & $-$0.18\\
+$\Roes$ & 60--100 & 372 & \textbf{0.56} & 0.11 & 0.40 & 0.28\\
+$\Roes$ & 100--150 & 561 & 0.70 & 0.00 & 0.56 & \textbf{0.75}\\
+$\Roes$ & 150--200 & 552 & \textbf{$-$0.01} & $-$1.90 & $-$0.17 & $-$0.48\\
+$\Roes$ & 200-- & 381 & \textbf{0.52} & $-$0.35 & 0.51 & $-$0.15\\
+$C_\Delta$ & 0--60 & 261 & \textbf{0.84} & 0.36 & 0.58 & 0.19\\
+$C_\Delta$ & 60--100 & 358 & 0.72 & 0.22 & \textbf{0.74} & 0.08\\
+$C_\Delta$ & 100--150 & 531 & \textbf{0.88} & 0.11 & 0.85 & 0.08\\
+$C_\Delta$ & 150--200 & 504 & \textbf{0.81} & $-$0.09 & 0.77 & $-$0.05\\
+$C_\Delta$ & 200-- & 298 & 0.72 & $-$0.76 & \textbf{0.74} & $-$0.17\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{在所有质量表均覆盖的全部测量质量上，以及在 AME2016 之后和
+AME2020 之后首次测量的质量上的质量 rms（keV）。}\label{tab:predict}
+\begin{tabular}{lrrrrr}
+\toprule
+质量 & $n$ & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+全部测量值 & 2591 & 307 & 532 & 613 & 632\\
+AME2016 之后首次测量 & 203 & 439 & 715 & 750 & 673\\
+AME2020 之后首次测量 & 145 & 498 & 720 & 741 & 616\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\section{AME2026 的更新与精密测量的优先事项}\label{sec:editions}
+\paragraph{筛查。} 从 AME2020 到 AME2026，有 1632\ 个洁净滤波器值因新增或修订的输入数据而发生变化
+（图~\ref{fig:screen}a）。其中 47{} 个（2.88\%）满足 $|z_{\rm sys}|>2$，少于单位正态分布的 4.55\%，
+且 $z_{\rm sys}$ 的离散度为 0.81{}：分布的主体比其名义宽度更窄，
+因为 $z_{\rm sys}$ 的分母未计入共享输入数据的协方差。尾部则更宽：有 9{} 个值
+（0.55\%）满足 $|z_{\rm sys}|>3$，而预期为 0.27\%。一个修订后的质量会改变多个滤波器值，因此
+我们将每个值追溯到对其起主导作用的输入数据（表~\ref{tab:revisions}，图~\ref{fig:screen}b）。在 $|z_{\rm sys}|=3$ 以外的 9{}
+个值来自 4{} 项修订：$^{30}$Ar 以及
+$^{243}$Np 基态的首次测量（AME2020 曾由系统学对其进行估计），以及 $^{67}$Fe 和 $^{145}$Tb 的修订质量；对于
+$^{145}$Tb，$(3/2^+)$ 同质异能态的激发能也发生了变化。在 $|z_{\rm sys}|=2$ 以外的 47{} 个值
+来自 13{} 项修订。因此，除少数已识别的输入数据外，AME2020$\to$AME2026 的变化
+与其不确定度一致。
+
+\paragraph{候选。} 有三个值通过了后续跟进判据（表~\ref{tab:cands}，图~\ref{fig:screen}c）。仅对于
+$C_n$（位于 $^{68}$As），新值偏离旧系统学的方向与其偏离全部四个模型的方向相同。对于
+$^{68}$Co（$\Ab_p$）和 $^{80}$Y（$C_\Delta$），新值位于旧系统学与四个模型之间，
+而各模型之间符号一致。三者中有两个位于 $N-Z=2$。对于 $^{68}$As，这并不能确立同位旋标量
+对关联的贡献：仅一个类 Wigner 项 $w|N-Z|$ 就会给出 $C_n=\pm w$（在 $N-Z=2$ 处），因为此时 $C$ 的权重核
+触及 $N=Z$。$^{80}$Y 的 $C_\Delta$ 权重核对这样的项没有响应。鉴于共检验了 1632{} 个值，该列表是
+探索性的：它是测量与计算的优先事项清单，而非新物理的证据。
+
+\paragraph{所需精度。} 表~\ref{tab:synthetic} 将滤波器转化为精度要求。若质量精度达到 10~keV，
+壳能隙 50~keV 的变化会在 $\delta_{2n}$ 中给出 $2\sigma$ 响应；对于 $\Roes$，所需精度为
+4~keV。单个原子核 50~keV 的局域偏移（任何滤波器都无法将其与同等大小的错误质量
+区分开）需要 14--20~keV 的精度；20~keV 的偏移需要这些数值的 0.4 倍，100~keV 的偏移则需要其两倍。
+对于上文讨论的情形，Sb 的恢复和 Tl 的例外受限于现有
+输入数据未知的协方差，而非其精度；三个候选则需要 $^{68}$Co、$^{68}$As、$^{80}$Y 及其
+近邻核达到 10--20~keV 水平的质量。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figI6_screen}
+\caption{AME2020 $\to$ AME2026。（a）具有新增或修订输入的 1632\ 个滤波器值的 $z_{\rm sys}$ 分布，
+并与单位正态分布比较（括号内为预期计数）。（b）$|z_{\rm sys}|=2$ 以外的值，按对其起主导作用的输入
+质量分组，并给出该质量的变化（keV）；蓝色：首次测量，灰色：修订；黑色：
+$|z_{\rm sys}|=3$ 以外的值。（c）通过后续跟进判据的三个值：AME2026 相对于 AME2020（菱形）以及相对于
+四个模型的偏离。}
+\label{fig:screen}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\caption{导致 $|z_{\rm sys}|>2$ 的滤波器值背后的输入质量：值的数目、质量过剩的变化，以及两个版本中
+NUBASE 给出的基态 $J^\pi$。}\label{tab:revisions}
+\begin{tabular}{lrrrlll}
+\toprule
+输入质量 & $|z|>2$ & $|z|>3$ & $\Delta\ME$ (keV) & 状态 & $J^\pi_{2020}$ & $J^\pi_{2026}$\\
+\midrule
+$^{67}$Fe & 9 & 3 & $-$307 & 修订 & (1/2$^{-}$) & (1/2$^{-}$)\\
+$^{243}$Np & 3 & 3 & 104 & 首次测量 & 5/2$^{+}$ & 5/2$^{(-)}$\\
+$^{145}$Tb & 3 & 2 & 519 & 修订 & (11/2$^{-}$) & (11/2$^{-}$)\\
+$^{30}$Ar & 1 & 1 & $-$892 & 首次测量 & 0$^{+}$ & 0$^{+}$\\
+$^{60}$Ga & 5 & 0 & $-$425 & 首次测量 & (2$^{+}$) & (2$^{+}$)\\
+$^{80}$Zr & 5 & 0 & 404 & 首次测量 & 0$^{+}$ & 0$^{+}$\\
+$^{38}$Sc & 4 & 0 & $-$406 & 首次测量 & 2$^{-}$ & 2$^{-}$\\
+$^{77}$Y & 4 & 0 & $-$468 & 首次测量 & 5/2$^{+}$ & 5/2$^{+}$\\
+$^{205}$Au & 4 & 0 & $-$500 & 首次测量 & 3/2$^{+}$ & 3/2$^{+}$\\
+$^{74}$Ni & 3 & 0 & 252 & 首次测量 & 0$^{+}$ & 0$^{+}$\\
+$^{71}$Kr & 3 & 0 & 274 & 修订 & (5/2)$^{-}$ & (1/2)$^{-}$\\
+$^{79}$Y & 2 & 0 & $-$189 & 修订 & 5/2$^{+}$ & 5/2$^{+}$\\
+$^{66}$Se & 1 & 0 & $-$322 & 首次测量 & 0$^{+}$ & 0$^{+}$\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\caption{通过后续跟进判据的三个滤波器值。}\label{tab:cands}
+\begin{tabular}{llrrrrrc}
+\toprule
+核 & 滤波器 & $z_{\rm sys}$ & $z$ (WS4) & $z$ (HFB-27) & $z$ (FRDM-2012) & $z$ (BSkG4) & 同号\\
+\midrule
+$^{68}$Co & $\Ab$$_p$ & $-$2.51 & +1.47 & +1.30 & +3.33 & +1.93 & 否\\
+$^{80}$Y & $C_\Delta$$_p$ & +2.21 & $-$1.79 & $-$1.59 & $-$1.64 & $-$1.02 & 否\\
+$^{68}$As & $C$$_n$ & +2.04 & +4.73 & +3.24 & +4.96 & +3.67 & 是\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\clearpage
+\section{平滑结合能与局部核结构}\label{ldsec}
+液滴图像将原子核结合能与核的大小及组成联系起来。魏茨泽克、贝特和巴赫的早期工作~\cite{LDW35,LDB36}之后，宏观能与壳修正被分别处理~\cite{LDM66}。Royer 比较了不同的表面、同位旋和电荷修正项~\cite{LDR08}。本文拟合两种不含显式壳修正的参考模型，检验整体质量拟合的改善能否同时提高对局部差分的描述能力。
+
+\subsection{两种结合能公式的完整定义}
+$Z$ 为质子数，$N$ 为中子数，$A=N+Z$ 为质量数，$I=(N-Z)/A$ 为相对中子过剩。配对符号 $P=[(-1)^Z+(-1)^N]/2$ 对偶偶核、奇奇核及奇质量数核分别为 $+1$、$-1$ 和零。结合能 $B$ 取正值，以 MeV 为单位。两个模型分别为
+\begin{align}
+B_5={}&a_v A-a_s A^{2/3}-a_c Z(Z-1)A^{-1/3}\nonumber\\
+ &-a_a AI^2+a_p P A^{-p},\label{ldfive}\\
+B_9={}&a_v A-a_s A^{2/3}-a_c Z(Z-1)A^{-1/3}\nonumber\\
+ &-a_a AI^2+a_p P A^{-p}+a_{ss} A^{2/3} I^2\nonumber\\
+ &-a_W |I|+a_d Z^2/A-a_k A^{1/3}.\label{ldnine}
+\end{align}
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{AME2026 系数及计算实例。每项为 $a_j X_j$。LD5 和 LD9 分别由式（\ref{ldfive}）与式（\ref{ldnine}）独立拟合，横线表示不含该项。末列为各项对 $^{132}$Sn 的 LD9 结合能贡献，保留正负号。系数及能量的单位为 MeV，指数 $p$ 无量纲。}\label{ldparam}
+\begin{tabular}{cllrrr}\toprule
+$a_j$ & $X_j$ & 物理含义 & LD5 & LD9 & $^{132}$Sn\\\midrule
+$a_{v}$ & $A$ & 体积项：短程核力导致平均结合能趋于饱和 & 15.493147 & 16.368219 & $+2160.605$\\
+$a_{s}$ & $-A^{2/3}$ & 表面项：表面核子的近邻较少 & 17.100589 & 23.730274 & $-615.203$\\
+$a_{c}$ & $-Z(Z-1)A^{-1/3}$ & 库仑项：质子对之间的静电排斥 & 0.700655 & 0.740305 & $-356.220$\\
+$a_{a}$ & $-AI^2$ & 体对称项：中子数与质子数不平衡的能量代价 & 22.706357 & 31.875613 & $-247.277$\\
+$a_{p}$ & $P A^{-p}$ & 配对项：偶偶核的额外结合 & 12.041588 & 6.371974 & $+1.072$\\
+$a_{ss}$ & $A^{2/3}I^2$ & 表面对称项：有限尺寸减小不对称能代价 & --- & 57.077711 & $+86.963$\\
+$a_{W}$ & $-|I|$ & 维格纳项：中子数与质子数相等处的尖点 & --- & 55.399266 & $-13.430$\\
+$a_{d}$ & $Z^2/A$ & 库仑修正项：有限电荷弥散度的有效修正 & --- & 1.408071 & $+26.668$\\
+$a_{k}$ & $-A^{1/3}$ & 曲率项：核尺寸展开的下一阶 & --- & -9.571030 & $+48.732$\\
+$p$ & --- & 配对指数 & 0.500000 & 0.364956 & ---\\
+
+\bottomrule\end{tabular}\end{table*}
+表~\ref{ldparam} 应按列读取，两种模型共有的五个系数均重新拟合。九项指九个线性项，另有一个配对指数。核密度近似恒定时，半径正比于 $A^{1/3}$，面积正比于 $A^{2/3}$，库仑能代价正比于质子对数除以半径。合并两个对称能项得到能量代价 $(a_a-a_{ss}A^{-1/3})AI^2$，正的表面修正减小了有限核的不对称能代价。维格纳项在 $N=Z$ 处形成尖点。电荷修正项考虑质子分布表面的弥散性。曲率项为尺寸展开的下一阶，按本文符号约定，负的曲率系数增大结合能。
+
+以 $^{132}$Sn 为例，$(Z,N)=(50,82)$，$P=1$，$I=32/132$。LD5 与 LD9 的配对贡献分别为 1.048 和 1.072 MeV。虽然 $a_p$ 相差较大，配对贡献却相近，说明比较配对系数时必须同时给出指数。将末列各项按未舍入值求和，得到 LD9 结合能 1091.909 MeV。用 $\mathrm{ME}=Z\mathrm{ME}({}^{1}\mathrm H)+N\mathrm{ME}(n)-1000B$ 转为 keV 单位的质量过剩。此原子质量约定保留电子结合能效应。
+
+\subsection{参数标定与跨版本检验}
+拟合对每个核赋相同权重，最小化质量残差平方和。选取 $N,Z\geq8$ 的非外推基态，AME2020 和 AME2026 分别有 2457 和 2592 个核，两个版本独立拟合。NUBASE 单独用于基态核对。将 2020 年数据按质子数划分为十个连续区间。每个指数下轮流以九组拟合线性系数并预测余下一组。先在 $0\leq p\leq1$ 内按 0.05 步长扫描，再用有界最小化细化。LD5 保留传统的 $p=1/2$。固定 2020 年系数，在 2026 年新增覆盖的 146 个核上，LD5 和 LD9 的均方根误差分别为 4.620 和 2.918 MeV。该检验针对版本覆盖范围。四种全局模型的比较额外要求所有模型都有预测值，因此采用 145 个核。仅凭评价表的收录情况不能确定测量日期或判定测量与模型标定相互独立。下文采用 2026 年重新拟合的系数，训练集均方根误差分别为 3.178 和 2.446 MeV。LD9 各列归一化后的设计矩阵条件数为 1331，系数为彼此相关的有效参数。固定指数后按同位素链重采样 1000 次，$a_v,a_s,a_k$ 的标准误差分别为 0.25、1.58 和 2.62 MeV。
+
+\subsection{哪些不确定度发生变化？}
+质量滤波器是原子质量过剩 $m_i$ 的加权和 $F=\sum_i w_i m_i$。先合并重复输入的权重，消去零系数。对原子质量数据中心（AMDC）发布的 AME2026 协方差矩阵 $C$，有
+\begin{align}
+u_d^2&=\sum_i w_i^2 u_i^2,\qquad u_c^2=\boldsymbol w^{\mathsf T} C\boldsymbol w,\nonumber\\
+u_c^2&=\sum_i w_i^2 C_{ii}+2\sum_{i<j} w_i w_j C_{ij}.
+\end{align}
+$u_i$ 为质量表给出的标准不确定度。正相关对异号权重减小方差，对同号权重增大方差。$u_c$ 使用矩阵对角元，$u_d$ 使用质量表的不确定度，两者的舍入可能略有差异。将原表以纳原子质量单位平方表示的协方差乘以 $(0.00093149410242)^2$ 转为平方 keV，并要求子矩阵半正定。矩阵缺项时不报告 $u_c$。模型系数保持不变。此处仅传播实验不确定度，不含模型参数不确定度和模型偏差。
+
+对全部质子数沿两个方向计算 $\Delta^{(3)},R^{\rm OES},K,\bar{A},G_{\rm OES},C_\Delta,C$，27602 行中有 3249 行的协方差完整。要求中心核 $Z\geq8$ 后对应 3229/27063。表~\ref{covall} 扩展至 57662 行，其中 10461 行的协方差完整。各行共享质量，也包括仅差符号的观测量。分离能计算包括中子或氢原子参考质量。$V_{1p1n}$ 定义为 $-\mathrm{ME}(Z,N)+\mathrm{ME}(Z-1,N)+\mathrm{ME}(Z,N-1)-\mathrm{ME}(Z-1,N-1)$。按文献~\cite{LDI19} 的约定，九点对比量 $C_{\Delta,n}=(-1)^{Z+1}\delta_{np}$。
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{AME2026 滤波器比较，能量单位为 keV。$n$、$p$ 分别表示沿中子数、质子数方向，混合差分只列一次。$S_1,S_2$ 分别为单、双核子分离能，$\delta_2$ 为双核子壳隙。$L$ 为中心核 $Z\geq8$ 的实验行数，$H$ 为其中 AMDC 矩阵完整的行数。随后三列为 $H$ 上对角与完整标准不确定度的中位数及逐核比值 $r=u_c/u_d$ 的中位数。$J$ 要求全部参与差分的原子核满足 $Z,N\geq8$。$Q$ 为 $J$ 与 $H$ 的交集大小。$E_i$ 为相应集合内 LD$i$ 与实验差值的非加权均方根。}\label{covall}
+\begin{tabular}{clrrrrrrrrrrr}\toprule
+ & $F$ & $L$ & $H$ & $u_d$ & $u_c$ & $r$ & $J$ & $E_5(J)$ & $E_9(J)$ & $Q$ & $E_5(Q)$ & $E_9(Q)$\\\midrule
+n & $\Delta^{(3)}$ & 2356 & 650 & 2.45 & 2.32 & 0.994 & 2341 & 383.7 & 330.2 & 647 & 322.9 & 307.2\\
+n & $\Delta^{(4)}$ & 2246 & 487 & 2.11 & 1.92 & 0.986 & 2231 & 348.7 & 295.9 & 484 & 282.4 & 253.1\\
+n & $\Delta^{(5)}$ & 2141 & 369 & 1.86 & 1.71 & 0.982 & 2126 & 335.4 & 282.7 & 368 & 261.9 & 233.8\\
+n & $R$ & 2151 & 425 & 3.71 & 3.65 & 0.992 & 2136 & 318.7 & 313.4 & 424 & 314.0 & 319.2\\
+n & $R^{\mathrm{OES}}$ & 2151 & 425 & 3.71 & 3.65 & 0.992 & 2136 & 318.7 & 313.4 & 424 & 314.0 & 319.2\\
+n & $\delta_2$ & 2170 & 552 & 5.55 & 5.43 & 0.998 & 2155 & 1042.9 & 930.9 & 551 & 1011.5 & 955.7\\
+n & $K$ & 2040 & 279 & 3.66 & 3.75 & 0.993 & 2025 & 448.3 & 422.9 & 279 & 412.3 & 390.5\\
+n & $\bar A$ & 2040 & 279 & 2.83 & 2.60 & 0.982 & 2025 & 229.7 & 230.4 & 279 & 211.4 & 211.6\\
+n & $G_{\mathrm{OES}}$ & 1848 & 163 & 4.79 & 4.49 & 0.988 & 1833 & 377.6 & 373.1 & 163 & 317.5 & 316.1\\
+n & $C$ & 1773 & 36 & 5.77 & 5.65 & 0.972 & 1758 & 190.5 & 212.9 & 36 & 75.5 & 75.5\\
+n & $C_\Delta$ & 1970 & 106 & 3.39 & 3.23 & 0.978 & 1953 & 381.3 & 330.0 & 106 & 272.1 & 254.3\\
+pn & $\delta V_{pn}$ & 2077 & 405 & 1.40 & 1.37 & 0.999 & 2049 & 177.7 & 110.3 & 405 & 159.2 & 92.4\\
+pn & $V_{1p1n}$ & 2258 & 413 & 4.79 & 4.72 & 0.998 & 2235 & 456.3 & 382.1 & 411 & 396.8 & 375.5\\
+n & $T_n$ & 60 & 6 & 2.71 & 2.24 & 0.982 & 60 & 312.8 & 309.7 & 6 & 293.2 & 303.7\\
+n & $S_1$ & 2473 & 876 & 3.23 & 3.06 & 0.999 & 2458 & 777.1 & 622.1 & 873 & 711.5 & 644.2\\
+n & $S_2$ & 2379 & 840 & 3.32 & 3.25 & 1.000 & 2364 & 1318.0 & 1046.7 & 837 & 1227.2 & 1099.0\\
+\midrule
+p & $\Delta^{(3)}$ & 2234 & 532 & 2.99 & 2.90 & 0.998 & 2215 & 371.3 & 315.6 & 530 & 354.1 & 291.8\\
+p & $\Delta^{(4)}$ & 2083 & 341 & 2.78 & 2.69 & 0.994 & 2056 & 311.2 & 267.3 & 338 & 317.1 & 255.4\\
+p & $\Delta^{(5)}$ & 1924 & 218 & 2.55 & 2.44 & 0.991 & 1900 & 292.0 & 248.8 & 216 & 296.2 & 249.6\\
+p & $R$ & 1945 & 280 & 5.04 & 4.82 & 0.996 & 1910 & 351.0 & 344.7 & 277 & 300.8 & 275.9\\
+p & $R^{\mathrm{OES}}$ & 1945 & 280 & 5.04 & 4.82 & 0.996 & 1910 & 351.0 & 344.7 & 277 & 300.8 & 275.9\\
+p & $\delta_2$ & 1987 & 453 & 7.61 & 7.59 & 1.000 & 1963 & 1294.7 & 985.9 & 451 & 1153.0 & 950.6\\
+p & $K$ & 1781 & 135 & 5.37 & 5.25 & 0.994 & 1749 & 480.5 & 453.7 & 133 & 427.7 & 332.5\\
+p & $\bar A$ & 1781 & 135 & 4.16 & 4.09 & 0.986 & 1749 & 251.9 & 251.4 & 133 & 223.7 & 164.2\\
+p & $G_{\mathrm{OES}}$ & 1488 & 71 & 6.23 & 6.17 & 0.974 & 1461 & 391.4 & 387.8 & 70 & 220.5 & 192.3\\
+p & $C$ & 1686 & 32 & 7.04 & 6.54 & 0.960 & 1659 & 197.2 & 215.2 & 32 & 130.4 & 123.1\\
+p & $C_\Delta$ & 1970 & 106 & 3.39 & 3.23 & 0.978 & 1953 & 381.3 & 330.0 & 106 & 272.1 & 254.3\\
+p & $S_1$ & 2401 & 804 & 3.56 & 3.45 & 0.999 & 2377 & 940.3 & 601.1 & 801 & 750.0 & 575.7\\
+p & $S_2$ & 2304 & 763 & 4.06 & 4.01 & 1.000 & 2272 & 1612.9 & 982.6 & 759 & 1335.7 & 942.4\\
+\bottomrule\end{tabular}\end{table*}
+\begin{figure*}[tb]
+\centering\includegraphics[width=.94\textwidth]{LD_cov}
+\caption{AME2026 不确定度与模型误差。（a）点为逐核配对比值的中位数，横线表示第 5 至第 95 百分位数。（b、c）分别在全部合格样本和协方差完整的子集上计算均方根误差变化百分比 $100(E_9/E_5-1)$。负值表示 LD9 误差较小。混合差分和中子跨壳端点量仅列一次。两图样本不同，模型系数相同。}\label{ldfig}
+\end{figure*}
+
+\subsection{残差揭示的结构}
+在拟合范围内的 2136 个中子奇偶交错增量上，LD5 和 LD9 的均方根误差分别为 318.75 和 313.42 keV。偶 $N$ 误差从 393.82 降至 353.56 keV，奇 $N$ 误差从 221.81 升至 268.35 keV。总体改善掩盖了相反的变化趋势。仅选拟合范围内协方差完整的 424 个增量，排序反转（313.95 与 319.19 keV）。图~\ref{ldfig} 中的反转来自样本选择。仅改变误差传播方式不会改变中心值和非加权均方根误差。
+
+图~\ref{newendpoint} 的跨壳端点差 $T_n=\Delta_n^{(3)}(M+2)-\Delta_n^{(3)}(M-2)$ 消去了中子闭壳数 $M$ 处的中心值。Sn 在 $M=82$ 的实验变化为 $-513.29$ keV，两个模型分别给出 $-25.06$ 和 $-19.03$ keV，均明显低估变化幅度。Pb 在 126 的对应数值为 $+4.52$、$-12.09$ 和 $-9.88$ keV。两例均无完整协方差。60 条链中仅 6 条符合条件。Ce 在 82 的端点差保持 $-113.01$ keV，不确定度由 2.97 降至 1.67 keV。这一例子区分了实验精度的变化与平滑结合能模型的偏差。
+
+\begin{figure*}[tb]
+\centering\includegraphics[width=.94\textwidth]{endpoint}
+\caption{在 $M=28,50,82,126$ 四个中子闭壳处，60 条同位素链上偶中子数 $M-2$ 到 $M+2$ 的带符号端点差 $T_n$。蓝色圆点和红色方块分别表示偶 $Z$ 和奇 $Z$。粗误差棒表示对角近似，细棒表示任意相关性下的标准差上界。只有六组端点量可以进行完整的 AMDC 传播。比较 Sn 与 Pb 可检验消去中心三点值之后的净变化。}\label{newendpoint}
+\end{figure*}
+
+\section{讨论}\label{sec:discussion}
+此处我们将分析所确立的结论与其所提示的推论区分开来，并说明每项推论可如何检验。
+
+\paragraph{滤波器是什么。} 这些滤波器是精确的线性算子，其抑制阶数、频率
+响应和中心均已知。它们抑制质量面的选定分量；它们并不将结合能
+分解为相互独立的对关联、壳和质子--中子部分。$K$ 是 $S_{2n}$ 的二阶差分，也是质量的三阶
+差分；它对三次本底以及振幅按二次变化的交错均有响应。
+$\Ab$ 会泄漏四次本底。滤波器之间的相关性源于诸如式~\eqref{eq:paritycov} 的恒等式
+以及随 $A$ 的光滑标度（第~\ref{sec:pn}~节），解读时必须同时考虑这两者。
+
+\paragraph{已确立的结论。} 以下五项结果不依赖于某种解释。
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item 经验奇偶交错在 $N=50$、82 和 126 下方的最后几个同位素上减小，并在
+$N=50$、82 以及 $Z=28$、50、82 上方的最初几个同位素上恢复（采用联合区间）；在 $Z=82$ 下方它则增大，这是由于
+壳中部的形变同中子素所致（第~\ref{sec:closures}~节）。
+\item 奇 $N$ 奇偶交错增量的离散比偶 $N$ 的约大三分之一。自洽的 HFB-27 和 BSkG4 质量表
+给出更大的方差对比；WS4 使其反转，FRDM-2012 则没有（第~\ref{sec:KA}~节）。
+\item 在 99.6\% 的情形中，奇 $Z$ 核的中子奇偶交错减小，在双幻核芯附近减小最深；
+例外是 $^{15}$F 和三个缺中子的 Tl 同位素（第~\ref{sec:pn}~节）。
+\item WS4 对每个滤波器的再现都最好，HFB-27 对十个中的九个最差，在样本外亦是如此；在局部上，每个模型都在
+可识别的位置失效，包括 WS4 在 $^{132}$Sn 和 $^{208}$Pb 之后的情形（第~\ref{sec:chains}、\ref{sec:cores} 和
+\ref{sec:models}~节）。
+\item 从 AME2020 到 AME2026 超过三倍标准差的变化可追溯到四个输入质量
+（第~\ref{sec:editions}~节）。
+\end{enumerate}
+
+\paragraph{提示性结论及其检验。}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item[H1] \emph{壳闭合附近的奇偶交错谷反映了在费米面附近单粒子能级密度
+较低之处对关联的减弱。} 由于 $\Dthree$ 还包含平均场部分~\cite{Satula1998,Dobaczewski2001}，
+仅凭该谷无法将两者区分开。检验：由对关联强度经过调变的 HFB 质量表计算相同的窗口，
+以及由谱学对关联指标（例如奇数近邻核第一激发态的能量）计算相同的窗口。
+\item[H2] \emph{奇偶性对比度量的是奇中子相对于参考面的能量在同位素间的
+涨落，其有效尺度约为 84~keV；显式阻塞会高估这些涨落，而光滑对关联项则无法捕捉它们。} 该尺度取决于相邻奇核之间的相关性以及对 $S_Z$
+的处理（第~\ref{sec:KA}~节）。检验：由采用不同阻塞处理（等填充、精确
+阻塞、时间反演破缺）的质量表求得的对比，以及由完整链的计算求得的相关结构。
+\item[H3] \emph{$^{132}$Sn 附近的奇质子对比会像 $^{208}$Pb 附近那样恢复。} 检验：
+$^{139}$Sb 的质量，以及 $^{135-138}$Sb 输入数据的协方差。
+\item[H4] \emph{$N-Z=2$ 处的偏离值得开展包含质子--中子对关联和一致的 Wigner
+项的计算。} 检验：$^{68}$As 和 $^{80}$Y 及其近邻核的精密质量，以及显式处理 $N=Z$ 尖点的
+模型。
+\end{enumerate}
+
+\paragraph{局限。} 大多数比较是回顾性的：各模型已拟合了此处所用的大部分质量；
+第~\ref{sec:models}~节的预测检验是例外。主体统计使用质量误差的对角近似。第~\ref{ldsec}~节另对完整的 AMDC 子矩阵作误差传播。跨版本协方差
+无法获得。BSkG5 和更新的 HFB 质量表未包括在内。
+
+\section{结论}\label{sec:conclusions}
+第~\ref{ldsec}~节的两种液滴参考模型表明，应分别报告整体质量误差与局部差分误差。给定输入时，协方差改变滤波器的不确定度；仅选用协方差完整的数据还会改变所比较的核素范围。
+
+我们给出了一族由 $S_{2n}$ 曲率残差构建的局域质量滤波器的精确权重核、抑制阶数、频率响应和中心，
+在受控扰动上将其与 $\Delta^{(3,4,5)}$、$\delta_{2n}$ 和 $\delta V_{pn}$
+进行了比较，并将其逐奇偶性地应用于 AME2026 和四个全局模型。
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{链。} 从 $S_{2n}$ 追踪到 $\Roes_n$，这些滤波器显示出壳闭合、Ca 的子壳、
+$N=60$ 和 $N=90$ 处的形变起始，以及奇 $Z$ 链中减小的奇偶交错；各模型在特定位置失效，例如
+Ca 在 $N=28$ 之后的奇 $N$ 奇偶交错，以及 Gd 中形变起始之前奇偶交错的上升。
+\item \emph{壳闭合。} 经验奇偶交错在主要壳闭合下方减小、上方恢复；$Z=82$ 下方的窗口
+是例外，它跟随壳中部的形变同中子素。
+\item \emph{奇偶性对比。} 奇 $N$ 奇偶交错增量的离散大于偶 $N$ 的，$\sigma_O/\sigma_E=1.32$
+[1.08, 1.61]，且对测量噪声和不确定度截断稳健。这精确地确定了 $K$ 与
+$\Ab$ 的反相关。作为奇中子能量的涨落，在涨落不相关的情况下其有效尺度为 84~keV；
+自洽质量表给出更大的对比，而宏观--微观质量表则没有。
+\item \emph{奇质子对比。} $C_\Delta$ 是单位步长质子--中子相互作用的混合差分，并且正如奇--奇结合项所预言的那样，
+在奇 $Z$ 处几乎处处为负；它在奇偶性类别内与 $\delta V_{pn}$ 的关联可由光滑的零假设质量面再现。
+在 $^{208}$Pb 附近，奇质子造成的减小明确地恢复；
+在 $^{132}$Sn 附近，恢复很可能存在，但尚需 Sb 输入数据的协方差。
+\item \emph{模型。} WS4 在每个滤波器上以及样本外均最优，但它在
+$^{132}$Sn 和 $^{208}$Pb 之后几乎没有给出奇质子恢复；没有任何模型能再现形变稀土区的 $\Roes$。
+\item \emph{版本与精度。} 除四个已识别的输入数据外，AME2020$\to$AME2026 的变化与其不确定度一致。
+50~keV 的局域结构要求单个原子核的质量不确定度为 14--20~keV，
+壳能隙变化则要求 2--10~keV。
+\end{enumerate}
+
+\paragraph{展望。} 以下三项扩展可将这些诊断转化为检验：
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item 完整的 AME 协方差，包括次级核素；
+\item BSkG5 以及对关联与阻塞经过调变的 HFB 质量表，在相同的滤波器和链上进行评估；
+\item 在第~\ref{sec:editions}~节所列位置上的新精密质量。
+\end{itemize}
+
+\appendix
+\section{推导}\label{app:proofs}
+
+\subsection{$R_n$ 的权重核}\label{app:kernel}
+由式~\eqref{eq:s2n}，$S_{2n}(N\pm1)=\ME(N\pm1-2)+2\ME(n)-\ME(N\pm1)$，因此
+\begin{align*}
+&\tfrac{1}{2}[S_{2n}(N-1)+S_{2n}(N+1)]\\
+&\quad=\tfrac{1}{2}[\ME(N-3)-\ME(N-1)\\
+&\qquad\;+\ME(N-1)-\ME(N+1)]+2\ME(n)\\
+&\quad=\tfrac{1}{2}[\ME(N-3)-\ME(N+1)]+2\ME(n).
+\end{align*}
+从 $S_{2n}(N)=\ME(N-2)-\ME(N)+2\ME(n)$ 中减去上式，即得式~\eqref{eq:rkernel}；$\ME(N-1)$ 相互抵消。
+展开 $D(N)-D(N-2)$ 可重现相同的四项，从而证明了第二种形式。
+
+\subsection{Taylor 展开}\label{app:taylor}
+取 $x_0=N-1$，权重核 $(\tfrac{1}{2},-1,1,-\tfrac{1}{2})$ 位于 $j=(2,1,-1,-2)$ 处。于是
+$\sum w_j j^m=0$ 对偶数 $m$ 成立（反对称性），$\sum w_jj=\tfrac{1}{2}\cdot2-1-1+\tfrac{1}{2}\cdot2=0$，
+$\sum w_jj^3=4-1-1+4=6$，且 $\sum w_jj^5=16-1-1+16=30$。因此
+$R_n=\sum_m \ME^{(m)}(x_0)\sum_j w_jj^m/m!=\ME'''(x_0)+\tfrac{30}{120}\ME^{(5)}(x_0)+\ldots$，即式~\eqref{eq:taylor}。
+
+\subsection{恒等式与求和规则}
+$(-1)^N R_n(N)=\tfrac{1}{2}(-1)^ND(N)-\tfrac{1}{2}(-1)^{N-2}D(N-2)=\Dthree(N)-\Dthree(N-2)$。在
+$N+2,\ldots,N+2m$ 上求和，经伸缩求和即得式~\eqref{eq:sumrule}。
+
+\subsection{分解}\label{app:decomp}
+令 $S_{2n}=g+(-1)^NA$，则 $R_n(N)=g_N-\tfrac{1}{2}(g_{N-1}+g_{N+1})+(-1)^NA_N-\tfrac{1}{2}[(-1)^{N-1}A_{N-1}+(-1)^{N+1}A_{N+1}]
+=-\tfrac{1}{2}\Delta^2g_N+(-1)^N[A_N+\tfrac{1}{2}(A_{N-1}+A_{N+1})]$。乘以 $(-1)^N$ 即得式~\eqref{eq:roesdecomp}。
+将 $R_n(N)$ 与 $R_n(N+1)$ 相加，消去了主导的 $A$ 项，剩下
+$K=-\tfrac{1}{2}(\Delta^2g_N+\Delta^2g_{N+1})+\tfrac{(-1)^N}{2}[A_N-A_{N+1}+A_{N-1}-A_{N+2}]$，其中 $A$ 仅
+通过差值进入。将 $\Roes(N)$ 与 $\Roes(N+1)$ 相加，剩下的背景为
+$-\tfrac{1}{4}(-1)^N(\Delta^2g_N-\Delta^2g_{N+1})$，即 $g$ 的三阶差分。
+
+\subsection{$K$ 与 $\Ab$ 的正交性}\label{app:ortho}
+关于 $N-\tfrac{1}{2}$，$K$ 在偏移 $(+\tfrac{5}{2},\ldots,-\tfrac{5}{2})$ 处的权重核为
+$(\tfrac{1}{2},-\tfrac{1}{2},-1,1,\tfrac{1}{2},-\tfrac{1}{2})$，是反对称的；$\Ab$ 的权重核为
+$(-1)^N(-\tfrac{1}{4},\tfrac{3}{4},-\tfrac{1}{2},-\tfrac{1}{2},\tfrac{3}{4},-\tfrac{1}{4})$，是对称的。反对称向量
+与对称向量的标量积为零，因此对于互不相关且相等的质量误差，$\mathrm{cov}(K,\Ab)=\sigma_m^2\sum w^Kw^{\Ab}=0$。
+
+\subsection{$\Goes$ 作为 $\Dthree$ 的曲率}
+由式~\eqref{eq:identity}，$\Roes(N_0+2)-\Roes(N_0)=\Dthree(N_0+2)-2\Dthree(N_0)+\Dthree(N_0-2)$，对
+$N_0+3,N_0+1$ 同理；二者之和的一半即为式~\eqref{eq:G}。汇总四个 $R_n$ 值的权重核，即得文中所列的
+八个权重核系数，且 $\sum w^2=4.5$。
+
+\subsection{奇核子对比}
+$C=\Roes(Z,N)-\tfrac{1}{2}[\Roes(Z-1,N)+\Roes(Z+1,N)]$；对每一项应用式~\eqref{eq:identity} 并重新组合，
+得到 $C_\Delta(Z,N)-C_\Delta(Z,N-2)$。其权重核涉及十二个质量，且 $\sum w^2=3.75$。
+
+\subsection{其他恒等式的证明}\label{app:newproofs}
+\emph{式~\eqref{eq:Kdelta}。} $\delta_{2n}(N)-\delta_{2n}(N-1)=S_{2n}(N)-S_{2n}(N+2)-S_{2n}(N-1)+S_{2n}(N+1)$。由
+式~\eqref{eq:r}，$R_n(N)+R_n(N+1)=S_{2n}(N)+S_{2n}(N+1)-\tfrac12[S_{2n}(N-1)+S_{2n}(N+1)+S_{2n}(N)+S_{2n}(N+2)]
+=\tfrac12[S_{2n}(N)+S_{2n}(N+1)-S_{2n}(N-1)-S_{2n}(N+2)]$，即上一行的一半。
+
+\emph{式~\eqref{eq:d5}。} 令 $D(N)=\ME(N+1)-2\ME(N)+\ME(N-1)=-\delta^2_N B$（$B$ 的线性项相互抵消），则
+$\tfrac14[\Dthree(N-1)+2\Dthree(N)+\Dthree(N+1)]=\tfrac{(-1)^N}{8}[-D(N-1)+2D(N)-D(N+1)]=\tfrac{(-1)^N}{8}\delta^4_N B$，
+且 $\delta^4_N B=B(N+2)-4B(N+1)+6B(N)-4B(N-1)+B(N-2)$。
+
+\emph{式~\eqref{eq:CDmixed}。} $\Dthree_n(Z,N)=\tfrac12(-1)^N\delta^2_N\ME(Z,N)$，因此
+$C_{\Delta,n}=\tfrac12(-1)^N\delta^2_N[\ME(Z,N)-\tfrac12\ME(Z-1,N)-\tfrac12\ME(Z+1,N)]=-\tfrac14(-1)^N\delta^2_N\delta^2_Z\ME$。
+在 $N\leftrightarrow Z$ 下重复相同的步骤，得到 $C_{\Delta,p}=-\tfrac14(-1)^Z\delta^2_Z\delta^2_N\ME$；由于差分
+算子可交换，故 $C_{\Delta,n}=(-1)^{N+Z}C_{\Delta,p}$。
+
+\section*{数据可用性}
+所用评估质量取自文献~\cite{AME2026a,AME2026b,NUBASE2026,Wang2021,Kondev2021,Audi2017}，模型质量表取自
+文献~\cite{WS4,HFB27,FRDM2012,BSkG4,RIPL4}。分析代码（可重新生成本文中的每一个数值、表格和图）
+以及所有核素的滤波器值可在合理请求下向作者索取。
+
+\begin{thebibliography}{74}
+\bibitem{JYUchart} 葛壮，\href{https://users.jyu.fi/~zgexy/CoN_PT/zh.html}{核素图与元素周期表}，于韦斯屈莱大学，\url{https://users.jyu.fi/~zgexy/CoN_PT/zh.html}（访问日期：2026 年 12 月 18 日）。
+\bibitem{Lunney2003} D.~Lunney, J.~M.~Pearson, and C.~Thibault, \href{https://doi.org/10.1103/RevModPhys.75.1021}{Rev.\ Mod.\ Phys.~\textbf{75}, 1021} (2003).
+\bibitem{Blaum2006} K.~Blaum, \href{https://doi.org/10.1016/j.physrep.2005.10.011}{Phys.\ Rep.~\textbf{425}, 1} (2006).
+\bibitem{Dilling2018} J.~Dilling, K.~Blaum, M.~Brodeur, and S.~Eliseev, \href{https://doi.org/10.1146/annurev-nucl-102711-094939}{Annu.\ Rev.\ Nucl.\ Part.\ Sci.~\textbf{68}, 45} (2018).
+\bibitem{Ge2026} Z.~Ge \emph{et al.}, \href{https://arxiv.org/abs/2611.21588}{arXiv:2611.21588} [nucl-ex] (2026).
+\bibitem{Huang2021} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/abddb0}{Chin.\ Phys.\ C~\textbf{45}, 030002} (2021).
+\bibitem{Wang2021} M.~Wang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/abddaf}{Chin.\ Phys.\ C~\textbf{45}, 030003} (2021).
+\bibitem{Kondev2021} F.~G.~Kondev \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/abddae}{Chin.\ Phys.\ C~\textbf{45}, 030001} (2021).
+\bibitem{AME2026a} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebcec}{Chin.\ Phys.\ C~\textbf{50}, 120002} (2026).
+\bibitem{AME2026b} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebceb}{Chin.\ Phys.\ C~\textbf{50}, 120003} (2026).
+\bibitem{NUBASE2026} F.~G.~Kondev \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebced}{Chin.\ Phys.\ C~\textbf{50}, 120001} (2026).
+\bibitem{Sorlin2008} O.~Sorlin and M.-G.~Porquet, \href{https://doi.org/10.1016/j.ppnp.2008.05.001}{Prog.\ Part.\ Nucl.\ Phys.~\textbf{61}, 602} (2008).
+\bibitem{Otsuka2020} T.~Otsuka \emph{et al.}, \href{https://doi.org/10.1103/RevModPhys.92.015002}{Rev.\ Mod.\ Phys.~\textbf{92}, 015002} (2020).
+\bibitem{Wienholtz2013} F.~Wienholtz \emph{et al.}, \href{https://doi.org/10.1038/nature12226}{Nature~\textbf{498}, 346} (2013).
+\bibitem{Hakala2008} J.~Hakala \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.101.052502}{Phys.\ Rev.\ Lett.~\textbf{101}, 052502} (2008).
+\bibitem{Atanasov2015} D.~Atanasov \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.115.232501}{Phys.\ Rev.\ Lett.~\textbf{115}, 232501} (2015).
+\bibitem{Knobel2016} R.~Kn{\"o}bel \emph{et al.}, \href{https://doi.org/10.1016/j.physletb.2016.01.039}{Phys.\ Lett.\ B~\textbf{754}, 288} (2016).
+\bibitem{Manea2020} V.~Manea \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.124.092502}{Phys.\ Rev.\ Lett.~\textbf{124}, 092502} (2020).
+\bibitem{FreireFernandez2026} D.~Freire-Fern{\'a}ndez \emph{et al.}, \href{https://arxiv.org/abs/2607.10894}{arXiv:2607.10894} [nucl-ex] (2026).
+\bibitem{Jensen1984} A.~S.~Jensen, P.~G.~Hansen, and B.~Jonson, \href{https://doi.org/10.1016/0375-9474(84)90116-7}{Nucl.\ Phys.\ A~\textbf{431}, 393} (1984).
+\bibitem{Bender2000} M.~Bender, K.~Rutz, P.-G.~Reinhard, and J.~A.~Maruhn, \href{https://doi.org/10.1007/s10050-000-4504-z}{Eur.\ Phys.\ J.\ A~\textbf{8}, 59} (2000).
+\bibitem{Satula1998} W.~Satu{\l}a, J.~Dobaczewski, and W.~Nazarewicz, \href{https://doi.org/10.1103/PhysRevLett.81.3599}{Phys.\ Rev.\ Lett.~\textbf{81}, 3599} (1998).
+\bibitem{Dobaczewski2001} J.~Dobaczewski \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.63.024308}{Phys.\ Rev.\ C~\textbf{63}, 024308} (2001).
+\bibitem{Duguet2002b} T.~Duguet, P.~Bonche, P.-H.~Heenen, and J.~Meyer, \href{https://doi.org/10.1103/PhysRevC.65.014311}{Phys.\ Rev.\ C~\textbf{65}, 014311} (2002).
+\bibitem{Changizi2015} S.~A.~Changizi, C.~Qi, and R.~Wyss, \href{https://doi.org/10.1016/j.nuclphysa.2015.04.010}{Nucl.\ Phys.\ A~\textbf{940}, 210} (2015).
+\bibitem{Litvinov2005} Yu.~A.~Litvinov \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.95.042501}{Phys.\ Rev.\ Lett.~\textbf{95}, 042501} (2005).
+\bibitem{Bertsch2009} G.~F.~Bertsch \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.79.034306}{Phys.\ Rev.\ C~\textbf{79}, 034306} (2009).
+\bibitem{Hove2013} D.~Hove, A.~S.~Jensen, and K.~Riisager, \href{https://doi.org/10.1103/PhysRevC.88.064329}{Phys.\ Rev.\ C~\textbf{88}, 064329} (2013).
+\bibitem{Hakala2012} J.~Hakala \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.109.032501}{Phys.\ Rev.\ Lett.~\textbf{109}, 032501} (2012).
+\bibitem{Coraggio2013} L.~Coraggio, A.~Covello, A.~Gargano, and N.~Itaco, \href{https://doi.org/10.1103/PhysRevC.88.041304}{Phys.\ Rev.\ C~\textbf{88}, 041304} (2013).
+\bibitem{Vilen2018} M.~Vilen \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.120.262701}{Phys.\ Rev.\ Lett.~\textbf{120}, 262701} (2018).
+\bibitem{Vogel1984} P.~Vogel \emph{et al.}, \href{https://doi.org/10.1016/0370-2693(84)91068-2}{Phys.\ Lett.\ B~\textbf{139}, 227} (1984).
+\bibitem{Zhang1989} J.-Y.~Zhang, R.~F.~Casten, and D.~S.~Brenner, \href{https://doi.org/10.1016/0370-2693(89)91273-2}{Phys.\ Lett.\ B~\textbf{227}, 1} (1989).
+\bibitem{Cakirli2005} R.~B.~Cakirli, D.~S.~Brenner, R.~F.~Casten, and E.~A.~Millman, \href{https://doi.org/10.1103/PhysRevLett.94.092501}{Phys.\ Rev.\ Lett.~\textbf{94}, 092501} (2005).
+\bibitem{Brenner2006} D.~S.~Brenner, R.~B.~Cakirli, and R.~F.~Casten, \href{https://doi.org/10.1103/PhysRevC.73.034315}{Phys.\ Rev.\ C~\textbf{73}, 034315} (2006).
+\bibitem{Stoitsov2007} M.~Stoitsov \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.98.132502}{Phys.\ Rev.\ Lett.~\textbf{98}, 132502} (2007).
+\bibitem{VanIsacker1995} P.~Van Isacker, D.~D.~Warner, and D.~S.~Brenner, \href{https://doi.org/10.1103/PhysRevLett.74.4607}{Phys.\ Rev.\ Lett.~\textbf{74}, 4607} (1995).
+\bibitem{Satula1997} W.~Satu{\l}a \emph{et al.}, \href{https://doi.org/10.1016/S0370-2693(97)00711-9}{Phys.\ Lett.\ B~\textbf{407}, 103} (1997).
+\bibitem{Qi2012} C.~Qi, \href{https://doi.org/10.1016/j.physletb.2012.10.011}{Phys.\ Lett.\ B~\textbf{717}, 436} (2012).
+\bibitem{Wang2024} Y.~P.~Wang \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.132.232501}{Phys.\ Rev.\ Lett.~\textbf{132}, 232501} (2024).
+\bibitem{Mardor2021} I.~Mardor \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.103.034319}{Phys.\ Rev.\ C~\textbf{103}, 034319} (2021).
+\bibitem{Brown2026} C.~L.~Brown \emph{et al.}, \href{https://arxiv.org/abs/2603.08908}{arXiv:2603.08908} [nucl-ex] (2026).
+\bibitem{Cheng2015} Y.~Y.~Cheng, Y.~M.~Zhao, and A.~Arima, \href{https://doi.org/10.1103/PhysRevC.91.024314}{Phys.\ Rev.\ C~\textbf{91}, 024314} (2015).
+\bibitem{Garvey1966} G.~T.~Garvey and I.~Kelson, \href{https://doi.org/10.1103/PhysRevLett.16.197}{Phys.\ Rev.\ Lett.~\textbf{16}, 197} (1966).
+\bibitem{Garvey1969} G.~T.~Garvey \emph{et al.}, \href{https://doi.org/10.1103/RevModPhys.41.S1}{Rev.\ Mod.\ Phys.~\textbf{41}, S1} (1969).
+\bibitem{Barea2005} J.~Barea, A.~Frank, J.~G.~Hirsch, and P.~Van Isacker, \href{https://doi.org/10.1103/PhysRevLett.94.102501}{Phys.\ Rev.\ Lett.~\textbf{94}, 102501} (2005).
+\bibitem{WS4} N.~Wang, M.~Liu, X.~Wu, and J.~Meng, \href{https://doi.org/10.1016/j.physletb.2014.05.049}{Phys.\ Lett.\ B~\textbf{734}, 215} (2014).
+\bibitem{HFB27} S.~Goriely, N.~Chamel, and J.~M.~Pearson, \href{https://doi.org/10.1103/PhysRevC.88.061302}{Phys.\ Rev.\ C~\textbf{88}, 061302} (2013).
+\bibitem{FRDM2012} P.~M{\"o}ller, A.~J.~Sierk, T.~Ichikawa, and H.~Sagawa, \href{https://doi.org/10.1016/j.adt.2015.10.002}{At.\ Data Nucl.\ Data Tables~\textbf{109--110}, 1} (2016).
+\bibitem{BSkG4} G.~Grams \emph{et al.}, \href{https://doi.org/10.1140/epja/s10050-025-01503-x}{Eur.\ Phys.\ J.\ A~\textbf{61}, 35} (2025).
+\bibitem{BSkG5} G.~Grams \emph{et al.}, \href{https://arxiv.org/abs/2601.05968}{arXiv:2601.05968} [nucl-th] (2026).
+\bibitem{Sobiczewski2018} A.~Sobiczewski, Yu.~A.~Litvinov, and M.~Palczewski, \href{https://doi.org/10.1016/j.adt.2017.05.001}{At.\ Data Nucl.\ Data Tables~\textbf{119}, 1} (2018).
+\bibitem{Qu2025} X.-Y.~Qu \emph{et al.}, \href{https://doi.org/10.1007/s41365-025-01821-1}{Nucl.\ Sci.\ Tech.~\textbf{36}, 231} (2025).
+\bibitem{Neufcourt2018} L.~Neufcourt, Y.~Cao, W.~Nazarewicz, and F.~Viens, \href{https://doi.org/10.1103/PhysRevC.98.034318}{Phys.\ Rev.\ C~\textbf{98}, 034318} (2018).
+\bibitem{Neufcourt2019} L.~Neufcourt \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.122.062502}{Phys.\ Rev.\ Lett.~\textbf{122}, 062502} (2019).
+\bibitem{Neufcourt2020} L.~Neufcourt \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.101.044307}{Phys.\ Rev.\ C~\textbf{101}, 044307} (2020).
+\bibitem{Niu2016} Z.~M.~Niu \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.94.054315}{Phys.\ Rev.\ C~\textbf{94}, 054315} (2016).
+\bibitem{NiuLiang2018} Z.~M.~Niu and H.~Z.~Liang, \href{https://doi.org/10.1016/j.physletb.2018.01.002}{Phys.\ Lett.\ B~\textbf{778}, 48} (2018).
+\bibitem{Lovell2022} A.~E.~Lovell, A.~T.~Mohan, T.~M.~Sprouse, and M.~R.~Mumpower, \href{https://doi.org/10.1103/PhysRevC.106.014305}{Phys.\ Rev.\ C~\textbf{106}, 014305} (2022).
+\bibitem{Mumpower2022} M.~R.~Mumpower, T.~M.~Sprouse, A.~E.~Lovell, and A.~T.~Mohan, \href{https://doi.org/10.1103/PhysRevC.106.L021301}{Phys.\ Rev.\ C~\textbf{106}, L021301} (2022).
+\bibitem{Wu2024} X.-H.~Wu and P.~Zhao, \href{https://doi.org/10.1007/s11433-023-2342-4}{Sci.\ China Phys.\ Mech.\ Astron.~\textbf{67}, 272011} (2024).
+\bibitem{Orford2020} R.~Orford \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.102.011303}{Phys.\ Rev.\ C~\textbf{102}, 011303} (2020).
+\bibitem{Canete2024} L.~Canete \emph{et al.}, \href{https://doi.org/10.1016/j.physletb.2024.138663}{Phys.\ Lett.\ B~\textbf{853}, 138663} (2024).
+\bibitem{Hukkanen2023} M.~Hukkanen \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.107.014306}{Phys.\ Rev.\ C~\textbf{107}, 014306} (2023).
+\bibitem{ManeaPhD2014} V.~Manea, Ph.D.\ thesis, CSNSM Orsay, 2014, \url{https://tel.archives-ouvertes.fr/tel-01093204}.
+\bibitem{JariesPhD2025} A.~Jaries, Ph.D.\ thesis, University of Jyv{\"a}skyl{\"a}, 2025, \url{https://urn.fi/URN:ISBN:978-952-86-0671-0}.
+\bibitem{Weizsacker1935} C.~F.~von Weizs{\"a}cker, Z.\ Phys.~\textbf{96}, 431 (1935).
+\bibitem{BohrMottelson1969} A.~Bohr and B.~R.~Mottelson, \emph{Nuclear Structure, Vol. I: Single-Particle Motion} (W. A. Benjamin, New York, 1969).
+\bibitem{RingSchuck1980} P.~Ring and P.~Schuck, \emph{The Nuclear Many-Body Problem} (Springer, Berlin, 1980).
+\bibitem{Audi2017} G.~Audi \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/41/3/030001}{Chin.\ Phys.\ C~\textbf{41}, 030001} (2017).
+\bibitem{BSkG5pub} G.~Grams \emph{et al.}, \href{https://doi.org/10.1016/j.physletb.2026.140590}{Phys.\ Lett.\ B~\textbf{879}, 140590} (2026).
+\bibitem{HeydeWood2011} K.~Heyde and J.~L.~Wood, \href{https://doi.org/10.1103/RevModPhys.83.1467}{Rev.\ Mod.\ Phys.~\textbf{83}, 1467} (2011).
+\bibitem{Marsh2018} B.~A.~Marsh \emph{et al.}, \href{https://doi.org/10.1038/s41567-018-0292-8}{Nat.\ Phys.~\textbf{14}, 1163} (2018).
+\bibitem{Simpson2026} R.~Simpson \emph{et al.}, \href{https://arxiv.org/abs/2607.05647}{arXiv:2607.05647} [nucl-ex] (2026).
+\bibitem{RIPL4} \emph{Reference Input Parameter Library {RIPL-4}, nuclear mass tables provided by S.~Goriely}, \url{https://github.com/IAEA-NDS/RIPL-4} (2024).
+\bibitem{LDW35} C. F. von Weizs\"acker, \href{https://doi.org/10.1007/BF01337700}{Z. Phys. \textbf{96}, 431 (1935)}.
+\bibitem{LDB36} H. A. Bethe and R. F. Bacher, \href{https://doi.org/10.1103/RevModPhys.8.82}{Rev. Mod. Phys. \textbf{8}, 82 (1936)}.
+\bibitem{LDM66} W. D. Myers and W. J. Swiatecki, \href{https://doi.org/10.1016/0029-5582(66)90639-0}{Nucl. Phys. \textbf{81}, 1 (1966)}.
+\bibitem{LDR08} G. Royer, \href{https://www.sciencedirect.com/science/article/pii/S0375947408004739}{On the coefficients of the liquid drop model mass formulae and nuclear radii}, Nucl. Phys. A \textbf{807}, 105 (2008).
+\bibitem{LDI19} B. S. Ishkhanov et al., \href{https://doi.org/10.1088/1674-1137/43/1/014104}{Chin. Phys. C \textbf{43}, 014104 (2019)}, Eq.~(19).
+\end{thebibliography}
+
+\end{document}

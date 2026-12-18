@@ -1,0 +1,8 @@
+def link(s,zh,guide=False):
+ url='https://users.jyu.fi/~zgexy/CoN_PT/'+('zh.html' if zh else '')
+ text=(r'''\noindent\textbf{交互式数据与图。}读者可打开于韦斯屈莱大学（JYU）的\href{JYUURL}{核素图与元素周期表}~\cite{JYUchart}，选择核素并查看同位素链。若要复核本文的质量差分，请打开\href{https://gezhuang0717.github.io/oes/}{质量滤波器计算器}，输入 $Z=50$、$N=83$，选择中子奇偶交错增量，即可查看各输入质量、权重和链图。可切换 AMDC 协方差选项，缺项时请核对覆盖状态。该例的中心值为 $-443.479$ keV。完整的\href{https://github.com/gezhuang0717/OES_202612/blob/main/V45/data/filters.csv}{逐核数据表}保留本文所用数值。''' if zh else r'''\noindent\textbf{Interactive data and plots.} Open the University of Jyv\"askyl\"a (JYU) \href{JYUURL}{Chart of Nuclides and Periodic Table}~\cite{JYUchart} to select a nucleus and explore its isotopic chain. To reproduce a mass difference, open the \href{https://gezhuang0717.github.io/oes/}{mass-filter calculator}, enter $Z=50$, $N=83$ and select the neutron OES increment. The input masses, weights and chain plot give a central value of $-443.479$ keV. Check the coverage status when switching on AMDC covariance. The \href{https://github.com/gezhuang0717/OES_202612/blob/main/V45/data/filters.csv}{per-nucleus data table} preserves the values used here.''').replace('JYUURL',url)
+ bib=(r'''\bibitem{JYUchart} Z. Ge, \href{JYUURL}{Chart of Nuclides and Periodic Table}, University of Jyv\"askyl\"a, \url{JYUURL} (accessed 18 December 2026).''' if not zh else r'''\bibitem{JYUchart} 葛壮，\href{JYUURL}{核素图与元素周期表}，于韦斯屈莱大学，\url{JYUURL}（访问日期：2026 年 12 月 18 日）。''').replace('JYUURL',url)
+ pos=s.index('\n',s.index(r'\begin{thebibliography}'))+1
+ s=s[:pos]+bib+'\n'+s[pos:]
+ pos=s.index('\n',s.index(r'\maketitle' if guide else r'\label{sec:intro}'))+1
+ return s[:pos]+text+'\n\n'+s[pos:]

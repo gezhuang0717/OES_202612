@@ -1,4 +1,13 @@
 # OES nuclear-mass diagnostics (AME2026)
+ 
+## V4.5 · APS bilingual OES paper | 奇偶交错与液滴模型
+
+[English paper](V45/EN/OES_V45_EN.pdf) · [中文论文](V45/ZH/OES_V45_ZH.pdf) · [Methods](V45/EN/LD_guide_EN.pdf) · [中文手册](V45/ZH/LD_guide_ZH.pdf) · [All formats, data and code](V45/) · [Reproduction ZIP](downloads/OES_V45.zip)
+
+[University of Jyväskylä chart](https://users.jyu.fi/~zgexy/CoN_PT/) · [中文核素图](https://users.jyu.fi/~zgexy/CoN_PT/zh.html) · [Filter calculator and plots](https://gezhuang0717.github.io/oes/)
+
+Both manuscripts use the paired source editions and include Section XII, Eqs. (28)–(29), Tables XIX–XX and Figs. 11–12.
+
 
 ## V4.4 · APS manuscripts and liquid-drop analysis | 双语论文及液滴模型
 
