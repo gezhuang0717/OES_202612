@@ -29,7 +29,7 @@ This study introduces a family of local mass filters to probe the interplay of p
 \end{abstract}
 \maketitle
 \section{Introduction}\label{sec:intro}
-Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers have measured the masses of short-lived nuclei with uncertainties of a few keV or better~\cite{Lunney2003,Blaum2006,Dilling2018,Ge2026,GeDy2021,JariesLa2025}.
+Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers provide high-precision masses of short-lived nuclei, with Penning-trap uncertainties reaching a few keV or better~\cite{Lunney2003,Blaum2006,Dilling2018,Ge2026,GeDy2021,JariesLa2025}.
 AME2020~\cite{Huang2021,Wang2021} provides evaluated atomic masses, while NUBASE2020~\cite{Kondev2021} distinguishes ground states and isomers. The corresponding data for the comparison come from AME2026~\cite{AME2026a,AME2026b} and NUBASE2026~\cite{NUBASE2026}, respectively. Two-nucleon separation energies and their differences reveal shell
 closures and their evolution far from stability~\cite{Lunney2003,Sorlin2008,Otsuka2020}. Recent examples are the
 $N=32$ closure in calcium~\cite{Wienholtz2013}, the $N=50$ gap towards $^{78}$Ni~\cite{Hakala2008}, the $N=82$ gap
@@ -69,7 +69,7 @@ correlated uncertainties that neighbouring filter values carry.
 \item Revised inputs or state assignments can change a filter between evaluations. Measurements that distinguish ground states and isomers illustrate why state identification matters~\cite{Orford2020,Canete2024,Hukkanen2023}.
 \end{enumerate}
 Doctoral work at the trap facilities has studied pairing and quadrupole correlations from masses~\cite{ManeaPhD2014}
-and extended the measured region far from stability, for example in the rare earths~\cite{JariesPhD2025}.
+and investigated neutron-rich rare-earth isotopes and ion-beam preparation~\cite{JariesPhD2025}.
 
 \paragraph{Scope.} A large three-point gap can persist along an isotopic chain or change abruptly at a shell closure. The same-parity increment $\Roes_n$ distinguishes these behaviours. The related filters compare the two neutron-number parities and test whether a local feature persists in neighbouring chains. The analysis proceeds in six steps.
 \begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
@@ -415,7 +415,7 @@ correlation of the input masses. The estimate of intrinsic variance subtracts th
 measurement variance $\langle\mathbf w^{T}\boldsymbol\Sigma_m\mathbf w\rangle$ from the observed variance. Sensitivity tests impose upper limits on the
 mass uncertainty.
 
-\paragraph{Statistics.} The bootstrap~\cite{Efron} treats each chain as a sampling unit. Neighbouring filter values share masses, so confidence intervals come from resampling whole
+\paragraph{Statistics.} The bootstrap procedure~\cite{Efron} is applied here to entire chains as sampling units. Neighbouring filter values share masses, so confidence intervals come from resampling whole
 isotopic (or isotonic) chains, with 1000--20\,000 replicas; resampling pairs of adjacent chains gives an alternative
 estimate. For the closure windows, which form one family of 14{} comparisons, every window is given with an
 ordinary 95\% interval and a 99.64\% marginal interval (Bonferroni family coverage of at least 95\% for 14 tests under nominal calibration). Correlations are
@@ -1088,17 +1088,17 @@ sum of the five terms & 100.0 & $-$248 & 1.00 & 0.72\\
 Figure~\ref{fig:oddproton} follows $C_{\Delta,n}$ for the odd-$Z$ neighbours of $^{56}$Ni, $^{132}$Sn and $^{208}$Pb,
 with the models and their residuals. One neutron beyond $^{132}$Sn and $^{208}$Pb the contrast of Sb and Bi reaches
 about $-400$~keV and then recovers. The reduction of the neutron OES beyond $^{132}$Sn and its dependence on $Z$ were
-observed in JYFLTRAP masses~\cite{Hakala2012}. TITAN reported measurements of $^{137,138}$Sb~\cite{Simpson2026}. For both nuclei, the AME2026 values enter the filters once. The TITAN results are not added as independent inputs. The mass table alone does not establish which TITAN inputs entered the evaluation. For $C$ in Sb at $N=85$, $^{136}$Sn contributes $(29.156/4)^2/(10.614)^2=47\%$ of the diagonal variance. At $N=86$, $^{138}$Sb contributes $(67.068/2)^2/(37.383)^2=80\%$. Both inputs were extrapolated in AME2020. Next to $^{56}$Ni the contrast of Cu is deepest at $N=29$, where $^{58}$Cu has
+observed in JYFLTRAP masses~\cite{Hakala2012}. TITAN measured mass excesses of $-60037(20)$ and $-54379(68)$~keV for $^{137}$Sb and $^{138}$Sb, respectively (Table~I of Ref.~\cite{Simpson2026}). For both nuclei, the AME2026 values enter the filters once. The TITAN results are not added as independent inputs. The mass table alone does not establish which TITAN inputs entered the evaluation. For $C$ in Sb at $N=85$, $^{136}$Sn contributes $(29.156/4)^2/(10.614)^2=47\%$ of the diagonal variance. At $N=86$, $^{138}$Sb contributes $(67.068/2)^2/(37.383)^2=80\%$. Both inputs were extrapolated in AME2020. Next to $^{56}$Ni the contrast of Cu is deepest at $N=29$, where $^{58}$Cu has
 $N=Z$, and that of Co at $N=27$ ($^{54}$Co, also $N=Z$): the Wigner energy enters, and these values should not be
 compared directly with Sb and Bi.
 
 The distinction between the local minimum and its magnitude is most apparent in Fig.~\ref{fig:oddproton}. At $N=83$ in Sb, HFB-27 predicts $+440.0$~keV compared with $-396.8\pm3.8$~keV from AME2026. At $N=127$ in Bi, the same model reproduces the sign but predicts a deeper minimum ($-1015.0$~keV compared with $-415.1\pm1.0$~keV). The quoted uncertainties use diagonal mass variances.
 
-\paragraph{Configurations.} The odd nucleons beyond the two cores occupy well-identified orbitals. The ground states of
+\paragraph{Configurations.} The evaluated ground-state spins and parities~\cite{NUBASE2026} constrain a shell-model interpretation. The ground states of
 $^{133}$Sn ($7/2^-$) and $^{133}$Sb ($7/2^+$) are the $\nu f_{7/2}$ and $\pi g_{7/2}$ single-particle states, and those of
 $^{209}$Pb ($9/2^+$) and $^{209}$Bi ($9/2^-$) the $\nu g_{9/2}$ and $\pi h_{9/2}$ states; the odd--odd ground states of
-$^{134}$Sb $(0^-)$ and $^{210}$Bi $(1^-)$ are members of the $\pi g_{7/2}\nu f_{7/2}$ and $\pi h_{9/2}\nu g_{9/2}$
-multiplets~\cite{NUBASE2026}. The deep minimum at $N=N_c+1$ coincides with these first odd--odd nuclei beyond the cores,
+$^{134}$Sb (tentative $0^-$) and $^{210}$Bi ($1^-$) are consistent with members of the $\pi g_{7/2}\nu f_{7/2}$ and $\pi h_{9/2}\nu g_{9/2}$
+multiplets. The deep minimum at $N=N_c+1$ coincides with these first odd--odd nuclei beyond the cores,
 in which a single proton--neutron pair outside the core contributes its interaction energy; $-C_{\Delta,n}$ measures the
 corresponding reduction of the neutron OES. That the contrast recovers as neutrons are added is consistent with this pair
 energy being diluted as pairing correlations among the added neutrons develop; a quantitative account needs shell-model
@@ -1161,7 +1161,7 @@ different weightings of the mass surface.
 in 8{} of 25{} cells another model is better, FRDM-2012 for $\Dthree$ above $A=150$ and BSkG4 for $\Roes$ at
 $A=100$--150. In the deformed region $A=150$--200 no model reproduces $\Roes$: the best $S_\mu$ is $-$0.01.
 
-\paragraph{Coverage across evaluations.} Among masses covered by all four models, 203 were absent or extrapolated in the 2016 reference file and 145 in the 2020 file. Both samples have non-extrapolated AME2026 values. This criterion does not determine the original measurement date or rule out overlap with model calibration. The mass fits used AME2012 for WS4 and HFB-27~\cite{WS4,HFB27}, AME2003 for FRDM-2012~\cite{FRDM2012} and AME2020 for BSkG4~\cite{BSkG4}. The earlier coverage subset can therefore overlap the BSkG4 calibration. This comparison tests masses. A filter test would require checking every contributing mass. On these sets the rms errors are WS4 439, BSkG4 673, HFB-27 715{} and FRDM-2012
+\paragraph{Coverage across evaluations.} Among masses covered by all four models, 203 were absent or extrapolated in the 2016 reference file and 145 in the 2020 file. Both samples have non-extrapolated AME2026 values. This criterion does not determine the original measurement date or rule out overlap with model calibration. WS4 and HFB-27 used the 2353-mass calibration sample associated with AME2012~\cite{WS4,HFB27}. FRDM-2012 was adjusted to AME2003~\cite{FRDM2012}. BSkG4 follows the BSkG3 fitting protocol and reports residuals for 2457 AME2020 masses~\cite{BSkG4}. The earlier coverage subset can therefore overlap the BSkG4 calibration. This comparison tests masses. A filter test would require checking every contributing mass. On these sets the rms errors are WS4 439, BSkG4 673, HFB-27 715{} and FRDM-2012
 750~keV, and WS4 498, BSkG4 616, HFB-27 720{} and FRDM-2012 741~keV
 (Table~\ref{tab:predict}). WS4 has the smallest mass rms on both subsets, although its error grows by a factor 1.4--1.6; BSkG4, last on all
 measured masses, is second on the new ones.
@@ -1267,11 +1267,15 @@ new since 2020 & 145 & 498 & 720 & 741 & 616\\
 
 \section{AME2026 updates and priorities for precision measurements}\label{sec:editions}
 \subsection{Sensitivity to recent precision measurements}
-Storage-ring measurements of Pt and Au~\cite{FreireFernandez2026} and the JYFLTRAP and TITAN campaigns involving Ba~\cite{RauschBa,YehBa} probe different parts of the mass surface. For a replacement vector $\delta\mathbf m$, the exact change is $\delta\mathbf F=W\delta\mathbf m$, where each row of $W$ contains the combined mass weights. Figure~\ref{fig:recent} compares each campaign with the dated AME2026 baseline. The substitutions use the reported mass excesses and diagonal uncertainties, leaving all other results unchanged. TITAN values serve as a cross-check. Agreement alone does not establish their inclusion in the evaluation.
+Storage-ring measurements of Pt and Au~\cite{FreireFernandez2026} and the JYFLTRAP and TITAN campaigns involving Ba~\cite{RauschBa,YehBa} probe different parts of the mass surface. For a replacement vector $\delta\mathbf m$, the exact change is $\delta\mathbf F=W\delta\mathbf m$, where each row of $W$ contains the combined mass weights. Figure~\ref{fig:recent} compares each campaign with the dated AME2026 baseline. The five GSI inputs are the neutral-atom mass excesses and combined fit and systematic uncertainties in Supplementary Table~3 of Ref.~\cite{FreireFernandez2026}. The six JYFLTRAP masses and seven TITAN cross-checks come from Table~I of each study~\cite{RauschBa,YehBa}. Each substitution retains the other AME2026 entries. For a change in a filter, unchanged inputs cancel. The reference variance is
+\begin{equation}
+ u^2_{\rm ref}(\delta F)=\sum_{i\in S}w_i^2(u_{i,\rm new}^2+u_{i,\rm AME}^2),
+\end{equation}
+where $S$ contains the replaced masses. This diagonal approximation neglects correlations within and between data sets. For all seven TITAN points the absolute mass difference is below 0.50 times the quadrature uncertainty. Agreement alone does not establish inclusion in the evaluation.
 
-At $N=126$ in $^{205}$Au, the GSI substitutions raise $2\Dthree_n$ from 3047(29) to 3127(29)~keV and $\Roes_n$ from 879(15) to 909(15)~keV. Both use only non-extrapolated inputs. The $^{204}$Au coefficient is unity in the first quantity and zero in the second. The two-neutron shell gap also requires the extrapolated $^{207}$Au mass. The $^{204}$Pt mass excess changes from $-18139.5(97)$ to $-18023.3(69)$~keV, lowering $S_{2n}$ from 11590(27) to 11474(26)~keV.
+At $N=126$ in $^{205}$Au, the GSI substitutions raise $2\Dthree_n$ from 3047(29) to 3127(29)~keV and $\Roes_n$ from 879(15) to 909(15)~keV. Both use only non-extrapolated inputs. The $^{204}$Au coefficient is unity in the first quantity and zero in the second. The two-neutron shell gap also requires the extrapolated $^{207}$Au mass. The $^{204}$Pt mass excess changes from $-18139.5(97)$ to $-18023.3(69)$~keV, lowering $S_{2n}$ from 11590(27) to 11474(26)~keV. The mass difference is $+116.3\pm11.9$~keV on the diagonal approximation. The GSI preprint predates the October table. Its extrapolations for $^{205,206}$Pt and $^{207}$Au exceed those in the distributed file by 180, 150 and 250~keV, respectively. These differences between extrapolations are unrelated to the five direct substitutions.
 
-In Ba, replacing the $^{146\text{--}151}$Ba masses with JYFLTRAP results changes $K$ at $N=90.5$ from $-192(8)$ to $-170(8)$~keV. WS4 and HFB-27 reproduce the negative sign near the onset of deformation. FRDM-2012 and BSkG4 give positive values. At 93.5 all six inputs come from JYFLTRAP and $K$ increases from 15(12) to 56(8)~keV. The opposite signs distinguish two regions of the separation-energy slope.
+In Ba, replacing the $^{146\text{--}151}$Ba masses with JYFLTRAP results changes $K$ at $N=90.5$ from $-192(8)$ to $-170(8)$~keV. WS4 and HFB-27 reproduce the negative sign near the onset of deformation. FRDM-2012 and BSkG4 give positive values. At 93.5 all six inputs come from JYFLTRAP and $K$ increases from 15(12) to 56(8)~keV. The sign reversal reflects a change in the slope of $S_{2n}$. The six substitutions also raise $\Dthree_n$ in $^{146}$Ba from 957(4) to 981(4)~keV.
 
 \begin{figure*}[tb]
 \centering
@@ -1687,7 +1691,7 @@ Individual mass-filter values and isotopic trends are available on the Universit
 \bibitem{Marsh2018} B.~A.~Marsh \emph{et al.}, \href{https://doi.org/10.1038/s41567-018-0292-8}{Nat.\ Phys.~\textbf{14}, 1163} (2018).
 \bibitem{Simpson2026} R.~Simpson \emph{et al.}, \href{https://arxiv.org/abs/2607.05647}{arXiv:2607.05647} [nucl-ex] (2026).
 \bibitem{RauschBa} S. Rausch \emph{et al.}, \href{https://arxiv.org/abs/2612.07157}{arXiv:2612.07157} [nucl-ex] (2026).
-\bibitem{YehBa} T.-H. Yeh \emph{et al.}, \href{https://arxiv.org/abs/2608.05476}{arXiv:2608.05476} [nucl-ex] (2026).
+\bibitem{YehBa} T.-H. Yeh \emph{et al.}, \href{https://arxiv.org/abs/2608.05476}{arXiv:2608.05476} [nucl-th] (2026).
 \bibitem{LDB36} H. A. Bethe and R. F. Bacher, \href{https://doi.org/10.1103/RevModPhys.8.82}{Rev. Mod. Phys. \textbf{8}, 82 (1936)}.
 \bibitem{LDM66} W. D. Myers and W. J. Swiatecki, \href{https://doi.org/10.1016/0029-5582(66)90639-0}{Nucl. Phys. \textbf{81}, 1 (1966)}.
 \bibitem{LDR08} G. Royer, \href{https://doi.org/10.1016/j.nuclphysa.2008.04.002}{On the coefficients of the liquid drop model mass formulae and nuclear radii}, Nucl. Phys. A \textbf{807}, 105 (2008).
