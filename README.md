@@ -1,5 +1,7 @@
 # Nuclear mass filters | 核质量滤波器
  
+See Literature/evidence/uncertainties.md, contrast.csv and chains_u.csv for shared-mass uncertainty propagation. See contrast_check.py for the calculation. 共用质量的不确定度传播详见上述说明与数据表。
+
 ## 2026-12-19
 
 See Literature/evidence/sequence.md and equations.csv after extraction. Run bash three_passes.sh after compilation. The three audit logs are in logs/.
