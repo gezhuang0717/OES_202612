@@ -1,7 +1,7 @@
 ---
 author: 葛壮（Zhuang Ge）
 date: 2026 年 12 月 18 日
-title: 按核子数奇偶性分辨的原子核质量滤波器： AME2026 中跨越壳闭合的奇偶交错与局域结构
+title: 按核子数奇偶性分辨的原子核质量滤波器： 跨越壳闭合的奇偶交错与局域结构
 ---
 
 Department of Physics, University of Jyväskylä, P.O. Box 35, FI-40014 Jyväskylä, Finland

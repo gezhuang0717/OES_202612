@@ -1,7 +1,7 @@
 ---
 author: Zhuang Ge
 date: 18 December 2026
-title: "Parity-resolved nuclear mass filters: odd\\--even staggering and local structure across shell closures in AME2026"
+title: "Parity-resolved nuclear mass filters: odd\\--even staggering and local structure across shell closures"
 ---
 
 Department of Physics, University of Jyväskylä, P.O. Box 35, FI-40014 Jyväskylä, Finland
