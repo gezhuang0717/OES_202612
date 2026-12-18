@@ -2,7 +2,7 @@
 
 [English PDF](EN/OES_EN.pdf) · [中文 PDF](ZH/OES_ZH.pdf) · [English source package](../downloads/OES_bib_EN.zip) · [中文源文件包](../downloads/OES_bib_ZH.zip)
 
-[Source guide](evidence/sources.md) · [86 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [165 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
+[Source guide](evidence/sources.md) · [89 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [168 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
 
 ## Matched chains and parity | 同链与奇偶性检验
 
@@ -16,7 +16,7 @@ From the repository root run python Literature/evidence/recheck.py with NumPy an
 
 Each row of the concordance identifies one reference in one citation group, with line numbers in both TeX files. Context excerpts may include adjacent claims. The scope field describes what each work contributes. A cited source does not establish the authors’ own sample counts, fitted coefficients, window choices or significance tests.
 
-PDFs were located for 64 entries, including preprints and one scanned paper. Fourteen entries have abstract-level evidence, three have bibliographic records only (45, 69, 70), three have passage-level evidence (63, 82, 83), and two are web resources (85, 86). Ref. 82 uses an earlier passage check. Page terms are navigation aids. Access to a PDF does not imply every assertion has been verified. No third-party papers are redistributed.
+PDFs were located for 64 entries, including preprints and one scanned paper. Seventeen entries have abstract-level evidence, three have bibliographic records only (48, 72, 73), three have passage-level evidence (66, 85, 86), and two are web resources (88, 89). Ref. 85 uses an earlier passage check. Page terms are navigation aids. Access to a PDF does not imply every assertion has been verified. No third-party papers are redistributed.
 
 [18 direct measurements, uncertainties and original PDF pages](evidence/mass_sources.csv) · [Exact two-dimensional filter test](evidence/test_pn.py) · [Test output](evidence/test_pn.log)
 
@@ -24,7 +24,7 @@ The five GSI inputs, six JYFLTRAP inputs and seven TITAN cross-checks match the 
 
 ## 核查范围
 
-86 项中已找到 64 项的 PDF（含预印本及一份扫描件），14 项依据摘要，3 项仅核对书目（45、69、70），3 项依据原文片段（63、82、83），另有 2 项网络资源。第 82 项沿用此前的段落核查结果。取得 PDF 不能代替逐句核实。18 个近期质量过剩及标准不确定度均核对至原表。独立误差假定下的差异仅作参考。双线性项按质量过剩定义，改用正结合能时需改变符号。
+89 项中已找到 64 项的 PDF（含预印本及一份扫描件），17 项依据摘要，3 项仅核对书目（48、72、73），3 项依据原文片段（66、85、86），另有 2 项网络资源。第 82 项沿用此前的段落核查结果。取得 PDF 不能代替逐句核实。18 个近期质量过剩及标准不确定度均核对至原表。独立误差假定下的差异仅作参考。双线性项按质量过剩定义，改用正结合能时需改变符号。
 
 [Independent AMDC, LD5, LD9 and 204Pt verification | 独立复核](../Audit/README.md)
 
@@ -53,3 +53,6 @@ Eleven original plots declared CFF fonts as TrueType. MuPDF lost glyphs even tho
 The 21-file Chinese package was extracted into a directory containing spaces and Chinese text and built by running bash build_mac.command with XeLaTeX on Linux. The build used the TeX Live engine, the local REVTeX and xeCJK package cache and the supplied regular and bold SC fonts. Native macOS, Preview and TeXShop were not run. The separate clean Tectonic build reproduced the submitted text. Plate logs give figure, source, page, location, dimensions and correlation of the rendered crop to its source. Cross.log reports source Poppler versus final Poppler, source Poppler versus final MuPDF, and final Poppler versus final MuPDF. Vector outlines preserve label shapes but labels inside those plots are no longer selectable as text.
 
 中文包内含 14 张矢量图、简体中文常规与粗体字体子集、许可证、正文、参考 PDF、脚本和说明。11 张旧图存在字体类型不匹配，已改为矢量轮廓。轮廓文字不能逐字选择。原始图另存于 ZH/source_pdf。两种引擎均在 Linux 环境完成测试，未在 macOS 原机运行。
+
+
+Run `cd OES3D/N90 && python paired.py` from the repository root to verify 130 rows and reproduce [13 even-neutron gap differences](../OES3D/N90/paired.csv). Uncertainties use diagonal mass variances after combining coefficients. 在仓库根目录执行上述命令，可复核 130 个格点并生成 13 条同位素链的偶中子数壳隙差。先合并质量系数，再按对角近似传播误差。

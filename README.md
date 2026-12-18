@@ -4,9 +4,9 @@
 
 [English PDF](Literature/EN/OES_EN.pdf) · [中文 PDF](Literature/ZH/OES_ZH.pdf) · [EN submission](downloads/OES_bib_EN.zip) · [中文 Mac 版](downloads/OES_bib_ZH.zip) · [Mac instructions](Literature/ZH/MAC.md) · [All 14 checked figures](Literature/plates_ZH.jpg)
 
-The 89-reference editions compare the Zr transition, the Hg–Pb–Po proton gap and deformed shells near N = 152. The evidence tables document the earlier 86-reference edition.
+The 89-reference editions compare the Zr transition, the Hg–Pb–Po proton gap and deformed shells near N = 152. [Updated evidence](Literature/evidence/sources.md) · [Fig. 11 paired columns](OES3D/N90/paired.csv) · [Reproduction script](OES3D/N90/paired.py)
 
-中英文新版共 89 篇文献，增加了锆同位素形变、铅区质子壳隙及 N = 152 形变闭壳的比较。原证据表对应此前的 86 篇文献。
+中英文新版共 89 篇文献，增加了锆同位素形变、铅区质子壳隙及 N = 152 形变闭壳的比较。文献表已同步更新。图 11 新增两列相加后偶中子数壳隙的比较。
 
 [Coordinate audit and score reproduction | 坐标与模型评分复核](Literature/axes/) · [All 14 English figures](Literature/plates_EN.jpg)
 
