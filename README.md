@@ -29,6 +29,8 @@ Table IV now gives the fractional responses and defines the peak change, noise g
 
 Figure 10 shows all 44 HFB-27 predictions on aligned axes with the substituted Ba data. The English figure is on page 25 and the Chinese figure on page 23. 图 10 采用共用横坐标的上下分图，完整显示 HFB-27 的 44 个预言值及相应的钡同位素数据。
 
+[Six interactive figures • EN & 中文 | 六组三维图](OES3D/atlas/) · [Offline viewer](https://github.com/gezhuang0717/OES_202612/raw/main/OES3D/atlas/index.html)
+
 [3D neutron OES plots | 三维中子奇偶交错图](OES3D/) · [Bilingual citation checks | 双语文献核查](Literature/README.md)
 
 [Manuscript snapshot · 84e4950](https://github.com/gezhuang0717/OES_202612/commit/84e49501c1339a25fb64ab791a4aec628dfbc9cc) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
