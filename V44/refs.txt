@@ -1,5 +1,0 @@
-\bibitem{LDW35} C. F. von Weizs\"acker, \href{https://doi.org/10.1007/BF01337700}{Z. Phys. \textbf{96}, 431 (1935)}.
-\bibitem{LDB36} H. A. Bethe and R. F. Bacher, \href{https://doi.org/10.1103/RevModPhys.8.82}{Rev. Mod. Phys. \textbf{8}, 82 (1936)}.
-\bibitem{LDM66} W. D. Myers and W. J. Swiatecki, \href{https://doi.org/10.1016/0029-5582(66)90639-0}{Nucl. Phys. \textbf{81}, 1 (1966)}.
-\bibitem{LDR08} G. Royer, \href{https://www.sciencedirect.com/science/article/pii/S0375947408004739}{On the coefficients of the liquid drop model mass formulae and nuclear radii}, Nucl. Phys. A \textbf{807}, 105 (2008).
-\bibitem{LDI19} B. S. Ishkhanov et al., \href{https://doi.org/10.1088/1674-1137/43/1/014104}{Chin. Phys. C \textbf{43}, 014104 (2019)}, Eq.~(19).

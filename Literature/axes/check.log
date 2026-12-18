@@ -1,6 +1,0 @@
-Filter-model pairs 40 maximum score differences {'diff_mu': 1.2587652808981886e-07, 'diff_0': 1.24150367764031e-07}
-Common model sample 20864 distinct anchors across all filters 2384
-Map rows 8004 maximum difference (keV) 5.000001692678779e-07
-Map counts {'Abar': 2040, 'C': 1773, 'K': 2040, 'Roes': 2151}
-EN 14 figures, no half-integer nuclear counts assigned
-ZH 14 figures, no half-integer nuclear counts assigned

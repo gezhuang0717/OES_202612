@@ -1,3 +1,0 @@
-20 ground states 3558 max |AME-NU| keV 5.0
-26 ground states 3723 max |AME-NU| keV 5.0
-PASS: 42 fits in table, 24 profiles, all 21 prediction sets, no 2020 training overlap, covariance PSD.
