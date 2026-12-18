@@ -178,17 +178,20 @@ vertical-align: middle;
 Jyväskylä, Finland</p>
 <p>通讯作者 <a href="mailto:zhuang.z.ge@jyu.fi">zhuang.z.ge@jyu.fi</a></p>
 <h1 class="unnumbered" id="摘要">摘要</h1>
-<p>三点奇偶交错（OES）指标同时包含配对和壳结构的贡献。本文研究如何区分该指标沿核素链的变化与双核子壳隙的变化。双中子分离能残差
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub><annotation encoding="application/x-tex">R_n</annotation></semantics></math>
-衡量分离能偏离局域线性趋势的程度。乘以
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi></msup><annotation encoding="application/x-tex">(-1)^N</annotation></semantics></math>
-后，所得结果严格等于三点指标从
+<p>中子三点奇偶交错（OES）指标
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\Delta_n^{(3)}</annotation></semantics></math>
+同时受配对和壳结构影响。沿同位素链，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\Delta_n^{(3)}</annotation></semantics></math>
+从
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">N-2</annotation></semantics></math>
 到
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
-的增量。我们采用 AME2026
-非外推质量，并与四种全局质量模型比较。在远离闭壳的 1525
-对相邻核中，奇中子与偶中子增量的标准差之比为 1.32（95% 区间为
+的增量严格等于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi></msup><msub><mi>R</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">(-1)^N R_n</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub><annotation encoding="application/x-tex">R_n</annotation></semantics></math>
+为双中子分离能与两侧相邻核双中子分离能平均值之差。相邻两个残差之和等于相邻双中子壳隙之差的一半。本文将
+AME2026
+非外推质量给出的滤波值与四种全局质量模型的预言进行比较。在远离闭壳的
+1525 对相邻核中，奇中子与偶中子增量的标准差之比为 1.32（95% 区间为
 1.08–1.61）。在 1006 个奇
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 样本中，有 1002 个核的中子奇偶交错小于相邻两条偶
@@ -302,7 +305,7 @@ Wigner 能也参与其中 [37, 38, 39]。沿
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">S_{2n}</annotation></semantics></math>
 的曲率残差
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub><annotation encoding="application/x-tex">R_n</annotation></semantics></math>
-出发，我们</p>
+出发，本文</p>
 <ol>
 <li><p>给出一族滤波器的精确权重核、抑制阶数、频率响应和中心，并包括其
 局限（第 II 节）；</p></li>
@@ -329,38 +332,58 @@ AME2020<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semant
 的变化追溯到其输入质量，并据此给出精密测量的优先次序（第 XI 节）；</p></li>
 <li><p>说明哪些结论已经确立、哪些仍是假设，并给出相应的检验（第 XIII 节）。</p></li>
 </ol>
-<p>这类滤波器产生的两个相关性分别源于奇偶性结构和随质量的光滑标度，而非相互耦合的机制；我们严格推导前者，并用零假设
+<p>这类滤波器产生的两个相关性分别源于奇偶性结构和随质量的光滑标度，而非相互耦合的机制；本文严格推导前者，并用零假设
 质量面检验后者。</p>
 <h1 id="理论精确权重核及其含义">理论：精确权重核及其含义</h1>
-<h2 id="如何选择质量滤波器">如何选择质量滤波器</h2>
+<h2 id="质量滤波器的物理意义">质量滤波器的物理意义</h2>
 <p>若干观测量由已有质量差分严格组合而成。以下名称根据各观测量所作的物理比较给出。</p>
 <h4 id="双中子分离能残差-r_n">双中子分离能残差
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub><annotation encoding="application/x-tex">R_n</annotation></semantics></math>。</h4>
-<p>中心核的分离能是否高于两侧邻核间的线性插值？正值表示高于插值。形变也能引起弯折。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_n&gt;0</annotation></semantics></math>
+表示
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{2n}(N)</annotation></semantics></math>
+高于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{2n}(N-1)</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_{2n}(N+1)</annotation></semantics></math>
+的平均值。形变的变化也可产生这种曲率。</p>
 <h4 id="同奇偶性奇偶交错增量-rmathrmoes_n">同奇偶性奇偶交错增量
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><annotation encoding="application/x-tex">R^{\mathrm{OES}}_n</annotation></semantics></math>。</h4>
-<p>与前一个中子数奇偶性相同的核相比，三点指标是否增大？正值表示增大。即使能隙很大，只要保持不变，增量仍为零。闭壳处还须考虑单粒子能级间距的贡献。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R^{\mathrm{OES}}_n&gt;0</annotation></semantics></math>
+表示
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta^{(3)}_n(N)</annotation></semantics></math>
+大于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta^{(3)}_n(N-2)</annotation></semantics></math>。能隙保持不变时，无论其大小，增量均为零。闭壳附近的单粒子能级间距也有贡献。</p>
 <h4 id="双中子壳隙半差-k">双中子壳隙半差
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>。</h4>
-<p>双中子壳隙指标在何处上升？正值对应壳隙峰的上升侧，半差极大值不一定在闭壳处。交错幅度的弯曲也会产生贡献。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K&gt;0</annotation></semantics></math>
+表示双中子壳隙指标增大。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+的极大值不一定位于闭壳处。交错幅度的曲率也有贡献。</p>
 <h4 id="奇偶平均交错增量-bara">奇偶平均交错增量
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar{A}</annotation></semantics></math>。</h4>
-<p>奇、偶中子序列是否同向变化？正值表示平均增大。两个方向相反的增量可能相消，因而还需分别考察两条序列。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>A</mi><mo accent="true">‾</mo></mover><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar{A}&gt;0</annotation></semantics></math>
+表示奇、偶中子序列的增量平均值为正。方向相反的增量可能相消。</p>
 <h4 id="奇偶平均交错曲率-g_mathrmoes">奇偶平均交错曲率
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msub><annotation encoding="application/x-tex">G_{\mathrm{OES}}</annotation></semantics></math>。</h4>
-<p>后一对核的平均增量是否大于前一对？当下降趋势趋缓时曲率也可为正，不能据此判定斜率为正。</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G_{\mathrm{OES}}&gt;0</annotation></semantics></math>
+表示相邻两对核的平均增量增大。下降趋势趋缓时曲率也可为正，此时斜率仍可为负。</p>
 <h4 id="跨链奇偶交错对比量-c_delta">跨链奇偶交错对比量
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>Δ</mi></msub><annotation encoding="application/x-tex">C_\Delta</annotation></semantics></math>。</h4>
 <p>固定
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>，中心链的三点指标是否低于两侧邻链的平均值？对奇
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+时，奇
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-核，负值表示相对于相邻偶
+核的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C_{\Delta,n}&lt;0</annotation></semantics></math>
+表示其三点指标低于相邻两条偶
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-链受到抑制。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">N=Z</annotation></semantics></math>
+链的平均值。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">N=Z</annotation></semantics></math>
 附近的尖点也可能有贡献。</p>
 <h4 id="跨链奇偶交错对比量的增量-c">跨链奇偶交错对比量的增量
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>。</h4>
-<p>增加两个中子后，跨链对比量如何变化？若起点为负，正增量表示抑制减弱或对比量变号。仅凭增量的符号无法判断终点的符号。</p>
+<p>若初始对比量为负，则
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&gt;0</annotation></semantics></math>
+表示中子数增加两个单位后抑制减弱或对比量变号。仅凭增量不能确定终点的符号。</p>
 <h4 id="跨壳奇偶交错差-t_n">跨壳奇偶交错差
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math>。</h4>
 <p>对偶数闭壳点
@@ -438,7 +461,7 @@ BCS 描述中，
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{ME}(Z,N)</annotation></semantics></math>
 为原子质量过剩（keV），且
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Z</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow></mrow><mn>1</mn></msup><mi mathvariant="normal">H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>N</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B(Z,N)=Z\,\mathrm{ME}({}^1\mathrm{H})+N\,\mathrm{ME}(n)-\mathrm{ME}(Z,N)</annotation></semantics></math>。
-沿同位素链时我们略去
+沿同位素链时本文略去
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>：
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">E</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi></msup><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>R</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi></msup><msub><mi>R</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 S_{2n}(N) &amp;= \mathrm{ME}(N-2)+2\mathrm{ME}(n)-\mathrm{ME}(N), \\
@@ -623,20 +646,20 @@ keV。两个三点指标中的
 变化的奇偶交错都会对两部分产生贡献。于是（附录 A 4）
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>A</mi><mi>N</mi></msub><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>A</mi><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi></msup><msup><mi>Δ</mi><mn>2</mn></msup><msub><mi>g</mi><mi>N</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">R^{\mathrm{OES}}_n(N)=A_N+\tfrac{1}{2}(A_{N-1}+A_{N+1})-\tfrac{1}{2}(-1)^N\Delta^2 g_N .</annotation></semantics></math>
 背景以交替的符号进入，因此相邻值的和与差对两部分的加权不同。
-我们在半整数位置上定义
+本文在半整数位置上定义
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>R</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>R</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≃</mo><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Δ</mi><mn>2</mn></msup><msub><mi>g</mi><mi>N</mi></msub><mo>+</mo><msup><mi>Δ</mi><mn>2</mn></msup><msub><mi>g</mi><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mover><mi>A</mi><mo accent="true">‾</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mo>+</mo><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 K(N+\tfrac{1}{2})&amp;=R_n(N)+R_n(N+1)\\
 &amp;\simeq-\tfrac{1}{2}\left(\Delta^2g_N+\Delta^2g_{N+1}\right), \\
 \bar{A}(N+\tfrac{1}{2})&amp;=\tfrac{1}{2}\left[R^{\mathrm{OES}}_n(N)+R^{\mathrm{OES}}_n(N+1)\right] \\
 &amp;=\tfrac{1}{2}\big[\Delta^{(3)}(N+1)-\Delta^{(3)}(N-1)\\
 &amp;\qquad+\Delta^{(3)}(N)-\Delta^{(3)}(N-2)\big]. 
-\end{aligned}</annotation></semantics></math> 我们称
+\end{aligned}</annotation></semantics></math> 本文称
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
 为<em>抑制奇偶交错的壳能隙差分</em>：它剔除任何恒定或线性变化的交错
 振幅（交错参考系响应
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≃</mo><mn>4</mn><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\simeq 4q^2</annotation></semantics></math>），并且它是
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">S_{2n}</annotation></semantics></math>
-的二阶差分，也是 质量的三阶差分。我们称
+的二阶差分，也是 质量的三阶差分。本文称
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar{A}</annotation></semantics></math>
 为<em>抑制背景的奇偶交错增量</em>：它消除直至三次
 阶的光滑质量背景（光滑参考系响应
@@ -721,9 +744,9 @@ G_{\mathrm{OES}}(N_0)&amp;=\bar{A}(N_0+\tfrac{5}{2})-\bar{A}(N_0+\tfrac{1}{2})\\
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>0</mn></msub><annotation encoding="application/x-tex">N_0</annotation></semantics></math>（对于偶数
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>0</mn></msub><annotation encoding="application/x-tex">N_0</annotation></semantics></math>，所有符号翻转）。</p>
 <h2 id="跨链奇偶交错对比量及其增量">跨链奇偶交错对比量及其增量</h2>
-<p>未配对质子会改变中子奇偶指标。我们定义
+<p>未配对质子会改变中子奇偶指标。三点指标
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\Delta^{(3)}</annotation></semantics></math>
-及其 梯度的奇核子对比，
+的跨链对比量及其增量定义为
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>C</mi><mi>Δ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mi>Δ</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>C</mi><mi>Δ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>C</mi><mi>Δ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 C_\Delta(Z,N)&amp;=\Delta^{(3)}_n(Z,N)\\
 &amp;\quad-\tfrac{1}{2}\left[\Delta^{(3)}_n(Z-1,N)+\Delta^{(3)}_n(Z+1,N)\right], \\
@@ -912,7 +935,7 @@ NUBASE2020 [8] 和 NUBASE2016 [70] 的基态记录。液滴模型拟合另直�
 AME2020 [6, 7]。 基态自旋、空间宇称以及同质异能态激发能取自
 NUBASE2026 [11]； 任何质量滤波器均不使用它们。</p>
 <h4 id="模型">模型。</h4>
-<p>我们比较以下四种全局质量表：
+<p>本文比较以下四种全局质量表：
 WS4 [47]（不含径向基函数修正）、HFB-27 [48]、FRDM-2012 [49] 和
 BSkG4 [50]。BSkG5 此后已经发表 [51]，但本工作未能获得其质量表，
 因此未对其进行基准检验。表 II给出了在 2592 个
@@ -955,17 +978,17 @@ BSkG4 [50]。BSkG5 此后已经发表 [51]，但本工作未能获得其质量
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>F</mi><mn>2</mn></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>w</mi><mi>i</mi><mn>2</mn></msubsup><msubsup><mi>σ</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\sigma_F^2=\sum_i w_i^2\sigma_i^2</annotation></semantics></math>。AME2026
 仅公布其主核素的协方差 [9]，因此 无法得到滤波器的完整协方差
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝚺</mi><mi>F</mi></msub><mo>=</mo><mi>𝐖</mi><msub><mi>𝚺</mi><mi>m</mi></msub><msup><mi>𝐖</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\boldsymbol\Sigma_F=\mathbf W\boldsymbol\Sigma_m\mathbf W^{T}</annotation></semantics></math>。当
-某一结论依赖于少数几个值时，我们还给出界
+某一结论依赖于少数几个值时，本文还给出界
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mo>max</mo></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><msub><mi>σ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_{\max}=\sum_i|w_i|\sigma_i</annotation></semantics></math>，该界对输入质量之间的
-任意相关性均成立。在对滤波器值的方差进行解释时，我们扣除平均的传播测量方差
+任意相关性均成立。在对滤波器值的方差进行解释时，本文扣除平均的传播测量方差
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>𝐰</mi><mi>T</mi></msup><msub><mi>𝚺</mi><mi>m</mi></msub><mi>𝐰</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle\mathbf w^{T}\boldsymbol\Sigma_m\mathbf w\rangle</annotation></semantics></math>，并在对质量不确定度施加截断的条件下
 重复该分析。</p>
 <h4 id="统计">统计。</h4>
-<p>我们采用以核素链为抽样单位的自助法 [71]。相邻的滤波器值共用质量，因此置信区间通过对整条
+<p>本文采用以核素链为抽样单位的自助法 [71]。相邻的滤波器值共用质量，因此置信区间通过对整条
 同位素链（或同中子素链）进行重抽样得到，重抽样副本数为
 1000–20 000；对相邻链对进行重抽样可给出
 另一种估计。壳闭合窗口构成一个包含 14
-次比较的比较族，对其中每个窗口，我们既给出普通的 95% 区间，也给出 99.64%
+次比较的比较族，对其中每个窗口，本文既给出普通的 95% 区间，也给出 99.64%
 的单项区间（按 Bonferroni 方法校正 14 次比较，名义族覆盖率至少为
 95%）。当某一恒等式 涉及协方差时，相关性以 Pearson
 相关系数给出，其余情况下以 Spearman（秩）相关系数给出； 偏相关去除了秩对
@@ -989,7 +1012,7 @@ BSkG4 [50]。BSkG5 此后已经发表 [51]，但本工作未能获得其质量
 的差值在相同的链上进行配对重抽样。</p>
 <h4 id="零假设质量面">零假设质量面。</h4>
 <p>为了区分光滑趋势、一般性的奇偶性结构以及相互重叠的权重核各自能够产生什么，
-我们还将滤波器应用于合成质量面，这些质量面恰好在数据所用的位置上取值：白噪声、
+本文还将滤波器应用于合成质量面，这些质量面恰好在数据所用的位置上取值：白噪声、
 式 (1) 的液滴项、对关联项、示意性的壳项、Wigner 项、奇–奇结合项，
 以及它们的总和（第 VIII 节）。</p>
 <h4 id="不同评价间的比较">不同评价间的比较。</h4>
@@ -1007,7 +1030,7 @@ rms。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semanti
 的分母略去了两次评价之间的协方差，而这两次评价共享大部分输入数据。对每个
 满足
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|&gt;2</annotation></semantics></math>
-的值，我们都追溯到其修订对该值起主导作用的输入质量。若
+的值，均追溯到其修订对该值起主导作用的输入质量。若
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|&gt;2</annotation></semantics></math>、四个
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>m</mi></msub><annotation encoding="application/x-tex">z_m</annotation></semantics></math>
 全部同号，且
@@ -1046,7 +1069,7 @@ rms。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semanti
 估计最后两个质子与最后两个中子之间的平均相互作用。</p>
 <h2 id="检验方案">检验方案</h2>
 <p>表 III 中的每个滤波器都是质量的固定线性组合，因此其对任意
-质量面的响应都可以精确计算。我们将每个滤波器作用于七种模型质量面：</p>
+质量面的响应都可以精确计算。本文将每个滤波器作用于七种模型质量面：</p>
 <ul>
 <li><p>关于
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
@@ -1074,11 +1097,11 @@ keV，使
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 均为奇数的原子核所具有的额外结合。</p></li>
 </ul>
-<p>对每个滤波器，我们还给出其白噪声增益
+<p>对每个滤波器，本文还给出其白噪声增益
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mo>∑</mo><msup><mi>w</mi><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\sum w^2}</annotation></semantics></math>、沿链的频率响应
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|H(k)|</annotation></semantics></math>，
 以及在同一存储位置上其权重核与其他每个滤波器权重核之间的
-余弦。随后，我们在 AME2026 上采用合格值选取和
+余弦。随后，本文在 AME2026 上采用合格值选取和
 第 III A 节的四个模型，以同样的链自助抽样对所有滤波器进行比较。
 两个权重向量夹角的余弦等于两者的内积除以各自范数的乘积。</p>
 <p><strong>表 III.</strong>
@@ -1281,7 +1304,7 @@ AME2026 上的评分：均值参考得分
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>μ</mi></msub><annotation encoding="application/x-tex">S_\mu</annotation></semantics></math>（柱，95%
 链自助抽样 区间）和零参考得分
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>0</mn></msub><annotation encoding="application/x-tex">S_0</annotation></semantics></math>（空心圆）。</span></p>
-<h2 id="已有滤波器度量的是什么">已有滤波器度量的是什么</h2>
+<h2 id="已有质量滤波器的灵敏度">已有质量滤波器的灵敏度</h2>
 <p>奇偶指标估计局域交错的大小。对恒定交错，它们精确给出
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>；
 它们在 AME2026 上的值的均方根为
@@ -1320,7 +1343,7 @@ AME2026 上的评分：均值参考得分
 它能去除二次背景，仍能抑制恒定交错和线性交错，并且其来自 曲率的泄漏
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>2</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">\pm2c</annotation></semantics></math>
 在相邻位置之间变号，平均后相互抵消。</p>
-<h2 id="新滤波器增添了什么">新滤波器增添了什么</h2>
+<h2 id="新滤波器的互补响应">新滤波器的互补响应</h2>
 <p>比较给出了在精确检验质量面上成立的三个结果。</p>
 <h4 id="无需模型即可抑制交错">无需模型即可抑制交错。</h4>
 <p>对于任何恒定交错，以及次数至多为 2（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow></msup><annotation encoding="application/x-tex">R^{\mathrm{OES}}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>）、3 （<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar{A}</annotation></semantics></math>）或
@@ -1827,7 +1850,7 @@ Bi 在
 \tfrac14\sum_{N=M+3}^{M+6}R^{\mathrm{OES}}(N)&amp;=\tfrac14\big[\Delta^{(3)}(M{+}6)+\Delta^{(3)}(M{+}5)\\
 &amp;\qquad-\Delta^{(3)}(M{+}2)-\Delta^{(3)}(M{+}1)\big],
 \end{aligned}</annotation></semantics></math>
-因此一条链上的四个值并非相互独立的观测。为此，我们先在每条具备全部四个值的链内求平均，
+因此一条链上的四个值并非相互独立的观测。为此，本文先在每条具备全部四个值的链内求平均，
 再对各链求平均；并将每个壳闭合上方的窗口与其下方相匹配的窗口
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>5</mn><mi>…</mi><mi>M</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">M-5\ldots M-2</annotation></semantics></math>
 进行比较。两个窗口均不包含
@@ -2270,7 +2293,7 @@ K=E-O,&amp;\qquad \bar{A}=\tfrac12(E+O),\\
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>A</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar{A}</annotation></semantics></math>
 的反相关正是
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>O</mi></msub><mo>&gt;</mo><msub><mi>σ</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_O&gt;\sigma_E</annotation></semantics></math>
-这一陈述，我们因而直接研究 两种奇偶性。</p>
+这一陈述，下文分别分析奇、偶中子序列。</p>
 <p>在 AME2026
 中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>O</mi></msub><mi>/</mi><msub><mi>σ</mi><mi>E</mi></msub><mo>=</mo><mn>1.32</mn></mrow><annotation encoding="application/x-tex">\sigma_O/\sigma_E=1.32</annotation></semantics></math>，其
 95% 区间为 [1.08, 1.61]（对链重抽样）和 [1.16,
@@ -2283,7 +2306,7 @@ K=E-O,&amp;\qquad \bar{A}=\tfrac12(E+O),\\
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.29</mn><annotation encoding="application/x-tex">1.29</annotation></semantics></math>
 表明，这并非由少数离群值引起。</p>
 <h4 id="带符号的方差对比">带符号的方差对比。</h4>
-<p>我们定义
+<p>本文定义
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo>=</mo><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>σ</mi><mi>O</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>σ</mi><mi>E</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><msqrt><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">D_{\mathrm OES}=\tfrac23\left(\sigma_O^2-\sigma_E^2\right),\qquad Q_{\mathrm OES}=\mathrm{sgn}(D_{\mathrm OES})\sqrt{|D_{\mathrm OES}|}.</annotation></semantics></math>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><annotation encoding="application/x-tex">D_{\mathrm OES}</annotation></semantics></math>
 是方差对比，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><annotation encoding="application/x-tex">Q_{\mathrm OES}</annotation></semantics></math>
@@ -2296,7 +2319,7 @@ K=E-O,&amp;\qquad \bar{A}=\tfrac12(E+O),\\
 即层级反转；FRDM-2012 给出与零相容的对比（图 7b）。反转或
 消失的对比表明某质量表未能再现测量到的层级；但并不表明该质量表
 不含奇中子涨落。</p>
-<h2 id="该对比度量的是什么">该对比度量的是什么</h2>
+<h2 id="方差对比量的物理意义">方差对比量的物理意义</h2>
 <h4 id="参考面">参考面。</h4>
 <p>沿固定
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
@@ -2376,7 +2399,7 @@ BSkG4 给出
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>0.05
 和
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math>0.05，接近于零，这一简单
-模型无法再现这一点；相关的曲率项可能是原因。因此，我们将
+模型无法再现这一点；相关的曲率项可能是原因。因此，本文将
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">O</mi><mi>E</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">Q_{\mathrm OES}=84</annotation></semantics></math> keV
 理解为 不相关涨落的有效尺度；在合理的相关下，该尺度约介于 70 与 240 keV
 之间，其微观解释取决于相关性以及对
@@ -2595,7 +2618,7 @@ keV）。(b) 式 (23) 的带符号对比
 即 Cheng <em>et al.</em> [43] 曾研究其奇偶交错的那个量的混合差分。奇
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 核中中子奇偶交错的减弱已从全局 系统学中为人所知 [32,
-28]。这里我们在整个核素图范围内对其进行定量，并检验其成因。</p>
+28]。本文在整个核素图范围内对其进行定量，并检验其成因。</p>
 <h4 id="符号">符号。</h4>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>Δ</mi><mo>,</mo><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">C_{\Delta,n}</annotation></semantics></math>
 有 99.6% 为负（统计范围为全部 1006 个奇
@@ -3170,7 +3193,7 @@ AME2026</td>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>Δ</mi></msub><annotation encoding="application/x-tex">C_\Delta</annotation></semantics></math>，HFB-27
 与 BSkG4 的次序互换。在 全部十个滤波器均有定义的 1676 个位置上，WS4
 同样在每个滤波器上最优。</p>
-<h4 id="这一优势是否显著">这一优势是否显著？</h4>
+<h4 id="模型差异的统计显著性">模型差异的统计显著性。</h4>
 <p>在相同的链上进行成对重抽样，差值
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>S</mi><mi>μ</mi></msub><mo>=</mo><msubsup><mi>S</mi><mi>μ</mi><mrow><mi mathvariant="normal">W</mi><mi>S</mi><mn>4</mn></mrow></msubsup><mo>−</mo><msubsup><mi>S</mi><mi>μ</mi><mi>m</mi></msubsup></mrow><annotation encoding="application/x-tex">\Delta S_\mu=S_\mu^{\mathrm WS4}-S_\mu^{m}</annotation></semantics></math>
 在全部 30 个单项 95% 区间中的下限均为正 （表 XIV）；最小的下限 0.03
@@ -3740,7 +3763,7 @@ BSkG4</th>
 的分母未计入共享输入数据的协方差。尾部则更宽：有 9 个值 （0.55%）满足
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|&gt;3</annotation></semantics></math>，而预期为
 0.27%。一个修订后的质量会改变多个滤波器值，因此
-我们将每个值追溯到对其起主导作用的输入数据（表 XVII，图 10b）。在
+本文将每个值追溯到对其起主导作用的输入数据（表 XVII，图 10b）。在
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi>y</mi><mi>s</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|z_{\mathrm sys}|=3</annotation></semantics></math>
 以外的 9 个值来自 4
 项修订：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>30</mn></msup><annotation encoding="application/x-tex">^{30}</annotation></semantics></math>Ar
@@ -4168,7 +4191,7 @@ MeV。LD9 各列归一化后的设计矩阵条件数为
 1331，系数为彼此相关的有效参数。固定指数后按同位素链重采样 1000
 次，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>v</mi></msub><mo>,</mo><msub><mi>a</mi><mi>s</mi></msub><mo>,</mo><msub><mi>a</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">a_v,a_s,a_k</annotation></semantics></math>
 的标准误差分别为 0.25、1.58 和 2.62 MeV。</p>
-<h2 id="哪些不确定度发生变化">哪些不确定度发生变化？</h2>
+<h2 id="质量协方差对滤波值不确定度的影响">质量协方差对滤波值不确定度的影响</h2>
 <p>质量滤波器是原子质量过剩
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>i</mi></msub><annotation encoding="application/x-tex">m_i</annotation></semantics></math>
 的加权和
@@ -4843,8 +4866,7 @@ keV。这一例子区分了实验精度的变化与平滑结合能模型的偏�
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>。粗误差棒表示对角近似，细棒表示任意相关性下的标准差上界。只有六组端点量可以进行完整的
 AMDC 传播。比较 Sn 与 Pb 可检验消去中心三点值之后的净变化。</span></p>
 <h1 id="讨论">讨论</h1>
-<p>此处我们将分析所确立的结论与其所提示的推论区分开来，并说明每项推论可如何检验。</p>
-<h4 id="滤波器是什么">滤波器是什么。</h4>
+<h4 id="滤波器的性质与局限">滤波器的性质与局限。</h4>
 <p>这些滤波器是精确的线性算子，其抑制阶数、频率
 响应和中心均已知。它们抑制质量面的选定分量；它们并不将结合能
 分解为相互独立的对关联、壳和质子–中子部分。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
@@ -4927,7 +4949,7 @@ AMDC 子矩阵作误差传播。跨评价协方差 无法获得。BSkG5 和更�
 质量表未包括在内。</p>
 <h1 id="结论">结论</h1>
 <p>第 XII 节的两种液滴参考模型表明，应分别报告整体质量误差与局部差分误差。给定输入时，协方差改变滤波器的不确定度；仅选用协方差完整的数据还会改变所比较的核素范围。</p>
-<p>我们给出了一族由
+<p>本文给出了一族由
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">S_{2n}</annotation></semantics></math>
 曲率残差构建的局域质量滤波器的精确权重核、抑制阶数、频率响应和中心，
 在受控扰动上将其与
