@@ -1,15 +1,15 @@
 Mass determination and separation-energy systematics. Sign conventions follow the manuscript definitions.
 Precision mass spectrometry and stored ions. Historical background only for contemporary instruments.
 Penning-trap precision. Abstract reports relative precision beyond 10⁻⁸, corresponding to 0.93 keV at A=100 at 10⁻⁸.
-JYFLTRAP methods and applications. Distinguish Q-value uncertainties from absolute-mass uncertainties.
-High-precision electron-capture energy from a Penning-trap mass difference.
-JYFLTRAP masses of 148–153La and 151Ce and two-neutron separation energies.
+JYFLTRAP techniques. Application examples include decay energies. A Q-value uncertainty does not establish an absolute-mass uncertainty.
+159Dy ground-state electron-capture Q value 364.73(19) keV. This is a relative mass difference.
+Table I gives uncertainties of 2.8, 2.8, 3.5 and 2.9 keV for 148–151La. The precision claim does not apply to every measurement.
 AME2020 I. Input selection and adjustment procedures.
 AME2020 II. Atomic mass tables used as the earlier baseline.
 NUBASE2020. State properties and assignments, separate from the mass adjustment.
-AME2026 I. Adjustment. The AMDC download index explicitly limits covariance.mas26 to primary nuclides.
-AME2026 II. Evaluated masses. Counts and cuts are calculated from the distributed table.
-NUBASE2026. Ground states, spins, parity and isomers. Multiplet interpretation requires additional spectroscopy.
+AME2026 adjustment and AMDC covariance coverage. Verify the article and mass-network inclusion separately.
+AME2026 mass baseline. The 24 October file header and 204Pt row were checked. Counts are derived.
+Ground-state assignments checked in nubase_1.mas26, including the tentative (0−) for 134Sb. Multiplet membership is interpretive.
 Review of experimental evidence for changes in magic numbers.
 Shell evolution mechanisms and systematics.
 Calcium masses and N=32 closure, reported in the abstract.
@@ -17,13 +17,13 @@ Zn-region mass measurements approaching N=50 near nickel.
 Cd masses and N=82 below tin.
 Direct measurements of 129–131Cd, complementary to other Cd studies.
 Cd masses across N=82 and shell structure.
-Neutron-rich Pt and Au masses constraining N=126 below lead. Preprint.
+Supplementary Table 3, PDF p. 26. All five neutral-atom excesses and combined fit/systematic uncertainties matched. PDF p. 16 uses different extrapolations for 205,206Pt and 207Au.
 Periodic contributions to binding. Exact OES weights are specified separately.
 Comparison of three-, four- and five-point pairing gaps in mean-field calculations. Preference depends on the system.
 Mean-field and pairing contributions to staggering in deformed nuclei. Half-spacing estimate is approximate.
 Model analysis of mass filters for pairing and single-particle spacings.
 Microscopic origin of staggering and mean-field contributions.
-Three-point formula for even N with centre N−1. Binding-energy arguments reordered to B(Z,N).
+Even-N three-point expression with odd centre N−1. B is positive binding energy. Source orders arguments N,Z.
 Isospin dependence of pairing indicators.
 Density-functional analysis of odd-even mass differences.
 Global OES systematics. Table II treats odd and even proton numbers separately.
@@ -42,13 +42,13 @@ Bifurcation between even-even and odd-odd N=Z systems.
 69As, 70,71Se and 71Br measurements. No universal falloff length assumed.
 179–184Yb measurements and anomalous proton-neutron interaction. Preprint.
 Odd-even dependence of the unit-step interaction and implications for local mass relations.
-Origin of Garvey–Kelson mass relation. Original derivation still needs a page check.
+Bibliographic origin only. Verify the historical attribution in the original article.
 Family of local nuclear mass relations.
 Model-dependent constraint on unpredictable binding-energy contributions.
-WS4 model with surface diffuseness. Present comparison excludes extra RBF corrections.
-HFB-27 model. The numerical input is the RIPL table.
-FRDM-2012 mass model and tabulation.
-BSkG4 model. An independent table supplies the calculated masses.
+Fit to 2353 masses with N,Z at least 8 in AME2012. The RBF extension is excluded.
+HFB-27 model abstract and RIPL-4 readme support 2353 fit masses. Exact edition language requires the original fit passage.
+FRDM(2012) was adjusted to AME2003 and compared with AME2012.
+BSkG4 reused the BSkG3 fitting protocol. The 2457-mass AME2020 comparison alone does not establish exact training membership.
 BSkG5 successor model. No performance number inferred for the present sample.
 Comparison of mass models.
 Benchmark of nuclear mass predictions.
@@ -64,23 +64,23 @@ Spin-trap isomers illustrate the need for state identification.
 76Cu state reassignment. This is an example, not a count of changed AME entries.
 Odd-odd neutron-rich systems and state identification.
 Rb and Au mass measurements for pairing and quadrupole correlations. Thesis.
-Rare-earth mass spectroscopy and HIBISCUS commissioning. Thesis catalogue record.
+Thesis title and catalogue support research scope only. No priority claim.
 Historical mass formula. Current LD basis choices belong to this paper.
 Single-particle and pairing background. Edition confirmed, precise page still required.
 Many-body pairing background. Publisher link points to a later printing. Original edition page still required.
-Eq. (19) for pairing convention. Distinguish sign in binding from sign in mass.
+Eq. (19) gives the pairing correction in binding energy. Converting to mass excess gives the stated parity factor.
 NUBASE2016 historical state comparison.
-Bootstrap principle. Chain resampling and intervals are implementation choices here.
+Bootstrap principle only. Sampling whole chains and testing parity exchange are choices made here.
 General review of shape coexistence.
 Hg shape staggering. Evidence does not establish causality for the full Pt–Au–Hg sample.
-TITAN measurements of 137,138Sb. No assumption of independence from AME2026.
-Measurement campaign only. Replacement inputs require full-text verification.
-Measurement campaign only. Replacement inputs require full-text verification.
+Table I, PDF p. 4. TITAN 137Sb and 138Sb excesses −60037(20), −54379(68) keV. No independent re-entry into AME.
+Table I, PDF p. 4. All six 146–151Ba mass excesses and uncertainties matched. The comparison in that table is AME2020.
+Table I, PDF p. 2. All seven Cs and Ba excesses and uncertainties matched. Numerical agreement cannot determine AME adoption. Primary category nucl-th.
 Section 30, p. 165, discusses Weizsäcker’s semiempirical formulae.
 Macroscopic mass description with deformation and shell effects.
 Alternative charge and surface terms in liquid-drop fits.
 Lecture slide 5. Fixed example coefficients, no reported parameter covariance used.
 PH2510 p. 1. Fixed teaching example with its own A exponent.
-Eqs. (5) and (7). Omitting the shell term is a modification by the present authors.
+Eqs. (5) and (7). The present comparison removes the shell correction.
 IAEA RIPL-4 repository and local table readmes for WS4, HFB-27 and FRDM-2012 only.
 JYU Chart of Nuclides. The site provides interactive mass filters and chain plots.

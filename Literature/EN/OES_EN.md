@@ -159,7 +159,7 @@ For a kernel $\{w_j\}$ along $N$ the response to $\mathrm{ME}\propto e^{ikN}$ is
 
 ![image](figures/fig1_kernels.png){width="5.8in"}
 
-**Figure 1.** (a) Kernel weights on $\mathrm{ME}(N+j)$ for $\Delta^{(3)}$, $R_n$, $K$, $\bar{A}$ and $G_{\mathrm{OES}}$ (odd $N$ or $N_0$; weights of $\Delta^{(3)}$, $\bar{A}$ and $G_{\mathrm{OES}}$ flip sign for even parity). (b) Frequency response $|H(k)|$ for smooth input. Low-$k$ slopes give the order of background rejection ($\Delta^{(3)}\propto k^2$, $R_n,K\propto k^3$, $\bar{A}\propto k^4$, $G_{\mathrm{OES}}\propto k^5$); all filters except $\Delta^{(3)}$ vanish at $k=\pi$, i.e. they are blind to staggering of constant size.
+**Figure 1.** (a) Kernel weights on $\mathrm{ME}(N+j)$ for $\Delta^{(3)}$, $R_n$, $K$, $\bar{A}$ and $G_{\mathrm{OES}}$ (odd $N$ or $N_0$; weights of $\Delta^{(3)}$, $\bar{A}$ and $G_{\mathrm{OES}}$ flip sign for even parity). (b) Frequency response $|H(k)|$ for smooth input. Low-$k$ slopes give the order of background rejection ($\Delta^{(3)}\propto k^2$, $R_n,K\propto k^3$, $\bar{A}\propto k^4$, $G_{\mathrm{OES}}\propto k^5$); all filters except $\Delta^{(3)}$ vanish at $k=\pi$, so a constant staggering amplitude gives zero response.
 
 ## Shell-gap differences and OES increments
 
@@ -294,7 +294,7 @@ The three-, four- and five-point formulas $$\begin{aligned}
 
 #### Shell-gap indicators.
 
-The two-neutron shell gap $\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N{+}2)=\mathrm{ME}(N{-}2)-2\mathrm{ME}(N)+\mathrm{ME}(N{+}2)$ \[1\] is a second difference over nuclei of one parity, so it is blind to any constant staggering. It peaks at magic numbers.
+The two-neutron shell gap $\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N{+}2)=\mathrm{ME}(N{-}2)-2\mathrm{ME}(N)+\mathrm{ME}(N{+}2)$ \[1\] is a second difference over nuclei of one parity, so a constant staggering contribution cancels. It peaks at magic numbers.
 
 #### Double differences.
 
@@ -314,9 +314,9 @@ Every filter in Table III is a fixed linear combination of masses, so its respo
 
 -   a mass kink $500\max(0,N-M)$ keV, for which $S_{2n}$ drops by 1 MeV between $M$ and $M+2$;
 
--   a smooth proton--neutron term $aNZ$;
+-   a bilinear contribution to the mass excess, $\delta\mathrm{ME}_{pn}(Z,N)=\alpha_{pn}\,N\,Z$, where $N$ and $Z$ count neutrons and protons and $\alpha_{pn}$ is a constant energy per neutron--proton pair (keV);
 
--   an odd--odd staggering $\varepsilon$, an extra binding of nuclei with both $N$ and $Z$ odd.
+-   an extra binding energy $\varepsilon>0$ (keV) in odd--odd nuclei, represented by $\delta\mathrm{ME}_{oo}=-\varepsilon I_o(N)I_o(Z)$ with $I_o(x)=[1-(-1)^x]/2$.
 
 The characterization of each filter includes its white-noise gain $\sqrt{\sum w^2}$, its frequency response $|H(k)|$ along a chain, and the cosine between its weights and the weights of every other filter at the same stored position. The AME2026 comparison uses the clean-value selection and the four models of Sec. III A, using the same chain bootstrap. For two weight vectors the cosine is their scalar product divided by the product of their norms.
 
@@ -363,9 +363,11 @@ $R^{\mathrm{OES}}$ and $\bar{A}$ return $2g$ for a staggering whose size changes
 
 -   $\bar{A}$ also responds to the kink with 125 keV, so neither filter isolates one effect near a closure.
 
-#### The odd--odd staggering is weighted differently from the smooth $pn$ term.
+#### Smooth and odd--odd contributions.
 
-$\delta V_{pn}$ returns $-a$ for a bilinear term $aNZ$ and is blind to an odd--odd staggering $\varepsilon$. $C_\Delta$ is blind to $aNZ$ and returns $\pm\varepsilon$. This is a statement about two test surfaces only; Sec. VIII tests the association of the two quantities on the data against null surfaces.
+For the bilinear mass term, a two-neutron difference gives $2\alpha_{pn}Z$. Taking the two-proton difference then gives $4\alpha_{pn}$, so the factor $-1/4$ in $\delta V_{pn}$ yields $-\alpha_{pn}$. At fixed $Z$ the term is linear in $N$, so its second neutron difference and $C_{\Delta,n}$ both vanish.
+
+For the odd--odd term, steps of two preserve parity and $\delta V_{pn}=0$. The three-point indicator changes by $-\varepsilon$ on odd-$Z$ chains and by zero on even-$Z$ chains. Subtracting the mean of the neighbouring chains therefore gives $$\delta C_{\Delta,n}=(-1)^Z\varepsilon .$$ These cancellations require constant coefficients. Section VIII also considers a binding energy that varies with $A$.
 
 #### Shared masses.
 
@@ -545,7 +547,7 @@ The models reproduce the pattern only in part (Fig. 6b). HFB-27 and BSkG4 predi
 Let $E$ and $O$ be the values of $R^{\mathrm{OES}}$ at the even and at the odd neutron number of an adjacent pair. By Eqs. (11) and (12), exactly $$\begin{aligned}
 K=E-O,&\qquad \bar{A}=\tfrac12(E+O),\\
 \mathrm{Cov}(K,\bar{A})&=\tfrac12\left[\mathrm{Var}(E)-\mathrm{Var}(O)\right].
-\end{aligned}$$ This is the sum-and-difference identity, valid for any two variables of finite variance; the covariance of $E$ and $O$ cancels from it whatever its value. Equation (22) fixes the covariance and therefore the sign of the correlation, not its rank form. The Pearson coefficient follows exactly from the spreads and from $\mathrm{Cov}(E,O)$: $$\rho_P(K,\bar{A})=\frac{\sigma_E^2-\sigma_O^2}{\sqrt{(\sigma_E^2+\sigma_O^2)^2-4\,\mathrm{Cov}(E,O)^2}}.$$ For the 1525 pairs away from closures, $\mathrm{Cov}(E,O)=5473$ keV$^2$ (correlation 0.30), and Eq. (23) gives $\rho_P=$-$0.285$, equal to the directly computed value $-$`<!-- -->`{=html}0.285 (95% interval \[$-$`<!-- -->`{=html}0.46, $-$`<!-- -->`{=html}0.10\]); the Spearman coefficient is $-$`<!-- -->`{=html}0.32. Table VIII gives the same quantities for the models. The anticorrelation of $K$ and $\bar{A}$ is therefore the statement $\sigma_O>\sigma_E$, which motivates a direct comparison of the two parities.
+\end{aligned}$$ This is the sum-and-difference identity, valid for any two variables of finite variance; the covariance of $E$ and $O$ cancels from it whatever its value. Equation (23) fixes the covariance and therefore the sign of the correlation, not its rank form. The Pearson coefficient follows exactly from the spreads and from $\mathrm{Cov}(E,O)$: $$\rho_P(K,\bar{A})=\frac{\sigma_E^2-\sigma_O^2}{\sqrt{(\sigma_E^2+\sigma_O^2)^2-4\,\mathrm{Cov}(E,O)^2}}.$$ For the 1525 pairs away from closures, $\mathrm{Cov}(E,O)=5473$ keV$^2$ (correlation 0.30), and Eq. (24) gives $\rho_P=$-$0.285$, equal to the directly computed value $-$`<!-- -->`{=html}0.285 (95% interval \[$-$`<!-- -->`{=html}0.46, $-$`<!-- -->`{=html}0.10\]); the Spearman coefficient is $-$`<!-- -->`{=html}0.32. Table VIII gives the same quantities for the models. The anticorrelation of $K$ and $\bar{A}$ is therefore the statement $\sigma_O>\sigma_E$, which motivates a direct comparison of the two parities.
 
 In AME2026, $\sigma_O/\sigma_E=1.32$, with 95% interval \[1.08, 1.61\] from resampling chains and \[1.16, 1.52\] from resampling pairs of chains. The median absolute deviation ratio is 1.29. Of 1525 pairs, 1395 share an increment with the next pair. Counting each increment once gives 1655 values and a ratio of 1.37. Randomly exchanging parity labels for entire chains gives a one-sided $p=0.0018$ (177 exceedances in 100 000 draws, with a plus-one correction). Pairs starting at even and odd $N$, analysed separately to avoid repeated increments within each subset, give 1.27 and 1.37. Of 76 chains with at least four distinct increments of each parity, 68 have $\sigma_O>\sigma_E$ (one-sided sign test, $p=2.8\times10^{-13}$ under independent equiprobable signs). Shared calibration errors can correlate chains.
 
@@ -566,7 +568,7 @@ R^{\mathrm{OES}}(N_{\mathrm even})&=\tfrac12\left[q_n(N+1)-q_n(N-3)\right]\\
 
 #### The scale depends on the correlation of neighbouring odd nuclei.
 
-For uncorrelated fluctuations, $s_q=Q_{\mathrm OES}=84$ keV. For an AR(1) correlation ($\rho_2=\rho_1^2$), $\rho_1=-0.3$, 0.3, 0.5 and 0.7 give 70, 106, 130 and 175 keV (Table IX, Fig. 7c). If, in addition, the curvature term is uncorrelated from one position to the next, the covariance of adjacent $E$ and $O$ values is $\tfrac12\gamma_0(1-\rho_1^2)$, and together with Eq. (27) it gives a moment estimate $\rho_1=0.36$ \[$-$`<!-- -->`{=html}0.15, 0.90\] and $s_q=108$ keV \[84, 236\] (after subtraction of the measurement covariance, 90% of the replicas admit a solution). The same estimator gives $\rho_1=0.59$, $s_q=249$ keV for HFB-27 and $\rho_1=0.23$, $s_q=151$ keV for BSkG4. Along the chains the correlation of $R^{\mathrm{OES}}$ two neutrons apart is $-$`<!-- -->`{=html}0.05 at odd and $-$`<!-- -->`{=html}0.05 at even $N$, close to zero, which this simple model does not reproduce; correlated curvature terms are the likely reason. Thus $Q_{\mathrm OES}=84$ keV represents an effective scale for uncorrelated fluctuations; with plausible correlations the scale lies between about 70 and 240 keV, and its microscopic interpretation depends on the correlations and on the treatment of $S_Z$. The comparison with the models does not depend on this choice when the same estimator is applied to all tables: the self-consistent contrasts exceed the data's in every case.
+For uncorrelated fluctuations, $s_q=Q_{\mathrm OES}=84$ keV. For an AR(1) correlation ($\rho_2=\rho_1^2$), $\rho_1=-0.3$, 0.3, 0.5 and 0.7 give 70, 106, 130 and 175 keV (Table IX, Fig. 7c). If, in addition, the curvature term is uncorrelated from one position to the next, the covariance of adjacent $E$ and $O$ values is $\tfrac12\gamma_0(1-\rho_1^2)$, and together with Eq. (28) it gives a moment estimate $\rho_1=0.36$ \[$-$`<!-- -->`{=html}0.15, 0.90\] and $s_q=108$ keV \[84, 236\] (after subtraction of the measurement covariance, 90% of the replicas admit a solution). The same estimator gives $\rho_1=0.59$, $s_q=249$ keV for HFB-27 and $\rho_1=0.23$, $s_q=151$ keV for BSkG4. Along the chains the correlation of $R^{\mathrm{OES}}$ two neutrons apart is $-$`<!-- -->`{=html}0.05 at odd and $-$`<!-- -->`{=html}0.05 at even $N$, close to zero, which this simple model does not reproduce; correlated curvature terms are the likely reason. Thus $Q_{\mathrm OES}=84$ keV represents an effective scale for uncorrelated fluctuations; with plausible correlations the scale lies between about 70 and 240 keV, and its microscopic interpretation depends on the correlations and on the treatment of $S_Z$. The comparison with the models does not depend on this choice when the same estimator is applied to all tables: the self-consistent contrasts exceed the data's in every case.
 
 #### Measurement noise and uncertainty cuts.
 
@@ -578,9 +580,9 @@ The asymmetry does not depend robustly on the parity of $Z$. Standard deviations
 
 ![image](figures/figE6_parity.png){width="5.8in"}
 
-**Figure 7.** Parity-resolved OES increments away from closures. (a) Spread of $R^{\mathrm{OES}}$ at odd versus even $N$ in adjacent pairs, with 95% chain-bootstrap intervals; dashed lines are constant $Q_{\mathrm OES}$ in keV. (b) The signed contrast $Q_{\mathrm OES}$ of Eq. (24) with 95% intervals; negative values mean $\sigma_O<\sigma_E$. (c) Fluctuation scale $s_q$ implied by each contrast as a function of the correlation $\rho_1$ of neighbouring odd nuclei \[Eq. (27), AR(1)\], with the moment estimates (open symbols). (d) $\sigma_O/\sigma_E$ when every mass in a pair is known to better than the stated uncertainty; numbers are pairs.
+**Figure 7.** Parity-resolved OES increments away from closures. (a) Spread of $R^{\mathrm{OES}}$ at odd versus even $N$ in adjacent pairs, with 95% chain-bootstrap intervals; dashed lines are constant $Q_{\mathrm OES}$ in keV. (b) The signed contrast $Q_{\mathrm OES}$ of Eq. (25) with 95% intervals; negative values mean $\sigma_O<\sigma_E$. (c) Fluctuation scale $s_q$ implied by each contrast as a function of the correlation $\rho_1$ of neighbouring odd nuclei \[Eq. (28), AR(1)\], with the moment estimates (open symbols). (d) $\sigma_O/\sigma_E$ when every mass in a pair is known to better than the stated uncertainty; numbers are pairs.
 
-**Table VIII.** Spreads of $R^{\mathrm{OES}}$ at even ($E$) and odd ($O$) $N$ in 1525 adjacent pairs away from closures, the covariance of $E$ and $O$, the Pearson correlation of $K$ and $\bar{A}$ computed directly and reconstructed (calc.) from Eq. (23), the Spearman correlation, and the signed contrast of Eq. (24).
+**Table VIII.** Spreads of $R^{\mathrm{OES}}$ at even ($E$) and odd ($O$) $N$ in 1525 adjacent pairs away from closures, the covariance of $E$ and $O$, the Pearson correlation of $K$ and $\bar{A}$ computed directly and reconstructed (calc.) from Eq. (24), the Spearman correlation, and the signed contrast of Eq. (25).
 
   ----------- ------------ ------------ ------------------------- --------------------------- --------------------------- -------------------------- ------------------------- ----------------------------------------------------------------------------
   Table         $\sigma_E$   $\sigma_O$       $\mathrm{Cov}(E,O)$         $\rho_P(K,\bar{A})$     $\rho_P^{\mathrm calc}$        $\rho_S(K,\bar{A})$         $D_{\mathrm OES}$                                                    $Q_{\mathrm OES}$ \[95%\]
@@ -613,7 +615,7 @@ Because the sign of $C_{\Delta,n}$ follows the parity of $Z$, its pooled rank co
 
 #### Null surfaces.
 
-Table XII and Fig. 8b apply both filters to synthetic surfaces at the same positions. White noise of 100 keV gives no association ($|\rho|\le0.04$), so overlapping kernels do not create it. The liquid drop, the standard pairing term, a schematic shell term and a Wigner term give negative $C_{\Delta,n}$ at odd $Z$ in only about half of the cases. Only an extra binding of odd--odd nuclei makes $C_{\Delta,n}$ negative everywhere at odd $Z$ (100%), because it lowers the neutron OES of odd-$Z$ chains and leaves the even-$Z$ neighbours unchanged. The sum of the five terms reproduces both the sign and a rank correlation close to one within each class: two smooth functions of $A$ and $I$ are almost perfectly rank-correlated, and a partial correlation that removes only linear trends of the ranks leaves 0.72. The association within parity classes is therefore not, by itself, evidence of a local microscopic connection beyond the smooth scaling of the odd--odd binding and of $\delta V_{pn}$ with mass. What the data establish is the sign: the neutron OES is reduced in odd-$Z$ nuclei almost everywhere, as an odd--odd binding term predicts, and by Eq. (28) this reduction is a mixed difference of the unit-step proton--neutron interaction.
+Table XII and Fig. 8b apply both filters to synthetic surfaces at the same positions. White noise of 100 keV gives no association ($|\rho|\le0.04$), so overlapping kernels do not create it. The liquid drop, the standard pairing term, a schematic shell term and a Wigner term give negative $C_{\Delta,n}$ at odd $Z$ in only about half of the cases. Among the individual terms tested, only extra odd--odd binding makes $C_{\Delta,n}$ negative everywhere at odd $Z$ (100%), because it lowers the neutron OES of odd-$Z$ chains and leaves the even-$Z$ neighbours unchanged. The sum of the five terms reproduces both the sign and a rank correlation close to one within each class: two smooth functions of $A$ and $I$ are almost perfectly rank-correlated, and a partial correlation that removes only linear trends of the ranks leaves 0.72. The association within parity classes is therefore not, by itself, evidence of a local microscopic connection beyond the smooth scaling of the odd--odd binding and of $\delta V_{pn}$ with mass. What the data establish is the sign: the neutron OES is reduced in odd-$Z$ nuclei almost everywhere, as an odd--odd binding term predicts, and by Eq. (29) this reduction is a mixed difference of the unit-step proton--neutron interaction.
 
 ![image](figures/figF6_pn.png){width="5.8in"}
 
@@ -851,7 +853,7 @@ B_9={}&a_v A-a_s A^{2/3}-a_c Z(Z-1)A^{-1/3}\\
  &-a_W |I|+a_d Z^2/A-a_k A^{1/3}.
 \end{aligned}$$
 
-**Table XX.** AME2026 coefficients and a worked example. Each term is $a_j X_j$. LD5 and LD9 refer to separate fits of Eqs. (30) and (31). A dash means absent. The last column gives signed LD9 contributions for $^{132}$Sn. Coefficients and energies are in MeV. The exponent $p$ is dimensionless. Errors are conditional standard errors. Brackets give the exponent sensitivity range.
+**Table XX.** AME2026 coefficients and a worked example. Each term is $a_j X_j$. LD5 and LD9 refer to separate fits of Eqs. (31) and (32). A dash means absent. The last column gives signed LD9 contributions for $^{132}$Sn. Coefficients and energies are in MeV. The exponent $p$ is dimensionless. Errors are conditional standard errors. Brackets give the exponent sensitivity range.
 
     $a_j$    $X_j$               Physical origin                                                    LD5                    LD9            $^{132}$Sn
   ---------- ------------------- -------------------------------------------------- ------------------- ---------------------- ---------------------
@@ -949,7 +951,7 @@ The signed endpoint change in Fig. 13 $T_n=\Delta_n^{(3)}(M+2)-\Delta_n^{(3)}(M
 
 #### Filter properties and limitations.
 
-The filters are exact linear operators with known rejection orders, frequency responses and centres. They suppress chosen components of the mass surface; they do not decompose the binding energy into independent pairing, shell and proton--neutron parts. $K$ is a second difference of $S_{2n}$ and a third difference of the mass, and it responds to a cubic background and to staggering whose amplitude varies quadratically. $\bar{A}$ leaks quartic backgrounds. Correlations between filters follow from identities such as Eq. (22) and from smooth scaling with $A$ (Sec. VIII), and must be read with both in mind.
+The filters are exact linear operators with known rejection orders, frequency responses and centres. They suppress chosen components of the mass surface; they do not decompose the binding energy into independent pairing, shell and proton--neutron parts. $K$ is a second difference of $S_{2n}$ and a third difference of the mass, and it responds to a cubic background and to staggering whose amplitude varies quadratically. $\bar{A}$ leaks quartic backgrounds. Correlations between filters follow from identities such as Eq. (23) and from smooth scaling with $A$ (Sec. VIII), and must be read with both in mind.
 
 #### Empirical results.
 

@@ -18,7 +18,7 @@ number,key,citation_count,source_link
 17,Atanasov2015,1,https://doi.org/10.1103/PhysRevLett.115.232501
 18,Knobel2016,1,https://doi.org/10.1016/j.physletb.2016.01.039
 19,Manea2020,1,https://doi.org/10.1103/PhysRevLett.124.092502
-20,FreireFernandez2026,2,https://arxiv.org/abs/2607.10894
+20,FreireFernandez2026,3,https://arxiv.org/abs/2607.10894
 21,Jensen1984,2,https://doi.org/10.1016/0375-9474(84)90116-7
 22,Bender2000,6,https://doi.org/10.1007/s10050-000-4504-z
 23,Satula1998,8,https://doi.org/10.1103/PhysRevLett.81.3599
@@ -75,8 +75,8 @@ number,key,citation_count,source_link
 74,HeydeWood2011,1,https://doi.org/10.1103/RevModPhys.83.1467
 75,Marsh2018,1,https://doi.org/10.1038/s41567-018-0292-8
 76,Simpson2026,1,https://arxiv.org/abs/2607.05647
-77,RauschBa,1,https://arxiv.org/abs/2612.07157
-78,YehBa,1,https://arxiv.org/abs/2608.05476
+77,RauschBa,2,https://arxiv.org/abs/2612.07157
+78,YehBa,2,https://arxiv.org/abs/2608.05476
 79,LDB36,1,https://doi.org/10.1103/RevModPhys.8.82
 80,LDM66,1,https://doi.org/10.1016/0029-5582(66)90639-0
 81,LDR08,1,https://doi.org/10.1016/j.nuclphysa.2008.04.002

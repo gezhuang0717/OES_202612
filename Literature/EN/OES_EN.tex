@@ -239,7 +239,7 @@ derivative of the amplitude, which is Eq.~\eqref{eq:identity} again.
 weights of $\Dthree$, $\Ab$ and $\Goes$ flip sign for even parity).
 (b) Frequency response $|H(k)|$ for smooth input. Low-$k$ slopes give the order of background rejection
 ($\Dthree\propto k^2$, $R_n,K\propto k^3$, $\Ab\propto k^4$, $\Goes\propto k^5$); all filters except $\Dthree$
-vanish at $k=\pi$, i.e.\ they are blind to staggering of constant size.}
+vanish at $k=\pi$, so a constant staggering amplitude gives zero response.}
 \label{fig:kernels}
 \end{figure*}
 
@@ -462,7 +462,7 @@ single-particle levels near the Fermi surface~\cite{Satula1998,Dobaczewski2001}.
 
 \paragraph{Shell-gap indicators.} The two-neutron shell gap
 $\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N{+}2)=\ME(N{-}2)-2\ME(N)+\ME(N{+}2)$~\cite{Lunney2003} is a second
-difference over nuclei of one parity, so it is blind to any constant staggering. It peaks at magic numbers.
+difference over nuclei of one parity, so a constant staggering contribution cancels. It peaks at magic numbers.
 
 \paragraph{Double differences.} The double difference
 $\delta V_{pn}(Z,N)=-\tfrac14[\ME(Z,N)-\ME(Z,N{-}2)-\ME(Z{-}2,N)+\ME(Z{-}2,N{-}2)]$~\cite{Zhang1989}
@@ -477,8 +477,8 @@ mass surface can be computed exactly. The tests apply each filter to seven model
 \item a staggering whose size changes linearly along the chain, $\Delta(N)=\Delta_0+g(N-N_0)$ (``slope'');
 \item a staggering whose size changes quadratically, $\Delta(N)=\Delta_0+\tfrac c2(N-N_0)^2$ (``curvature'');
 \item a mass kink $500\max(0,N-M)$ keV, for which $S_{2n}$ drops by 1~MeV between $M$ and $M+2$;
-\item a smooth proton--neutron term $aNZ$;
-\item an odd--odd staggering $\varepsilon$, an extra binding of nuclei with both $N$ and $Z$ odd.
+\item a bilinear contribution to the mass excess, $\delta\ME_{pn}(Z,N)=\alpha_{pn}\,N\,Z$, where $N$ and $Z$ count neutrons and protons and $\alpha_{pn}$ is a constant energy per neutron--proton pair (keV);
+\item an extra binding energy $\varepsilon>0$ (keV) in odd--odd nuclei, represented by $\delta\ME_{oo}=-\varepsilon I_o(N)I_o(Z)$ with $I_o(x)=[1-(-1)^x]/2$.
 \end{itemize}
 The characterization of each filter includes its white-noise gain $\sqrt{\sum w^2}$, its frequency response $|H(k)|$
 along a chain, and the cosine between its weights and the weights of every other filter at the same
@@ -572,10 +572,13 @@ Fig.~\ref{fig:compare}b:
 \item $\Ab$ also responds to the kink with 125~keV, so neither filter isolates one effect near a closure.
 \end{itemize}
 
-\paragraph{The odd--odd staggering is weighted differently from the smooth $pn$ term.} $\delta V_{pn}$ returns $-a$
-for a bilinear term $aNZ$ and is blind to an odd--odd staggering $\varepsilon$. $C_\Delta$ is blind to $aNZ$ and returns
-$\pm\varepsilon$. This is a statement about two test surfaces only; Sec.~\ref{sec:pn} tests the association of the two
-quantities on the data against null surfaces.
+\paragraph{Smooth and odd--odd contributions.} For the bilinear mass term, a two-neutron difference gives $2\alpha_{pn}Z$. Taking the two-proton difference then gives $4\alpha_{pn}$, so the factor $-1/4$ in $\delta V_{pn}$ yields $-\alpha_{pn}$. At fixed $Z$ the term is linear in $N$, so its second neutron difference and $C_{\Delta,n}$ both vanish.
+
+For the odd--odd term, steps of two preserve parity and $\delta V_{pn}=0$. The three-point indicator changes by $-\varepsilon$ on odd-$Z$ chains and by zero on even-$Z$ chains. Subtracting the mean of the neighbouring chains therefore gives
+\begin{equation}
+ \delta C_{\Delta,n}=(-1)^Z\varepsilon .
+\end{equation}
+These cancellations require constant coefficients. Section~\ref{sec:pn} also considers a binding energy that varies with $A$.
 
 \paragraph{Shared masses.} Filters used together share masses. The cosine between their weights is 0.67{} for
 $\Delta^{(3)}$ and $\delta_{2n}$, 0.71{} for $\delta_{2n}$ and $K$, and exactly 0{} for $K$ and $\Ab$ at the
@@ -1008,7 +1011,7 @@ correlation is 0.29{} given $A$ and 0.37{} given $A$ and $I$.
 \paragraph{Null surfaces.} Table~\ref{tab:null} and Fig.~\ref{fig:pn}b apply both filters to synthetic surfaces at the
 same positions. White noise of 100~keV gives no association ($|\rho|\le0.04$), so overlapping kernels do not
 create it. The liquid drop, the standard pairing term, a schematic shell term and a Wigner term give negative
-$C_{\Delta,n}$ at odd $Z$ in only about half of the cases. Only an extra binding of odd--odd nuclei makes $C_{\Delta,n}$
+$C_{\Delta,n}$ at odd $Z$ in only about half of the cases. Among the individual terms tested, only extra odd--odd binding makes $C_{\Delta,n}$
 negative everywhere at odd $Z$ (100\%), because it lowers the neutron OES of odd-$Z$ chains and leaves the even-$Z$
 neighbours unchanged. The sum of the five terms reproduces both the sign and a rank correlation close to one within each
 class: two smooth functions of $A$ and $I$ are almost perfectly rank-correlated, and a partial correlation that removes only
