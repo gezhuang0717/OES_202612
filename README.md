@@ -1,4 +1,10 @@
 # Nuclear mass filters | 核质量滤波器
+ 
+## 2026-12-19
+
+See Literature/evidence/sequence.md and equations.csv after extraction. Run bash three_passes.sh after compilation. The three audit logs are in logs/.
+
+解压后见 Literature/evidence/sequence.md 和 equations.csv。三轮核验记录位于 logs 目录。
 
 ## Reproduce the 14 figures and both papers | 复现全部14幅图及中英文稿
 
