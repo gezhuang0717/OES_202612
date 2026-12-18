@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Liquid-drop analysis / Reproduction manual</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{max-width:900px;margin:4em auto;padding:0 6%;font:18px/1.6 Georgia;color:#183346}h1,h2,.subtitle{font-family:system-ui;color:#123b59}h1{border-top:4px solid #009580;padding-top:.45em}table{width:100%;font:15px/1.6 system-ui;border-collapse:collapse}th{background:#123b59;color:white}td,th{padding:.35em}tr:nth-child(even),pre{background:#edf5f5}img{width:100%}figcaption{font-size:.9em}pre{padding:1em;overflow:auto}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Liquid-drop analysis / Reproduction manual</h1>
+<p class="subtitle">LD2026 • Python 3.12 • OES research series</p>
+</header>
+<h1 id="reproduce-the-study">Reproduce the study</h1>
+<p>Work in the LD2026 folder. Verify the distributed files before
+regenerating them. On Linux or macOS with Bash, use Python 3.12, Pandoc,
+XeLaTeX, a standard TeX Live installation and DejaVu fonts. On Windows
+use WSL with the same commands.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3.12</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> run.sh</span></code></pre></div>
+<p>The numerical stage needs no network after installation. For a
+numerical run without document software, run the three Python commands
+below, in order. The scripts overwrite generated outputs in this folder.
+Make a separate copy for variants.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> fit.py</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> profile_fit.py</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> validate.py</span></code></pre></div>
+<h2 id="inputs-and-provenance">Inputs and provenance</h2>
+<p>The four files in input are immutable snapshots. AME2020 mass_1.mas20
+was recovered from the research workspace’s 102Tc mass-astro bridge
+archive. The other three files come from the supplied OES_final_EN.zip
+under code/data. The AME2026 file is dated 24 October 2026. These are
+the snapshots used in the analysis. No preprint values were substituted.
+A live AMDC release comparison was not performed.</p>
+<p>Cite the evaluation papers identified in the input headers. AME2020
+is Huang et al. and Wang et al., Chinese Physics C 45, 030002 and 030003
+(2021). NUBASE2020 is Kondev et al., 030001. The 2026 headers identify
+Huang et al. and Kondev et al., Chinese Physics C 50 (2026). See the <a href="https://www-nds.iaea.org/amdc/">AMDC data portal</a>. For the
+historical mass formula see C. F. von Weizsäcker, Z. Phys. 96, 431
+(1935). The extended basis is the specification of this study.</p>
+<h1 id="how-each-program-works">How each program works</h1>
+<ol type="1">
+<li><strong>basis.py</strong> reads AME columns 5–9, 10–14, 15–19, 29–42
+and 43–54 for N, Z, A, mass excess and uncertainty. It checks the mass
+number and duplicate keys. NUBASE uses the zero state flag in column 8
+and the two mass tokens following column 18. It preserves estimates in
+audit tables and excludes them from fits. Importing the module writes
+counts and audits.</li>
+<li><strong>fit.py</strong> holds out whole contiguous Z ranges. For
+each trial exponent, form the signed basis in the report and solve the
+linear problem from scratch within each training fold. One iteration row
+represents ten solves. Fold RMS values are diagnostics. Square them and
+weight by validation counts to reconstruct the pooled squared error. The
+last row evaluates the fixed-power reference with the LD5 basis. The
+grid and bounded search share a trace.</li>
+<li><strong>fit.py</strong> next solves the full and common sets and
+checks agreement with a pseudoinverse. Bootstrap draws use NumPy seed
+20261218. Covariance matrices are in squared MeV, indexed by coefficient
+names. Use the complete matrix for linear combinations at fixed
+exponent. For a design row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+the conditional parameter variance of the prediction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>C</mi><msup><mi>x</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">x C x^T</annotation></semantics></math>.
+It omits model discrepancy. The two figure pairs come from the final
+plotting section.</li>
+<li><strong>profile_fit.py</strong> repeats the exponent search
+separately for each table using training RMS. Its 24 minima are
+descriptive. A result from AME2026 cannot be used to predict the new
+2026 subset.</li>
+<li><strong>validate.py</strong> rebuilds binding predictions with a
+separate scalar expression, checks RMS to one micro-MeV, tests held-out
+membership, verifies audit and fit counts and checks covariance
+eigenvalues. The test expects the archived samples. Revise these
+assertions for new data only after reviewing the changed rows.</li>
+<li><strong>render.sh</strong> builds five formats from each Markdown
+source. The prose and tables are a frozen account of the delivered run.
+If data or model settings change, revise the numerical text before
+publishing. The HTML embeds figures. Keep the figures directory
+alongside the TeX and Markdown files.</li>
+</ol>
+<h1 id="read-and-extend-the-results">Read and extend the results</h1>
+<p>Use the following CSV files in results. AM and NU denote AME and
+NUBASE. The suffix is the edition. The common sets are AME only.</p>
+<ul>
+<li><strong>counts, audit20, audit26</strong> list cardinalities and
+matched masses. The audit difference is NUBASE minus AME in keV.</li>
+<li><strong>scores, iterations</strong> record validation and frozen
+new-coverage errors. <strong>coefficients</strong> contains 42 fits at
+fixed or validation-selected powers. Empty fields denote absent
+terms.</li>
+<li><strong>free_p, profile_iterations</strong> contain all coefficients
+at the separate minima and each trial. Copy a complete row including
+p.</li>
+<li><strong>predictions</strong> lists fit or front sample, input
+uncertainty in keV and B, Bfit and resid in MeV. To obtain predicted
+mass excess, subtract 1000 times resid from ME_keV.</li>
+<li><strong>uncertainties, cov</strong> provide conditional
+chain-bootstrap results for Fixed, LD5 and the selected specification.
+<strong>local</strong> lists complete-stencil RMS in keV. Parity zero is
+even.</li>
+<li><strong>validation.txt</strong> records the executable checks. The
+SHA manifest verifies distributed bytes. PDF metadata and rendering can
+change on rebuild.</li>
+</ul>
+<h2 id="worked-example-and-troubleshooting">Worked example and
+troubleshooting</h2>
+<p>For tin-132 use Z = 50 and N = 82. The pairing multiplier is +1. For
+the fixed fit the pairing contribution is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12.04159</mn><mi>/</mi><msqrt><mn>132</mn></msqrt></mrow><annotation encoding="application/x-tex">12.04159/\sqrt{132}</annotation></semantics></math>
+MeV, about 1.048 MeV. Extract the full result with the following Python
+snippet.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">&quot;results/predictions.csv&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.query(<span class="st">&quot;Z==50 and N==82 and source==&#39;AM26&#39; &quot;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;and model==&#39;Fixed&#39;&quot;</span>)[[<span class="st">&quot;B&quot;</span>,<span class="st">&quot;Bfit&quot;</span>,<span class="st">&quot;resid&quot;</span>]])</span></code></pre></div>
+<p>If a reader fails, compare the input hash and check that fixed-width
+spacing and hash markers survived download. If a matrix loses rank,
+check the selected range for missing parity classes. If only rendering
+fails, retain the CSV files and run bash render.sh after installing the
+missing fonts or TeX packages. For a new exponent scan change the grid
+and bounds together. Keep the 2026 test set sealed until the analysis
+rule is fixed.</p>
+</body>
+</html>

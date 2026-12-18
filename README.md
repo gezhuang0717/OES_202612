@@ -2,6 +2,10 @@
 
 Private research repository of Zhuang Ge: original V3 sources, critical audit, and V4 development.
 
+## Liquid-drop fits · AME and NUBASE 2020–2026
+
+[Report](LD2026/LD_report.pdf) · [Code and all formats](LD2026/) · [Manual](LD2026/Manual.pdf) · [Full reproduction ZIP](downloads/LD2026.zip)
+
 ## V4.3 · Six-mass endpoint differences across 60 chains
 
 [Download bilingual ZIP](https://github.com/gezhuang0717/OES_202612_new_physics/raw/main/downloads/OES_V4_3_full.zip) · [English PDF](V4_3_full/EN/OES_V4_3_full_EN.pdf) · [中文 PDF](V4_3_full/ZH/OES_V4_3_full_ZH.pdf) · [Analysis and figures](V4_3_full/) · [Data](V4_3_full/data/endpoint.csv)
