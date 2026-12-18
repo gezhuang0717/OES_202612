@@ -1,5 +1,7 @@
 # Neutron mass filters | 中子质量滤波器
 
+[All six English figures](OES_3D_EN.pdf) · [六图中文版](OES_3D_ZH.pdf)
+
 [Download the self-contained interactive viewer](https://github.com/gezhuang0717/OES_202612/raw/main/OES3D/atlas/index.html) · [Data](values.csv) · [Python](make.py) · [Viewer source](viewer.html.in) · [JYU installer](jyu.py)
 
 | Example | Entries | English | 中文 | Default view |
@@ -60,3 +62,5 @@ On the JYU account save [jyu.py](jyu.py) and the viewer index.html in the same w
 python3 jyu.py --source index.html
 python3 jyu.py --source index.html --apply
 ```
+
+Combine plates with Poppler from this directory using `for l in EN ZH; do pdfunite fig*_$l.pdf OES_3D_$l.pdf; done`.
