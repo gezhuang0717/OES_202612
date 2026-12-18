@@ -458,7 +458,7 @@ Figure 5 compares $\Delta^{(3)}_n$ and $R^{\mathrm{OES}}_n$ with the four model
 
 ![image](figures/figC_models.png){width="5.8in"}
 
-**Figure 5.** $\Delta^{(3)}_n$ (top) and $R^{\mathrm{OES}}_n$ (bottom) for one chain per region: AME2026 (points) and the four models (lines, distinct styles); arrows at the frame mark model values beyond the range.
+**Figure 5.** $\Delta^{(3)}_n$ (top) and $R^{\mathrm{OES}}_n$ (bottom) for one chain per region: AME2026 (points) and the four models (distinct line styles). Thin black lines join successive AME2026 values. Each panel spans the full range of the plotted series.
 
 # The odd--even staggering across shell closures
 
@@ -485,7 +485,7 @@ The models reproduce the pattern only in part (Fig. 6b). HFB-27 and BSkG4 predi
 
 ![image](figures/figD6_closures.png){width="5.8in"}
 
-**Figure 6.** $R^{\mathrm{OES}}$ around closures. (a) Mean over chains at each distance from the neutron closures, with 95% intervals; triangles mark values beyond the axis, the band is the reference outside closure regions, and the grey regions are the windows of panel (b). (b) Window means below (open) and above (filled) each closure, averaged over chains with complete windows, with 95% (thick) and simultaneous (thin, 14 windows) intervals and the model means (ticks); the window below $Z=82$ is outlined in red. (c) The four proton OES increments of each isotonic chain in the window below $Z=82$ and their mean; the shaded band is $N=102$--114.
+**Figure 6.** $R^{\mathrm{OES}}$ around closures. (a) Mean over chains at each distance from the neutron closures, with 95% intervals; the band is the reference outside closure regions, and the grey regions are the windows of panel (b). (b) Window means below (open) and above (filled) each closure, averaged over chains with complete windows, with 95% (thick) and simultaneous (thin, 14 windows) intervals and the model means (ticks); the window below $Z=82$ is outlined in red. (c) The four proton OES increments of each isotonic chain in the window below $Z=82$ and their mean; the shaded band is $N=102$--114.
 
 **Table V.** Chain-balanced means of $R^{\mathrm{OES}}$ (keV) below and above each closure, over the $n$ chains with all four values, with ordinary 95% and simultaneous (99.64%) intervals.
 
@@ -599,7 +599,7 @@ Table XI and Fig. 8b apply both filters to synthetic surfaces at the same posi
 
 ![image](figures/figF6_pn.png){width="5.8in"}
 
-**Figure 8.** (a) $C_{\Delta,n}$ versus $\delta V_{pn}$ at 1857 common clean positions, by parity of $Z$ (colour) and $N$ (marker), with the Spearman correlation of each class; $\delta V_{pn}$ is on a logarithmic scale and triangles at the frame mark values beyond the range. (b) Fraction of negative $C_{\Delta,n}$ at odd $Z$, parity-aligned correlation and partial correlation given $A$ and $I$, for the data and for synthetic surfaces evaluated at the same positions.
+**Figure 8.** (a) $C_{\Delta,n}$ versus $\delta V_{pn}$ at 1857 common clean positions, by parity of $Z$ (colour) and $N$ (marker), with the Spearman correlation of each class; $\delta V_{pn}$ is on a logarithmic scale. All points appear at their calculated values. (b) Fraction of negative $C_{\Delta,n}$ at odd $Z$, parity-aligned correlation and partial correlation given $A$ and $I$, for the data and for synthetic surfaces evaluated at the same positions.
 
 **Table IX.** The odd-$Z$ values with $C_{\Delta,n}>0$ (keV): value and diagonal uncertainty, worst-case bound, $N-Z$, ground-state $J^\pi$, states below 300 keV of the nuclides in the stencil (excitation energy in keV, NUBASE2026), and the model values.
 
@@ -638,6 +638,8 @@ Table XI and Fig. 8b apply both filters to synthetic surfaces at the same posi
 
 Figure 9 follows $C_{\Delta,n}$ for the odd-$Z$ neighbours of $^{56}$Ni, $^{132}$Sn and $^{208}$Pb, with the models and their residuals. One neutron beyond $^{132}$Sn and $^{208}$Pb the contrast of Sb and Bi reaches about $-400$ keV and then recovers. The reduction of the neutron OES beyond $^{132}$Sn and its dependence on $Z$ were observed in JYFLTRAP masses \[28\]. TITAN reported measurements of $^{137,138}$Sb \[73\]. For both nuclei, the AME2026 values enter the filters once. The TITAN results are not added as independent inputs. Next to $^{56}$Ni the contrast of Cu is deepest at $N=29$, where $^{58}$Cu has $N=Z$, and that of Co at $N=27$ ($^{54}$Co, also $N=Z$): the Wigner energy enters, and these values should not be compared directly with Sb and Bi.
 
+The distinction between the local minimum and its magnitude is most apparent in Fig. 9. At $N=83$ in Sb, HFB-27 predicts $+440.0$ keV compared with $-396.8\pm3.8$ keV from AME2026. At $N=127$ in Bi, the same model reproduces the sign but predicts a deeper minimum ($-1015.0$ keV compared with $-415.1\pm1.0$ keV). The quoted uncertainties use diagonal mass variances.
+
 #### Configurations.
 
 The odd nucleons beyond the two cores occupy well-identified orbitals. The ground states of $^{133}$Sn ($7/2^-$) and $^{133}$Sb ($7/2^+$) are the $\nu f_{7/2}$ and $\pi g_{7/2}$ single-particle states, and those of $^{209}$Pb ($9/2^+$) and $^{209}$Bi ($9/2^-$) the $\nu g_{9/2}$ and $\pi h_{9/2}$ states; the odd--odd ground states of $^{134}$Sb $(0^-)$ and $^{210}$Bi $(1^-)$ are members of the $\pi g_{7/2}\nu f_{7/2}$ and $\pi h_{9/2}\nu g_{9/2}$ multiplets \[10\]. The deep minimum at $N=N_c+1$ coincides with these first odd--odd nuclei beyond the cores, in which a single proton--neutron pair outside the core contributes its interaction energy; $-C_{\Delta,n}$ measures the corresponding reduction of the neutron OES. That the contrast recovers as neutrons are added is consistent with this pair energy being diluted as pairing correlations among the added neutrons develop; a quantitative account needs shell-model calculations.
@@ -652,7 +654,7 @@ WS4, the best model globally (Sec. X), underestimates the recovery after both c
 
 ![image](figures/figG6_odd_proton.png){width="5.8in"}
 
-**Figure 9.** Top: odd-proton contrast $C_{\Delta,n}$ for the odd-$Z$ chains on either side of $^{56}$Ni, $^{132}$Sn and $^{208}$Pb (measured masses only), with diagonal (bars) and worst-case (shaded) uncertainties, and the models for the chain above the core (lines; arrows at the frame mark values beyond the range). Bottom: model minus AME2026 for the chain above the core, on a range that includes every model value; the shaded band is the worst-case uncertainty.
+**Figure 9.** The neutron OES contrast $C_{\Delta,n}$ around $^{56}$Ni, $^{132}$Sn and $^{208}$Pb. The abscissa is the neutron number relative to the closed shell (dotted line). Top panels show AME2026 values for $Z_c-1$ (open squares) and $Z_c+1$ (filled circles), where $Z_c$ is the core proton number. Bars show diagonal uncertainties. Middle panels compare the $Z_c+1$ chain with all four models. Bottom panels show model minus AME2026. Shading indicates the upper bound on the mass-induced uncertainty, centred on zero in the residual panels. Vertical scales vary by panel.
 
 **Table XII.** Same-parity change $C$ (keV) of the odd-proton contrast after $^{132}$Sn and $^{208}$Pb, with the diagonal uncertainty $\sigma$, the worst-case bound $\sigma_{\max}$, and the model residuals.
 
