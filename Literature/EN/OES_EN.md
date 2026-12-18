@@ -14,7 +14,7 @@ This study introduces a family of local mass filters to probe the interplay of p
 
 # Introduction
 
-Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers provide high-precision masses of short-lived nuclei, with Penning-trap uncertainties reaching a few keV or better \[1, 2, 3, 4, 5, 6\]. AME2020 \[7, 8\] provides evaluated atomic masses, while NUBASE2020 \[9\] distinguishes ground states and isomers. The corresponding data for the comparison come from AME2026 \[10, 11\] and NUBASE2026 \[12\], respectively. Two-nucleon separation energies and their differences reveal shell closures and their evolution far from stability \[1, 13, 14\]. Recent examples are the $N=32$ closure in calcium \[15\], the $N=50$ gap towards $^{78}$Ni \[16\], the $N=82$ gap below $Z=50$ \[17, 18, 19\] and the $N=126$ gap below $^{208}$Pb \[20\].
+Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers provide high-precision masses of short-lived nuclei, with Penning-trap uncertainties reaching a few keV or better \[1, 2, 3, 4, 5, 6\]. AME2020 \[7, 8\] provides evaluated atomic masses, and NUBASE2020 \[9\] distinguishes ground states from isomers. Compared with AME2020, AME2026 \[10, 11\] reports experimentally determined masses for 142 nuclides whose masses were previously estimated or absent, and smaller mass uncertainties for 1442 nuclides. NUBASE2026 \[12\] provides the updated state assignments. Two-nucleon separation energies and their differences reveal shell closures and their evolution far from stability \[1, 13, 14\]. Recent examples are the $N=32$ closure in calcium \[15\], the $N=50$ gap towards $^{78}$Ni \[16\], the $N=82$ gap below $Z=50$ \[17, 18, 19\] and the $N=126$ gap below $^{208}$Pb \[20\].
 
 #### Odd--even staggering.
 
@@ -38,7 +38,7 @@ Three issues complicate the interpretation of mass differences.
 
 3.  Revised inputs or state assignments can change a filter between evaluations. Measurements that distinguish ground states and isomers illustrate why state identification matters \[63, 64, 65\].
 
-Doctoral work at the trap facilities has studied pairing and quadrupole correlations from masses \[66\] and investigated neutron-rich rare-earth isotopes and ion-beam preparation \[67\].
+Trap measurements have probed pairing and quadrupole correlations \[66\] and revealed a local increase in the two-neutron separation energies of neutron-rich La isotopes \[JariesLa2025\].
 
 #### Scope.
 
@@ -108,7 +108,7 @@ First differences give the separation energies, $S_n(N)=B(N)-B(N-1)$ and $S_{2n}
 
 #### Pairing and odd--even staggering.
 
-A nucleus with an odd number of neutrons (or protons) is less bound than the average of its even neighbours. In the BCS description of pairing the odd nucleon occupies, or blocks, one single-particle level and takes no part in pair scattering. The energy cost is about one quasiparticle energy, at least the pairing gap $\Delta$ \[69, 70\]; empirically $\Delta\approx12/\sqrt{A}$ MeV, about 1 MeV in medium-mass nuclei \[33\]. Finite-difference indicators of this odd--even staggering (OES), such as $\Delta^{(3)}$, are not pure pairing: the spacing of the single-particle levels at the Fermi surface and the shape polarisation by the odd nucleon also contribute \[23, 24, 28\]. Because pairing correlations depend on the level density near the Fermi surface, which is low at closed shells, the OES around shell closures tests the interplay of shells and pairing \[26\].
+A nucleus with an odd number of neutrons (or protons) is less bound than the average of its even neighbours. In the BCS description of pairing the odd nucleon occupies, or blocks, one single-particle level and takes no part in pair scattering. The energy cost is about one quasiparticle energy, at least the pairing gap $\Delta$ \[22, 69, 70\]; empirically $\Delta\approx12/\sqrt{A}$ MeV, about 1 MeV in medium-mass nuclei \[33\]. Finite-difference indicators of this odd--even staggering (OES), such as $\Delta^{(3)}$, are not pure pairing: the spacing of the single-particle levels at the Fermi surface and the shape polarisation by the odd nucleon also contribute \[23, 24, 28\]. Because pairing correlations depend on the level density near the Fermi surface, which is low at closed shells, the OES around shell closures tests the interplay of shells and pairing \[26\].
 
 #### Proton--neutron interaction.
 
@@ -294,11 +294,11 @@ The three-, four- and five-point formulas $$\begin{aligned}
 
 #### Shell-gap indicators.
 
-The two-neutron shell gap $\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N{+}2)=\mathrm{ME}(N{-}2)-2\mathrm{ME}(N)+\mathrm{ME}(N{+}2)$ \[1\] is a second difference over nuclei of one parity, so a constant staggering contribution cancels. It peaks at magic numbers.
+The two-neutron shell gap $\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N{+}2)=\mathrm{ME}(N{-}2)-2\mathrm{ME}(N)+\mathrm{ME}(N{+}2)$ \[1, 19\] is a second difference over nuclei of one parity, so a constant staggering contribution cancels. It peaks at magic numbers.
 
 #### Double differences.
 
-The double difference $\delta V_{pn}(Z,N)=-\tfrac14[\mathrm{ME}(Z,N)-\mathrm{ME}(Z,N{-}2)-\mathrm{ME}(Z{-}2,N)+\mathrm{ME}(Z{-}2,N{-}2)]$ \[34\] estimates the average interaction between the last two protons and the last two neutrons.
+The double difference $\delta V_{pn}(Z,N)=-\tfrac14[\mathrm{ME}(Z,N)-\mathrm{ME}(Z,N{-}2)-\mathrm{ME}(Z{-}2,N)+\mathrm{ME}(Z{-}2,N{-}2)]$ \[34, 37\] estimates the average interaction between the last two protons and the last two neutrons.
 
 ## Test protocol
 
@@ -1056,7 +1056,7 @@ $C=R^{\mathrm{OES}}(Z,N)-\tfrac{1}{2}[R^{\mathrm{OES}}(Z-1,N)+R^{\mathrm{OES}}(Z
 
 # Data availability {#data-availability .unnumbered}
 
-The filter inputs comprise evaluated masses \[8, 11\] and nuclear-state data \[72, 9, 12\]. The WS4, HFB-27 and FRDM-2012 tables \[48, 49, 50\] come from RIPL-4 \[85\]. A separate table supplies the BSkG4 masses \[51\]. Individual mass-filter values and isotopic trends are available on the University of Jyväskylä Chart of Nuclides \[86\].
+The filter inputs comprise evaluated masses \[8, 11\] and nuclear-state data \[72, 9, 12\]. The WS4, HFB-27 and FRDM-2012 tables \[48, 49, 50\] come from RIPL-4 \[85\]. A separate table supplies the BSkG4 masses \[51\]. Individual mass-filter values, isotopic trends and interactive three-dimensional plots are available on the University of Jyväskylä Chart of Nuclides \[86\].
 
 # References {#references .unnumbered}
 
@@ -1192,7 +1192,7 @@ The filter inputs comprise evaluated masses \[8, 11\] and nuclear-state data \
 
 \[66\] V. Manea, Ph.D. thesis, CSNSM Orsay, 2014, <https://theses.hal.science/tel-01093204>.
 
-\[67\] A. Jaries, Ph.D. thesis, University of Jyväskylä, 2025, <https://urn.fi/URN:ISBN:978-952-86-0671-0>.
+\[JariesLa2025\] A. Jaries *et al.*, [Phys. Rev. Lett. **134**, 042501](https://doi.org/10.1103/PhysRevLett.134.042501) (2025).
 
 \[68\] C. F. von Weizsäcker, [Z. Phys. **96**, 431 (1935)](https://doi.org/10.1007/BF01337700).
 

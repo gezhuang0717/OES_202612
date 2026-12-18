@@ -17,10 +17,10 @@ number,key,citation_count,source_link
 16,Hakala2008,1,https://doi.org/10.1103/PhysRevLett.101.052502
 17,Atanasov2015,1,https://doi.org/10.1103/PhysRevLett.115.232501
 18,Knobel2016,1,https://doi.org/10.1016/j.physletb.2016.01.039
-19,Manea2020,1,https://doi.org/10.1103/PhysRevLett.124.092502
+19,Manea2020,2,https://doi.org/10.1103/PhysRevLett.124.092502
 20,FreireFernandez2026,3,https://arxiv.org/abs/2607.10894
 21,Jensen1984,2,https://doi.org/10.1016/0375-9474(84)90116-7
-22,Bender2000,6,https://doi.org/10.1007/s10050-000-4504-z
+22,Bender2000,7,https://doi.org/10.1007/s10050-000-4504-z
 23,Satula1998,8,https://doi.org/10.1103/PhysRevLett.81.3599
 24,Dobaczewski2001,6,https://doi.org/10.1103/PhysRevC.63.024308
 25,Duguet2002b,1,https://doi.org/10.1103/PhysRevC.65.014311
@@ -35,7 +35,7 @@ number,key,citation_count,source_link
 34,Zhang1989,5,https://doi.org/10.1016/0370-2693(89)91273-2
 35,Cakirli2005,2,https://doi.org/10.1103/PhysRevLett.94.092501
 36,Brenner2006,2,https://doi.org/10.1103/PhysRevC.73.034315
-37,Stoitsov2007,1,https://doi.org/10.1103/PhysRevLett.98.132502
+37,Stoitsov2007,2,https://doi.org/10.1103/PhysRevLett.98.132502
 38,VanIsacker1995,2,https://doi.org/10.1103/PhysRevLett.74.4607
 39,Satula1997,2,https://doi.org/10.1016/S0370-2693(97)00711-9
 40,Qi2012,1,https://doi.org/10.1016/j.physletb.2012.10.011
@@ -65,7 +65,7 @@ number,key,citation_count,source_link
 64,Canete2024,1,https://doi.org/10.1016/j.physletb.2024.138663
 65,Hukkanen2023,1,https://doi.org/10.1103/PhysRevC.107.014306
 66,ManeaPhD2014,1,https://theses.hal.science/tel-01093204
-67,JariesPhD2025,1,https://urn.fi/URN:ISBN:978-952-86-0671-0
+67,JariesLa2025,1,https://doi.org/10.1103/PhysRevLett.134.042501
 68,Weizsacker1935,2,https://doi.org/10.1007/BF01337700
 69,BohrMottelson1969,2,
 70,RingSchuck1980,1,
