@@ -1,0 +1,5 @@
+Validated 42 fits, 105952 predictions, 57662 filter rows
+EN/OES_UQ_EN.tex figures 12 tables 21
+EN/LD_guide_EN.tex figures 2 tables 5
+ZH/OES_UQ_ZH.tex figures 12 tables 21
+ZH/LD_guide_ZH.tex figures 2 tables 5

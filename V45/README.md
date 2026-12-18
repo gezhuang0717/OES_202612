@@ -1,5 +1,10 @@
 # OES V4.5 | Liquid-drop benchmarks and AMDC uncertainties
 
+## Uncertainty edition | 不确定度版
+
+[English paper](../UQ/EN/OES_UQ_EN.pdf) · [中文论文](../UQ/ZH/OES_UQ_ZH.pdf) · [Guide](../UQ/EN/LD_guide_EN.pdf) · [中文报告](../UQ/ZH/LD_guide_ZH.pdf) · [Fit errors](../UQ/data/fit_metrics.csv) · [Filter errors](../UQ/data/filters.csv) · [Paired intervals](../UQ/data/paired.csv) · [Rebuild ZIP](../downloads/OES_uncertainty.zip) · [Methods and limitations](../UQ/)
+
+
 ## Refit the masses | 质量拟合与历史参数比较
 
 [Complete ZIP](../downloads/LD_fit_complete.zip) · [APS supplement](../LD2026/comparison/Fit_EN.pdf) · [中文手册](../LD2026/comparison/Fit_ZH.pdf) · [Four raw files](../LD2026/input/) · [Reader and equations](../LD2026/basis.py) · [Fit](../LD2026/fit.py) · [Iterations](../LD2026/results/iterations.csv) · [Historical test](../LD2026/benchmark.py) · [Results](../LD2026/results/benchmark.csv)
