@@ -1,6 +1,11 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-## APS manuscripts | 双语论文
+## APS manuscripts and citation review | 双语论文及文献核查
+
+[English paper](Literature/EN/OES_EN.pdf) · [中文论文](Literature/ZH/OES_ZH.pdf) · [English ZIP](downloads/OES_bib_EN.zip) · [中文 ZIP](downloads/OES_bib_ZH.zip) · [82 sources](Literature/evidence/sources.md) · [Citation concordance](Literature/evidence/claims.csv) · [Checks and limits](Literature/)
+
+
+## Earlier manuscripts | 早期论文
 
 [English paper](Submission/EN/OES_EN.pdf) · [中文论文](Submission/ZH/OES_ZH.pdf) · [EN source ZIP](downloads/OES_EN.zip) · [中文源文件](downloads/OES_ZH.zip) · [Reference inventory](Submission/evidence/references.csv) · [Methods and numerical checks](Submission/)
 

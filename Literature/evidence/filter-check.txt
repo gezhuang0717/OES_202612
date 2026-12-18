@@ -1,0 +1,10 @@
+{'rows': 57662, 'full': 10461} max abs errors keV (central, diagonal, bound, full) [4.00001409e-06 3.79808398e-07 2.27373675e-13 4.45572255e-08]
+R 4 2.5
+Roes 4 2.5
+K 6 3.0
+Abar 6 1.75
+G 8 4.5
+CD 9 2.25
+C 12 3.75
+End 6 3.0
+negative odd-Z contrasts 1002 of 1006
