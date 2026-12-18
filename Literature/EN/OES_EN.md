@@ -14,7 +14,7 @@ This study introduces a family of local mass filters to probe the interplay of p
 
 # Introduction
 
-Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers provide high-precision masses of short-lived nuclei, with Penning-trap uncertainties reaching a few keV or better \[1, 2, 3, 4, 5, 6\]. AME2020 \[7, 8\] provides evaluated atomic masses, while NUBASE2020 \[9\] distinguishes ground states and isomers. The corresponding data for the comparison come from AME2026 \[10, 11\] and NUBASE2026 \[12\], respectively. Two-nucleon separation energies and their differences reveal shell closures and their evolution far from stability \[1, 13, 14\]. Recent examples are the $N=32$ closure in calcium \[15\], the $N=50$ gap towards $^{78}$Ni \[16\], the $N=82$ gap below $Z=50$ \[17, 18, 19\] and the $N=126$ gap below $^{208}$Pb \[20\].
+Penning-trap, storage-ring and multi-reflection time-of-flight spectrometers provide high-precision masses of short-lived nuclei, with Penning-trap uncertainties reaching a few keV or better \[1, 2, 3, 4, 5, GeAg2024\]. AME2020 \[7, 8\] provides evaluated atomic masses, while NUBASE2020 \[9\] distinguishes ground states and isomers. The corresponding data for the comparison come from AME2026 \[10, 11\] and NUBASE2026 \[12\], respectively. Two-nucleon separation energies and their differences reveal shell closures and their evolution far from stability \[1, 13, 14\]. Recent examples are the $N=32$ closure in calcium \[15\], the $N=50$ gap towards $^{78}$Ni \[16\], the $N=82$ gap below $Z=50$ \[17, 18, 19\] and the $N=126$ gap below $^{208}$Pb \[20\].
 
 #### Odd--even staggering.
 
@@ -1070,7 +1070,7 @@ The filter inputs comprise evaluated masses \[8, 11\] and nuclear-state data \
 
 \[5\] Z. Ge *et al.*, [Phys. Rev. Lett. **127**, 272301](https://doi.org/10.1103/PhysRevLett.127.272301) (2021).
 
-\[6\] A. Jaries *et al.*, [Phys. Rev. Lett. **134**, 042501](https://doi.org/10.1103/PhysRevLett.134.042501) (2025).
+\[GeAg2024\] Z. Ge *et al.*, [Phys. Rev. Lett. **133**, 132503](https://doi.org/10.1103/PhysRevLett.133.132503) (2024).
 
 \[7\] W. J. Huang *et al.*, [Chin. Phys. C **45**, 030002](https://doi.org/10.1088/1674-1137/abddb0) (2021).
 
