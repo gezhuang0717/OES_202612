@@ -1,5 +1,7 @@
 # OES nuclear-mass diagnostics (AME2026)
 
+[AME2026 pairing exponent fits / 配对指数拟合](LD2026/exponent/README.md) · [Excel](LD2026/exponent/comparison.xlsx) · [Coefficients](LD2026/exponent/parameters.csv) · [Filter errors](LD2026/exponent/filters.csv) · [Code](LD2026/exponent/refit.py)
+
 [148-nuclide audit](coverage148/README.md) · [Excel](coverage148/AME148.xlsx) · [CSV](coverage148/AME148.csv) · [Reproduce](coverage148/check.py)
 
 All 148 red markers in AME2026 Part I Fig. 2 match the table additions. The text gives 142. No six exclusions can be identified.
@@ -123,7 +125,7 @@ Figure 14 now fits one column. Table XXIII identifies the fixed parameter sets b
 
 图 14 改为单栏，表 XXIII 采用第一作者姓氏。中英文投稿包分别包含主 TeX 文件和 14 幅矢量图，中文包另含字体。引文核查表列出 318 处引文，部分原文仍待核实。
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/0c9c67e5e6aba86a5a80324ff085d583028679d8.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Build verification](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/a5f205bc3fbfa565c8948f3cba78e50644317511.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Build verification](downloads/research/replay.log)
 
 [Fig. 14 English](Literature/EN/figures/endpoint.pdf) · [图 14 中文](Literature/ZH/figures/endpoint.pdf) · [60 isotopic chains](Literature/evidence/fig14_chains_keV.csv) · [360 isotope inputs](Literature/evidence/fig14_inputs.csv) · [Table XIX](Literature/evidence/table_XIX.csv) · [Fig. 10 sources](Literature/evidence/mass_sources.csv) · [Ref. 100](https://users.jyu.fi/~zgexy/CoN_PT/)
 

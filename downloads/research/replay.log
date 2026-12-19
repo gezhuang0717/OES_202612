@@ -1,7 +1,7 @@
 1. Text, references, equations and table contents
-EN references 100 citation keys used 318 unique DOI links 88 internal cross-references 162 figures 14 pages 36
+EN references 100 citation keys used 318 unique DOI links 88 internal cross-references 163 figures 14 pages 37
 EN contact, affiliation, typesetting and text checks passed
-ZH references 100 citation keys used 318 unique DOI links 88 internal cross-references 162 figures 14 pages 32
+ZH references 100 citation keys used 318 unique DOI links 88 internal cross-references 163 figures 14 pages 32
 ZH contact, affiliation, typesetting and text checks passed
 33 equations matched in English and Chinese
 23 tables matched in English and Chinese
@@ -16,17 +16,17 @@ ZH 3. Word, HTML, and Markdown checks passed
 EN 1602 [1.         0.91459742 0.0068032 ]
 ZH 1602 [1.         0.91465741 0.00683368]
 3. Source and PDF citation sequence, page order, package equality
-EN 36 pages
-162 cross-references, 100 references, 318 citation uses
+EN 37 pages
+163 cross-references, 100 references, 318 citation uses
 figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
 table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
 ZH 32 pages
-162 cross-references, 100 references, 318 citation uses
+163 cross-references, 100 references, 318 citation uses
 figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
 table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
-OES_EN_submission.zip 36 pages, 14 graphics, matched at 108 dpi 3198bb1b435019cbde5398eff17c17ceaf6f29bb265f35ab4e5fa0228e547b03
-OES_ZH_submission.zip 32 pages, 14 graphics, matched at 108 dpi 9c854697cc03f1f0faf8c43db2b377f28e9cb7802873e06480827bdee7e66191
-EN 36 pages, current TeX, PDF, graphics and fonts identical in ZIP. 100 linked entries. Deferred float warnings 3
+OES_EN_submission.zip 37 pages, 14 graphics, matched at 108 dpi ac9d0547f52555203abba5ef7ee8f20e0c7afb3bf592c5c3c40499e15150caa1
+OES_ZH_submission.zip 32 pages, 14 graphics, matched at 108 dpi 48d357f38d3a6f28d7d169713d334d0245776aac314fb8c74f8772f35b00e5fc
+EN 37 pages, current TeX, PDF, graphics and fonts identical in ZIP. 100 linked entries. Deferred float warnings 3
 ZH 32 pages, current TeX, PDF, graphics and fonts identical in ZIP. 100 linked entries. Deferred float warnings 3
 64 basis and parity cases passed for each identity, with exact rational arithmetic
 Zhang Eq. (6) at (Z-1,N-1) = 4 times the per-pair double difference at (Z,N)
@@ -38,7 +38,24 @@ ZH 318 keys and line numbers match the manuscript in order
 [120.349, 124.076, 142.709, 161.341, 179.974, 198.606, 217.239, 235.871, 254.504, 273.137, 291.769, 310.402, 329.034, 347.667, 366.299, 384.932, 403.565, 422.197, 440.83, 459.462] [327.08, 325.217, 306.595, 287.973, 269.35, 250.728, 232.106, 213.483, 194.861, 176.238, 157.616, 138.994, 120.371, 101.749]
 PASS 148 0 0
 Verified all 444 workbook link targets against source page references
-min Z,N 0 2020, 2026, added, removed 2550 2687 148 11
-min Z,N 8 2020, 2026, added, removed 2457 2592 146 11
-140 previously extrapolated + 8 absent. Exclude 9N and 18Mg for LD fits. 28O is absent from BSkG4.
-597 files verified
+model    method        p  rms_MeV  blocked_MeV  pair100  frozen146_MeV    volume   surface  coulomb  symmetry      pair   SE_MeV  surface_sym    wigner  diffuse  curvature
+  LD5 reference 0.500000 3.178259     3.500307 1.204159       4.620281 15.493147 17.100589 0.700655 22.706357 12.041588 0.166396          NaN       NaN      NaN        NaN
+  LD5      CV26 0.552071 3.178619     3.500076 1.183530            NaN 15.493409 17.101527 0.700669 22.706829 15.042528 0.166296          NaN       NaN      NaN        NaN
+  LD5 profile26 0.470242 3.178205     3.500638 1.213782            NaN 15.492990 17.100028 0.700647 22.706075 10.583374 0.166468          NaN       NaN      NaN        NaN
+  LD9 reference 0.364956 2.445697     2.697404 1.186757       2.918272 16.368219 23.730274 0.740305 31.875613  6.371974 0.124528    57.077711 55.399266 1.408071  -9.571030
+  LD9      CV26 0.423086 2.445674     2.697127 1.175475            NaN 16.364392 23.702387 0.740113 31.868607  8.248710 0.124561    57.050817 55.456291 1.403242  -9.528521
+  LD9 profile26 0.397034 2.445627     2.697184 1.181246            NaN 16.366128 23.715005 0.740200 31.871810  7.352057 0.124547    57.063029 55.430811 1.405398  -9.547786
+model axis filter sample    n    method    rms_keV    SE_keV  delta_keV      low95    high95
+  LD5    n     D3    all 2341 reference 383.729692 25.441466   0.000000   0.000000  0.000000
+  LD5    n     D3    all 2341      CV26 397.682217 28.719437  13.952524   6.198601 22.210837
+  LD5    n     D3    all 2341 profile26 377.452454 23.600484  -6.277238 -10.946098 -1.895377
+  LD5    n   Roes    all 2136 reference 318.748417 17.183157   0.000000   0.000000  0.000000
+  LD5    n   Roes    all 2136      CV26 318.390305 17.129865  -0.358113  -0.671577 -0.132391
+  LD5    n   Roes    all 2136 profile26 318.963948 17.214416   0.215531   0.088698  0.389601
+  LD9    n     D3    all 2341 reference 330.197227 15.447835   0.000000   0.000000  0.000000
+  LD9    n     D3    all 2341      CV26 334.105585 17.700030   3.908358  -1.961353  9.761748
+  LD9    n     D3    all 2341 profile26 331.631499 16.649971   1.434273  -1.772324  4.590135
+  LD9    n   Roes    all 2136 reference 313.421481 17.707034   0.000000   0.000000  0.000000
+  LD9    n   Roes    all 2136      CV26 313.077301 17.659477  -0.344180  -0.590206 -0.148084
+  LD9    n   Roes    all 2136 profile26 313.230988 17.681106  -0.190493  -0.322808 -0.083211
+603 files verified

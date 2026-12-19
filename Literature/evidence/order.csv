@@ -11,8 +11,8 @@ EN,figure,9,fig:oddproton,1031,1061,20,23
 EN,figure,10,fig:recent,1217,1229,24,27
 EN,figure,11,fig:K90,1237,1284,24,28
 EN,figure,12,fig:screen,1293,1307,26,29
-EN,figure,13,ldfig,1435,1437,30,32
-EN,figure,14,newendpoint,1460,1464,31,33
+EN,figure,13,ldfig,1442,1444,31,33
+EN,figure,14,newendpoint,1467,1471,31,34
 EN,table,I,tab:kernels,277,350,6,8
 EN,table,II,tab:modelrms,379,382,8,8
 EN,table,III,tab:filters,446,463,9,10
@@ -34,8 +34,8 @@ EN,table,XVIII,tab:paircov,1250,1256,25,28
 EN,table,XIX,tab:revisions,1295,1314,26,29
 EN,table,XX,tab:cands,1300,1339,27,30
 EN,table,XXI,ldparam,1367,1369,29,30
-EN,table,XXII,covall,1397,1398,30,31
-EN,table,XXIII,histuq,1447,1451,31,32
+EN,table,XXII,covall,1404,1405,31,32
+EN,table,XXIII,histuq,1454,1458,31,32
 ZH,figure,1,fig:kernels,298,304,5,6
 ZH,figure,2,fig:compare,495,497,7,9
 ZH,figure,3,fig:mapn,614,620,9,11
@@ -48,8 +48,8 @@ ZH,figure,9,fig:oddproton,1027,1057,16,21
 ZH,figure,10,fig:recent,1213,1225,19,24
 ZH,figure,11,fig:K90,1233,1280,20,25
 ZH,figure,12,fig:screen,1289,1305,22,26
-ZH,figure,13,ldfig,1433,1435,26,28
-ZH,figure,14,newendpoint,1458,1462,27,29
+ZH,figure,13,ldfig,1440,1442,26,28
+ZH,figure,14,newendpoint,1465,1469,28,30
 ZH,table,I,tab:kernels,278,351,5,6
 ZH,table,II,tab:modelrms,380,383,6,6
 ZH,table,III,tab:filters,449,466,7,8
@@ -71,5 +71,5 @@ ZH,table,XVIII,tab:paircov,1246,1252,20,23
 ZH,table,XIX,tab:revisions,1292,1312,22,25
 ZH,table,XX,tab:cands,1298,1337,22,26
 ZH,table,XXI,ldparam,1365,1367,23,27
-ZH,table,XXII,covall,1395,1396,26,27
-ZH,table,XXIII,histuq,1445,1449,27,28
+ZH,table,XXII,covall,1402,1403,26,27
+ZH,table,XXIII,histuq,1452,1456,27,29
