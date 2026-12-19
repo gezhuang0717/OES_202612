@@ -17,7 +17,7 @@
 16,Kondev2021,7,context checked,NUBASE2020 distinguishes ground and isomeric states.,https://iopscience.iop.org/article/10.1088/1674-1137/abddae/pdf,isomer,2 3 5 6 8 10 11 13,40d093adc9c583ffab8f7c2a4047aeb213329ab0fe55674be7adc4a048f551bb
 17,AME2026a,10,passage checked,Page 21 confirms 142 and 1442. The Zr-80 input is 26Er.A and Pt-204 has input 26Fe.C.,https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320,142 nuclides,21,b57f452a104005c2fb1df44a1246d8b04f426af5e131dd0e0adab6d32af4e16b
 18,AME2026b,43,passage checked,Reference register pp. 467–468 lists 2026Er.A and 2026Fe.C as private communications. Tabulated excess digits are checked separately in the machine-readable AME file.,https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120003.pdf#page=468,2026Er.A,467,75746592ef3e7a2ee5f2fbd217bb5a0da68c50de8f2ce884f2f1e92476297b19
-19,NUBASE2026,9,context checked,NUBASE2026 provides state properties and isomer assignments. Individual assignments need row-level evidence.,https://amdc.impcas.ac.cn/masstables/Ame2026/Kondev_2026_Chinese_Phys._C_50_120001.pdf,isomer,1 2 4 5 6 8 9 11,dd26f349e91a3b7779fd42692e1a4ea055bc5c378a79e4aa2114520ff27e9b68
+19,NUBASE2026,9,context checked,"NUBASE2026 provides state properties and isomer assignments. Ground-state rows checked for Sn-133, Sb-133, Pb-209, Bi-209, Sb-134 (tentative 0-) and Bi-210. Orbital assignments are interpretations.",https://amdc.impcas.ac.cn/masstables/Ame2026/Kondev_2026_Chinese_Phys._C_50_120001.pdf,isomer,1 2 4 5 6 8 9 11,dd26f349e91a3b7779fd42692e1a4ea055bc5c378a79e4aa2114520ff27e9b68
 20,Sorlin2008,2,context checked,Review supports the evolution of magic numbers. Specific Mg and Si passages need separate checks.,https://arxiv.org/abs/0805.2561,magic numbers,1 3 4 6 23 30 32 42,85f6a8da9e31f5fcb99ac682b3200d9484def5dcb3f1676905aa84b836e758d4
 21,Otsuka2020,2,context checked,Review of shell evolution and interaction mechanisms. Region-by-region verification pending.,https://arxiv.org/abs/1805.06501,shell evolution,2 4 5 6 8 16 17 19,2a4e6cae241fab5c1eca415dc3444a47f87017d21ead8d765226ab5fae91b16d
 22,RosenbuschK,1,passage checked,Reported drop in the K separation energy about 3 MeV.,https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevLett.114.202501/fulltext,about 3 MeV,3,3a6dc830b125da5e623e8e6595514389658916c2dd984091b74f4efcc3941b2e
@@ -39,13 +39,13 @@
 38,Dobaczewski2001,7,context checked,Analysis relates odd-even binding variations and level spacing. This need not equal a pure pairing gap.,https://arxiv.org/abs/nucl-th/0003019,single-particle,1 2 3 4 5 6 7 8,e33278bd3be180dae3be9fdad79550b865df284b1f8a6c8768634c20527d8048
 39,Duguet2002b,1,context checked,Mean-field and pairing contributions are discussed. Detailed repeated uses require individual checks.,https://arxiv.org/abs/nucl-th/0105050,odd-even,1 2 3 4 5 8 10 11,9ed35bf3f5e4126c01d5c33b1628dbec9fde12694f70c9e581ffdf21d119160f
 40,Changizi2015,2,context checked,Adjacent three-point indicators are compared. Check the centering and sign convention in each use.,https://arxiv.org/abs/1508.01946,three-point,1 2,80a3a1495a78bb63b9e667391ccd9261ef8b2d749f0766c8e6d494e08f6caa8a
-41,Litvinov2005,1,context checked,"Isospin dependence of staggering is discussed, with possible additional contributions.",https://arxiv.org/abs/nucl-th/0508003,isospin,1 2 4,fe97786ad7389cac6ccbd152eb29b2a48d623e9f1c0d026b8ea05731891705ac
+41,Litvinov2005,2,context checked,Page 1 gives 12/sqrt(A) MeV as an average trend near stability. Isospin dependence is discussed separately.,https://arxiv.org/abs/nucl-th/0508003,isospin,1 2 4,fe97786ad7389cac6ccbd152eb29b2a48d623e9f1c0d026b8ea05731891705ac
 42,Bertsch2009,2,context checked,"Comparison of three-, four- and five-point differences in a self-consistent framework.",https://arxiv.org/abs/0812.0747,odd-even,1,b91e29ff1c1e65361694d29fb1d1dc9c646a7b7f20cbdf4cf9ef674f420d3f8e
 43,Hove2013,3,context checked,Table II treats parity groups. The present analysis uses its own samples.,https://arxiv.org/abs/1408.6166,Table II,6 8 9 10,fefb70cf57f9b68de4af98c92da1766c316be200aee37d18eb17dccf85448c04
 44,Hakala2012,2,context checked,Sn-region staggering is examined in the discussion of Fig. 4.,https://arxiv.org/abs/1203.0958,staggering,1 3 4,975fa7cfd93aff375b55890f928068d2b2de2758c306a780c7018740e98add40
 45,Coraggio2013,1,context checked,Odd-even staggering near the Sn closure is a subject of the study.,https://arxiv.org/abs/1307.5743,staggering,1 2,c37672faab607ff331d7c893dd3c96b2298f52f459e8921896615f90983223bf
 46,Vilen2018,1,context checked,Neutron pairing and the N=100 subshell are discussed in the rare-earth region.,https://arxiv.org/abs/1801.08940,pairing,1 3 4 5,8d7683f834d6bf847b7bc1834e9e46c62c091aeac598bd125e90045c5e371887
-47,Vogel1984,3,unresolved,,https://doi.org/10.1016/0370-2693(84)91068-2,,,
+47,Vogel1984,2,unresolved,,https://doi.org/10.1016/0370-2693(84)91068-2,,,
 48,Zhang1989,5,unresolved,,https://doi.org/10.1016/0370-2693(89)91273-2,,,
 49,Cakirli2005,2,unresolved,,https://doi.org/10.1103/PhysRevLett.94.092501,,,
 50,Brenner2006,2,unresolved,,https://doi.org/10.1103/PhysRevC.73.034315,,,
@@ -86,7 +86,7 @@
 85,LDI19,2,context checked,Eq. (19) gives the binding-energy combination. The sign transformation is separate manuscript algebra.,https://arxiv.org/pdf/1810.11210,(19),2 9 10 12,13f40db35e64302fb80dabf33bddda83405e89f91306625fb930e92f4142494f
 86,Audi2017,3,context checked,NUBASE2016 covers isomeric and ground-state properties.,https://hepnp.ihep.ac.cn/fileZGWLC/journal/article/zgwlc/2017/3/PDF/20170301.pdf,isomer,1 2 4 5 6 15 18 19,478394f794ec3aa475d837f5d5d34a6ea79d35afc7a5a2f8f3ffa41176febcc2
 87,Efron,1,context checked,Bootstrap methodology only. The choice of chain as resampling unit is made in this manuscript.,https://blogs.helsinki.fi/bk-club/files/2012/05/Efron_Bootstrap_AS1979.pdf,bootstrap,1,284417cca3a5499e50c0b0539ba66eeefe923b9f4d06e1149491483213a20c47
-88,HeydeWood2011,1,unresolved,,https://doi.org/10.1103/RevModPhys.83.1467,,,
+88,HeydeWood2011,1,passage checked,Section on Z near 82 and Fig. 9 discuss shape coexistence in neutron-deficient Hg and Pb. The OES interpretation is a hypothesis of the present study.,https://eclass.uoa.gr/modules/document/file.php/PHYS221/%CE%94%CE%B9%CE%B1%CE%BB%CE%AD%CE%BE%CE%B5%CE%B9%CF%82-%CE%98%CE%9C/heyde2011.pdf,,,
 89,Marsh2018,1,context checked,Hg shape staggering is investigated with nuclear spectroscopy. The paper does not supply the current filter residuals.,https://lirias.kuleuven.be/retrieve/8a11fb37-7091-4b93-aeb0-155d952cb665,shape-staggering,1 2 3 4 6 7,f98f5509774e7d4a2514fc7a4837c3401a37ae48df4b5028729e59a1646ffca5
 90,Simpson2026,1,passage checked,"Table I, Sb-137 and Sb-138, -60037(20) and -54379(68) keV.",https://arxiv.org/pdf/2607.05647,-54379(68),4,cd62e6fada7f1960cca9dfd27002ad9660b851e132ccf5b2ec95e4e7ee296162
 91,RauschBa,4,passage checked,Table I. Six Ba mass excesses and uncertainties matched.,https://arxiv.org/pdf/2612.07157,-64886.4(13),3 4,c86fd035d8132ffc2dc74c3fa2f57f8806e68187eadaed228a7e92ce8c5cca6d
@@ -97,5 +97,5 @@
 96,Ropke,1,passage checked,Liquid-drop slide gives all five coefficients including 11.18 MeV for pairing.,https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf,,,
 97,PTD,1,passage checked,Page 1 gives the five coefficients and pairing prescription.,https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf,,,
 98,RG,1,passage checked,"Equation (7), p. 2. Shell term omitted by the present analysis.",https://arxiv.org/pdf/nucl-th/0608064,15.7827,2,b25552015b12f3918dc3136982b4d7e79f33ff9f38e320adc48c291b4ad7af3c
-99,RIPL4,1,web resource,Repository identified. Exact mass-file version requires separate provenance.,https://github.com/IAEA-NDS/RIPL-4,,,
+99,RIPL4,1,web resource,"WS4, HFB-27 and FRDM(2012) mass tables matched the IAEA-NDS/RIPL-4 blobs at 9fab0be.",https://github.com/IAEA-NDS/RIPL-4,,,
 100,JYUchart,1,web resource,Chart page and author identified. The URL was checked in the manuscripts.,https://users.jyu.fi/~zgexy/CoN_PT/,,,

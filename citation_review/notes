@@ -5,7 +5,7 @@
 14 AME2020 least-squares adjustment and evaluation methodology.
 15 AME2020 tabulated mass excesses. The filter values in this paper are recalculations.
 16 NUBASE2020 distinguishes ground and isomeric states.
-19 NUBASE2026 provides state properties and isomer assignments. Individual assignments need row-level evidence.
+19 NUBASE2026 provides state properties and isomer assignments. Ground-state rows checked for Sn-133, Sb-133, Pb-209, Bi-209, Sb-134 (tentative 0-) and Bi-210. Orbital assignments are interpretations.
 20 Review supports the evolution of magic numbers. Specific Mg and Si passages need separate checks.
 21 Review of shell evolution and interaction mechanisms. Region-by-region verification pending.
 23 Substantial N=32 gap in Sc and Ca from the storage-ring data.
@@ -20,7 +20,7 @@
 38 Analysis relates odd-even binding variations and level spacing. This need not equal a pure pairing gap.
 39 Mean-field and pairing contributions are discussed. Detailed repeated uses require individual checks.
 40 Adjacent three-point indicators are compared. Check the centering and sign convention in each use.
-41 Isospin dependence of staggering is discussed, with possible additional contributions.
+41 Page 1 gives 12/sqrt(A) MeV as an average trend near stability. Isospin dependence is discussed separately.
 42 Comparison of three-, four- and five-point differences in a self-consistent framework.
 43 Table II treats parity groups. The present analysis uses its own samples.
 44 Sn-region staggering is examined in the discussion of Fig. 4.
