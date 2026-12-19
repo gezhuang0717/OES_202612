@@ -80,7 +80,7 @@ First differences give the separation energies, $S_n(N)=B(N)-B(N-1)$ and $S_{2n}
 
 #### Pairing and odd--even staggering.
 
-A nucleus with an odd number of neutrons (or protons) is less bound than the average of its even neighbours. In the BCS description of pairing the odd nucleon occupies, or blocks, one single-particle level and takes no part in pair scattering. The energy cost is about one quasiparticle energy, at least the pairing gap $\Delta$ \[36, 83, 84\]; empirically $\Delta\approx12/\sqrt{A}$ MeV, about 1 MeV in medium-mass nuclei \[47\]. Finite-difference indicators of this odd--even staggering (OES), such as $\Delta^{(3)}$, are not pure pairing: the spacing of the single-particle levels at the Fermi surface and the shape polarisation by the odd nucleon also contribute \[37, 38, 42\]. Because pairing correlations depend on the level density near the Fermi surface, which is low at closed shells, the OES around shell closures tests the interplay of shells and pairing \[40\].
+A nucleus with an odd number of neutrons (or protons) is less bound than the average of its even neighbours. In the BCS description of pairing the odd nucleon occupies, or blocks, one single-particle level and takes no part in pair scattering. The energy cost is about one quasiparticle energy, at least the pairing gap $\Delta$ \[36, 83, 84\]. Near stability, the empirical expression $12/\sqrt{A}$ MeV describes the average scale of odd--even staggering ($1$ MeV at $A=144$) \[41\]. Finite-difference indicators of this odd--even staggering (OES), such as $\Delta^{(3)}$, are not pure pairing: the spacing of the single-particle levels at the Fermi surface and the shape polarisation by the odd nucleon also contribute \[37, 38, 42\]. Because pairing correlations depend on the level density near the Fermi surface, which is low at closed shells, the OES around shell closures tests the interplay of shells and pairing \[40\].
 
 #### Proton--neutron interaction.
 
@@ -674,7 +674,7 @@ The distinction between the local minimum and its magnitude is most apparent in 
 
 #### Configurations.
 
-The evaluated ground-state spins and parities \[19\] constrain a shell-model interpretation. The ground states of $^{133}$Sn ($7/2^-$) and $^{133}$Sb ($7/2^+$) are the $\nu f_{7/2}$ and $\pi g_{7/2}$ single-particle states, and those of $^{209}$Pb ($9/2^+$) and $^{209}$Bi ($9/2^-$) the $\nu g_{9/2}$ and $\pi h_{9/2}$ states; the odd--odd ground states of $^{134}$Sb (tentative $0^-$) and $^{210}$Bi ($1^-$) are consistent with members of the $\pi g_{7/2}\nu f_{7/2}$ and $\pi h_{9/2}\nu g_{9/2}$ multiplets. The deep minimum at $N=N_c+1$ coincides with these first odd--odd nuclei beyond the cores, in which a single proton--neutron pair outside the core contributes its interaction energy; $-C_{\Delta,n}$ measures the corresponding reduction of the neutron OES. That the contrast recovers as neutrons are added is consistent with this pair energy being diluted as pairing correlations among the added neutrons develop; a quantitative account needs shell-model calculations.
+The evaluated ground-state spins and parities \[19\] constrain a shell-model interpretation. The ground states of $^{133}$Sn ($7/2^-$) and $^{133}$Sb ($7/2^+$) are consistent with the $\nu f_{7/2}$ and $\pi g_{7/2}$ single-particle states, and those of $^{209}$Pb ($9/2^+$) and $^{209}$Bi ($9/2^-$) with the $\nu g_{9/2}$ and $\pi h_{9/2}$ states; the odd--odd ground states of $^{134}$Sb (tentative $0^-$) and $^{210}$Bi ($1^-$) are consistent with members of the $\pi g_{7/2}\nu f_{7/2}$ and $\pi h_{9/2}\nu g_{9/2}$ multiplets. The deep minimum at $N=N_c+1$ coincides with these first odd--odd nuclei beyond the cores, in which a single proton--neutron pair outside the core contributes its interaction energy; $-C_{\Delta,n}$ measures the corresponding reduction of the neutron OES. That the contrast recovers as neutrons are added is consistent with this pair energy being diluted as pairing correlations among the added neutrons develop; a quantitative account needs shell-model calculations.
 
 #### Sensitivity to mass correlations.
 
@@ -981,7 +981,7 @@ For a signed basis vector $h$ the conditional fit variance is $h^{T}C_a h$. For 
 
 For each odd-$N$ nucleus with both adjacent masses available at fixed $Z$, the residual in Table XXIII is $\epsilon_3=\Delta^{(3)}_{n,\mathrm{model}}-\Delta^{(3)}_{n,\mathrm{AME2026}}$ \[Eq. (4)\]. With $e_B=B_{\mathrm{model}}-B_{\mathrm{AME2026}}$, it equals $[e_B(N+1)-2e_B(N)+e_B(N-1)]/2$. This tests local staggering, whereas $R^{\mathrm{OES}}_n$ measures its change over two neutrons. The mass rms error decreases from LD5 to LD9. The reduction in the odd-$N$ three-point rms error is smaller. Both fits use the evaluated masses in their respective samples.
 
-**Table XXIII.** Liquid-drop parameters and rms errors. The fixed parameters are taken from Röpke \[96\], Teixeira-Dias \[97\] and Royer and Gautier \[98\]. The shell correction in Eq. (7) of the last reference is omitted. The five coefficients are in MeV and the pairing exponent $p$ is dimensionless. LD5 and LD9 parameters are given in Table XXI. The AME2020 \[15\] and AME2026 \[18\] columns give mass rms errors in MeV. The final column gives the rms error in keV of the neutron three-point indicator at 1185 odd-$N$ centers in AME2026. Uncertainties are standard errors from 5000 whole-chain bootstrap samples at fixed coefficients.
+**Table XXIII.** Liquid-drop parameters and rms errors. The fixed parameters are taken from Röpke \[96\], Teixeira-Dias \[97\] and Royer and Gautier \[98\]. The Royer calculation omits the shell correction in Eq. (7) of the preprint. The five coefficients are in MeV and the pairing exponent $p$ is dimensionless. LD5 and LD9 parameters are given in Table XXI. The AME2020 \[15\] and AME2026 \[18\] columns give mass rms errors in MeV. The final column gives the rms error in keV of the neutron three-point indicator at 1185 odd-$N$ centers in AME2026. Uncertainties are standard errors from 5000 whole-chain bootstrap samples at fixed coefficients.
 
   Set                   $a_v$     $a_s$     $a_c$     $a_a$   $a_p$    $p$         AME2020         AME2026   $\mathrm{rms}(\epsilon_3)$
   --------------- ----------- --------- --------- --------- ------- ------ --------------- --------------- ----------------------------
@@ -1168,7 +1168,7 @@ The filters use AME2020 and AME2026 masses \[15, 18\]. Nuclear-state assignment
 
 \[32\] D. Lunney *et al.*, [Phys. Rev. C **112**, 034307](https://doi.org/10.1103/dhbh-12sc) (2025).
 
-\[33\] M. Bender *et al.*, [arXiv:nucl-th/0110057](https://arxiv.org/abs/nucl-th/0110057) (2001).
+\[33\] M. Bender *et al.*, Eur. Phys. J. A **14**, 23 (2002), [arXiv:nucl-th/0110057](https://arxiv.org/abs/nucl-th/0110057).
 
 \[34\] E. Minaya Ramirez *et al.*, [Science **337**, 1207](https://doi.org/10.1126/science.1225636) (2012).
 
@@ -1268,9 +1268,9 @@ The filters use AME2020 and AME2026 masses \[15, 18\]. Nuclear-state assignment
 
 \[82\] C. F. von Weizsäcker, [Z. Phys. **96**, 431 (1935)](https://doi.org/10.1007/BF01337700).
 
-\[83\] A. Bohr and B. R. Mottelson, *Nuclear Structure, Vol. I: Single-Particle Motion* (W. A. Benjamin, New York, 1969).
+\[83\] A. Bohr and B. R. Mottelson, [*Nuclear Structure, Vol. I: Single-Particle Motion*](https://cir.nii.ac.jp/crid/1971712334830817292) (W. A. Benjamin, New York, 1969).
 
-\[84\] P. Ring and P. Schuck, *The Nuclear Many-Body Problem* (Springer, Berlin, 1980).
+\[84\] P. Ring and P. Schuck, [*The Nuclear Many-Body Problem*](https://link.springer.com/book/9783540212065) (Springer, Berlin, 1980).
 
 \[85\] B. S. Ishkhanov et al., [Chin. Phys. C **43**, 014104 (2019)](https://doi.org/10.1088/1674-1137/43/1/014104), Eq. (19).
 
@@ -1298,8 +1298,8 @@ The filters use AME2020 and AME2026 masses \[15, 18\]. Nuclear-state assignment
 
 \[97\] P. Teixeira-Dias, [The semi-empirical mass formula](https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf), PH2510, Royal Holloway, University of London, p. 1.
 
-\[98\] G. Royer and C. Gautier, [arXiv:nucl-th/0608064](https://arxiv.org/abs/nucl-th/0608064), Eqs. (5) and (7).
+\[98\] G. Royer and C. Gautier, [Phys. Rev. C **73**, 067302](https://doi.org/10.1103/PhysRevC.73.067302) (2006), [arXiv:nucl-th/0608064](https://arxiv.org/abs/nucl-th/0608064), Eqs. (5) and (7).
 
-\[99\] *Reference Input Parameter Library RIPL-4, nuclear mass tables provided by S. Goriely*, IAEA Nuclear Data Section (2024).
+\[99\] [*Reference Input Parameter Library RIPL-4, nuclear mass tables provided by S. Goriely*](https://github.com/IAEA-NDS/RIPL-4), IAEA Nuclear Data Section (2024).
 
 \[100\] Z. Ge, [Chart of Nuclides and Periodic Table](https://users.jyu.fi/~zgexy/CoN_PT/), University of Jyväskylä (accessed 18 December 2026).

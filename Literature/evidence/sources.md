@@ -44,13 +44,13 @@ Evidence levels refer to individual sources. Numerical results of this study req
 |38|[Odd-even staggering of binding energies as a consequence of pairing and mean-field effects](https://doi.org/10.1103/PhysRevC.63.024308)|PDF located|Model analysis of mass filters for pairing and single-particle spacings.|
 |39|[Pairing correlations. Part 2. Microscopic analysis of odd-even mass staggering in nuclei](https://doi.org/10.1103/PhysRevC.65.014311)|PDF located|Microscopic origin of staggering and mean-field contributions.|
 |40|[Empirical pairing gaps, shell effects, and di-neutron spatial correlation in neutron-rich nuclei](https://doi.org/10.1016/j.nuclphysa.2015.04.010)|PDF located|Even-N three-point expression with odd centre N−1. B is positive binding energy. Source orders arguments N,Z.|
-|41|[Isospin Dependence in the Odd-Even Staggering of Nuclear Binding Energies](https://doi.org/10.1103/PhysRevLett.95.042501)|PDF located|Isospin dependence of pairing indicators.|
+|41|[Isospin Dependence in the Odd-Even Staggering of Nuclear Binding Energies](https://doi.org/10.1103/PhysRevLett.95.042501)|PDF located|Isospin dependence and the average 12/√A MeV trend near stability (p. 1).|
 |42|[Odd-even mass differences from self-consistent mean field theory](https://doi.org/10.1103/PhysRevC.79.034306)|PDF located|Density-functional analysis of odd-even mass differences.|
 |43|[Global phenomenological descriptions of nuclear odd-even mass staggering](https://doi.org/10.1103/PhysRevC.88.064329)|PDF located|Global OES systematics. Table II treats odd and even proton numbers separately.|
 |44|[Precision Mass Measurements beyond 132Sn: Anomalous Behavior of Odd-Even Staggering of Binding Energies](https://doi.org/10.1103/PhysRevLett.109.032501)|PDF located|Mass measurements near 132Sn. Table I gives individual errors. No priority claim.|
 |45|[Behavior of odd-even mass staggering around 132Sn](https://doi.org/10.1103/PhysRevC.88.041304)|PDF located|Shell-model account of neutron staggering beyond 132Sn.|
 |46|[Precision Mass Measurements on Neutron-Rich Rare-Earth Isotopes at JYFLTRAP: Reduced Neutron Pairing and Implications for r -Process Calculations](https://doi.org/10.1103/PhysRevLett.120.262701)|PDF located|Measured rare-earth chains constrain neutron pairing. The conclusion is regional.|
-|47|[Is there neutron-proton pairing in medium heavy nuclei?](https://doi.org/10.1016/0370-2693(84)91068-2)|Abstract|Nonuniversal pairing trends and conventional 12/√A estimate. This scale is illustrative.|
+|47|[Is there neutron-proton pairing in medium heavy nuclei?](https://doi.org/10.1016/0370-2693(84)91068-2)|Abstract|Regional variation in pairing trends. Full text required.|
 |48|[Empirical proton-neutron interaction energies. Linearity and saturation phenomena](https://doi.org/10.1016/0370-2693(89)91273-2)|Abstract|Empirical proton-neutron interactions extracted from masses.|
 |49|[Proton-Neutron Interactions and the New Atomic Masses](https://doi.org/10.1103/PhysRevLett.94.092501)|Abstract|Mass double differences and shell structure.|
 |50|[Valence proton-neutron interactions throughout the mass surface](https://doi.org/10.1103/PhysRevC.73.034315)|Abstract|Valence proton-neutron interaction systematics.|
@@ -101,6 +101,6 @@ Evidence levels refer to individual sources. Numerical results of this study req
 |95|[On the coefficients of the liquid drop model mass formulae and nuclear radii](https://doi.org/10.1016/j.nuclphysa.2008.04.002)|PDF located|Alternative charge and surface terms in liquid-drop fits.|
 |96|[Equation of state for nuclear matter with correlations and clustering](https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf)|Specific passage|Bethe-Weizsaecker mass formula slide. Fixed coefficients, no reported parameter covariance used.|
 |97|[The semi-empirical mass formula](https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf)|Specific passage|PH2510 p. 1. Fixed teaching example with its own A exponent.|
-|98|[On the coefficients and terms of the liquid drop model and mass formula](https://arxiv.org/abs/nucl-th/0608064)|PDF located|Eqs. (5) and (7). The present comparison removes the shell correction.|
+|98|[Coefficients and terms of the liquid drop model and mass formula](https://doi.org/10.1103/PhysRevC.73.067302)|PDF located|Eqs. (5) and (7). The present comparison removes the shell correction.|
 |99|[Reference Input Parameter Library RIPL-4](https://github.com/IAEA-NDS/RIPL-4)|Web resource|IAEA RIPL-4 repository and local table readmes for WS4, HFB-27 and FRDM-2012 only.|
 |100|[Chart of Nuclides and Periodic Table](https://users.jyu.fi/~zgexy/CoN_PT/)|Web resource|Chart of Nuclides and Periodic Table at the University of Jyväskylä.|

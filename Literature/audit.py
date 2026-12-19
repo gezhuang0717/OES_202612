@@ -17,12 +17,12 @@ for lang in ['EN','ZH']:
  pdf=subprocess.check_output(['pdftotext','-layout',p.with_suffix('.pdf'),'-'],stderr=-3).decode()
  urls=subprocess.check_output(['pdfinfo','-url',p.with_suffix('.pdf')],stderr=-3).decode()
  assert 'mailto:zhuang.z.ge@jyu.fi' in urls
- assert 'users.jyu.fi' in urls and 'github' not in urls.lower()
+ assert 'users.jyu.fi' in urls and 'github' not in urls.replace('https://github.com/IAEA-NDS/RIPL-4','').lower()
  doc=zipfile.ZipFile(p.with_suffix('.docx'))
  assert doc.testzip() is None
  for kind,v in [('TeX',s),('PDF',pdf),('Word',doc.read('word/document.xml').decode()+doc.read('docProps/core.xml').decode()),('HTML',re.sub(r'data:[^"]+','',p.with_suffix('.html').read_text())),('MD',p.with_suffix('.md').read_text())]:
     v=unicodedata.normalize('NFKC',v)
-    assert 'github' not in v.lower(),(lang,kind)
+    assert 'github' not in v.replace('https://github.com/IAEA-NDS/RIPL-4','').lower(),(lang,kind)
     assert 'zhuang.z.ge@jyu.fi' in v and '40014' in v,(lang,kind)
     bad=re.findall(r'ChatGPT|OpenAI|Claude|Codex|GPT-[0-9]|AI.generated|draft version|V4\.[345]|placeholder|待补|人工智能|草稿',v,re.I)
     assert not bad,(lang,kind,bad[:2])

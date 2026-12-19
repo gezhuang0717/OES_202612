@@ -80,7 +80,7 @@ Sn 附近跨越 $N=82$ 时中子奇偶交错的下降与越过闭壳后的演化
 
 #### 对关联与奇偶交错。
 
-中子（或质子）数为奇数的原子核，其结合比相邻偶数核的平均值弱。在对关联的 BCS 描述中， 奇核子占据（阻塞）一个单粒子能级，不参与对散射。其能量代价约为一个准粒子能量，至少等于对能隙 $\Delta$ \[36, 83, 84\]；经验上 $\Delta\approx12/\sqrt{A}$ MeV，在中等质量核中约为 1 MeV \[47\]。这种奇偶交错（OES）的有限差分指标（如 $\Delta^{(3)}$）并不是纯粹的对关联：费米面处单粒子能级的间距 以及奇核子引起的形状极化也有贡献 \[37, 38, 42\]。由于对关联依赖于费米面附近的能级密度， 而闭壳处能级密度较低，壳闭合附近的奇偶交错可用来检验壳结构与对关联之间的相互作用 \[40\]。
+中子（或质子）数为奇数的原子核，其结合比相邻偶数核的平均值弱。在对关联的 BCS 描述中， 奇核子占据（阻塞）一个单粒子能级，不参与对散射。其能量代价约为一个准粒子能量，至少等于对能隙 $\Delta$ \[36, 83, 84\]。在稳定线附近，经验式 $12/\sqrt{A}$ MeV 描述奇偶交错的平均尺度， 在 $A=144$ 时为 1 MeV \[41\]。这种奇偶交错（OES）的有限差分指标（如 $\Delta^{(3)}$）并不是纯粹的对关联：费米面处单粒子能级的间距 以及奇核子引起的形状极化也有贡献 \[37, 38, 42\]。由于对关联依赖于费米面附近的能级密度， 而闭壳处能级密度较低，壳闭合附近的奇偶交错可用来检验壳结构与对关联之间的相互作用 \[40\]。
 
 #### 质子--中子相互作用。
 
@@ -676,7 +676,7 @@ $C_{\Delta,n}$ 有 99.6% 为负（统计范围为全部 1006 个奇 $Z$ 合格�
 
 #### 组态。
 
-评价的基态自旋和宇称 \[19\] 为壳模型解释提供约束。 $^{133}$Sn（$7/2^-$）和 $^{133}$Sb（$7/2^+$）的基态分别是 $\nu f_{7/2}$ 和 $\pi g_{7/2}$ 单粒子态， $^{209}$Pb（$9/2^+$）和 $^{209}$Bi（$9/2^-$）的基态分别是 $\nu g_{9/2}$ 和 $\pi h_{9/2}$ 态； $^{134}$Sb（暂定 $0^-$）和 $^{210}$Bi（$1^-$）的奇--奇基态分别与下列组态的多重态成员相符，即 $\pi g_{7/2}\nu f_{7/2}$ 和 $\pi h_{9/2}\nu g_{9/2}$ 多重态。$N=N_c+1$ 处的深极小恰好对应于核芯之外的这些首个奇--奇核， 其中核芯外的单个质子--中子对贡献了其相互作用能；$-C_{\Delta,n}$ 度量的是 中子奇偶交错相应的减弱。随着中子增加，对比逐渐恢复，这与该对能量随新增中子之间 对关联的发展而被稀释的图像一致；定量描述则需要壳模型 计算。
+评价的基态自旋和宇称 \[19\] 为壳模型解释提供约束。 $^{133}$Sn（$7/2^-$）和 $^{133}$Sb（$7/2^+$）的基态分别与 $\nu f_{7/2}$ 和 $\pi g_{7/2}$ 单粒子态相符， $^{209}$Pb（$9/2^+$）和 $^{209}$Bi（$9/2^-$）的基态分别与 $\nu g_{9/2}$ 和 $\pi h_{9/2}$ 态相符； $^{134}$Sb（暂定 $0^-$）和 $^{210}$Bi（$1^-$）的奇--奇基态分别与下列组态的多重态成员相符，即 $\pi g_{7/2}\nu f_{7/2}$ 和 $\pi h_{9/2}\nu g_{9/2}$ 多重态。$N=N_c+1$ 处的深极小恰好对应于核芯之外的这些首个奇--奇核， 其中核芯外的单个质子--中子对贡献了其相互作用能；$-C_{\Delta,n}$ 度量的是 中子奇偶交错相应的减弱。随着中子增加，对比逐渐恢复，这与该对能量随新增中子之间 对关联的发展而被稀释的图像一致；定量描述则需要壳模型 计算。
 
 #### 对质量相关性的敏感性。
 
@@ -983,7 +983,7 @@ B_9={}&a_v A-a_s A^{2/3}-a_c Z(Z-1)A^{-1/3}\\
 
 在固定 $Z$ 下，对两侧相邻质量均已知的奇 $N$ 核，表 XXIII 中的残差为 $\epsilon_3=\Delta^{(3)}_{n,\mathrm{model}}-\Delta^{(3)}_{n,\mathrm{AME2026}}$［式 (4)］。令 $e_B=B_{\mathrm{model}}-B_{\mathrm{AME2026}}$，则该残差为 $[e_B(N+1)-2e_B(N)+e_B(N-1)]/2$。它检验局域奇偶交错，而 $R^{\mathrm{OES}}_n$ 衡量增加两个中子时交错量的变化。从 LD5 到 LD9，质量均方根误差减小，奇 $N$ 三点指标均方根误差的相对降幅较小。两组拟合均采用各自样本中的评价质量。
 
-**表 XXIII.** 液滴模型参数和均方根误差。固定参数取自 Röpke \[96\]、Teixeira-Dias \[97\] 以及 Royer 和 Gautier \[98\]（后者的式（7）去掉壳修正）。五个系数的单位为 MeV，配对指数 $p$ 无量纲。LD5 和 LD9 的参数见表 XXI。AME2020 \[15\] 和 AME2026 \[18\] 两列给出质量均方根误差（MeV）。末列为 AME2026 中以 1185 个奇 $N$ 核为中心的中子三点指标均方根误差（keV）。不确定度为固定系数下整条同位素链自助重抽样 5000 次所得的标准误。
+**表 XXIII.** 液滴模型参数和均方根误差。固定参数取自 Röpke \[96\]、Teixeira-Dias \[97\] 以及 Royer 和 Gautier \[98\]（计算时略去后者预印本式（7）中的壳修正）。五个系数的单位为 MeV，配对指数 $p$ 无量纲。LD5 和 LD9 的参数见表 XXI。AME2020 \[15\] 和 AME2026 \[18\] 两列给出质量均方根误差（MeV）。末列为 AME2026 中以 1185 个奇 $N$ 核为中心的中子三点指标均方根误差（keV）。不确定度为固定系数下整条同位素链自助重抽样 5000 次所得的标准误。
 
   参数组              $a_v$     $a_s$     $a_c$     $a_a$   $a_p$    $p$         AME2020         AME2026   $\mathrm{rms}(\epsilon_3)$
   --------------- --------- --------- --------- --------- ------- ------ --------------- --------------- ----------------------------
@@ -1170,7 +1170,7 @@ $C=R^{\mathrm{OES}}(Z,N)-\tfrac{1}{2}[R^{\mathrm{OES}}(Z-1,N)+R^{\mathrm{OES}}(Z
 
 \[32\] D. Lunney *et al.*, [Phys. Rev. C **112**, 034307](https://doi.org/10.1103/dhbh-12sc) (2025).
 
-\[33\] M. Bender *et al.*, [arXiv:nucl-th/0110057](https://arxiv.org/abs/nucl-th/0110057) (2001).
+\[33\] M. Bender *et al.*, Eur. Phys. J. A **14**, 23 (2002), [arXiv:nucl-th/0110057](https://arxiv.org/abs/nucl-th/0110057).
 
 \[34\] E. Minaya Ramirez *et al.*, [Science **337**, 1207](https://doi.org/10.1126/science.1225636) (2012).
 
@@ -1270,9 +1270,9 @@ $C=R^{\mathrm{OES}}(Z,N)-\tfrac{1}{2}[R^{\mathrm{OES}}(Z-1,N)+R^{\mathrm{OES}}(Z
 
 \[82\] C. F. von Weizsäcker, [Z. Phys. **96**, 431 (1935)](https://doi.org/10.1007/BF01337700).
 
-\[83\] A. Bohr and B. R. Mottelson, *Nuclear Structure, Vol. I: Single-Particle Motion* (W. A. Benjamin, New York, 1969).
+\[83\] A. Bohr and B. R. Mottelson, [*Nuclear Structure, Vol. I: Single-Particle Motion*](https://cir.nii.ac.jp/crid/1971712334830817292) (W. A. Benjamin, New York, 1969).
 
-\[84\] P. Ring and P. Schuck, *The Nuclear Many-Body Problem* (Springer, Berlin, 1980).
+\[84\] P. Ring and P. Schuck, [*The Nuclear Many-Body Problem*](https://link.springer.com/book/9783540212065) (Springer, Berlin, 1980).
 
 \[85\] B. S. Ishkhanov et al., [Chin. Phys. C **43**, 014104 (2019)](https://doi.org/10.1088/1674-1137/43/1/014104), Eq. (19).
 
@@ -1300,8 +1300,8 @@ $C=R^{\mathrm{OES}}(Z,N)-\tfrac{1}{2}[R^{\mathrm{OES}}(Z-1,N)+R^{\mathrm{OES}}(Z
 
 \[97\] P. Teixeira-Dias, [The semi-empirical mass formula](https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf), PH2510, Royal Holloway, University of London, p. 1.
 
-\[98\] G. Royer and C. Gautier, [arXiv:nucl-th/0608064](https://arxiv.org/abs/nucl-th/0608064), Eqs. (5) and (7).
+\[98\] G. Royer and C. Gautier, [Phys. Rev. C **73**, 067302](https://doi.org/10.1103/PhysRevC.73.067302) (2006), [arXiv:nucl-th/0608064](https://arxiv.org/abs/nucl-th/0608064), Eqs. (5) and (7).
 
-\[99\] *Reference Input Parameter Library RIPL-4, nuclear mass tables provided by S. Goriely*, IAEA Nuclear Data Section (2024).
+\[99\] [*Reference Input Parameter Library RIPL-4, nuclear mass tables provided by S. Goriely*](https://github.com/IAEA-NDS/RIPL-4), IAEA Nuclear Data Section (2024).
 
 \[100\] 葛壮，[核素图与元素周期表](https://users.jyu.fi/~zgexy/CoN_PT/)，于韦斯屈莱大学（访问日期：2026 年 12 月 18 日）。

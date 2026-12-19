@@ -1,13 +1,13 @@
 ZH/figures/fig1_kernels.pdf
 ZH/figures/figB_comparison.pdf
 ZH/figures/fig2_maps_neutron.pdf
-ZH/figures/figD6_closures.pdf
 ZH/figures/figC_models.pdf
+ZH/figures/figD6_closures.pdf
 ZH/figures/figE6_parity.pdf
 ZH/figures/figF6_pn.pdf
 ZH/figures/figI6_screen.pdf
-ZH/figures/figG6_odd_proton.pdf
 ZH/figures/figC_chains.pdf
+ZH/figures/figG6_odd_proton.pdf
 ZH/figures/figJ7_recent.pdf
 317 aligned citation uses
 Both papers rebuilt. See Literature/evidence/audit.log and logs/.
@@ -63,9 +63,9 @@ All paired checks passed
 OES enumeration 2151 425 median ratio 0.9923127379716747 ratio of medians 0.9820888215485315
 PASS
 1. Text, references, equations and table contents
-EN references 100 citation keys used 317 unique DOI links 85 internal cross-references 162 figures 14 pages 36
+EN references 100 citation keys used 317 unique DOI links 86 internal cross-references 162 figures 14 pages 36
 EN contact, affiliation, typesetting and text checks passed
-ZH references 100 citation keys used 317 unique DOI links 85 internal cross-references 162 figures 14 pages 32
+ZH references 100 citation keys used 317 unique DOI links 86 internal cross-references 162 figures 14 pages 32
 ZH contact, affiliation, typesetting and text checks passed
 33 equations matched in English and Chinese
 23 tables matched in English and Chinese
@@ -88,5 +88,5 @@ ZH 32 pages
 162 cross-references, 100 references, 317 citation uses
 figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
 table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
-EN 36 pages, differing pages at 108 dpi: []
-ZH 32 pages, differing pages at 108 dpi: []
+EN 36 pages identical at 108 dpi. All 100 bibliography items have matching PDF hyperlinks.
+ZH 32 pages identical at 108 dpi. All 100 bibliography items have matching PDF hyperlinks.

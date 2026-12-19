@@ -897,13 +897,8 @@ age=dflt;"
 =dflt;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
 
-[31]
-Underfull \hbox (badness 2343) in paragraph at lines 1681--1682
- []\TU/lmr/m/n/9 G. Royer and C. Gautier, [][]arXiv:nucl-th/0608064[][],
- []
-
-(OES_ZH.bbl) [32] (OES_ZH.aux)
+[31] (OES_ZH.bbl) [32] (OES_ZH.aux)
 Package rerunfilecheck Info: File `OES_ZH.out' has not changed.
 (rerunfilecheck)             Checksum: FCB6C4072710E76EBF9EADC936CF2212;7234.
  )
-Output written on OES_ZH.xdv (32 pages, 956468 bytes).
+Output written on OES_ZH.xdv (32 pages, 958248 bytes).

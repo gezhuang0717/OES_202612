@@ -39,13 +39,13 @@ number,key,citation_count,source_link
 38,Dobaczewski2001,7,https://doi.org/10.1103/PhysRevC.63.024308
 39,Duguet2002b,1,https://doi.org/10.1103/PhysRevC.65.014311
 40,Changizi2015,2,https://doi.org/10.1016/j.nuclphysa.2015.04.010
-41,Litvinov2005,1,https://doi.org/10.1103/PhysRevLett.95.042501
+41,Litvinov2005,2,https://doi.org/10.1103/PhysRevLett.95.042501
 42,Bertsch2009,2,https://doi.org/10.1103/PhysRevC.79.034306
 43,Hove2013,3,https://doi.org/10.1103/PhysRevC.88.064329
 44,Hakala2012,2,https://doi.org/10.1103/PhysRevLett.109.032501
 45,Coraggio2013,1,https://doi.org/10.1103/PhysRevC.88.041304
 46,Vilen2018,1,https://doi.org/10.1103/PhysRevLett.120.262701
-47,Vogel1984,3,https://doi.org/10.1016/0370-2693(84)91068-2
+47,Vogel1984,2,https://doi.org/10.1016/0370-2693(84)91068-2
 48,Zhang1989,5,https://doi.org/10.1016/0370-2693(89)91273-2
 49,Cakirli2005,2,https://doi.org/10.1103/PhysRevLett.94.092501
 50,Brenner2006,2,https://doi.org/10.1103/PhysRevC.73.034315
@@ -81,8 +81,8 @@ number,key,citation_count,source_link
 80,ManeaPhD2014,1,https://theses.hal.science/tel-01093204
 81,JariesLa2025,1,https://doi.org/10.1103/PhysRevLett.134.042501
 82,Weizsacker1935,2,https://doi.org/10.1007/BF01337700
-83,BohrMottelson1969,2,
-84,RingSchuck1980,1,
+83,BohrMottelson1969,2,https://cir.nii.ac.jp/crid/1971712334830817292
+84,RingSchuck1980,1,https://link.springer.com/book/9783540212065
 85,LDI19,2,https://doi.org/10.1088/1674-1137/43/1/014104
 86,Audi2017,3,https://doi.org/10.1088/1674-1137/41/3/030001
 87,Efron,1,https://doi.org/10.1214/aos/1176344552
@@ -96,6 +96,6 @@ number,key,citation_count,source_link
 95,LDR08,1,https://doi.org/10.1016/j.nuclphysa.2008.04.002
 96,Ropke,1,https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf
 97,PTD,1,https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf
-98,RG,1,https://arxiv.org/abs/nucl-th/0608064
-99,RIPL4,1,
+98,RG,1,https://doi.org/10.1103/PhysRevC.73.067302 https://arxiv.org/abs/nucl-th/0608064
+99,RIPL4,1,https://github.com/IAEA-NDS/RIPL-4
 100,JYUchart,1,https://users.jyu.fi/~zgexy/CoN_PT/
