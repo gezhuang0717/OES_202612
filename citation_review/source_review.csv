@@ -1,7 +1,7 @@
 ﻿ref,key,uses,status,checked_scope,url,search_anchor,first_matching_PDF_pages,text_sha256
-1,Lunney2003,5,passage checked,Review sections on Experimental Storage Ring and ISOLTRAP. Partial text only.,https://harvest.aps.org/v2/journals/articles/10.1103/RevModPhys.75.1021/fulltext,,,
-2,Blaum2006,1,unresolved,,https://doi.org/10.1016/j.physrep.2005.10.011,,,
-3,Dilling2018,1,unresolved,,https://doi.org/10.1146/annurev-nucl-102711-094939,,,
+1,Lunney2003,5,passage checked,"Liquid-drop terms in the introduction, Fig. 2 and adjacent neutron and proton shell-gap definitions, and the ISOLTRAP and storage-ring sections.",https://doi.org/10.1103/RevModPhys.75.1021,ISOLTRAP,1 6 12 13 14 15 16 17,1b1ff1f14d4f471912ff30ea16e018e2ca08f950871ffc1b0712ad4b76bc936d
+2,Blaum2006,1,passage checked,Abstract and Fig. 2 cover short-lived ion measurements in storage rings and Penning traps.,https://doi.org/10.1016/j.physrep.2005.10.011,short-lived,1 4 6 8 24 28 30 31,66d220318e75d56cea1d5e3e485f084d3c487c103d14baa54c43d07fe7869e4a
+3,Dilling2018,1,passage checked,"PDF pp. 4–5 (printed pp. 48–49), including Sec. 2.2.1, describe online Penning traps and TOF-ICR for short-lived nuclides.",https://www.annualreviews.org/content/journals/10.1146/annurev-nucl-102711-094939?crawler=true&mimetype=application%2Fpdf,short-lived,4 5,
 4,Ge2026,1,context checked,JYFLTRAP and PI-ICR are discussed as precision mass techniques. This source does not cover every instrument in the opening sentence.,https://arxiv.org/pdf/2611.21588,JYFLTRAP,1 2 3 4 5 6 7,0d481a7a3a855a3086577ab8dd334ae572b14d57df4b0596530e3297a50e1841
 5,Radon1997,1,unresolved,,https://doi.org/10.1103/PhysRevLett.78.4701,,,
 6,Wienholtz2013,2,context checked,Calcium masses establish the pronounced N=32 feature.,https://lirias.kuleuven.be/retrieve/40aaeff3-d1df-444d-b3a0-c8a9aa733b59,52Ca,1 2 3 4,e5eafda75009064e831fcc688fc7f2817006d46b5d8e49b869e1362b9ad5c685
@@ -33,7 +33,7 @@
 32,LunneyKr,1,context checked,The first Kr-98 mass is reported. The strength of collectivity remains an interpretation.,https://arxiv.org/pdf/2509.05538,98Kr,1 2 3 4 5 6 7 9,a5827b132d689a4280e62034cda83c5e458daef1d8a0fa648a1485dec5c18444
 33,BenderPb,1,context checked,Neighboring deformations affect the Z=82 empirical gap. This does not imply a collapse of the spherical gap.,https://arxiv.org/pdf/nucl-th/0110057,deformation,3 4 5,233a524d71accd8254952eded9a4594ed540d16d46797e64eb26d1c5bc4c534b
 34,Minaya2012,1,context checked,Direct masses in the lawrencium region. A mass difference is an empirical shell indicator.,https://arxiv.org/pdf/1406.6477,lawrencium,1 2 3 4 6 7,bd6b75bf4a7a77affa5354159948df57d92a87ca93cb3d78b73497e9d3f31917
-35,Jensen1984,2,unresolved,,https://doi.org/10.1016/0375-9474(84)90116-7,,,
+35,Jensen1984,2,passage checked,"Section 2.2 develops indicators of periodicities. The explicit three-, four- and five-point formulas are supported by Ref. 36.",https://doi.org/10.1016/0375-9474(84)90116-7,indicators,1 2 3 4 5 6 16,bb30a2082c4b878d0c86cbf4933bcfc33079732562364957b8a527fb17d9acca
 36,Bender2000,7,context checked,Blocking and rearrangement enter odd-mass pairing gaps. Each derived filter identity needs independent algebra.,https://arxiv.org/abs/nucl-th/0005028,blocking,1 4 5 7 8 9,2882359c5aa981b994d298d7499e0a1af1faf48ae21452ddbf6d7f7b5d40532c
 37,Satula1998,9,context checked,A single-particle spacing can enter the three-point indicator.,https://arxiv.org/abs/nucl-th/9804060,single-particle,1 2 3,3643416e6a4f849f5b8b26f5e45ee3221abc49e7b8af5f29194f7d09bd69d533
 38,Dobaczewski2001,7,context checked,Analysis relates odd-even binding variations and level spacing. This need not equal a pure pairing gap.,https://arxiv.org/abs/nucl-th/0003019,single-particle,1 2 3 4 5 6 7 8,e33278bd3be180dae3be9fdad79550b865df284b1f8a6c8768634c20527d8048
@@ -45,23 +45,23 @@
 44,Hakala2012,2,context checked,Sn-region staggering is examined in the discussion of Fig. 4.,https://arxiv.org/abs/1203.0958,staggering,1 3 4,975fa7cfd93aff375b55890f928068d2b2de2758c306a780c7018740e98add40
 45,Coraggio2013,1,context checked,Odd-even staggering near the Sn closure is a subject of the study.,https://arxiv.org/abs/1307.5743,staggering,1 2,c37672faab607ff331d7c893dd3c96b2298f52f459e8921896615f90983223bf
 46,Vilen2018,1,context checked,Neutron pairing and the N=100 subshell are discussed in the rare-earth region.,https://arxiv.org/abs/1801.08940,pairing,1 3 4 5,8d7683f834d6bf847b7bc1834e9e46c62c091aeac598bd125e90045c5e371887
-47,Vogel1984,2,unresolved,,https://doi.org/10.1016/0370-2693(84)91068-2,,,
-48,Zhang1989,5,unresolved,,https://doi.org/10.1016/0370-2693(89)91273-2,,,
+47,Vogel1984,2,passage checked,Printed p. 228 discusses the extra interaction of the unpaired proton and neutron at odd Z. The regional size of the reduction is a separate calculation.,https://doi.org/10.1016/0370-2693(84)91068-2,odd Z,2,cc847265ec15604dd29a235a6d8e4c067b61e59f8e3ebd927d56848c0f89f3b8
+48,Zhang1989,5,passage checked,"Eq. (6) at midpoint (Z-1,N-1) equals four times the present per-pair value at (Z,N). Compare Ref. 51, Eq. (1).",https://doi.org/10.1016/0370-2693(89)91273-2,(6),2 3,e6450aad46b63a23e0f92d5c656b3fdac6b24347a73a13089eb09076f42469b6
 49,Cakirli2005,2,unresolved,,https://doi.org/10.1103/PhysRevLett.94.092501,,,
 50,Brenner2006,2,unresolved,,https://doi.org/10.1103/PhysRevC.73.034315,,,
 51,Stoitsov2007,2,context checked,Binding-energy double difference in Eq. (1). Normalization and sign must follow the convention used in this paper.,https://arxiv.org/abs/nucl-th/0611047,(1),1 2,ed4f8337d0e9773e2aaa1b35c10e4c386d53858bf0b590f0e9dfd1b119e05fc4
-52,VanIsacker1995,2,unresolved,,https://doi.org/10.1103/PhysRevLett.74.4607,,,
+52,VanIsacker1995,2,passage checked,The abstract and opening analysis discuss the enhanced even-even N=Z double differences in terms of SU(4). Ref. 53 addresses the Wigner energy.,https://doi.org/10.1103/PhysRevLett.74.4607,Wigner,1 2 4,b5cceb0192beb27d1ae8e6df35f3a157e89c154de1f119633697716bdc17cb7b
 53,Satula1997,2,context checked,The Wigner energy and isospin-zero interaction are discussed. No unique attribution to a condensate follows.,https://arxiv.org/abs/nucl-th/9702054,Wigner,1 2 3 4 5 6 7 8,57d672ab6264be0eed05afa2a3d79d48679447ab1b5a5bc6413cf8acff36ee0b
 54,Qi2012,1,context checked,Isovector pairing enters even-even proton-neutron double differences.,https://arxiv.org/abs/1210.2702,pairing,1 2 3 4 5 7 8 9,15ea94f94d2d7c781823e966cee93bc6aeee7f44c1e55558f8f0f2fae6dedf89
 55,Wang2024,1,context checked,The authors report a bifurcation and offer a pairing interpretation.,https://arxiv.org/abs/2401.11426,bifurcation,1 2 3 4 5,dadeb210ca0f909e2b5755f76dc698ec6e1862c0df7f0796933e2269a48a1f9c
 56,Mardor2021,1,context checked,As-69 mass resolves an earlier discrepancy. This does not establish a universal trend.,https://arxiv.org/abs/2011.13288,69As,1 3 4 5 6 7 8,64c4a448348f9c22e48e982ad870955713746b1b3e1ad66e23839f46b8157fa9
 57,Brown2026,1,context checked,The article reports enhanced proton-neutron double differences in neutron-rich Yb.,https://arxiv.org/pdf/2603.08908,anomalously high,7,aee539ab9e3fd3b70d40bcd9e94098de3a81c8e5da426ddc947f41b01650a775
-58,Cheng2015,3,unresolved,,https://doi.org/10.1103/PhysRevC.91.024314,,,
-59,Garvey1966,1,unresolved,,https://doi.org/10.1103/PhysRevLett.16.197,,,
+58,Cheng2015,3,passage checked,Page 1 defines the unit-step interaction with the same mass sign and discusses staggering and Garvey–Kelson residuals. The nine-point identity is derived here.,https://doi.org/10.1103/PhysRevC.91.024314,δV1n−1p,1 2 3 4,8e55dcdf2d93bd02430f54324b1c3cf136698eac7847256eee11046049091082
+59,Garvey1966,1,passage checked,Printed p. 197 starts the independent-particle derivation of the local mass relation. The later mass table remains a separate source.,https://doi.org/10.1103/PhysRevLett.16.197,independent-par,1 4,59b07397ab50e301f3ed3c50a895031c28a694dc1a552352b1daf8703af01b69
 60,Garvey1969,1,unresolved,,https://doi.org/10.1103/RevModPhys.41.S1,,,
 61,Barea2005,1,context checked,Authors discuss limits on mass predictability associated with chaos. Model-dependent context.,https://arxiv.org/abs/nucl-th/0502038,chaos,1 2 3 4,e5fc59b92360e0dbb149fb9f15fbd75007ba056e744919e99e1cf54aa6307f03
 62,WS4,21,passage checked,"2353 measured masses, N and Z at least 8, AME2012.",https://arxiv.org/abs/1405.2616,2353,7 8 9 10,002e77971097990cd5324eaeb7ac5f648a6062586c3a63e39db3e3338a715e94
-63,HFB27,21,unresolved,,https://doi.org/10.1103/PhysRevC.88.061302,,,
+63,HFB27,21,passage checked,"Results, Table I and Ref. [11] identify HFB-27*, BSk27* and 2353 masses from AME2012. The RIPL-4 HFB27 readme cites this paper.",https://doi.org/10.1103/PhysRevC.88.061302,foregoing model,3,3614fceac034accb811e59764e50745b96e98d414c95b1e49b5cfdd96f4263ca
 64,FRDM2012,21,context checked,FRDM was adjusted to AME2003 and compared with AME2012. Present scores are external calculations.,https://arxiv.org/abs/1508.06294,AME2003,3 5 6 31 32 33 37 38,9440bf5a5a1bce4e2039458e916a664a8121c9b4d75ddec39a7f9d0db4939ec4
 65,BSkG4,21,context checked,BSkG4 fitting protocol discussed. Model provenance does not validate the imported table byte for byte.,https://arxiv.org/abs/2411.08007,fitting protocol,3 4,473e32d5ac0d1dc6ac5f8a14ac608d9a9f45adc561cbb47d36579f904dd0c0e2
 66,BSkG5,2,context checked,BSkG5 is a further mass-model development. No score was inferred from the manuscript benchmark.,https://arxiv.org/abs/2601.05968,BSkG5,1 2 3 4 5 6 8 9,7bfae39480e2ae93f5469905042baa21b845ed77088f36248560b24e3bd0629c

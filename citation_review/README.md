@@ -4,29 +4,49 @@
 
 Each citation key in a grouped citation counts once. The register pairs the English and Chinese occurrences. A paper may support only part of a sentence. Excerpts are location aids. Review status applies only to the stated evidence. Candidate pages are keyword matches in the available version. Author manuscripts and preprints may differ from the journal version.
 
-The source register groups 20 initial passage checks, 59 contextual checks and two web resources. The occurrence register adds more specific checks where available. Ref. 1 was partially accessible. The original passages remain unresolved for 19 sources covering 51 occurrences. These references are 2, 3, 5, 7, 13, 31, 35, 47, 48, 49, 50, 52, 58, 59, 60, 63, 83, 84, 94. The link index includes records and abstracts where full texts were unavailable.
+The source register groups 29 initial passage checks, 59 contextual checks and two web resources. The occurrence register adds more specific checks where available. The original passages remain unresolved for 10 sources covering 13 occurrences. These references are 5, 7, 13, 31, 49, 50, 60, 83, 84, 94. The link index includes records and abstracts where full texts were unavailable.
 
-中英文稿共 100 项来源，317 处引文按引用键逐项对应。19 项来源涉及 51 处引文，尚未取得所需原文。检索页码仅用于定位。原始数据核对与论文论断核查分别记录。
+中英文稿共 100 项来源，317 处引文按引用键逐项对应。10 项来源涉及 13 处引文，尚未取得所需原文。检索页码仅用于定位。原始数据核对与论文论断核查分别记录。
+
+[Exact identity checks](identities.txt) · [Python source](identities.py) · [IAEA HFB27 documentation](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.readme)
+
+An input-table check verifies provenance. A source may supply only a method, a nuclide assignment or a measurement. A grouped citation can have distinct roles. Two publications in a group need not independently establish the full sentence.
+
+## Changes checked against original sources
+
+The review recovered Refs. 2, 3, 35, 47, 48, 52, 58, 59 and 63 and replaced the partial text for Ref. 1 with the complete review. Ref. 48, Eq. (6), is a four-pair difference with midpoint coordinates. The manuscript uses the per-pair convention in Ref. 51, Eq. (1). Ref. 58 defines the unit-step interaction. Ref. 85, Eq. (19), supplies the nine-point convention. The coefficient identities were tested on the full joint basis for all four parity classes.
+
+Ref. 91 reports a steeper decline of the Ba two-neutron separation energy from N = 93. The negative gap at N = 89 concerns Sm in the present analysis. The AME2026 covariance statement now specifies the required mass-pair coverage.
+
+The source registers are keyed to this revision. After changing TeX, recheck line-specific judgments. To rerun from the complete archive, restore the 597 project files to a directory named work next to citation_review before running the scripts.
 
 ## Evidence by occurrence
 
-- Sentence review pending — 11
-- Original passage required — 51
-- Related passage only, exact wording pending — 61
-- Specific source evidence checked — 39
-- Evaluation identified, derived result separate — 75
+- Specific source evidence checked — 106
+- Method in grouped citation — 5
+- Original passage required — 13
+- Evaluation scope checked — 15
+- Context for shell interpretation — 3
+- Regional evidence — 1
+- Partial support — 1
 - Evaluation provenance checked — 2
-- Model identified, derived result separate — 3
+- Model identified, derived result separate — 4
+- Experimental example plus inference — 3
+- Mechanism in grouped citation — 2
+- Convention and algebra checked — 6
+- Evaluation identified, derived result separate — 60
 - AME2026 row counts checked — 2
-- Input file checked, derived result separate — 60
-- Covariance scope requires passage review — 1
+- Input file checked, derived result separate — 76
+- Historical context — 1
 - Six evaluated spin/parity entries checked — 1
+- Calibration passage checked — 4
 - Input rows checked in numbers.csv — 9
+- Proposed extension — 1
 - Web resource — 2
 
 [Figure 10](numbers.csv) includes 18 mass excesses and standard uncertainties matched to GSI Supplementary Table 3, JYFLTRAP Table I and TITAN Table I. [Numerical anchors](anchors.txt) include AME2026 revision counts and evaluator codes. The private correspondence itself was unavailable.
 
-The HFB-27 input table matches the IAEA repository. The original HFB-27 paper remains open for review. The WS4, HFB-27 and FRDM(2012) Git blob identifiers are respectively `5968a64b0b7f858ac254c792e3e540d1556b6d05`, `8051750c62c3bee4f06007f162d9f8f6375a4489` and `368e2eef06110fe57a61f36ace2b0dc6145e09a8`. Model scores and intervals are calculations of this study.
+The HFB-27 input table matches the IAEA repository. The original paper designates the model HFB-27* while the RIPL-4 documentation uses HFB27. The WS4, HFB-27 and FRDM(2012) Git blob identifiers are respectively `5968a64b0b7f858ac254c792e3e540d1556b6d05`, `8051750c62c3bee4f06007f162d9f8f6375a4489` and `368e2eef06110fe57a61f36ace2b0dc6145e09a8`. Model scores and intervals are calculations of this study.
 
 Run `python index.py` in Literature/evidence/full_text with openpyxl to regenerate the links and audit from the saved CSVs and TeX. Repeating the original text searches requires legally obtained numbered text extractions for review.py and numbers.py. Full papers are excluded.
 
@@ -34,9 +54,9 @@ Run `python index.py` in Literature/evidence/full_text with openpyxl to regenera
 
 |Ref.|Publication or resource|Links|Uses|Source review|
 |---:|---|---|---:|---|
-|1|Recent trends in the determination of nuclear masses|[DOI](https://doi.org/10.1103/RevModPhys.75.1021) · [Record 2](https://harvest.aps.org/v2/journals/articles/10.1103/RevModPhys.75.1021/fulltext)|5|passage checked|
-|2|High-accuracy mass spectrometry with stored ions|[DOI](https://doi.org/10.1016/j.physrep.2005.10.011)|1|unresolved|
-|3|Penning-Trap Mass Measurements in Atomic and Nuclear Physics|[DOI](https://doi.org/10.1146/annurev-nucl-102711-094939)|1|unresolved|
+|1|Recent trends in the determination of nuclear masses|[DOI](https://doi.org/10.1103/RevModPhys.75.1021)|5|passage checked|
+|2|High-accuracy mass spectrometry with stored ions|[DOI](https://doi.org/10.1016/j.physrep.2005.10.011)|1|passage checked|
+|3|Penning-Trap Mass Measurements in Atomic and Nuclear Physics|[DOI](https://doi.org/10.1146/annurev-nucl-102711-094939) · [Record 2](https://www.annualreviews.org/content/journals/10.1146/annurev-nucl-102711-094939?crawler=true&mimetype=application%2Fpdf)|1|passage checked|
 |4|Recent advances and precision measurements with the JYFLTRAP double Penning trap mass spectrometer|[Source](https://arxiv.org/abs/2611.21588) · [PDF](https://arxiv.org/pdf/2611.21588)|1|context checked|
 |5|Schottky Mass Measurements of Cooled Proton-Rich Nuclei at the GSI Experimental Storage Ring|[DOI](https://doi.org/10.1103/PhysRevLett.78.4701)|1|unresolved|
 |6|Masses of exotic calcium isotopes pin down nuclear forces|[DOI](https://doi.org/10.1038/nature12226) · [Record 2](https://lirias.kuleuven.be/retrieve/40aaeff3-d1df-444d-b3a0-c8a9aa733b59)|2|context checked|
@@ -68,7 +88,7 @@ Run `python index.py` in Literature/evidence/full_text with openpyxl to regenera
 |32|Extending the low-Z border of the A=100 region of deformation with precision mass spectrometry of 96-98Kr|[DOI](https://doi.org/10.1103/dhbh-12sc) · [PDF](https://arxiv.org/pdf/2509.05538)|1|context checked|
 |33|The Z=82 shell closure in neutron-deficient Pb isotopes|[Source](https://arxiv.org/abs/nucl-th/0110057) · [DOI](https://doi.org/10.1140/epja/i2001-10024-8) · [PDF](https://arxiv.org/pdf/nucl-th/0110057)|1|context checked|
 |34|Direct mapping of nuclear shell effects in the heaviest elements|[DOI](https://doi.org/10.1126/science.1225636) · [PDF](https://arxiv.org/pdf/1406.6477)|1|context checked|
-|35|New mass relations and two- and four-nucleon correlations|[DOI](https://doi.org/10.1016/0375-9474%2884%2990116-7)|2|unresolved|
+|35|New mass relations and two- and four-nucleon correlations|[DOI](https://doi.org/10.1016/0375-9474%2884%2990116-7)|2|passage checked|
 |36|Pairing gaps from nuclear mean-field models|[DOI](https://doi.org/10.1007/s10050-000-4504-z) · [Record 2](https://arxiv.org/abs/nucl-th/0005028)|7|context checked|
 |37|Odd-Even Staggering of Nuclear Masses: Pairing or Shape Effect?|[DOI](https://doi.org/10.1103/PhysRevLett.81.3599) · [Record 2](https://arxiv.org/abs/nucl-th/9804060)|9|context checked|
 |38|Odd-even staggering of binding energies as a consequence of pairing and mean-field effects|[DOI](https://doi.org/10.1103/PhysRevC.63.024308) · [Record 2](https://arxiv.org/abs/nucl-th/0003019)|7|context checked|
@@ -80,23 +100,23 @@ Run `python index.py` in Literature/evidence/full_text with openpyxl to regenera
 |44|Precision Mass Measurements beyond 132Sn: Anomalous Behavior of Odd-Even Staggering of Binding Energies|[DOI](https://doi.org/10.1103/PhysRevLett.109.032501) · [Record 2](https://arxiv.org/abs/1203.0958)|2|context checked|
 |45|Behavior of odd-even mass staggering around 132Sn|[DOI](https://doi.org/10.1103/PhysRevC.88.041304) · [Record 2](https://arxiv.org/abs/1307.5743)|1|context checked|
 |46|Precision Mass Measurements on Neutron-Rich Rare-Earth Isotopes at JYFLTRAP: Reduced Neutron Pairing and Implications for r -Process Calculations|[DOI](https://doi.org/10.1103/PhysRevLett.120.262701) · [Record 2](https://arxiv.org/abs/1801.08940)|1|context checked|
-|47|Is there neutron-proton pairing in medium heavy nuclei?|[DOI](https://doi.org/10.1016/0370-2693%2884%2991068-2)|2|unresolved|
-|48|Empirical proton-neutron interaction energies. Linearity and saturation phenomena|[DOI](https://doi.org/10.1016/0370-2693%2889%2991273-2)|5|unresolved|
+|47|Is there neutron-proton pairing in medium heavy nuclei?|[DOI](https://doi.org/10.1016/0370-2693%2884%2991068-2)|2|passage checked|
+|48|Empirical proton-neutron interaction energies. Linearity and saturation phenomena|[DOI](https://doi.org/10.1016/0370-2693%2889%2991273-2)|5|passage checked|
 |49|Proton-Neutron Interactions and the New Atomic Masses|[DOI](https://doi.org/10.1103/PhysRevLett.94.092501)|2|unresolved|
 |50|Valence proton-neutron interactions throughout the mass surface|[DOI](https://doi.org/10.1103/PhysRevC.73.034315)|2|unresolved|
 |51|Empirical Proton-Neutron Interactions and Nuclear Density Functional Theory: Global, Regional, and Local Comparisons|[DOI](https://doi.org/10.1103/PhysRevLett.98.132502) · [Record 2](https://arxiv.org/abs/nucl-th/0611047)|2|context checked|
-|52|Test of Wigner's Spin-Isospin Symmetry from Double Binding Energy Differences|[DOI](https://doi.org/10.1103/PhysRevLett.74.4607)|2|unresolved|
+|52|Test of Wigner's Spin-Isospin Symmetry from Double Binding Energy Differences|[DOI](https://doi.org/10.1103/PhysRevLett.74.4607)|2|passage checked|
 |53|On the origin of the Wigner energy|[DOI](https://doi.org/10.1016/S0370-2693%2897%2900711-9) · [Record 2](https://arxiv.org/abs/nucl-th/9702054)|2|context checked|
 |54|Double binding energy differences: Mean-field or pairing effect?|[DOI](https://doi.org/10.1016/j.physletb.2012.10.011) · [Record 2](https://arxiv.org/abs/1210.2702)|1|context checked|
 |55|Abnormal Bifurcation of the Double Binding Energy Differences and Proton-Neutron Pairing: Nuclei Close to N = Z Line from Ni to Rb|[DOI](https://doi.org/10.1103/PhysRevLett.132.232501) · [Record 2](https://arxiv.org/abs/2401.11426)|1|context checked|
 |56|Mass measurements of As, Se, and Br nuclei, and their implication on the proton-neutron interaction strength toward the N=Z line|[DOI](https://doi.org/10.1103/PhysRevC.103.034319) · [Record 2](https://arxiv.org/abs/2011.13288)|1|context checked|
 |57|Mass measurements of 179-184Yb identify an anomalous proton-neutron interaction|[Source](https://arxiv.org/abs/2603.08908) · [PDF](https://arxiv.org/pdf/2603.08908)|1|context checked|
-|58|Odd-even staggering in the neutron-proton interaction and nuclear mass models|[DOI](https://doi.org/10.1103/PhysRevC.91.024314)|3|unresolved|
-|59|New Nuclidic Mass Relationship|[DOI](https://doi.org/10.1103/PhysRevLett.16.197)|1|unresolved|
+|58|Odd-even staggering in the neutron-proton interaction and nuclear mass models|[DOI](https://doi.org/10.1103/PhysRevC.91.024314)|3|passage checked|
+|59|New Nuclidic Mass Relationship|[DOI](https://doi.org/10.1103/PhysRevLett.16.197)|1|passage checked|
 |60|Set of Nuclear-Mass Relations and a Resultant Mass Table|[DOI](https://doi.org/10.1103/RevModPhys.41.S1)|1|unresolved|
 |61|Nuclear Masses Set Bounds on Quantum Chaos|[DOI](https://doi.org/10.1103/PhysRevLett.94.102501) · [Record 2](https://arxiv.org/abs/nucl-th/0502038)|1|context checked|
 |62|Surface diffuseness correction in global mass formula|[DOI](https://doi.org/10.1016/j.physletb.2014.05.049) · [Record 2](https://arxiv.org/abs/1405.2616) · [Data](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-ws4.dat)|21|passage checked|
-|63|Hartree-Fock-Bogoliubov nuclear mass model with 0.50 MeV accuracy based on standard forms of Skyrme and pairing functionals|[DOI](https://doi.org/10.1103/PhysRevC.88.061302) · [Data](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.dat)|21|unresolved|
+|63|Hartree-Fock-Bogoliubov nuclear mass model with 0.50 MeV accuracy based on standard forms of Skyrme and pairing functionals|[DOI](https://doi.org/10.1103/PhysRevC.88.061302) · [Record 2](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.readme) · [Data](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.dat)|21|passage checked|
 |64|Nuclear ground-state masses and deformations: FRDM(2012)|[DOI](https://doi.org/10.1016/j.adt.2015.10.002) · [Record 2](https://arxiv.org/abs/1508.06294) · [Data](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-frdm12.dat)|21|context checked|
 |65|Skyrme–Hartree–Fock–Bogoliubov mass models on a 3D mesh: IV. Improved description of the isospin dependence of pairing|[DOI](https://doi.org/10.1140/epja/s10050-025-01503-x) · [Record 2](https://arxiv.org/abs/2411.08007)|21|context checked|
 |66|Skyrme-Hartree-Fock-Bogoliubov mass models on a 3D mesh: V. The N2LO extension of the Skyrme EDF|[DOI](https://doi.org/10.1016/j.physletb.2026.140590) · [Record 2](https://arxiv.org/abs/2601.05968)|2|context checked|

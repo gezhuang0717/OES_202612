@@ -6,8 +6,8 @@ ZH/figures/figD6_closures.pdf
 ZH/figures/figE6_parity.pdf
 ZH/figures/figF6_pn.pdf
 ZH/figures/figI6_screen.pdf
-ZH/figures/figC_chains.pdf
 ZH/figures/figG6_odd_proton.pdf
+ZH/figures/figC_chains.pdf
 ZH/figures/figJ7_recent.pdf
 317 aligned citation uses
 Both papers rebuilt. See Literature/evidence/audit.log and logs/.
@@ -88,5 +88,13 @@ ZH 32 pages
 162 cross-references, 100 references, 317 citation uses
 figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
 table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
-EN 36 pages identical at 108 dpi. All 100 bibliography items have matching PDF hyperlinks.
-ZH 32 pages identical at 108 dpi. All 100 bibliography items have matching PDF hyperlinks.
+64 basis and parity cases passed for each identity, with exact rational arithmetic
+Zhang Eq. (6) at (Z-1,N-1) = 4 times the per-pair double difference at (Z,N)
+Cheng unit-step interaction gives the stated forward mixed difference
+Ishkhanov Eq. (19) multiplied by (-1)^(Z+1) gives the neutron contrast
+At an odd-odd center, adding binding alone lowers the neutron contrast
+EN 317 keys and line numbers match the manuscript in order
+ZH 317 keys and line numbers match the manuscript in order
+EN 36 pages identical at 108 dpi. All 100 bibliography items have matching PDF hyperlinks. Submission TeX identical, 14 graphics, CRC OK.
+ZH 32 pages identical at 108 dpi. All 100 bibliography items have matching PDF hyperlinks. Submission TeX identical, 14 graphics, CRC OK.
+After the clean rebuild, Ref. 3 was verified in the publisher PDF. Only Literature/evidence/{sources.csv,sources.md,claims.csv} changed in the research manifest. All 597 files were restored and verified after the metadata update.
