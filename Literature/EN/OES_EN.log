@@ -545,12 +545,7 @@ Underfull \hbox (badness 5908) in paragraph at lines 66--76
  []\T1/lmr/m/it/10 f. Dou-ble dif-fer-ences and lo-cal mass re-la-tions.[]
  []
 
-[2]
-Underfull \hbox (badness 1502) in paragraph at lines 77--78
-\T1/lmr/m/n/10 ies bench-marked nu-clear masses [[], []], mod-elled
- []
-
-[3]
+[2] [3]
 Underfull \hbox (badness 1796) in paragraph at lines 129--131
 []$[]\OT1/lmr/m/n/10 (\OML/lmm/m/it/10 Z; N\OT1/lmr/m/n/10 )$ \T1/lmr/m/n/10 is
  the atomic mass ex-cess (keV) and
@@ -660,9 +655,10 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 609.
 
+[11]
 File: figures//fig2_maps_neutron.pdf Graphic file (type pdf)
 <use figures//fig2_maps_neutron.pdf>
-[11]
+ [12]
 File: figures//figC_chains.pdf Graphic file (type pdf)
 <use figures//figC_chains.pdf>
 
@@ -671,9 +667,9 @@ LaTeX Warning: Float too large for page by 8.58838pt on input line 656.
 
 File: figures//figC_models.pdf Graphic file (type pdf)
 <use figures//figC_models.pdf>
-[12] [13] [14]
+[13] [14]
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 710.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 685.
 
 [15]
 File: figures//figD6_closures.pdf Graphic file (type pdf)
@@ -719,13 +715,13 @@ Underfull \hbox (badness 1077) in paragraph at lines 1031--1037
 /m/n/10 60037(20)$ \T1/lmr/m/n/10 and
  []
 
-
+[20]
 Underfull \hbox (badness 10000) in paragraph at lines 1040--1049
  []\T1/lmr/m/it/10 a. Con-fig-u-ra-tions.[] \T1/lmr/m/n/10 The eval-u-ated grou
 nd-state
  []
 
-
+[21]
 Underfull \hbox (badness 10000) in paragraph at lines 1050--1051
  []\T1/lmr/m/it/10 b. Sen-si-tiv-ity to mass cor-re-la-tions.[] \T1/lmr/m/n/10 
 Com-plete
@@ -736,7 +732,7 @@ Underfull \hbox (badness 1590) in paragraph at lines 1050--1051
 \T1/lmr/m/n/10 AMDC co-vari-ance sub-ma-tri-ces are avail-able for 10
  []
 
-[20]
+
 Underfull \hbox (badness 2689) in paragraph at lines 1054--1060
  []\T1/lmr/m/it/10 d. The mod-els.[] \T1/lmr/m/n/10 WS4, the best model glob-al
 ly
@@ -744,7 +740,7 @@ ly
 
 File: figures//figG6_odd_proton.pdf Graphic file (type pdf)
 <use figures//figG6_odd_proton.pdf>
-[21] [22] [23]
+[22] [23]
 Underfull \hbox (badness 10000) in paragraph at lines 1227--1228
 []\T1/lmr/m/n/10 In Ba, re-plac-ing the $[]$Ba masses with
  []
@@ -762,9 +758,10 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [24] [25]
 File: figures//K90.pdf Graphic file (type pdf)
 <use figures//K90.pdf>
+ [26] [27]
 File: figures//figI6_screen.pdf Graphic file (type pdf)
 <use figures//figI6_screen.pdf>
- [26] [27] [28] [29]
+ [28] [29]
 Underfull \hbox (badness 1997) in paragraph at lines 1397--1436
 \T1/lmr/m/n/10 full co-vari-ance. Re-quir-ing cen-tral $\OML/lmm/m/it/10 Z \OMS
 /lmsy/m/n/10 ^^U \OT1/lmr/m/n/10 8$ \T1/lmr/m/n/10 gives
@@ -772,7 +769,7 @@ Underfull \hbox (badness 1997) in paragraph at lines 1397--1436
 
 File: figures//LD_cov.pdf Graphic file (type pdf)
 <use figures//LD_cov.pdf>
-[30]
+[30] [31]
 File: figures//endpoint.pdf Graphic file (type pdf)
 <use figures//endpoint.pdf>
 
@@ -781,23 +778,22 @@ Underfull \hbox (badness 1460) in paragraph at lines 1472--1473
  A large re-
  []
 
-[31] [32]
+[32]
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 1499.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 1475.
 
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 1499.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 1475.
 
 
 Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
 
-
+[33]
 Underfull \hbox (badness 1152) in paragraph at lines 1503--1504
  []\T1/lmr/m/it/10 Closures. \T1/lmr/m/n/10 Neu-tron OES de-creases be-low $\OM
 L/lmm/m/it/10 N \OT1/lmr/m/n/10 =
  []
 
-[33]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 1528.
@@ -826,6 +822,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 1554.
 
+[34]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 1560.
@@ -863,21 +860,22 @@ Underfull \hbox (badness 1394) in paragraph at lines 1578--1582
  ^^@
  []
 
-[34]
+
 Underfull \hbox (badness 2529) in paragraph at lines 1607--1608
  []\T1/lmr/m/n/9 O. Sor-lin and M.-G. Por-quet, [][]Prog. Part. Nucl.
  []
 
+[35]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
 667.
-(t1lmtt.fd
+ (t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [35]
+
 Underfull \hbox (badness 1038) in paragraph at lines 1684--1685
  []\T1/lmr/m/n/9 P. Teixeira-Dias, [][]The semi-empirical mass for-mula[][],
  []
@@ -886,4 +884,4 @@ Underfull \hbox (badness 1038) in paragraph at lines 1684--1685
 Package rerunfilecheck Info: File `OES_EN.out' has not changed.
 (rerunfilecheck)             Checksum: 703793269B42FAA56BF79D3F9E6B5FD6;12490.
  )
-Output written on OES_EN.xdv (36 pages, 363304 bytes).
+Output written on OES_EN.xdv (36 pages, 364576 bytes).

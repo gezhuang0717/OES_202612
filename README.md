@@ -2,16 +2,16 @@
 
 [All 100 reference links](Literature/evidence/full_text/README.md) · [CSV](Literature/evidence/full_text/reference_links.csv) · [Clickable Excel workbook](Literature/evidence/full_text/references.xlsx) · [317 citation checks](Literature/evidence/full_text/claim_audit.csv)
 
-The original passages for 19 references (51 uses) remain unresolved. The register distinguishes input data checks from sentence-level evidence. 19 项来源涉及 51 处引文，所需原文仍待核实。
+The original passages for 10 references (13 uses) remain unresolved. The register distinguishes input data checks from sentence-level evidence. See [the exact sign and normalization tests](Literature/evidence/full_text/identities.txt) and [the review notes](Literature/evidence/full_text/README.md). 10 项来源涉及 13 处引文，所需原文仍待核实。
 
 <details>
 <summary>All 100 references with DOI, publication and data links · 参考文献链接</summary>
 
 |Ref.|Publication or resource|Links|Uses|Source review|
 |---:|---|---|---:|---|
-|1|Recent trends in the determination of nuclear masses|[DOI](https://doi.org/10.1103/RevModPhys.75.1021) · [Record 2](https://harvest.aps.org/v2/journals/articles/10.1103/RevModPhys.75.1021/fulltext)|5|passage checked|
-|2|High-accuracy mass spectrometry with stored ions|[DOI](https://doi.org/10.1016/j.physrep.2005.10.011)|1|unresolved|
-|3|Penning-Trap Mass Measurements in Atomic and Nuclear Physics|[DOI](https://doi.org/10.1146/annurev-nucl-102711-094939)|1|unresolved|
+|1|Recent trends in the determination of nuclear masses|[DOI](https://doi.org/10.1103/RevModPhys.75.1021)|5|passage checked|
+|2|High-accuracy mass spectrometry with stored ions|[DOI](https://doi.org/10.1016/j.physrep.2005.10.011)|1|passage checked|
+|3|Penning-Trap Mass Measurements in Atomic and Nuclear Physics|[DOI](https://doi.org/10.1146/annurev-nucl-102711-094939) · [Record 2](https://www.annualreviews.org/content/journals/10.1146/annurev-nucl-102711-094939?crawler=true&mimetype=application%2Fpdf)|1|passage checked|
 |4|Recent advances and precision measurements with the JYFLTRAP double Penning trap mass spectrometer|[Source](https://arxiv.org/abs/2611.21588) · [PDF](https://arxiv.org/pdf/2611.21588)|1|context checked|
 |5|Schottky Mass Measurements of Cooled Proton-Rich Nuclei at the GSI Experimental Storage Ring|[DOI](https://doi.org/10.1103/PhysRevLett.78.4701)|1|unresolved|
 |6|Masses of exotic calcium isotopes pin down nuclear forces|[DOI](https://doi.org/10.1038/nature12226) · [Record 2](https://lirias.kuleuven.be/retrieve/40aaeff3-d1df-444d-b3a0-c8a9aa733b59)|2|context checked|
@@ -43,7 +43,7 @@ The original passages for 19 references (51 uses) remain unresolved. The registe
 |32|Extending the low-Z border of the A=100 region of deformation with precision mass spectrometry of 96-98Kr|[DOI](https://doi.org/10.1103/dhbh-12sc) · [PDF](https://arxiv.org/pdf/2509.05538)|1|context checked|
 |33|The Z=82 shell closure in neutron-deficient Pb isotopes|[Source](https://arxiv.org/abs/nucl-th/0110057) · [DOI](https://doi.org/10.1140/epja/i2001-10024-8) · [PDF](https://arxiv.org/pdf/nucl-th/0110057)|1|context checked|
 |34|Direct mapping of nuclear shell effects in the heaviest elements|[DOI](https://doi.org/10.1126/science.1225636) · [PDF](https://arxiv.org/pdf/1406.6477)|1|context checked|
-|35|New mass relations and two- and four-nucleon correlations|[DOI](https://doi.org/10.1016/0375-9474%2884%2990116-7)|2|unresolved|
+|35|New mass relations and two- and four-nucleon correlations|[DOI](https://doi.org/10.1016/0375-9474%2884%2990116-7)|2|passage checked|
 |36|Pairing gaps from nuclear mean-field models|[DOI](https://doi.org/10.1007/s10050-000-4504-z) · [Record 2](https://arxiv.org/abs/nucl-th/0005028)|7|context checked|
 |37|Odd-Even Staggering of Nuclear Masses: Pairing or Shape Effect?|[DOI](https://doi.org/10.1103/PhysRevLett.81.3599) · [Record 2](https://arxiv.org/abs/nucl-th/9804060)|9|context checked|
 |38|Odd-even staggering of binding energies as a consequence of pairing and mean-field effects|[DOI](https://doi.org/10.1103/PhysRevC.63.024308) · [Record 2](https://arxiv.org/abs/nucl-th/0003019)|7|context checked|
@@ -55,23 +55,23 @@ The original passages for 19 references (51 uses) remain unresolved. The registe
 |44|Precision Mass Measurements beyond 132Sn: Anomalous Behavior of Odd-Even Staggering of Binding Energies|[DOI](https://doi.org/10.1103/PhysRevLett.109.032501) · [Record 2](https://arxiv.org/abs/1203.0958)|2|context checked|
 |45|Behavior of odd-even mass staggering around 132Sn|[DOI](https://doi.org/10.1103/PhysRevC.88.041304) · [Record 2](https://arxiv.org/abs/1307.5743)|1|context checked|
 |46|Precision Mass Measurements on Neutron-Rich Rare-Earth Isotopes at JYFLTRAP: Reduced Neutron Pairing and Implications for r -Process Calculations|[DOI](https://doi.org/10.1103/PhysRevLett.120.262701) · [Record 2](https://arxiv.org/abs/1801.08940)|1|context checked|
-|47|Is there neutron-proton pairing in medium heavy nuclei?|[DOI](https://doi.org/10.1016/0370-2693%2884%2991068-2)|2|unresolved|
-|48|Empirical proton-neutron interaction energies. Linearity and saturation phenomena|[DOI](https://doi.org/10.1016/0370-2693%2889%2991273-2)|5|unresolved|
+|47|Is there neutron-proton pairing in medium heavy nuclei?|[DOI](https://doi.org/10.1016/0370-2693%2884%2991068-2)|2|passage checked|
+|48|Empirical proton-neutron interaction energies. Linearity and saturation phenomena|[DOI](https://doi.org/10.1016/0370-2693%2889%2991273-2)|5|passage checked|
 |49|Proton-Neutron Interactions and the New Atomic Masses|[DOI](https://doi.org/10.1103/PhysRevLett.94.092501)|2|unresolved|
 |50|Valence proton-neutron interactions throughout the mass surface|[DOI](https://doi.org/10.1103/PhysRevC.73.034315)|2|unresolved|
 |51|Empirical Proton-Neutron Interactions and Nuclear Density Functional Theory: Global, Regional, and Local Comparisons|[DOI](https://doi.org/10.1103/PhysRevLett.98.132502) · [Record 2](https://arxiv.org/abs/nucl-th/0611047)|2|context checked|
-|52|Test of Wigner's Spin-Isospin Symmetry from Double Binding Energy Differences|[DOI](https://doi.org/10.1103/PhysRevLett.74.4607)|2|unresolved|
+|52|Test of Wigner's Spin-Isospin Symmetry from Double Binding Energy Differences|[DOI](https://doi.org/10.1103/PhysRevLett.74.4607)|2|passage checked|
 |53|On the origin of the Wigner energy|[DOI](https://doi.org/10.1016/S0370-2693%2897%2900711-9) · [Record 2](https://arxiv.org/abs/nucl-th/9702054)|2|context checked|
 |54|Double binding energy differences: Mean-field or pairing effect?|[DOI](https://doi.org/10.1016/j.physletb.2012.10.011) · [Record 2](https://arxiv.org/abs/1210.2702)|1|context checked|
 |55|Abnormal Bifurcation of the Double Binding Energy Differences and Proton-Neutron Pairing: Nuclei Close to N = Z Line from Ni to Rb|[DOI](https://doi.org/10.1103/PhysRevLett.132.232501) · [Record 2](https://arxiv.org/abs/2401.11426)|1|context checked|
 |56|Mass measurements of As, Se, and Br nuclei, and their implication on the proton-neutron interaction strength toward the N=Z line|[DOI](https://doi.org/10.1103/PhysRevC.103.034319) · [Record 2](https://arxiv.org/abs/2011.13288)|1|context checked|
 |57|Mass measurements of 179-184Yb identify an anomalous proton-neutron interaction|[Source](https://arxiv.org/abs/2603.08908) · [PDF](https://arxiv.org/pdf/2603.08908)|1|context checked|
-|58|Odd-even staggering in the neutron-proton interaction and nuclear mass models|[DOI](https://doi.org/10.1103/PhysRevC.91.024314)|3|unresolved|
-|59|New Nuclidic Mass Relationship|[DOI](https://doi.org/10.1103/PhysRevLett.16.197)|1|unresolved|
+|58|Odd-even staggering in the neutron-proton interaction and nuclear mass models|[DOI](https://doi.org/10.1103/PhysRevC.91.024314)|3|passage checked|
+|59|New Nuclidic Mass Relationship|[DOI](https://doi.org/10.1103/PhysRevLett.16.197)|1|passage checked|
 |60|Set of Nuclear-Mass Relations and a Resultant Mass Table|[DOI](https://doi.org/10.1103/RevModPhys.41.S1)|1|unresolved|
 |61|Nuclear Masses Set Bounds on Quantum Chaos|[DOI](https://doi.org/10.1103/PhysRevLett.94.102501) · [Record 2](https://arxiv.org/abs/nucl-th/0502038)|1|context checked|
 |62|Surface diffuseness correction in global mass formula|[DOI](https://doi.org/10.1016/j.physletb.2014.05.049) · [Record 2](https://arxiv.org/abs/1405.2616) · [Data](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-ws4.dat)|21|passage checked|
-|63|Hartree-Fock-Bogoliubov nuclear mass model with 0.50 MeV accuracy based on standard forms of Skyrme and pairing functionals|[DOI](https://doi.org/10.1103/PhysRevC.88.061302) · [Data](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.dat)|21|unresolved|
+|63|Hartree-Fock-Bogoliubov nuclear mass model with 0.50 MeV accuracy based on standard forms of Skyrme and pairing functionals|[DOI](https://doi.org/10.1103/PhysRevC.88.061302) · [Record 2](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.readme) · [Data](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.dat)|21|passage checked|
 |64|Nuclear ground-state masses and deformations: FRDM(2012)|[DOI](https://doi.org/10.1016/j.adt.2015.10.002) · [Record 2](https://arxiv.org/abs/1508.06294) · [Data](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-frdm12.dat)|21|context checked|
 |65|Skyrme–Hartree–Fock–Bogoliubov mass models on a 3D mesh: IV. Improved description of the isospin dependence of pairing|[DOI](https://doi.org/10.1140/epja/s10050-025-01503-x) · [Record 2](https://arxiv.org/abs/2411.08007)|21|context checked|
 |66|Skyrme-Hartree-Fock-Bogoliubov mass models on a 3D mesh: V. The N2LO extension of the Skyrme EDF|[DOI](https://doi.org/10.1016/j.physletb.2026.140590) · [Record 2](https://arxiv.org/abs/2601.05968)|2|context checked|
@@ -109,7 +109,6 @@ The original passages for 19 references (51 uses) remain unresolved. The registe
 |98|Coefficients and terms of the liquid drop model and mass formula|[DOI](https://doi.org/10.1103/PhysRevC.73.067302) · [Record 2](https://arxiv.org/abs/nucl-th/0608064) · [PDF](https://arxiv.org/pdf/nucl-th/0608064)|1|passage checked|
 |99|Reference Input Parameter Library RIPL-4|[Source](https://github.com/IAEA-NDS/RIPL-4)|1|web resource|
 |100|Chart of Nuclides and Periodic Table|[Source](https://users.jyu.fi/~zgexy/CoN_PT/)|1|web resource|
-
 </details>
 
 [OES_EN_submission.zip](downloads/submission/OES_EN_submission.zip) · [OES_ZH_submission.zip](downloads/submission/OES_ZH_submission.zip) · [Submission build checks](downloads/submission/verify.txt) · [Citation review](Literature/evidence/full_text/README.md)
@@ -118,7 +117,7 @@ Figure 14 now fits one column. Table XXIII identifies the fixed parameter sets b
 
 图 14 改为单栏，表 XXIII 采用第一作者姓氏。中英文投稿包分别包含主 TeX 文件和 14 幅矢量图，中文包另含字体。引文核查表列出 317 处引文，部分原文仍待核实。
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/ff21517a9948f64749369f22a8721900c5a6b6f1.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/62f1d7e49fc50f7d8bb63194463995a4881336ae.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
 
 [Fig. 14 English](Literature/EN/figures/endpoint.pdf) · [图 14 中文](Literature/ZH/figures/endpoint.pdf) · [60 isotopic chains](Literature/evidence/fig14_chains_keV.csv) · [360 isotope inputs](Literature/evidence/fig14_inputs.csv) · [Table XIX](Literature/evidence/table_XIX.csv) · [Fig. 10 sources](Literature/evidence/mass_sources.csv) · [Ref. 100](https://users.jyu.fi/~zgexy/CoN_PT/)
 
@@ -187,7 +186,7 @@ Figure 10 shows all 44 HFB-27 predictions on aligned axes with the substituted B
 
 [3D neutron OES plots | 三维中子奇偶交错图](OES3D/) · [Bilingual citation checks | 双语文献核查](Literature/README.md)
 
-[Manuscript snapshot · ce51929](https://github.com/gezhuang0717/OES_202612/commit/ce51929647dfa0c678df8473f079b2136ae8e7fc) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
+[Historical manuscript snapshot · ce51929](https://github.com/gezhuang0717/OES_202612/commit/ce51929647dfa0c678df8473f079b2136ae8e7fc) · [Figure 10 EN](Literature/EN/figures/figJ7_recent.pdf) · [图 10 中文](Literature/ZH/figures/figJ7_recent.pdf) · [Figure 9 EN](Literature/EN/figures/figG6_odd_proton.pdf) · [图 9 中文](Literature/ZH/figures/figG6_odd_proton.pdf) · [86 sources](Literature/evidence/sources.md) · [156 citation uses](Literature/evidence/claims.csv) · [Validation and open checks](Literature/README.md)
 
 These are the current author manuscripts. Full-text citation review remains incomplete. Earlier paper editions are preserved below with the analysis files.
 

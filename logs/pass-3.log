@@ -11,8 +11,8 @@ Counter({'paragraph': 80, 'subsection': 36, 'section': 16})
 Counter({'paragraph': 80, 'subsection': 36, 'section': 16})
 3. Rendered numbers 1 through 37 in both editions, all labeled equations precede references
 EN figure 14 first mentions and caption pages sequential. Maximum page distance 5
-EN table 23 first mentions and caption pages sequential. Maximum page distance 5
-ZH figure 14 first mentions and caption pages sequential. Maximum page distance 5
+EN table 23 first mentions and caption pages sequential. Maximum page distance 4
+ZH figure 14 first mentions and caption pages sequential. Maximum page distance 6
 ZH table 23 first mentions and caption pages sequential. Maximum page distance 5
 complete grids, nonextrapolated, covariance available, max absolute roundoff (keV) 3131 2015 106 7.275957614183426e-12
 Z, N=59, gap (keV), diagonal u, nonextrapolated, covariance u (blank if incomplete) 40 (-864.3409999999858, 22.59098554733724, True) 22.589959665162194
@@ -111,8 +111,8 @@ EN 2 11 figB_comparison 79fe81ecf3ae5f0d77d2e294a054989dd13feb7773da3eac3476c3cb
 EN 3 13 fig2_maps_neutron 647f87ce70e84f18c1e8580ac4ba199e4703e4cbca713c6caa7172f479ce6e2b
 EN 4 14 figC_chains e14da5ac28d505130c0902c2fdcc8f086b878fb311b531e257ca6dd7f810fa0a
 EN 5 15 figC_models 263b72974b57b87a89033819bec948ed4c2cd18773d721e4490ab6d1d2e584cc
-EN 6 17 figD6_closures 1717be85d1112721d187c2ed192f5ae1c6fb3e08f83be7629eea7bde4ad50cc9
-EN 7 19 figE6_parity 582af51195fed6f26b07d98c57cbec756d486f34f6d660c00b860ff5a49bfe4e
+EN 6 18 figD6_closures 1717be85d1112721d187c2ed192f5ae1c6fb3e08f83be7629eea7bde4ad50cc9
+EN 7 20 figE6_parity 582af51195fed6f26b07d98c57cbec756d486f34f6d660c00b860ff5a49bfe4e
 EN 8 21 figF6_pn 3086400ddebb13f3432a506faec7a31bd8f15d88fd8280f5a252fd73e7b78cd6
 EN 9 23 figG6_odd_proton e3c12044bf1718e7d29937e8bb0a2efd0f37d4b71f4450b9003558bb9c00ffe3
 EN 10 27 figJ7_recent f7bd043576272c652c16eb70db055a6989c5312d530eddc81a57d2bf03f1d126
@@ -125,15 +125,15 @@ ZH 2 9 figB_comparison e5beb889b773650e72367bf93d33ac3e62d6f45f4a4b8f783502c6d39
 ZH 3 11 fig2_maps_neutron 6c7e074d986b6a022a8dc4600a3ec5851e45805cfba0fee40d5f0636c5bead72
 ZH 4 12 figC_chains 4af525ab55d64942b4079ee34e4a6d5bc06c6cef552c606a72adac09fa583440
 ZH 5 13 figC_models 8e9012dc187e34188f71f07cd81a5ff8daab1a0fc56d18b521f388d98fc8128a
-ZH 6 15 figD6_closures 1cab5e8ac092cb3554912bdfd0064d53d89586a17c38686f79fe4b1e5bb6900d
-ZH 7 17 figE6_parity c71a94caa1ef263647b83ed58ce384bf6319e3a20a27e281f1375ef310097487
-ZH 8 18 figF6_pn a3631aa995223ea3e30fab7140c2fa778f61a85d6cf86a5def5b4099d90621ca
+ZH 6 16 figD6_closures 1cab5e8ac092cb3554912bdfd0064d53d89586a17c38686f79fe4b1e5bb6900d
+ZH 7 18 figE6_parity c71a94caa1ef263647b83ed58ce384bf6319e3a20a27e281f1375ef310097487
+ZH 8 19 figF6_pn a3631aa995223ea3e30fab7140c2fa778f61a85d6cf86a5def5b4099d90621ca
 ZH 9 21 figG6_odd_proton 49c1da5a87665f426d4a24483158c7b830491e014f72f0f724a32f3df53aa485
-ZH 10 24 figJ7_recent 507e406c2f9b1fe1af641c79a70efa35e60bb42b43607fa7cfd42ce14d7ec15d
-ZH 11 25 K90 f5ad616488f2868868a1dbf841c74d4c77fe3a2a711416de38303a35d930bc25
-ZH 12 26 figI6_screen 1b89441d035e1bc793cce981e2c1cb8193dbfc7b45ccfd3b25698e2bba6634a0
-ZH 13 28 LD_cov 020ce09a86201c674e7ee92487e81a17ebbdd76af5666a6828a704a5b0966466
-ZH 14 29 endpoint 0476dfdf6acb5eb9210640cb0c3927fc16ede34fc01bff1c261e24b493d827ce
+ZH 10 25 figJ7_recent 507e406c2f9b1fe1af641c79a70efa35e60bb42b43607fa7cfd42ce14d7ec15d
+ZH 11 26 K90 f5ad616488f2868868a1dbf841c74d4c77fe3a2a711416de38303a35d930bc25
+ZH 12 27 figI6_screen 1b89441d035e1bc793cce981e2c1cb8193dbfc7b45ccfd3b25698e2bba6634a0
+ZH 13 29 LD_cov 020ce09a86201c674e7ee92487e81a17ebbdd76af5666a6828a704a5b0966466
+ZH 14 30 endpoint 0476dfdf6acb5eb9210640cb0c3927fc16ede34fc01bff1c261e24b493d827ce
 PASS  R kernel == S2 definition                    max dev 4.1e-12 keV
 PASS  Roes == D3(N) - D3(N-2)                      max dev 9.1e-13 keV
 PASS  R kills quadratic + constant OES             max |R| 0.0e+00

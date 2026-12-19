@@ -85,6 +85,12 @@ links={1:'https://harvest.aps.org/v2/journals/articles/10.1103/RevModPhys.75.102
 special[88]='Section on Z near 82 and Fig. 9 discuss shape coexistence in neutron-deficient Hg and Pb. The OES interpretation is a hypothesis of the present study.'
 links[88]='https://eclass.uoa.gr/modules/document/file.php/PHYS221/%CE%94%CE%B9%CE%B1%CE%BB%CE%AD%CE%BE%CE%B5%CE%B9%CF%82-%CE%98%CE%9C/heyde2011.pdf'
 special[99]='WS4, HFB-27 and FRDM(2012) mass tables matched the IAEA-NDS/RIPL-4 blobs at 9fab0be.'
+# Original copies
+A.update({'1': 'ISOLTRAP', '2': 'short-lived', '35': 'indicators', '47': 'odd Z', '48': '(6)', '52': 'Wigner', '58': 'δV1n−1p', '59': 'independent-par', '63': 'foregoing model'})
+checks.update({1: 'Liquid-drop terms in the introduction, Fig. 2 and adjacent neutron and proton shell-gap definitions, and the ISOLTRAP and storage-ring sections.', 2: 'Abstract and Fig. 2 cover short-lived ion measurements in storage rings and Penning traps.', 35: 'Section 2.2 develops indicators of periodicities. The explicit three-, four- and five-point formulas are supported by Ref. 36.', 47: 'Printed p. 228 discusses the extra interaction of the unpaired proton and neutron at odd Z. The regional size of the reduction is a separate calculation.', 48: 'Eq. (6) at midpoint (Z-1,N-1) equals four times the present per-pair value at (Z,N). Compare Ref. 51, Eq. (1).', 52: 'The abstract and opening analysis discuss the enhanced even-even N=Z double differences in terms of SU(4). Ref. 53 addresses the Wigner energy.', 58: 'Page 1 defines the unit-step interaction with the same mass sign and discusses staggering and Garvey–Kelson residuals. The nine-point identity is derived here.', 59: 'Printed p. 197 starts the independent-particle derivation of the local mass relation. The later mass table remains a separate source.', 63: 'Results, Table I and Ref. [11] identify HFB-27*, BSk27* and 2353 masses from AME2012. The RIPL-4 HFB27 readme cites this paper.'})
+special.pop(1,None)
+special[3]='PDF pp. 4–5 (printed pp. 48–49), including Sec. 2.2.1, describe online Penning traps and TOF-ICR for short-lived nuclides.'
+links[3]='https://www.annualreviews.org/content/journals/10.1146/annurev-nucl-102711-094939?crawler=true&mimetype=application%2Fpdf'
 def norm(x):return re.sub(r'[\s−–-]','',x.casefold())
 context={int(line.split()[0]):line.strip().split(' ',1)[1] for line in Path('notes').read_text().splitlines()}
 rows={}
@@ -96,6 +102,7 @@ for r in S:
   status='passage checked' if n in checks else 'text located; review pending'
  elif n in special:status='web resource' if n in (99,100) else 'passage checked'
  if n in context and pages:status='context checked';note=context[n]
+ if n==3:pages=[4,5];a="short-lived"
  rows[str(n)]=[n,r['key'],r['uses'],status,note,url,a,' '.join(map(str,pages[:8])),digest]
  if p.exists() and not pages:print(n,a)
 def write(name,head,body):
