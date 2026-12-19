@@ -2,6 +2,8 @@
 
 [All 100 reference links](Literature/evidence/full_text/README.md) · [CSV](Literature/evidence/full_text/reference_links.csv) · [Clickable Excel workbook](Literature/evidence/full_text/references.xlsx) · [317 citation checks](Literature/evidence/full_text/claim_audit.csv)
 
+[13 outstanding citation occurrences](Literature/evidence/full_text/outstanding.csv) · [Ref. 49 erratum](https://doi.org/10.1103/PhysRevLett.95.119903) · [N = 59 mass check](Literature/evidence/full_text/n59.csv)
+
 The original passages for 10 references (13 uses) remain unresolved. The register distinguishes input data checks from sentence-level evidence. See [the exact sign and normalization tests](Literature/evidence/full_text/identities.txt) and [the review notes](Literature/evidence/full_text/README.md). 10 项来源涉及 13 处引文，所需原文仍待核实。
 
 <details>
@@ -15,7 +17,7 @@ The original passages for 10 references (13 uses) remain unresolved. The registe
 |4|Recent advances and precision measurements with the JYFLTRAP double Penning trap mass spectrometer|[Source](https://arxiv.org/abs/2611.21588) · [PDF](https://arxiv.org/pdf/2611.21588)|1|context checked|
 |5|Schottky Mass Measurements of Cooled Proton-Rich Nuclei at the GSI Experimental Storage Ring|[DOI](https://doi.org/10.1103/PhysRevLett.78.4701)|1|unresolved|
 |6|Masses of exotic calcium isotopes pin down nuclear forces|[DOI](https://doi.org/10.1038/nature12226) · [Record 2](https://lirias.kuleuven.be/retrieve/40aaeff3-d1df-444d-b3a0-c8a9aa733b59)|2|context checked|
-|7|Experiments with Thermalized Rare Isotope Beams from Projectile Fragmentation: A Precision Mass Measurement of the Superallowed Beta Emitter 38Ca|[DOI](https://doi.org/10.1103/PhysRevLett.96.152501)|1|unresolved|
+|7|Experiments with Thermalized Rare Isotope Beams from Projectile Fragmentation: A Precision Mass Measurement of the Superallowed Beta Emitter 38Ca|[DOI](https://doi.org/10.1103/PhysRevLett.96.152501) · [Record 2](https://pubmed.ncbi.nlm.nih.gov/16712152/)|1|unresolved|
 |8|High-Precision Mass Measurements of Neutron Deficient Silver Isotopes Probe the Robustness of the N=50 Shell Closure|[DOI](https://doi.org/10.1103/PhysRevLett.133.132503) · [PDF](https://arxiv.org/pdf/2401.07976#page=3) · [Record 3](https://jyx.jyu.fi/bitstreams/7d9048c2-0959-4ce4-85aa-4ccec25c7fe7/download)|1|passage checked|
 |9|159Dy Electron-Capture: A New Candidate for Neutrino Mass Determination|[DOI](https://doi.org/10.1103/PhysRevLett.127.272301) · [Record 2](https://jyx.jyu.fi/bitstreams/1db25533-c3fc-4983-9359-6ac907e1a33a/download)|1|passage checked|
 |10|Direct Mass Measurements of Short-Lived A=2Z-1 Nuclides 63Ge, 65As, 67Se, and 71Kr and Their Impact on Nucleosynthesis in the rp Process|[DOI](https://doi.org/10.1103/PhysRevLett.106.112501) · [Record 2](https://link.aps.org/accepted/10.1103/PhysRevLett.106.112501)|1|passage checked|
@@ -57,7 +59,7 @@ The original passages for 10 references (13 uses) remain unresolved. The registe
 |46|Precision Mass Measurements on Neutron-Rich Rare-Earth Isotopes at JYFLTRAP: Reduced Neutron Pairing and Implications for r -Process Calculations|[DOI](https://doi.org/10.1103/PhysRevLett.120.262701) · [Record 2](https://arxiv.org/abs/1801.08940)|1|context checked|
 |47|Is there neutron-proton pairing in medium heavy nuclei?|[DOI](https://doi.org/10.1016/0370-2693%2884%2991068-2)|2|passage checked|
 |48|Empirical proton-neutron interaction energies. Linearity and saturation phenomena|[DOI](https://doi.org/10.1016/0370-2693%2889%2991273-2)|5|passage checked|
-|49|Proton-Neutron Interactions and the New Atomic Masses|[DOI](https://doi.org/10.1103/PhysRevLett.94.092501)|2|unresolved|
+|49|Proton-Neutron Interactions and the New Atomic Masses|[DOI](https://doi.org/10.1103/PhysRevLett.94.092501) · [DOI](https://doi.org/10.1103/PhysRevLett.95.119903) · [PDF](https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.95.119903)|2|unresolved|
 |50|Valence proton-neutron interactions throughout the mass surface|[DOI](https://doi.org/10.1103/PhysRevC.73.034315)|2|unresolved|
 |51|Empirical Proton-Neutron Interactions and Nuclear Density Functional Theory: Global, Regional, and Local Comparisons|[DOI](https://doi.org/10.1103/PhysRevLett.98.132502) · [Record 2](https://arxiv.org/abs/nucl-th/0611047)|2|context checked|
 |52|Test of Wigner's Spin-Isospin Symmetry from Double Binding Energy Differences|[DOI](https://doi.org/10.1103/PhysRevLett.74.4607)|2|passage checked|
@@ -117,7 +119,7 @@ Figure 14 now fits one column. Table XXIII identifies the fixed parameter sets b
 
 图 14 改为单栏，表 XXIII 采用第一作者姓氏。中英文投稿包分别包含主 TeX 文件和 14 幅矢量图，中文包另含字体。引文核查表列出 317 处引文，部分原文仍待核实。
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/62f1d7e49fc50f7d8bb63194463995a4881336ae.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/f0bc195d955d5927dc5ab88be1bbb4f4197646a6.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Build verification](downloads/research/replay.log)
 
 [Fig. 14 English](Literature/EN/figures/endpoint.pdf) · [图 14 中文](Literature/ZH/figures/endpoint.pdf) · [60 isotopic chains](Literature/evidence/fig14_chains_keV.csv) · [360 isotope inputs](Literature/evidence/fig14_inputs.csv) · [Table XIX](Literature/evidence/table_XIX.csv) · [Fig. 10 sources](Literature/evidence/mass_sources.csv) · [Ref. 100](https://users.jyu.fi/~zgexy/CoN_PT/)
 
