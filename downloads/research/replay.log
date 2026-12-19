@@ -1,7 +1,7 @@
 1. Text, references, equations and table contents
-EN references 100 citation keys used 317 unique DOI links 88 internal cross-references 162 figures 14 pages 36
+EN references 100 citation keys used 318 unique DOI links 88 internal cross-references 162 figures 14 pages 36
 EN contact, affiliation, typesetting and text checks passed
-ZH references 100 citation keys used 317 unique DOI links 88 internal cross-references 162 figures 14 pages 32
+ZH references 100 citation keys used 318 unique DOI links 88 internal cross-references 162 figures 14 pages 32
 ZH contact, affiliation, typesetting and text checks passed
 33 equations matched in English and Chinese
 23 tables matched in English and Chinese
@@ -17,15 +17,15 @@ EN 1602 [1.         0.91459742 0.0068032 ]
 ZH 1602 [1.         0.91465741 0.00683368]
 3. Source and PDF citation sequence, page order, package equality
 EN 36 pages
-162 cross-references, 100 references, 317 citation uses
+162 cross-references, 100 references, 318 citation uses
 figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
 table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
 ZH 32 pages
-162 cross-references, 100 references, 317 citation uses
+162 cross-references, 100 references, 318 citation uses
 figure first mentions ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']
 table first mentions ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII']
-OES_EN_submission.zip 36 pages, 14 graphics, matched at 108 dpi 84028dc390278a55129aeba0d32c57cc8a02a27cbc1e70d2f3f48d734f7fa525
-OES_ZH_submission.zip 32 pages, 14 graphics, matched at 108 dpi 21da6fca6e9c3c1fe5d63baad396f87f94e1f7f08b608f47bd475b2ed08b41e1
+OES_EN_submission.zip 36 pages, 14 graphics, matched at 108 dpi 3198bb1b435019cbde5398eff17c17ceaf6f29bb265f35ab4e5fa0228e547b03
+OES_ZH_submission.zip 32 pages, 14 graphics, matched at 108 dpi 9c854697cc03f1f0faf8c43db2b377f28e9cb7802873e06480827bdee7e66191
 EN 36 pages, current TeX, PDF, graphics and fonts identical in ZIP. 100 linked entries. Deferred float warnings 3
 ZH 32 pages, current TeX, PDF, graphics and fonts identical in ZIP. 100 linked entries. Deferred float warnings 3
 64 basis and parity cases passed for each identity, with exact rational arithmetic
@@ -33,11 +33,12 @@ Zhang Eq. (6) at (Z-1,N-1) = 4 times the per-pair double difference at (Z,N)
 Cheng unit-step interaction gives the stated forward mixed difference
 Ishkhanov Eq. (19) multiplied by (-1)^(Z+1) gives the neutron contrast
 At an odd-odd center, adding binding alone lowers the neutron contrast
-EN 317 keys and line numbers match the manuscript in order
-ZH 317 keys and line numbers match the manuscript in order
+EN 318 keys and line numbers match the manuscript in order
+ZH 318 keys and line numbers match the manuscript in order
+[120.349, 124.076, 142.709, 161.341, 179.974, 198.606, 217.239, 235.871, 254.504, 273.137, 291.769, 310.402, 329.034, 347.667, 366.299, 384.932, 403.565, 422.197, 440.83, 459.462] [327.08, 325.217, 306.595, 287.973, 269.35, 250.728, 232.106, 213.483, 194.861, 176.238, 157.616, 138.994, 120.371, 101.749]
+PASS 148 0 0
+Verified all 444 workbook link targets against source page references
 min Z,N 0 2020, 2026, added, removed 2550 2687 148 11
 min Z,N 8 2020, 2026, added, removed 2457 2592 146 11
 140 previously extrapolated + 8 absent. Exclude 9N and 18Mg for LD fits. 28O is absent from BSkG4.
-EN Table XXIII: 15 rms errors, 15 bootstrap SEs and odd-N sample verified
-ZH Table XXIII: 15 rms errors, 15 bootstrap SEs and odd-N sample verified
 597 files verified

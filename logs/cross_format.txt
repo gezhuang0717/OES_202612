@@ -4,13 +4,13 @@ EN 10 27 9
 EN 11 28 3
 EN 12 29 14
 EN 14 33 14
-link count 562
+link count 563
 ZH PDF 32 pages. Link verified in source, Word, HTML, Markdown
 Decimal differences [] []
-ZH 2 9 5
-ZH 10 25 10
-ZH 11 26 7
-ZH 12 27 22
-ZH 14 30 7
-link count 561
+ZH 2 9 6
+ZH 10 24 7
+ZH 11 25 8
+ZH 12 26 15
+ZH 14 29 5
+link count 562
 [('PDF located', 64), ('Abstract', 18), ('Original passage checked', 10), ('Specific passage', 3), ('Record only', 2), ('Web resource', 2)]

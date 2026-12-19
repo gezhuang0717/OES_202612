@@ -1,12 +1,12 @@
 # Reference links and citation checks | 参考文献与引文核查
 
-[100 sources](reference_links.csv) · [317 citation uses](claim_audit.csv) · [Excel with hyperlinks](references.xlsx) · [Bilingual context](citation_review.csv) · [Source checks](source_review.csv)
+[100 sources](reference_links.csv) · [318 citation uses](claim_audit.csv) · [Excel with hyperlinks](references.xlsx) · [Bilingual context](citation_review.csv) · [Source checks](source_review.csv)
 
 Each citation key in a grouped citation counts once. The register pairs the English and Chinese occurrences. A paper may support only part of a sentence. Excerpts are location aids. Review status applies only to the stated evidence. Candidate pages are keyword matches in the available version. Author manuscripts and preprints may differ from the journal version.
 
 The source register groups 29 initial passage checks, 59 contextual checks and two web resources. The occurrence register adds more specific checks where available. The original passages remain unresolved for 10 sources covering 13 occurrences. These references are 5, 7, 13, 31, 49, 50, 60, 83, 84, 94. The link index includes records and abstracts where full texts were unavailable.
 
-中英文稿共 100 项来源，317 处引文按引用键逐项对应。10 项来源涉及 13 处引文，尚未取得所需原文。检索页码仅用于定位。原始数据核对与论文论断核查分别记录。
+中英文稿共 100 项来源，318 处引文按引用键逐项对应。10 项来源涉及 13 处引文，尚未取得所需原文。检索页码仅用于定位。原始数据核对与论文论断核查分别记录。
 
 [Exact identity checks](identities.txt) · [Python source](identities.py) · [IAEA HFB27 documentation](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.readme)
 
@@ -14,7 +14,7 @@ An input-table check verifies provenance. A source may supply only a method, a n
 
 ## December 19 submission audit
 
-The AME2026 authors report 142 newly determined masses. A separate comparison of the two mass tables finds 140 previously extrapolated and eight previously absent entries. The N,Z ≥ 8 fit excludes 9N and 18Mg. BSkG4 does not cover 28O. These three exclusions explain the 148 → 146 → 145 selections. The 142 count cannot be reconstructed from the extrapolation flags alone. Run `python Literature/evidence/coverage.py` from the project root.
+The AME2026 authors report 142 newly determined masses. A separate comparison of the two mass tables finds 140 previously extrapolated and eight previously absent entries. The N,Z ≥ 8 fit excludes 9N and 18Mg. BSkG4 does not cover 28O. These three exclusions explain the 148 → 146 → 145 selections. All 148 additions match Fig. 2, with no exceptions in either direction. The reason for the text count of 142 is unknown. Run `python Literature/evidence/coverage.py` from the project root.
 
 The LD9 AM26 Curvature row in UQ/data/history.csv gives 2.4456974617 MeV with bootstrap standard error 0.1249333399108745 MeV. The abstract and Table XXIII now use identical three-decimal precision. AME2026 Part I Table I flags the Fe-67 versus Kr-84 datum B. The evaluated ground-state spin and parity remain tentative in both editions.
 
@@ -58,6 +58,7 @@ The source registers are keyed to this revision. After changing TeX, recheck lin
 - Calibration passage checked — 4
 - Input rows checked in numbers.csv — 9
 - Input status verified — 1
+- Figure and table compared — 1
 - Proposed extension — 1
 - Web resource — 2
 
@@ -87,7 +88,7 @@ Run `python index.py` in Literature/evidence/full_text with openpyxl to regenera
 |14|The AME 2020 atomic mass evaluation (I). Evaluation of input data, and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/abddb0) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddb0/pdf)|2|context checked|
 |15|The AME 2020 atomic mass evaluation (II). Tables, graphs and references|[DOI](https://doi.org/10.1088/1674-1137/abddaf) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddaf/pdf)|10|context checked|
 |16|The NUBASE2020 evaluation of nuclear physics properties |[DOI](https://doi.org/10.1088/1674-1137/abddae) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddae/pdf)|7|context checked|
-|17|The AME2026 Atomic Mass Evaluation (I). Evaluation of input data and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/aebcec) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320)|11|passage checked|
+|17|The AME2026 Atomic Mass Evaluation (I). Evaluation of input data and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/aebcec) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320)|12|passage checked|
 |18|The AME2026 Atomic Mass Evaluation(II). Tables, graphs, and references|[DOI](https://doi.org/10.1088/1674-1137/aebceb) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120003.pdf#page=468)|43|passage checked|
 |19|The NUBASE2026 Evaluation of Fundamental Nuclear Physics Properties|[DOI](https://doi.org/10.1088/1674-1137/aebced) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Kondev_2026_Chinese_Phys._C_50_120001.pdf)|9|context checked|
 |20|Nuclear magic numbers: New features far from stability|[DOI](https://doi.org/10.1016/j.ppnp.2008.05.001) · [Record 2](https://arxiv.org/abs/0805.2561)|2|context checked|

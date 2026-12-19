@@ -10,7 +10,7 @@
 
 Run `python Literature/evidence/check_order.py` from the repository root with Poppler installed. This checks first mentions, labels, PDF captions, citation order, and manuscript ZIP consistency. Reference numbers in historical releases refer to those editions. 核查包括正文首次引用、图表编号、文献顺序以及源文件压缩包的一致性。
 
-[Source guide](evidence/sources.md) · [100 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [317 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
+[Source guide](evidence/sources.md) · [100 bibliographic records](evidence/sources.csv) · [BibTeX](evidence/references.bib) · [318 bilingual citation uses](evidence/claims.csv) · [Typesetting checks](evidence/audit.log) · [Filter checks](evidence/filter-check.txt)
 
 ## Matched chains and parity | 同链与奇偶性检验
 
@@ -46,9 +46,9 @@ Run Tectonic with --keep-intermediates --keep-logs on OES_EN.tex inside EN and O
 
 ## Coverage | 数据覆盖
 
-[AME2026 Part I, discussion of Fig. 2](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=21) reports 142 newly known experimental masses and 1,442 reductions in uncertainty. The LD comparison uses a different selection. Run python Literature/evidence/coverage.py from the repository root. The change in table flags alone does not reproduce the evaluators’ count. The cause of the six-entry difference remains unresolved.
+[AME2026 Part I p. 21](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=21) reports 142 newly determined masses. All 148 open red data markers in Fig. 2 match the table additions. No six exceptions are identifiable. The reason for the textual count remains unknown. See the [row audit](../coverage148/README.md).
 
-AME2026 评估组报告新增 142 个实验质量，另有 1442 个质量的不确定度减小。按质量表的非外推标志统计，新增 148 项，差异原因尚未确定。液滴拟合另要求中子数和质子数均至少为 8。
+AME2026 第一部分第 21 页正文报告 142 个。图 2 中的 148 个红色空心圆与质量表新增条目逐一相符，未发现可排除的六个核素。正文数字的成因未确定。
 
 [3D shell-closure example | 三维闭壳示例](../OES3D/)
 

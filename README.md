@@ -1,6 +1,10 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-[All 100 reference links](Literature/evidence/full_text/README.md) · [CSV](Literature/evidence/full_text/reference_links.csv) · [Clickable Excel workbook](Literature/evidence/full_text/references.xlsx) · [317 citation checks](Literature/evidence/full_text/claim_audit.csv)
+[148-nuclide audit](coverage148/README.md) · [Excel](coverage148/AME148.xlsx) · [CSV](coverage148/AME148.csv) · [Reproduce](coverage148/check.py)
+
+All 148 red markers in AME2026 Part I Fig. 2 match the table additions. The text gives 142. No six exclusions can be identified.
+
+[All 100 reference links](Literature/evidence/full_text/README.md) · [CSV](Literature/evidence/full_text/reference_links.csv) · [Clickable Excel workbook](Literature/evidence/full_text/references.xlsx) · [318 citation checks](Literature/evidence/full_text/claim_audit.csv)
 
 [LD9 precision and 142/148/146/145 coverage checks](Literature/evidence/full_text/README.md#december-19-submission-audit) · [13 outstanding citation occurrences](Literature/evidence/full_text/outstanding.csv) · [Ref. 49 erratum](https://doi.org/10.1103/PhysRevLett.95.119903) · [N = 59 mass check](Literature/evidence/full_text/n59.csv)
 
@@ -27,7 +31,7 @@ The original passages for 10 references (13 uses) remain unresolved. The registe
 |14|The AME 2020 atomic mass evaluation (I). Evaluation of input data, and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/abddb0) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddb0/pdf)|2|context checked|
 |15|The AME 2020 atomic mass evaluation (II). Tables, graphs and references|[DOI](https://doi.org/10.1088/1674-1137/abddaf) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddaf/pdf)|10|context checked|
 |16|The NUBASE2020 evaluation of nuclear physics properties |[DOI](https://doi.org/10.1088/1674-1137/abddae) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddae/pdf)|7|context checked|
-|17|The AME2026 Atomic Mass Evaluation (I). Evaluation of input data and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/aebcec) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320)|11|passage checked|
+|17|The AME2026 Atomic Mass Evaluation (I). Evaluation of input data and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/aebcec) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320)|12|passage checked|
 |18|The AME2026 Atomic Mass Evaluation(II). Tables, graphs, and references|[DOI](https://doi.org/10.1088/1674-1137/aebceb) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120003.pdf#page=468)|43|passage checked|
 |19|The NUBASE2026 Evaluation of Fundamental Nuclear Physics Properties|[DOI](https://doi.org/10.1088/1674-1137/aebced) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Kondev_2026_Chinese_Phys._C_50_120001.pdf)|9|context checked|
 |20|Nuclear magic numbers: New features far from stability|[DOI](https://doi.org/10.1016/j.ppnp.2008.05.001) · [Record 2](https://arxiv.org/abs/0805.2561)|2|context checked|
@@ -115,11 +119,11 @@ The original passages for 10 references (13 uses) remain unresolved. The registe
 
 [OES_EN_submission.zip](downloads/submission/OES_EN_submission.zip) · [OES_ZH_submission.zip](downloads/submission/OES_ZH_submission.zip) · [Submission build checks](downloads/submission/verify.txt) · [Citation review](Literature/evidence/full_text/README.md)
 
-Figure 14 now fits one column. Table XXIII identifies the fixed parameter sets by first-author surname. Both submission ZIPs contain one root TeX file, the matching compiled PDF and 14 vector figures. The Chinese ZIP includes its local fonts. Use XeLaTeX or Tectonic. The [citation register](Literature/evidence/full_text/citation_review.csv) covers all 317 occurrences. Full-text verification remains incomplete.
+Figure 14 now fits one column. Table XXIII identifies the fixed parameter sets by first-author surname. Both submission ZIPs contain one root TeX file, the matching compiled PDF and 14 vector figures. The Chinese ZIP includes its local fonts. Use XeLaTeX or Tectonic. The [citation register](Literature/evidence/full_text/citation_review.csv) covers all 318 occurrences. Full-text verification remains incomplete.
 
-图 14 改为单栏，表 XXIII 采用第一作者姓氏。中英文投稿包分别包含主 TeX 文件和 14 幅矢量图，中文包另含字体。引文核查表列出 317 处引文，部分原文仍待核实。
+图 14 改为单栏，表 XXIII 采用第一作者姓氏。中英文投稿包分别包含主 TeX 文件和 14 幅矢量图，中文包另含字体。引文核查表列出 318 处引文，部分原文仍待核实。
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/35e0e340f608dc520bbccab3add2c02161e589bd.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Build verification](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/0c9c67e5e6aba86a5a80324ff085d583028679d8.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Build verification](downloads/research/replay.log)
 
 [Fig. 14 English](Literature/EN/figures/endpoint.pdf) · [图 14 中文](Literature/ZH/figures/endpoint.pdf) · [60 isotopic chains](Literature/evidence/fig14_chains_keV.csv) · [360 isotope inputs](Literature/evidence/fig14_inputs.csv) · [Table XIX](Literature/evidence/table_XIX.csv) · [Fig. 10 sources](Literature/evidence/mass_sources.csv) · [Ref. 100](https://users.jyu.fi/~zgexy/CoN_PT/)
 
