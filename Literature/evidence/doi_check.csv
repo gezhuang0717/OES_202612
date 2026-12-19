@@ -82,7 +82,7 @@ number,key,url,status,title_similarity,registered_title
 81,JariesLa2025,https://doi.org/10.1103/PhysRevLett.134.042501,matched DOI,1.0,Prominent Bump in the Two-Neutron Separation Energies of Neutron-Rich Lanthanum Isotopes Revealed by High-Precision Mass Spectrometry
 82,Weizsacker1935,https://doi.org/10.1007/BF01337700,matched DOI,1.0,Zur Theorie der Kernmassen
 83,BohrMottelson1969,https://cir.nii.ac.jp/crid/1971712334830817292,non-DOI,,
-84,RingSchuck1980,https://link.springer.com/book/9783540212065,non-DOI,,
+84,RingSchuck1980,https://doi.org/10.1007/978-3-642-61852-9,CiNii record,,The Nuclear Many-Body Problem
 85,LDI19,https://doi.org/10.1088/1674-1137/43/1/014104,matched DOI,1.0,Empirical pairing gaps and neutron-proton correlations
 86,Audi2017,https://doi.org/10.1088/1674-1137/41/3/030001,matched DOI,1.0,The NUBASE2016 evaluation of nuclear properties
 87,Efron,https://doi.org/10.1214/aos/1176344552,matched DOI,1.0,Bootstrap Methods: Another Look at the Jackknife

@@ -12,6 +12,12 @@ The source register groups 29 initial passage checks, 59 contextual checks and t
 
 An input-table check verifies provenance. A source may supply only a method, a nuclide assignment or a measurement. A grouped citation can have distinct roles. Two publications in a group need not independently establish the full sentence.
 
+## December 19 submission audit
+
+The AME2026 authors report 142 newly determined masses. A separate comparison of the two mass tables finds 140 previously extrapolated and eight previously absent entries. The N,Z ≥ 8 fit excludes 9N and 18Mg. BSkG4 does not cover 28O. These three exclusions explain the 148 → 146 → 145 selections. The 142 count cannot be reconstructed from the extrapolation flags alone. Run `python Literature/evidence/coverage.py` from the project root.
+
+The LD9 AM26 Curvature row in UQ/data/history.csv gives 2.4456974617 MeV with bootstrap standard error 0.1249333399108745 MeV. The abstract and Table XXIII now use identical three-decimal precision. AME2026 Part I Table I flags the Fe-67 versus Kr-84 datum B. The evaluated ground-state spin and parity remain tentative in both editions.
+
 ## Follow-up on the 13 occurrences
 
 [Outstanding occurrences](outstanding.csv) · [Ref. 49 erratum](https://doi.org/10.1103/PhysRevLett.95.119903) · [AME2026 calculation](n59.csv) · [Reproduction script](n59.py)
@@ -43,7 +49,7 @@ The source registers are keyed to this revision. After changing TeX, recheck lin
 - Model identified, derived result separate — 4
 - Experimental example plus inference — 3
 - Mechanism in grouped citation — 2
-- Convention and algebra checked — 6
+- Convention and algebra checked — 5
 - Evaluation identified, derived result separate — 60
 - AME2026 row counts checked — 2
 - Input file checked, derived result separate — 76
@@ -51,6 +57,7 @@ The source registers are keyed to this revision. After changing TeX, recheck lin
 - Six evaluated spin/parity entries checked — 1
 - Calibration passage checked — 4
 - Input rows checked in numbers.csv — 9
+- Input status verified — 1
 - Proposed extension — 1
 - Web resource — 2
 
@@ -80,7 +87,7 @@ Run `python index.py` in Literature/evidence/full_text with openpyxl to regenera
 |14|The AME 2020 atomic mass evaluation (I). Evaluation of input data, and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/abddb0) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddb0/pdf)|2|context checked|
 |15|The AME 2020 atomic mass evaluation (II). Tables, graphs and references|[DOI](https://doi.org/10.1088/1674-1137/abddaf) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddaf/pdf)|10|context checked|
 |16|The NUBASE2020 evaluation of nuclear physics properties |[DOI](https://doi.org/10.1088/1674-1137/abddae) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddae/pdf)|7|context checked|
-|17|The AME2026 Atomic Mass Evaluation (I). Evaluation of input data and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/aebcec) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320)|10|passage checked|
+|17|The AME2026 Atomic Mass Evaluation (I). Evaluation of input data and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/aebcec) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320)|11|passage checked|
 |18|The AME2026 Atomic Mass Evaluation(II). Tables, graphs, and references|[DOI](https://doi.org/10.1088/1674-1137/aebceb) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120003.pdf#page=468)|43|passage checked|
 |19|The NUBASE2026 Evaluation of Fundamental Nuclear Physics Properties|[DOI](https://doi.org/10.1088/1674-1137/aebced) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Kondev_2026_Chinese_Phys._C_50_120001.pdf)|9|context checked|
 |20|Nuclear magic numbers: New features far from stability|[DOI](https://doi.org/10.1016/j.ppnp.2008.05.001) · [Record 2](https://arxiv.org/abs/0805.2561)|2|context checked|
@@ -147,8 +154,8 @@ Run `python index.py` in Literature/evidence/full_text with openpyxl to regenera
 |81|Prominent Bump in the Two-Neutron Separation Energies of Neutron-Rich Lanthanum Isotopes Revealed by High-Precision Mass Spectrometry|[DOI](https://doi.org/10.1103/PhysRevLett.134.042501) · [Record 2](https://jyx.jyu.fi/bitstreams/1d98a831-6f7e-451b-aeff-269f5388cee5/download)|1|context checked|
 |82|Zur Theorie der Kernmassen|[DOI](https://doi.org/10.1007/BF01337700) · [PDF](https://www.nssp.uni-saarland.de/lehre/Vorlesung/Kernphysik_SS19/History/Papers/Weizsaecker_Kernmassen.pdf)|2|context checked|
 |83|Nuclear Structure, Vol. I. Single-Particle Motion|[Source](https://cir.nii.ac.jp/crid/1971712334830817292)|2|unresolved|
-|84|The Nuclear Many-Body Problem|[Source](https://link.springer.com/book/9783540212065) · [DOI](https://doi.org/10.1007/978-3-642-61852-9)|1|unresolved|
-|85|Empirical pairing gaps and neutron-proton correlations|[DOI](https://doi.org/10.1088/1674-1137/43/1/014104) · [PDF](https://arxiv.org/pdf/1810.11210)|2|context checked|
+|84|The Nuclear Many-Body Problem|[DOI](https://doi.org/10.1007/978-3-642-61852-9)|1|unresolved|
+|85|Empirical pairing gaps and neutron-proton correlations|[DOI](https://doi.org/10.1088/1674-1137/43/1/014104) · [PDF](https://arxiv.org/pdf/1810.11210)|1|context checked|
 |86|The NUBASE2016 evaluation of nuclear properties|[DOI](https://doi.org/10.1088/1674-1137/41/3/030001) · [PDF](https://hepnp.ihep.ac.cn/fileZGWLC/journal/article/zgwlc/2017/3/PDF/20170301.pdf)|3|context checked|
 |87|Bootstrap Methods: Another Look at the Jackknife|[DOI](https://doi.org/10.1214/aos/1176344552) · [PDF](https://blogs.helsinki.fi/bk-club/files/2012/05/Efron_Bootstrap_AS1979.pdf)|1|context checked|
 |88|Shape coexistence in atomic nuclei|[DOI](https://doi.org/10.1103/RevModPhys.83.1467) · [PDF](https://eclass.uoa.gr/modules/document/file.php/PHYS221/%CE%94%CE%B9%CE%B1%CE%BB%CE%AD%CE%BE%CE%B5%CE%B9%CF%82-%CE%98%CE%9C/heyde2011.pdf)|1|passage checked|

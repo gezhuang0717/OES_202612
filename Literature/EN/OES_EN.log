@@ -661,13 +661,9 @@ File: figures//fig2_maps_neutron.pdf Graphic file (type pdf)
  [12]
 File: figures//figC_chains.pdf Graphic file (type pdf)
 <use figures//figC_chains.pdf>
-
-
-LaTeX Warning: Float too large for page by 8.58838pt on input line 656.
-
 File: figures//figC_models.pdf Graphic file (type pdf)
 <use figures//figC_models.pdf>
-[13] [14]
+ [13] [14]
 
 LaTeX Warning: A float is stuck (cannot be placed) on input line 685.
 
@@ -806,23 +802,23 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 1528.
 
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1554.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1554.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1554.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1554.
-
 [34]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1554.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1554.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1554.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1554.
+
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 1560.
@@ -882,6 +878,6 @@ Underfull \hbox (badness 1038) in paragraph at lines 1684--1685
 
 (OES_EN.bbl) [36] (OES_EN.aux)
 Package rerunfilecheck Info: File `OES_EN.out' has not changed.
-(rerunfilecheck)             Checksum: 703793269B42FAA56BF79D3F9E6B5FD6;12490.
+(rerunfilecheck)             Checksum: 7D801CFF3F4C53ED36B3E37DB209092F;12490.
  )
-Output written on OES_EN.xdv (36 pages, 364968 bytes).
+Output written on OES_EN.xdv (36 pages, 365376 bytes).

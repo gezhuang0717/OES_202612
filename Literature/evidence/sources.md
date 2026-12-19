@@ -87,7 +87,7 @@ Evidence levels refer to individual sources. Numerical results of this study req
 |81|[Prominent Bump in the Two-Neutron Separation Energies of Neutron-Rich Lanthanum Isotopes Revealed by High-Precision Mass Spectrometry](https://doi.org/10.1103/PhysRevLett.134.042501)|PDF located|The abstract and measurements of 148–153La and 151Ce support the local increase in La two-neutron separation energies.|
 |82|[Zur Theorie der Kernmassen](https://doi.org/10.1007/BF01337700)|PDF located|Historical mass formula. Current LD basis choices belong to this paper.|
 |83|[Nuclear Structure, Vol. I. Single-Particle Motion](https://cir.nii.ac.jp/crid/1971712334830817292)|Record only|Single-particle and pairing background. Edition confirmed, precise page still required.|
-|84|[The Nuclear Many-Body Problem](https://link.springer.com/book/9783540212065)|Record only|Many-body pairing background. Publisher link points to a later printing. Original edition page still required.|
+|84|[The Nuclear Many-Body Problem](https://doi.org/10.1007/978-3-642-61852-9)|Record only|Many-body pairing background. Original edition page still required.|
 |85|[Empirical pairing gaps and neutron-proton correlations](https://doi.org/10.1088/1674-1137/43/1/014104)|PDF located|Eq. (19) gives the pairing correction in binding energy. Converting to mass excess gives the stated parity factor.|
 |86|[The NUBASE2016 evaluation of nuclear properties](https://doi.org/10.1088/1674-1137/41/3/030001)|PDF located|NUBASE2016 historical state comparison.|
 |87|[Bootstrap Methods: Another Look at the Jackknife](https://doi.org/10.1214/aos/1176344552)|PDF scan|Bootstrap principle only. Sampling whole chains and testing parity exchange are choices made here.|

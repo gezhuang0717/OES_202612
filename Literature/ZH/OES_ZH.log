@@ -702,13 +702,9 @@ File: figures//fig2_maps_neutron.pdf Graphic file (type pdf)
 [10]
 File: figures//figC_chains.pdf Graphic file (type pdf)
 <use figures//figC_chains.pdf>
-
-
-LaTeX Warning: Float too large for page by 6.74725pt on input line 657.
-
 File: figures//figC_models.pdf Graphic file (type pdf)
 <use figures//figC_models.pdf>
-[11] [12]
+ [11] [12]
 
 LaTeX Warning: A float is stuck (cannot be placed) on input line 687.
 
@@ -899,6 +895,6 @@ age=dflt;"
 
  (OES_ZH.bbl) [32] (OES_ZH.aux)
 Package rerunfilecheck Info: File `OES_ZH.out' has not changed.
-(rerunfilecheck)             Checksum: FCB6C4072710E76EBF9EADC936CF2212;7234.
+(rerunfilecheck)             Checksum: 0488FEEA80DBC522662D9AF4B0A243A0;7249.
  )
-Output written on OES_ZH.xdv (32 pages, 963500 bytes).
+Output written on OES_ZH.xdv (32 pages, 965464 bytes).

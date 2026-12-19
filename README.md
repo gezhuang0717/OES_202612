@@ -2,7 +2,7 @@
 
 [All 100 reference links](Literature/evidence/full_text/README.md) · [CSV](Literature/evidence/full_text/reference_links.csv) · [Clickable Excel workbook](Literature/evidence/full_text/references.xlsx) · [317 citation checks](Literature/evidence/full_text/claim_audit.csv)
 
-[13 outstanding citation occurrences](Literature/evidence/full_text/outstanding.csv) · [Ref. 49 erratum](https://doi.org/10.1103/PhysRevLett.95.119903) · [N = 59 mass check](Literature/evidence/full_text/n59.csv)
+[LD9 precision and 142/148/146/145 coverage checks](Literature/evidence/full_text/README.md#december-19-submission-audit) · [13 outstanding citation occurrences](Literature/evidence/full_text/outstanding.csv) · [Ref. 49 erratum](https://doi.org/10.1103/PhysRevLett.95.119903) · [N = 59 mass check](Literature/evidence/full_text/n59.csv)
 
 The original passages for 10 references (13 uses) remain unresolved. The register distinguishes input data checks from sentence-level evidence. See [the exact sign and normalization tests](Literature/evidence/full_text/identities.txt) and [the review notes](Literature/evidence/full_text/README.md). 10 项来源涉及 13 处引文，所需原文仍待核实。
 
@@ -27,7 +27,7 @@ The original passages for 10 references (13 uses) remain unresolved. The registe
 |14|The AME 2020 atomic mass evaluation (I). Evaluation of input data, and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/abddb0) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddb0/pdf)|2|context checked|
 |15|The AME 2020 atomic mass evaluation (II). Tables, graphs and references|[DOI](https://doi.org/10.1088/1674-1137/abddaf) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddaf/pdf)|10|context checked|
 |16|The NUBASE2020 evaluation of nuclear physics properties |[DOI](https://doi.org/10.1088/1674-1137/abddae) · [Record 2](https://iopscience.iop.org/article/10.1088/1674-1137/abddae/pdf)|7|context checked|
-|17|The AME2026 Atomic Mass Evaluation (I). Evaluation of input data and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/aebcec) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320)|10|passage checked|
+|17|The AME2026 Atomic Mass Evaluation (I). Evaluation of input data and adjustment procedures|[DOI](https://doi.org/10.1088/1674-1137/aebcec) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120002.pdf#page=320)|11|passage checked|
 |18|The AME2026 Atomic Mass Evaluation(II). Tables, graphs, and references|[DOI](https://doi.org/10.1088/1674-1137/aebceb) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Huang_2026_Chinese_Phys._C_50_120003.pdf#page=468)|43|passage checked|
 |19|The NUBASE2026 Evaluation of Fundamental Nuclear Physics Properties|[DOI](https://doi.org/10.1088/1674-1137/aebced) · [PDF](https://amdc.impcas.ac.cn/masstables/Ame2026/Kondev_2026_Chinese_Phys._C_50_120001.pdf)|9|context checked|
 |20|Nuclear magic numbers: New features far from stability|[DOI](https://doi.org/10.1016/j.ppnp.2008.05.001) · [Record 2](https://arxiv.org/abs/0805.2561)|2|context checked|
@@ -94,8 +94,8 @@ The original passages for 10 references (13 uses) remain unresolved. The registe
 |81|Prominent Bump in the Two-Neutron Separation Energies of Neutron-Rich Lanthanum Isotopes Revealed by High-Precision Mass Spectrometry|[DOI](https://doi.org/10.1103/PhysRevLett.134.042501) · [Record 2](https://jyx.jyu.fi/bitstreams/1d98a831-6f7e-451b-aeff-269f5388cee5/download)|1|context checked|
 |82|Zur Theorie der Kernmassen|[DOI](https://doi.org/10.1007/BF01337700) · [PDF](https://www.nssp.uni-saarland.de/lehre/Vorlesung/Kernphysik_SS19/History/Papers/Weizsaecker_Kernmassen.pdf)|2|context checked|
 |83|Nuclear Structure, Vol. I. Single-Particle Motion|[Source](https://cir.nii.ac.jp/crid/1971712334830817292)|2|unresolved|
-|84|The Nuclear Many-Body Problem|[Source](https://link.springer.com/book/9783540212065) · [DOI](https://doi.org/10.1007/978-3-642-61852-9)|1|unresolved|
-|85|Empirical pairing gaps and neutron-proton correlations|[DOI](https://doi.org/10.1088/1674-1137/43/1/014104) · [PDF](https://arxiv.org/pdf/1810.11210)|2|context checked|
+|84|The Nuclear Many-Body Problem|[DOI](https://doi.org/10.1007/978-3-642-61852-9)|1|unresolved|
+|85|Empirical pairing gaps and neutron-proton correlations|[DOI](https://doi.org/10.1088/1674-1137/43/1/014104) · [PDF](https://arxiv.org/pdf/1810.11210)|1|context checked|
 |86|The NUBASE2016 evaluation of nuclear properties|[DOI](https://doi.org/10.1088/1674-1137/41/3/030001) · [PDF](https://hepnp.ihep.ac.cn/fileZGWLC/journal/article/zgwlc/2017/3/PDF/20170301.pdf)|3|context checked|
 |87|Bootstrap Methods: Another Look at the Jackknife|[DOI](https://doi.org/10.1214/aos/1176344552) · [PDF](https://blogs.helsinki.fi/bk-club/files/2012/05/Efron_Bootstrap_AS1979.pdf)|1|context checked|
 |88|Shape coexistence in atomic nuclei|[DOI](https://doi.org/10.1103/RevModPhys.83.1467) · [PDF](https://eclass.uoa.gr/modules/document/file.php/PHYS221/%CE%94%CE%B9%CE%B1%CE%BB%CE%AD%CE%BE%CE%B5%CE%B9%CF%82-%CE%98%CE%9C/heyde2011.pdf)|1|passage checked|
@@ -115,11 +115,11 @@ The original passages for 10 references (13 uses) remain unresolved. The registe
 
 [OES_EN_submission.zip](downloads/submission/OES_EN_submission.zip) · [OES_ZH_submission.zip](downloads/submission/OES_ZH_submission.zip) · [Submission build checks](downloads/submission/verify.txt) · [Citation review](Literature/evidence/full_text/README.md)
 
-Figure 14 now fits one column. Table XXIII identifies the fixed parameter sets by first-author surname. Both source ZIPs contain one root TeX file and 14 vector figures. The Chinese ZIP includes its local fonts. Use XeLaTeX or Tectonic. The [citation register](Literature/evidence/full_text/citation_review.csv) covers all 317 occurrences. Full-text verification remains incomplete.
+Figure 14 now fits one column. Table XXIII identifies the fixed parameter sets by first-author surname. Both submission ZIPs contain one root TeX file, the matching compiled PDF and 14 vector figures. The Chinese ZIP includes its local fonts. Use XeLaTeX or Tectonic. The [citation register](Literature/evidence/full_text/citation_review.csv) covers all 317 occurrences. Full-text verification remains incomplete.
 
 图 14 改为单栏，表 XXIII 采用第一作者姓氏。中英文投稿包分别包含主 TeX 文件和 14 幅矢量图，中文包另含字体。引文核查表列出 317 处引文，部分原文仍待核实。
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/f0bc195d955d5927dc5ab88be1bbb4f4197646a6.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Build verification](downloads/research/replay.log)
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/35e0e340f608dc520bbccab3add2c02161e589bd.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Build verification](downloads/research/replay.log)
 
 [Fig. 14 English](Literature/EN/figures/endpoint.pdf) · [图 14 中文](Literature/ZH/figures/endpoint.pdf) · [60 isotopic chains](Literature/evidence/fig14_chains_keV.csv) · [360 isotope inputs](Literature/evidence/fig14_inputs.csv) · [Table XIX](Literature/evidence/table_XIX.csv) · [Fig. 10 sources](Literature/evidence/mass_sources.csv) · [Ref. 100](https://users.jyu.fi/~zgexy/CoN_PT/)
 

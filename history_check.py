@@ -18,5 +18,6 @@ with tempfile.TemporaryDirectory() as td:
    a,b=[d[d.source==key].iloc[i] for key in ('AM20','AM26')]
    assert b.n_odd==1185
    expected=[f'{r.rms_MeV:.2f}\\pm{r.rms_MeV_SE:.2f}' for r in (a,b)]+[f'{b.odd_D3_keV:.1f}\\pm{b.odd_D3_keV_SE:.1f}']
+   if i==4:expected[1]=f'{b.rms_MeV:.3f}\\pm{b.rms_MeV_SE:.3f}'
    assert [v.strip().strip('$') for v in line.rstrip('\\').split('&')[-3:]]==expected,(line,expected)
   print(lang,'Table XXIII: 15 rms errors, 15 bootstrap SEs and odd-N sample verified')
