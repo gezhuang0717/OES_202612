@@ -25,7 +25,7 @@ for n,(s,r) in enumerate(zip(src,review,strict=True),1):
  links.append(a)
  md=' · '.join('['+('DOI' if 'doi.org/' in x else 'Data' if x in data.values() else 'PDF' if '.pdf' in x.lower() or '/pdf/' in x else 'Source' if x==u else 'Record '+str(i))+']('+url(x)+')' for i,x in enumerate(urls,1))
  table.append('|{}|{}|{}|{}|{}|'.format(n,s['title'].replace('|','&#124;'),md,s['uses'],r['status']))
-assert len(links)==100 and len(uses)==317
+assert len(links)==100 and len(uses)==318
 openrefs=[str(a['ref']) for a in links if a['status']=='unresolved']
 audit=[]
 def spans(l):
@@ -142,6 +142,7 @@ for c,(k,en),(j,zh) in zip(uses,spans('EN'),spans('ZH'),strict=True):
   decision='Input status verified'
   proof='AME2026 I Table I, Fe-67 versus Kr-84, 20Ca08. Flag B excludes the datum. The evaluation does not identify a changed ground-state assignment as the cause.'
   c['role']='Evaluation input status'
+ if n==17 and l==1392:decision='Figure and table compared';proof='Fig. 2 has 148 red data markers. Page 21 states 142. See coverage148.' 
  audit.append(dict(id=c['id'],ref=n,key=k,EN_line=l,ZH_line=c['ZH_line'],review=decision,role=c['role'],evidence_scope=proof.strip(),primary_url=s['primary_url'],review_url=s['secondary_url'] if n==49 else c['url'],table_url=data.get(n,''),candidate_pages=c['candidate_pages'],EN_excerpt=en,ZH_excerpt=zh))
 wb=Workbook();wb.remove(wb.active)
 for title,rows in [('reference_links',links),('claim_audit',audit),('outstanding',[x for x in audit if str(x['ref']) in openrefs])]:
@@ -164,13 +165,13 @@ totals=collections.Counter(x['review'] for x in audit)
 print(totals)
 md="""# Reference links and citation checks | 参考文献与引文核查
 
-[100 sources](reference_links.csv) · [317 citation uses](claim_audit.csv) · [Excel with hyperlinks](references.xlsx) · [Bilingual context](citation_review.csv) · [Source checks](source_review.csv)
+[100 sources](reference_links.csv) · [318 citation uses](claim_audit.csv) · [Excel with hyperlinks](references.xlsx) · [Bilingual context](citation_review.csv) · [Source checks](source_review.csv)
 
 Each citation key in a grouped citation counts once. The register pairs the English and Chinese occurrences. A paper may support only part of a sentence. Excerpts are location aids. Review status applies only to the stated evidence. Candidate pages are keyword matches in the available version. Author manuscripts and preprints may differ from the journal version.
 
 The source register groups 29 initial passage checks, 59 contextual checks and two web resources. The occurrence register adds more specific checks where available. The original passages remain unresolved for 10 sources covering 13 occurrences. These references are """+', '.join(openrefs)+""". The link index includes records and abstracts where full texts were unavailable.
 
-中英文稿共 100 项来源，317 处引文按引用键逐项对应。10 项来源涉及 13 处引文，尚未取得所需原文。检索页码仅用于定位。原始数据核对与论文论断核查分别记录。
+中英文稿共 100 项来源，318 处引文按引用键逐项对应。10 项来源涉及 13 处引文，尚未取得所需原文。检索页码仅用于定位。原始数据核对与论文论断核查分别记录。
 
 [Exact identity checks](identities.txt) · [Python source](identities.py) · [IAEA HFB27 documentation](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.readme)
 
@@ -178,7 +179,7 @@ An input-table check verifies provenance. A source may supply only a method, a n
 
 ## December 19 submission audit
 
-The AME2026 authors report 142 newly determined masses. A separate comparison of the two mass tables finds 140 previously extrapolated and eight previously absent entries. The N,Z ≥ 8 fit excludes 9N and 18Mg. BSkG4 does not cover 28O. These three exclusions explain the 148 → 146 → 145 selections. The 142 count cannot be reconstructed from the extrapolation flags alone. Run `python Literature/evidence/coverage.py` from the project root.
+The AME2026 authors report 142 newly determined masses. A separate comparison of the two mass tables finds 140 previously extrapolated and eight previously absent entries. The N,Z ≥ 8 fit excludes 9N and 18Mg. BSkG4 does not cover 28O. These three exclusions explain the 148 → 146 → 145 selections. All 148 additions match Fig. 2, with no exceptions in either direction. The reason for the text count of 142 is unknown. Run `python Literature/evidence/coverage.py` from the project root.
 
 The LD9 AM26 Curvature row in UQ/data/history.csv gives 2.4456974617 MeV with bootstrap standard error 0.1249333399108745 MeV. The abstract and Table XXIII now use identical three-decimal precision. AME2026 Part I Table I flags the Fe-67 versus Kr-84 datum B. The evaluated ground-state spin and parity remain tentative in both editions.
 

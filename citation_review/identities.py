@@ -39,6 +39,6 @@ if (d/'EN/OES_EN.tex').exists():
   s=(d/lang/f'OES_{lang}.tex').read_text()
   calls=[(k,1+s.count('\n',0,m.start())) for m in re.finditer(r'\\cite\{([^}]+)\}',s) for k in m[1].split(',')]
   ledger=list(csv.DictReader(open('claim_audit.csv',encoding='utf-8-sig')))
-  assert len(calls)==len(ledger)==317
+  assert len(calls)==len(ledger)==318
   assert calls==[(r['key'],int(r[lang+'_line'])) for r in ledger]
-  print(lang,'317 keys and line numbers match the manuscript in order')
+  print(lang,'318 keys and line numbers match the manuscript in order')
