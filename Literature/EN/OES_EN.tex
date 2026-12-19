@@ -1448,11 +1448,11 @@ Table~\ref{histuq} compares the predictions of fixed historical parameter sets w
 
 For each odd-$N$ nucleus with both adjacent masses available at fixed $Z$, the residual in Table~\ref{histuq} is $\epsilon_3=\Delta^{(3)}_{n,\mathrm{model}}-\Delta^{(3)}_{n,\mathrm{AME2026}}$ [Eq.~\eqref{eq:d3}]. With $e_B=B_{\mathrm{model}}-B_{\mathrm{AME2026}}$, it equals $[e_B(N+1)-2e_B(N)+e_B(N-1)]/2$. This tests local staggering, whereas $\Roes_n$ measures its change over two neutrons. The mass rms error decreases from LD5 to LD9. The reduction in the odd-$N$ three-point rms error is smaller. Both fits use the evaluated masses in their respective samples.
 
-\begin{table*}[tb]\centering\scriptsize\setlength{\tabcolsep}{3pt}\caption{Liquid-drop parameters and rms errors. R, T and G denote the parameter sets of R\"opke~\cite{Ropke}, Teixeira-Dias~\cite{PTD} and Royer and Gautier~\cite{RG} (shell correction omitted), respectively. The five coefficients are in MeV and the pairing exponent $p$ is dimensionless. LD5 and LD9 parameters are given in Table~\ref{ldparam}. The AME2020~\cite{Wang2021} and AME2026~\cite{AME2026b} columns give mass rms errors in MeV. The final column gives the rms error in keV of the neutron three-point indicator at 1185 odd-$N$ centers in AME2026. Uncertainties are standard errors from 5000 whole-chain bootstrap samples at fixed coefficients.}
+\begin{table*}[tb]\centering\scriptsize\setlength{\tabcolsep}{2pt}\caption{Liquid-drop parameters and rms errors. The fixed parameters are taken from R\"opke~\cite{Ropke}, Teixeira-Dias~\cite{PTD} and Royer and Gautier~\cite{RG}. The shell correction in Eq.~(7) of the last reference is omitted. The five coefficients are in MeV and the pairing exponent $p$ is dimensionless. LD5 and LD9 parameters are given in Table~\ref{ldparam}. The AME2020~\cite{Wang2021} and AME2026~\cite{AME2026b} columns give mass rms errors in MeV. The final column gives the rms error in keV of the neutron three-point indicator at 1185 odd-$N$ centers in AME2026. Uncertainties are standard errors from 5000 whole-chain bootstrap samples at fixed coefficients.}
 \label{histuq}\begin{tabular}{lrrrrrrrrr}\toprule Set & $a_v$ & $a_s$ & $a_c$ & $a_a$ & $a_p$ & $p$ & AME2020 & AME2026 & $\mathrm{rms}(\epsilon_3)$\\\midrule
-R & 15.75 & 17.8 & 0.711 & 23.7 & 11.18 & 0.5 & $7.41\pm0.24$ & $7.39\pm0.24$ & $340.2\pm16.6$\\
-T & 15.5 & 16.8 & 0.72 & 23.0 & 34.0 & 0.75 & $9.13\pm0.50$ & $9.22\pm0.50$ & $443.7\pm34.5$\\
-G & 15.7827 & 17.9042 & 0.72404 & 23.7193 & 11.0 & 0.5 & $3.87\pm0.20$ & $4.03\pm0.22$ & $340.4\pm15.6$\\
+R\"opke & 15.75 & 17.8 & 0.711 & 23.7 & 11.18 & 0.5 & $7.41\pm0.24$ & $7.39\pm0.24$ & $340.2\pm16.6$\\
+Teixeira-Dias & 15.5 & 16.8 & 0.72 & 23.0 & 34.0 & 0.75 & $9.13\pm0.50$ & $9.22\pm0.50$ & $443.7\pm34.5$\\
+Royer & 15.7827 & 17.9042 & 0.72404 & 23.7193 & 11.0 & 0.5 & $3.87\pm0.20$ & $4.03\pm0.22$ & $340.4\pm15.6$\\
 LD5 & \multicolumn{6}{c}{Table~\ref{ldparam}} & $3.08\pm0.15$ & $3.18\pm0.16$ & $354.9\pm21.1$\\
 LD9 & \multicolumn{6}{c}{Table~\ref{ldparam}} & $2.42\pm0.13$ & $2.45\pm0.12$ & $333.3\pm18.8$\\
 \bottomrule\end{tabular}\end{table*}
@@ -1461,11 +1461,11 @@ Figure~\ref{newendpoint} compares $T_n$ from Eq.~\eqref{eq:crossshell} with the 
 
 The large negative LD9 prediction for Fe at $M=28$ has a different origin. The lower triplet is centered on $^{52}$Fe at $N=Z$. Applying the six mass weights to the Wigner contribution $+a_W|I|$ in the mass excess gives $-1082\pm154$~keV, compared with $-1168\pm152$~keV for the full LD9 result. The uncertainty of the individual term follows from $a_W$ alone. The total includes coefficient covariances. Agreement with the measured $-988.7\pm1.0$~keV therefore cannot isolate a shell effect.
 
-\begin{figure*}[tb]
-\centering\includegraphics[width=.93\textwidth]{endpoint}
+\begin{figure}[tb]
+\centering\includegraphics[width=\columnwidth]{endpoint}
 \caption{Change $T_n=\Delta_n^{(3)}(M+2)-\Delta_n^{(3)}(M-2)$ across neutron shell closures $M$ in 60 isotopic chains. Each tick identifies one chain by proton number $Z$ and element. The six neutron numbers above each panel specify its input isotopes ($A=Z+N$). The panels cover (a) Ar--Ni, (b) Zn--Pd, (c) In--Tm and (d) Tl--Pa, with $n$ chains per panel. Blue circles and red squares give AME2026~\cite{AME2026a,AME2026b} results for even and odd $Z$. Solid and dashed lines connect points of like proton parity. Thick bars show diagonal standard uncertainties, thin gray bars their upper bounds for arbitrary correlations. Open triangles show LD5 (up) and LD9 (down), offset horizontally with fit standard errors. Bars smaller than the symbols may be hidden.}
 \label{newendpoint}
-\end{figure*}
+\end{figure}
 
 \section{Discussion}\label{sec:discussion}
 
@@ -1680,7 +1680,7 @@ The University of Jyv\"askyl\"a Chart of Nuclides~\cite{JYUchart} provides inter
 \bibitem{LDB36} H. A. Bethe and R. F. Bacher, \href{https://doi.org/10.1103/RevModPhys.8.82}{Rev. Mod. Phys. \textbf{8}, 82 (1936)}.
 \bibitem{LDM66} W. D. Myers and W. J. Swiatecki, \href{https://doi.org/10.1016/0029-5582(66)90639-0}{Nucl. Phys. \textbf{81}, 1 (1966)}.
 \bibitem{LDR08} G. Royer, \href{https://doi.org/10.1016/j.nuclphysa.2008.04.002}{On the coefficients of the liquid drop model mass formulae and nuclear radii}, Nucl. Phys. A \textbf{807}, 105 (2008).
-\bibitem{Ropke} G. R\"opke, \href{https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf}{Karpacz lectures, Part II} (2021), slide 5.
+\bibitem{Ropke} G. R\"opke, \href{https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf}{Equation of state for nuclear matter with correlations and clustering} (Karpacz, 2021), Bethe--Weizsaecker mass formula.
 \bibitem{PTD} P. Teixeira-Dias, \href{https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf}{The semi-empirical mass formula}, PH2510, Royal Holloway, University of London, p.~1.
 \bibitem{RG} G. Royer and C. Gautier, \href{https://arxiv.org/abs/nucl-th/0608064}{arXiv:nucl-th/0608064}, Eqs.~(5) and (7).
 \bibitem{RIPL4} \emph{Reference Input Parameter Library {RIPL-4}, nuclear mass tables provided by S.~Goriely}, IAEA Nuclear Data Section (2024).

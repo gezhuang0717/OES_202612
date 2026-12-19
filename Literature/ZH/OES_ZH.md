@@ -983,15 +983,15 @@ B_9={}&a_v A-a_s A^{2/3}-a_c Z(Z-1)A^{-1/3}\\
 
 在固定 $Z$ 下，对两侧相邻质量均已知的奇 $N$ 核，表 XXIII 中的残差为 $\epsilon_3=\Delta^{(3)}_{n,\mathrm{model}}-\Delta^{(3)}_{n,\mathrm{AME2026}}$［式 (4)］。令 $e_B=B_{\mathrm{model}}-B_{\mathrm{AME2026}}$，则该残差为 $[e_B(N+1)-2e_B(N)+e_B(N-1)]/2$。它检验局域奇偶交错，而 $R^{\mathrm{OES}}_n$ 衡量增加两个中子时交错量的变化。从 LD5 到 LD9，质量均方根误差减小，奇 $N$ 三点指标均方根误差的相对降幅较小。两组拟合均采用各自样本中的评价质量。
 
-**表 XXIII.** 液滴模型参数和均方根误差。R、T 和 G 分别表示 Röpke \[96\]、Teixeira-Dias \[97\] 以及 Royer 和 Gautier \[98\] 的参数组（后者去掉壳修正）。五个系数的单位为 MeV，配对指数 $p$ 无量纲。LD5 和 LD9 的参数见表 XXI。AME2020 \[15\] 和 AME2026 \[18\] 两列给出质量均方根误差（MeV）。末列为 AME2026 中以 1185 个奇 $N$ 核为中心的中子三点指标均方根误差（keV）。不确定度为固定系数下整条同位素链自助重抽样 5000 次所得的标准误。
+**表 XXIII.** 液滴模型参数和均方根误差。固定参数取自 Röpke \[96\]、Teixeira-Dias \[97\] 以及 Royer 和 Gautier \[98\]（后者的式（7）去掉壳修正）。五个系数的单位为 MeV，配对指数 $p$ 无量纲。LD5 和 LD9 的参数见表 XXI。AME2020 \[15\] 和 AME2026 \[18\] 两列给出质量均方根误差（MeV）。末列为 AME2026 中以 1185 个奇 $N$ 核为中心的中子三点指标均方根误差（keV）。不确定度为固定系数下整条同位素链自助重抽样 5000 次所得的标准误。
 
-  参数组       $a_v$     $a_s$     $a_c$     $a_a$   $a_p$    $p$         AME2020         AME2026   $\mathrm{rms}(\epsilon_3)$
-  -------- --------- --------- --------- --------- ------- ------ --------------- --------------- ----------------------------
-  R            15.75      17.8     0.711      23.7   11.18    0.5   $7.41\pm0.24$   $7.39\pm0.24$               $340.2\pm16.6$
-  T             15.5      16.8      0.72      23.0    34.0   0.75   $9.13\pm0.50$   $9.22\pm0.50$               $443.7\pm34.5$
-  G          15.7827   17.9042   0.72404   23.7193    11.0    0.5   $3.87\pm0.20$   $4.03\pm0.22$               $340.4\pm15.6$
-  LD5         表 XXI                                                $3.08\pm0.15$   $3.18\pm0.16$               $354.9\pm21.1$
-  LD9         表 XXI                                                $2.42\pm0.13$   $2.45\pm0.12$               $333.3\pm18.8$
+  参数组              $a_v$     $a_s$     $a_c$     $a_a$   $a_p$    $p$         AME2020         AME2026   $\mathrm{rms}(\epsilon_3)$
+  --------------- --------- --------- --------- --------- ------- ------ --------------- --------------- ----------------------------
+  Röpke               15.75      17.8     0.711      23.7   11.18    0.5   $7.41\pm0.24$   $7.39\pm0.24$               $340.2\pm16.6$
+  Teixeira-Dias        15.5      16.8      0.72      23.0    34.0   0.75   $9.13\pm0.50$   $9.22\pm0.50$               $443.7\pm34.5$
+  Royer             15.7827   17.9042   0.72404   23.7193    11.0    0.5   $3.87\pm0.20$   $4.03\pm0.22$               $340.4\pm15.6$
+  LD5                表 XXI                                                $3.08\pm0.15$   $3.18\pm0.16$               $354.9\pm21.1$
+  LD9                表 XXI                                                $2.42\pm0.13$   $2.45\pm0.12$               $333.3\pm18.8$
 
 图 14 将式 (20) 的 $T_n$ 与两个拟合模型的结果进行比较。以 Sn 为例，该点比较以 $^{130}$Sn 和 $^{134}$Sn 为中心的两组三点指标，采用 $^{129,130,131}$Sn 和 $^{133,134,135}$Sn 的质量。$^{132}$Sn 的质量相消。Sn 在 $M=82$ 的实验变化为 $-513.29\pm4.06$ keV，两个模型分别给出 $-25.06\pm2.39$ 和 $-19.03\pm1.38$ keV，均明显低估变化幅度。Pb 在 126 的对应数值为 $+4.52\pm0.83$、$-12.09\pm1.21$ 和 $-9.88\pm0.75$ keV。每组三个误差依次为实验对角传播误差、LD5 和 LD9 拟合标准误。两例均无完整协方差。60 条链中仅 6 条符合条件。Ce 在 $M=82$ 处的 $T_n=-113.01$ keV，对角近似与完整协方差传播所得标准不确定度分别为 2.97 和 1.67 keV。完整协方差仅适用于 $M=28$ 的 Cr 和 Co、$M=50$ 的 Sr 和 Zr 以及 $M=82$ 的 Ce 和 Sm。
 
@@ -1296,7 +1296,7 @@ $C=R^{\mathrm{OES}}(Z,N)-\tfrac{1}{2}[R^{\mathrm{OES}}(Z-1,N)+R^{\mathrm{OES}}(Z
 
 \[95\] G. Royer, [On the coefficients of the liquid drop model mass formulae and nuclear radii](https://doi.org/10.1016/j.nuclphysa.2008.04.002), Nucl. Phys. A **807**, 105 (2008).
 
-\[96\] G. Röpke, [Karpacz lectures, Part II](https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf) (2021), slide 5.
+\[96\] G. Röpke, [Equation of state for nuclear matter with correlations and clustering](https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf) (Karpacz, 2021), Bethe--Weizsaecker mass formula.
 
 \[97\] P. Teixeira-Dias, [The semi-empirical mass formula](https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf), PH2510, Royal Holloway, University of London, p. 1.
 

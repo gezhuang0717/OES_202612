@@ -1446,11 +1446,11 @@ AME2026 质量均方根误差采用固定系数下的 5000 次整链重采样。
 
 在固定 $Z$ 下，对两侧相邻质量均已知的奇 $N$ 核，表~\ref{histuq} 中的残差为 $\epsilon_3=\Delta^{(3)}_{n,\mathrm{model}}-\Delta^{(3)}_{n,\mathrm{AME2026}}$［式~\eqref{eq:d3}］。令 $e_B=B_{\mathrm{model}}-B_{\mathrm{AME2026}}$，则该残差为 $[e_B(N+1)-2e_B(N)+e_B(N-1)]/2$。它检验局域奇偶交错，而 $\Roes_n$ 衡量增加两个中子时交错量的变化。从 LD5 到 LD9，质量均方根误差减小，奇 $N$ 三点指标均方根误差的相对降幅较小。两组拟合均采用各自样本中的评价质量。
 
-\begin{table*}[tb]\centering\scriptsize\setlength{\tabcolsep}{3pt}\caption{液滴模型参数和均方根误差。R、T 和 G 分别表示 R\"opke~\cite{Ropke}、Teixeira-Dias~\cite{PTD} 以及 Royer 和 Gautier~\cite{RG} 的参数组（后者去掉壳修正）。五个系数的单位为 MeV，配对指数 $p$ 无量纲。LD5 和 LD9 的参数见表~\ref{ldparam}。AME2020~\cite{Wang2021} 和 AME2026~\cite{AME2026b} 两列给出质量均方根误差（MeV）。末列为 AME2026 中以 1185 个奇 $N$ 核为中心的中子三点指标均方根误差（keV）。不确定度为固定系数下整条同位素链自助重抽样 5000 次所得的标准误。}
+\begin{table*}[tb]\centering\scriptsize\setlength{\tabcolsep}{2pt}\caption{液滴模型参数和均方根误差。固定参数取自 R\"opke~\cite{Ropke}、Teixeira-Dias~\cite{PTD} 以及 Royer 和 Gautier~\cite{RG}（后者的式（7）去掉壳修正）。五个系数的单位为 MeV，配对指数 $p$ 无量纲。LD5 和 LD9 的参数见表~\ref{ldparam}。AME2020~\cite{Wang2021} 和 AME2026~\cite{AME2026b} 两列给出质量均方根误差（MeV）。末列为 AME2026 中以 1185 个奇 $N$ 核为中心的中子三点指标均方根误差（keV）。不确定度为固定系数下整条同位素链自助重抽样 5000 次所得的标准误。}
 \label{histuq}\begin{tabular}{lrrrrrrrrr}\toprule 参数组 & $a_v$ & $a_s$ & $a_c$ & $a_a$ & $a_p$ & $p$ & AME2020 & AME2026 & $\mathrm{rms}(\epsilon_3)$\\\midrule
-R & 15.75 & 17.8 & 0.711 & 23.7 & 11.18 & 0.5 & $7.41\pm0.24$ & $7.39\pm0.24$ & $340.2\pm16.6$\\
-T & 15.5 & 16.8 & 0.72 & 23.0 & 34.0 & 0.75 & $9.13\pm0.50$ & $9.22\pm0.50$ & $443.7\pm34.5$\\
-G & 15.7827 & 17.9042 & 0.72404 & 23.7193 & 11.0 & 0.5 & $3.87\pm0.20$ & $4.03\pm0.22$ & $340.4\pm15.6$\\
+R\"opke & 15.75 & 17.8 & 0.711 & 23.7 & 11.18 & 0.5 & $7.41\pm0.24$ & $7.39\pm0.24$ & $340.2\pm16.6$\\
+Teixeira-Dias & 15.5 & 16.8 & 0.72 & 23.0 & 34.0 & 0.75 & $9.13\pm0.50$ & $9.22\pm0.50$ & $443.7\pm34.5$\\
+Royer & 15.7827 & 17.9042 & 0.72404 & 23.7193 & 11.0 & 0.5 & $3.87\pm0.20$ & $4.03\pm0.22$ & $340.4\pm15.6$\\
 LD5 & \multicolumn{6}{c}{表~\ref{ldparam}} & $3.08\pm0.15$ & $3.18\pm0.16$ & $354.9\pm21.1$\\
 LD9 & \multicolumn{6}{c}{表~\ref{ldparam}} & $2.42\pm0.13$ & $2.45\pm0.12$ & $333.3\pm18.8$\\
 \bottomrule\end{tabular}\end{table*}
@@ -1459,11 +1459,11 @@ LD9 & \multicolumn{6}{c}{表~\ref{ldparam}} & $2.42\pm0.13$ & $2.45\pm0.12$ & $3
 
 Fe 在 $M=28$ 处的 LD9 预言为较大的负值，原因有所不同。低中子数一侧的三点指标以 $N=Z$ 的 $^{52}$Fe 为中心。将六个质量权重作用于质量过剩中的 Wigner 项 $+a_W|I|$，得到 $-1082\pm154$~keV，完整 LD9 结果为 $-1168\pm152$~keV。单项不确定度仅来自 $a_W$，总不确定度包含系数协方差。因此与实验值 $-988.7\pm1.0$~keV 相符并不能单独确定壳效应。
 
-\begin{figure*}[tb]
-\centering\includegraphics[width=.93\textwidth]{endpoint}
+\begin{figure}[tb]
+\centering\includegraphics[width=\columnwidth]{endpoint}
 \caption{60 条同位素链跨越中子闭壳 $M$ 的变化量 $T_n=\Delta_n^{(3)}(M+2)-\Delta_n^{(3)}(M-2)$。横轴以质子数 $Z$ 和元素符号标出各同位素链。每幅图上方的六个中子数确定各链所用的同位素（$A=Z+N$）。（a）Ar 至 Ni，（b）Zn 至 Pd，（c）In 至 Tm，（d）Tl 至 Pa，$n$ 为各图链数。蓝圆和红方形分别为偶、奇 $Z$ 的 AME2026~\cite{AME2026a,AME2026b} 结果。实线和虚线分别连接相同质子数奇偶性的点。粗棒为对角近似的标准不确定度，灰色细棒为任意相关下的上界。空心正、倒三角分别为 LD5 和 LD9 及其拟合标准误，水平错开以便比较。部分误差棒小于符号。}
 \label{newendpoint}
-\end{figure*}
+\end{figure}
 
 \section{讨论}\label{sec:discussion}
 
@@ -1676,7 +1676,7 @@ $C_{\Delta,n}=\tfrac12(-1)^N\delta^2_N[\ME(Z,N)-\tfrac12\ME(Z-1,N)-\tfrac12\ME(Z
 \bibitem{LDB36} H. A. Bethe and R. F. Bacher, \href{https://doi.org/10.1103/RevModPhys.8.82}{Rev. Mod. Phys. \textbf{8}, 82 (1936)}.
 \bibitem{LDM66} W. D. Myers and W. J. Swiatecki, \href{https://doi.org/10.1016/0029-5582(66)90639-0}{Nucl. Phys. \textbf{81}, 1 (1966)}.
 \bibitem{LDR08} G. Royer, \href{https://doi.org/10.1016/j.nuclphysa.2008.04.002}{On the coefficients of the liquid drop model mass formulae and nuclear radii}, Nucl. Phys. A \textbf{807}, 105 (2008).
-\bibitem{Ropke} G. R\"opke, \href{https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf}{Karpacz lectures, Part II} (2021), slide 5.
+\bibitem{Ropke} G. R\"opke, \href{https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf}{Equation of state for nuclear matter with correlations and clustering} (Karpacz, 2021), Bethe--Weizsaecker mass formula.
 \bibitem{PTD} P. Teixeira-Dias, \href{https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf}{The semi-empirical mass formula}, PH2510, Royal Holloway, University of London, p.~1.
 \bibitem{RG} G. Royer and C. Gautier, \href{https://arxiv.org/abs/nucl-th/0608064}{arXiv:nucl-th/0608064}, Eqs.~(5) and (7).
 \bibitem{RIPL4} \emph{Reference Input Parameter Library {RIPL-4}, nuclear mass tables provided by S.~Goriely}, IAEA Nuclear Data Section (2024).

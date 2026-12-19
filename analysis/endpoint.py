@@ -40,25 +40,25 @@ out=root.parent/'Literature/evidence'
 pd.DataFrame(inputs,columns='M Z element N A nuclide weight ME_keV u_keV'.split()).to_csv(out/'fig14_inputs.csv',index=False)
 t[['M','Z','element','measured','diag','bound','full','LD5','LD5_fit_SE','LD9','LD9_fit_SE']].to_csv(out/'fig14_chains_keV.csv',index=False)
 for lang in ['EN','ZH']:
- zh=lang=='ZH';plt.rcParams.update({'font.family':'Noto Sans CJK JP' if zh else 'DejaVu Sans','font.size':8.3,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':.65,'pdf.fonttype':3 if zh else 42})
+ zh=lang=='ZH';plt.rcParams.update({'font.family':'Noto Sans CJK JP' if zh else 'DejaVu Sans','font.size':7.0,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':.65,'pdf.fonttype':3 if zh else 42})
  def save(name):
-  for ext in ['pdf','png']:f.savefig(root/lang/'figures'/(name+'.'+ext),dpi=300,bbox_inches='tight',pad_inches=.05)
+  for ext in ['pdf','png']:f.savefig(root/lang/'figures'/(name+'.'+ext),dpi=300,bbox_inches='tight',pad_inches=.022)
   plt.close(f)
- f,ax=plt.subplots(4,1,figsize=(7.1,6.85))
- f.subplots_adjust(top=.91,bottom=.054,left=.108,right=.983,hspace=.71)
+ f,ax=plt.subplots(4,1,figsize=(3.52,5.92))
+ f.subplots_adjust(top=.90,bottom=.055,left=.167,right=.98,hspace=.89)
  for j,(c,b) in enumerate(zip([28,50,82,126],ax.flat)):
   h=t[t.M==c];b.axhline(0,color='#737e87',lw=.8);b.grid(axis='y',color='#e3e9ee',lw=.5)
   for p,col,mk,ls in [(0,blue,'o','-'),(1,red,'s','--')]:
    u=h[h.Z%2==p].set_index('Z');u=u.reindex(range(u.index.min(),u.index.max()+1,2))
    b.errorbar(u.index,u.net,yerr=u['bound'],fmt='none',ecolor='#89949b',lw=1,capsize=2)
-   b.errorbar(u.index,u.net,yerr=u.diag,color=col,fmt=mk+ls,ms=3.5,lw=1,elinewidth=2.5)
-  b.set_title('('+chr(97+j)+f')   $M={c}$     $n={len(h)}$',loc='left',size=9)
-  for k,o,col,mk in [('LD5',-.17,'#704999','^'),('LD9',.17,'#15755a','v')]:
-   b.errorbar(h.Z+o,h[k],yerr=h[k+'_fit_SE'],fmt=mk,ms=3.6,mfc='white',color=col,lw=.85,capsize=1.3,zorder=4)
-  b.set_title(('输入同位素' if zh else 'Input isotopes')+f'    N = {c-3}, {c-2}, {c-1}   '+('和' if zh else 'and')+f'   {c+1}, {c+2}, {c+3}',loc='right',size=8)
-  b.set_xticks(h.Z,[str(z)+'\n'+symbols[z] for z in h.Z],fontsize=7.6)
+   b.errorbar(u.index,u.net,yerr=u.diag,color=col,fmt=mk+ls,ms=2.85,lw=.75,elinewidth=1.95)
+  b.set_title('('+chr(97+j)+f')   $M={c}$     $n={len(h)}$',loc='left',size=7.1)
+  for k,o,col,mk in [('LD5',-.236,'#704999','^'),('LD9',.236,'#15755a','v')]:
+   b.errorbar(h.Z+o,h[k],yerr=h[k+'_fit_SE'],fmt=mk,ms=2.7,mfc='white',color=col,lw=.85,capsize=.9,zorder=4)
+  b.set_title(f'N = {c-3}–{c-1}, {c+1}–{c+3}',loc='right',size=7.1)
+  b.set_xticks(h.Z,[str(z)+('\n\n' if c==82 and z%2==0 else '\n')+symbols[z] for z in h.Z],fontsize=6.4)
   b.tick_params(axis='x',length=2,pad=2)
-  b.set_ylabel(r'$T_n$ (keV)');b.margins(y=.15,x=.03)
-  b.yaxis.set_major_locator(plt.MaxNLocator(5))
- f.legend(handles=[Line2D([],[],color=blue,marker='o',label='偶数 Z' if zh else 'Even Z'),Line2D([],[],color=red,ls='--',marker='s',label='奇数 Z' if zh else 'Odd Z'),Line2D([],[],color='k',lw=2.5,label='对角误差' if zh else 'Diagonal error'),Line2D([],[],color='#89949b',lw=1,label='误差上界' if zh else 'Upper bound'),Line2D([],[],color="#704999",marker="^",mfc="white",ls="",label="LD5"),Line2D([],[],color="#15755a",marker="v",mfc="white",ls="",label="LD9")],ncols=6,loc="upper center",columnspacing=1.2,handlelength=1.5,frameon=False)
+  b.set_ylabel(r'$T_n$ (keV)',labelpad=1.4);b.tick_params(axis='y',pad=1,length=2,labelsize=6.4);b.margins(y=.15,x=.045)
+  b.yaxis.set_major_locator(plt.MaxNLocator(4))
+ f.legend(handles=[Line2D([],[],color=blue,marker='o',label='偶数 Z' if zh else 'Even Z'),Line2D([],[],color=red,ls='--',marker='s',label='奇数 Z' if zh else 'Odd Z'),Line2D([],[],color='k',lw=2.5,label='对角误差' if zh else 'Diagonal error'),Line2D([],[],color='#89949b',lw=1,label='误差上界' if zh else 'Upper bound'),Line2D([],[],color="#704999",marker="^",mfc="white",ls="",label="LD5"),Line2D([],[],color="#15755a",marker="v",mfc="white",ls="",label="LD9")],ncols=3,fontsize=7,markerscale=.7,labelspacing=.28,loc="upper center",columnspacing=1.1,handlelength=1.5,frameon=False)
  save('endpoint')

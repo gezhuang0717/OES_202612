@@ -1,0 +1,59 @@
+4 JYFLTRAP and PI-ICR are discussed as precision mass techniques. This source does not cover every instrument in the opening sentence.
+6 Calcium masses establish the pronounced N=32 feature.
+11 Proton-dripline measurements include P, S and Ar. Technique and measured nuclides are the relevant claims.
+12 Mass measurements near Mo-84 and the ZrNb cycle. No general instrument precision inferred.
+14 AME2020 least-squares adjustment and evaluation methodology.
+15 AME2020 tabulated mass excesses. The filter values in this paper are recalculations.
+16 NUBASE2020 distinguishes ground and isomeric states.
+19 NUBASE2026 provides state properties and isomer assignments. Individual assignments need row-level evidence.
+20 Review supports the evolution of magic numbers. Specific Mg and Si passages need separate checks.
+21 Review of shell evolution and interaction mechanisms. Region-by-region verification pending.
+23 Substantial N=32 gap in Sc and Ca from the storage-ring data.
+27 Measurements include Cd-131 across N=82. Individual separation energies require subtraction.
+28 Cd-131 reported with limited statistics. This is a separate measurement from Ref. 27.
+29 Cd-132 spectrum in Fig. 1 provides the N=84 input in the two-neutron gap.
+32 The first Kr-98 mass is reported. The strength of collectivity remains an interpretation.
+33 Neighboring deformations affect the Z=82 empirical gap. This does not imply a collapse of the spherical gap.
+34 Direct masses in the lawrencium region. A mass difference is an empirical shell indicator.
+36 Blocking and rearrangement enter odd-mass pairing gaps. Each derived filter identity needs independent algebra.
+37 A single-particle spacing can enter the three-point indicator.
+38 Analysis relates odd-even binding variations and level spacing. This need not equal a pure pairing gap.
+39 Mean-field and pairing contributions are discussed. Detailed repeated uses require individual checks.
+40 Adjacent three-point indicators are compared. Check the centering and sign convention in each use.
+41 Isospin dependence of staggering is discussed, with possible additional contributions.
+42 Comparison of three-, four- and five-point differences in a self-consistent framework.
+43 Table II treats parity groups. The present analysis uses its own samples.
+44 Sn-region staggering is examined in the discussion of Fig. 4.
+45 Odd-even staggering near the Sn closure is a subject of the study.
+46 Neutron pairing and the N=100 subshell are discussed in the rare-earth region.
+51 Binding-energy double difference in Eq. (1). Normalization and sign must follow the convention used in this paper.
+53 The Wigner energy and isospin-zero interaction are discussed. No unique attribution to a condensate follows.
+54 Isovector pairing enters even-even proton-neutron double differences.
+55 The authors report a bifurcation and offer a pairing interpretation.
+56 As-69 mass resolves an earlier discrepancy. This does not establish a universal trend.
+57 The article reports enhanced proton-neutron double differences in neutron-rich Yb.
+61 Authors discuss limits on mass predictability associated with chaos. Model-dependent context.
+64 FRDM was adjusted to AME2003 and compared with AME2012. Present scores are external calculations.
+65 BSkG4 fitting protocol discussed. Model provenance does not validate the imported table byte for byte.
+66 BSkG5 is a further mass-model development. No score was inferred from the manuscript benchmark.
+67 Mass-model accuracy evaluated as a function of sample region.
+68 Nuclear mass predictions benchmarked against an updated mass evaluation.
+69 Statistical treatment of two-neutron separation energies of even-even nuclei.
+70 Model averaging with posterior weights for neutron-rich Ca.
+71 Probabilistic determination of drip-line regions.
+72 Radial basis functions applied to residuals of mass models.
+73 Neural networks used for mass modeling.
+74 Mixture density networks as a machine-learning approach.
+75 Physics-informed machine learning for nuclear binding.
+76 Principal components are recombined to construct nuclear mass models.
+78 Ground-state reassignment of Cu-76 affects reaction energetics.
+79 Ground-state and isomeric properties reported in neutron-rich Rh.
+80 Discussion of pairing and quadrupole correlations. Detailed isotope examples require separate checking.
+81 La data show a local increase in two-neutron separation energy starting at N=92.
+82 Historical mass formula. The fitted coefficients in the manuscript are independent results.
+85 Eq. (19) gives the binding-energy combination. The sign transformation is separate manuscript algebra.
+86 NUBASE2016 covers isomeric and ground-state properties.
+87 Bootstrap methodology only. The choice of chain as resampling unit is made in this manuscript.
+89 Hg shape staggering is investigated with nuclear spectroscopy. The paper does not supply the current filter residuals.
+93 Section 30, printed p. 165, is indexed as the discussion of the semiempirical formula.
+95 Alternative macroscopic binding-energy terms, including surface and Coulomb effects.

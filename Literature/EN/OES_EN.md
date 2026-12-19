@@ -981,15 +981,15 @@ For a signed basis vector $h$ the conditional fit variance is $h^{T}C_a h$. For 
 
 For each odd-$N$ nucleus with both adjacent masses available at fixed $Z$, the residual in Table XXIII is $\epsilon_3=\Delta^{(3)}_{n,\mathrm{model}}-\Delta^{(3)}_{n,\mathrm{AME2026}}$ \[Eq. (4)\]. With $e_B=B_{\mathrm{model}}-B_{\mathrm{AME2026}}$, it equals $[e_B(N+1)-2e_B(N)+e_B(N-1)]/2$. This tests local staggering, whereas $R^{\mathrm{OES}}_n$ measures its change over two neutrons. The mass rms error decreases from LD5 to LD9. The reduction in the odd-$N$ three-point rms error is smaller. Both fits use the evaluated masses in their respective samples.
 
-**Table XXIII.** Liquid-drop parameters and rms errors. R, T and G denote the parameter sets of Röpke \[96\], Teixeira-Dias \[97\] and Royer and Gautier \[98\] (shell correction omitted), respectively. The five coefficients are in MeV and the pairing exponent $p$ is dimensionless. LD5 and LD9 parameters are given in Table XXI. The AME2020 \[15\] and AME2026 \[18\] columns give mass rms errors in MeV. The final column gives the rms error in keV of the neutron three-point indicator at 1185 odd-$N$ centers in AME2026. Uncertainties are standard errors from 5000 whole-chain bootstrap samples at fixed coefficients.
+**Table XXIII.** Liquid-drop parameters and rms errors. The fixed parameters are taken from Röpke \[96\], Teixeira-Dias \[97\] and Royer and Gautier \[98\]. The shell correction in Eq. (7) of the last reference is omitted. The five coefficients are in MeV and the pairing exponent $p$ is dimensionless. LD5 and LD9 parameters are given in Table XXI. The AME2020 \[15\] and AME2026 \[18\] columns give mass rms errors in MeV. The final column gives the rms error in keV of the neutron three-point indicator at 1185 odd-$N$ centers in AME2026. Uncertainties are standard errors from 5000 whole-chain bootstrap samples at fixed coefficients.
 
-  Set         $a_v$     $a_s$     $a_c$     $a_a$   $a_p$    $p$         AME2020         AME2026   $\mathrm{rms}(\epsilon_3)$
-  ----- ----------- --------- --------- --------- ------- ------ --------------- --------------- ----------------------------
-  R           15.75      17.8     0.711      23.7   11.18    0.5   $7.41\pm0.24$   $7.39\pm0.24$               $340.2\pm16.6$
-  T            15.5      16.8      0.72      23.0    34.0   0.75   $9.13\pm0.50$   $9.22\pm0.50$               $443.7\pm34.5$
-  G         15.7827   17.9042   0.72404   23.7193    11.0    0.5   $3.87\pm0.20$   $4.03\pm0.22$               $340.4\pm15.6$
-  LD5     Table XXI                                                $3.08\pm0.15$   $3.18\pm0.16$               $354.9\pm21.1$
-  LD9     Table XXI                                                $2.42\pm0.13$   $2.45\pm0.12$               $333.3\pm18.8$
+  Set                   $a_v$     $a_s$     $a_c$     $a_a$   $a_p$    $p$         AME2020         AME2026   $\mathrm{rms}(\epsilon_3)$
+  --------------- ----------- --------- --------- --------- ------- ------ --------------- --------------- ----------------------------
+  Röpke                 15.75      17.8     0.711      23.7   11.18    0.5   $7.41\pm0.24$   $7.39\pm0.24$               $340.2\pm16.6$
+  Teixeira-Dias          15.5      16.8      0.72      23.0    34.0   0.75   $9.13\pm0.50$   $9.22\pm0.50$               $443.7\pm34.5$
+  Royer               15.7827   17.9042   0.72404   23.7193    11.0    0.5   $3.87\pm0.20$   $4.03\pm0.22$               $340.4\pm15.6$
+  LD5               Table XXI                                                $3.08\pm0.15$   $3.18\pm0.16$               $354.9\pm21.1$
+  LD9               Table XXI                                                $2.42\pm0.13$   $2.45\pm0.12$               $333.3\pm18.8$
 
 Figure 14 compares $T_n$ from Eq. (20) with the two fitted models. For example, the Sn point compares triplets centered on $^{130}$Sn and $^{134}$Sn. It uses $^{129,130,131}$Sn and $^{133,134,135}$Sn. The $^{132}$Sn mass cancels. For Sn at $M=82$ the measured change is $-513.29\pm4.06$ keV, compared with $-25.06\pm2.39$ and $-19.03\pm1.38$ keV. Both smooth fits miss the amplitude. For Pb at 126 the corresponding values are $+4.52\pm0.83$, $-12.09\pm1.21$ and $-9.88\pm0.75$ keV. The first error in each triplet uses diagonal experimental propagation. The other two are LD5 and LD9 fit standard errors. Neither endpoint has full covariance. Of 60 chains only six qualify. For Ce at $M=82$, $T_n=-113.01$ keV with diagonal and full standard uncertainties of 2.97 and 1.67 keV, respectively. Full covariance is available only for Cr and Co at $M=28$, Sr and Zr at $M=50$, and Ce and Sm at $M=82$.
 
@@ -1294,7 +1294,7 @@ The filters use AME2020 and AME2026 masses \[15, 18\]. Nuclear-state assignment
 
 \[95\] G. Royer, [On the coefficients of the liquid drop model mass formulae and nuclear radii](https://doi.org/10.1016/j.nuclphysa.2008.04.002), Nucl. Phys. A **807**, 105 (2008).
 
-\[96\] G. Röpke, [Karpacz lectures, Part II](https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf) (2021), slide 5.
+\[96\] G. Röpke, [Equation of state for nuclear matter with correlations and clustering](https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf) (Karpacz, 2021), Bethe--Weizsaecker mass formula.
 
 \[97\] P. Teixeira-Dias, [The semi-empirical mass formula](https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf), PH2510, Royal Holloway, University of London, p. 1.
 

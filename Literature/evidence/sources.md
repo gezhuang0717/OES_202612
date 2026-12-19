@@ -99,7 +99,7 @@ Evidence levels refer to individual sources. Numerical results of this study req
 |93|[Nuclear Physics A. Stationary States of Nuclei](https://doi.org/10.1103/RevModPhys.8.82)|PDF located|Section 30, p. 165, discusses Weizsäcker’s semiempirical formulae.|
 |94|[Nuclear masses and deformations](https://doi.org/10.1016/0029-5582(66)90639-0)|Abstract|Macroscopic mass description with deformation and shell effects.|
 |95|[On the coefficients of the liquid drop model mass formulae and nuclear radii](https://doi.org/10.1016/j.nuclphysa.2008.04.002)|PDF located|Alternative charge and surface terms in liquid-drop fits.|
-|96|[Karpacz lectures, Part II](https://events.ift.uni.wroc.pl/event/68/sessions/27/attachments/110/170/Roepke_II.pdf)|Prior passage only|Lecture slide 5. Fixed example coefficients, no reported parameter covariance used.|
+|96|[Equation of state for nuclear matter with correlations and clustering](https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf)|Specific passage|Bethe-Weizsaecker mass formula slide. Fixed coefficients, no reported parameter covariance used.|
 |97|[The semi-empirical mass formula](https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf)|Specific passage|PH2510 p. 1. Fixed teaching example with its own A exponent.|
 |98|[On the coefficients and terms of the liquid drop model and mass formula](https://arxiv.org/abs/nucl-th/0608064)|PDF located|Eqs. (5) and (7). The present comparison removes the shell correction.|
 |99|[Reference Input Parameter Library RIPL-4](https://github.com/IAEA-NDS/RIPL-4)|Web resource|IAEA RIPL-4 repository and local table readmes for WS4, HFB-27 and FRDM-2012 only.|

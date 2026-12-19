@@ -1,6 +1,12 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/9070f20ad9db97bc23669b711ae86b1d9d5c9a83.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
+[OES_EN_submission.zip](downloads/submission/OES_EN_submission.zip) · [OES_ZH_submission.zip](downloads/submission/OES_ZH_submission.zip) · [Submission build checks](downloads/submission/verify.txt) · [Citation review](Literature/evidence/full_text/README.md)
+
+Figure 14 now fits one column. Table XXIII identifies the fixed parameter sets by first-author surname. Both source ZIPs contain one root TeX file and 14 vector figures. The Chinese ZIP includes its local fonts. Use XeLaTeX or Tectonic. The [citation register](Literature/evidence/full_text/citation_review.csv) covers all 317 occurrences. Full-text verification remains incomplete.
+
+图 14 改为单栏，表 XXIII 采用第一作者姓氏。中英文投稿包分别包含主 TeX 文件和 14 幅矢量图，中文包另含字体。引文核查表列出 317 处引文，部分原文仍待核实。
+
+**[Complete reproducible ZIP · 中英文稿、全部数据与作图程序](https://github.com/gezhuang0717/OES_202612/archive/9cda04adcbac24f0b47f20f02270f98144ab0767.zip)** · [597-file manifest](downloads/research/files.csv) · [Instructions](downloads/research/) · [Clean replay](downloads/research/replay.log)
 
 [Fig. 14 English](Literature/EN/figures/endpoint.pdf) · [图 14 中文](Literature/ZH/figures/endpoint.pdf) · [60 isotopic chains](Literature/evidence/fig14_chains_keV.csv) · [360 isotope inputs](Literature/evidence/fig14_inputs.csv) · [Table XIX](Literature/evidence/table_XIX.csv) · [Fig. 10 sources](Literature/evidence/mass_sources.csv) · [Ref. 100](https://users.jyu.fi/~zgexy/CoN_PT/)
 
