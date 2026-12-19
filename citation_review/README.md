@@ -12,6 +12,16 @@ The source register groups 29 initial passage checks, 59 contextual checks and t
 
 An input-table check verifies provenance. A source may supply only a method, a nuclide assignment or a measurement. A grouped citation can have distinct roles. Two publications in a group need not independently establish the full sentence.
 
+## Follow-up on the 13 occurrences
+
+[Outstanding occurrences](outstanding.csv) · [Ref. 49 erratum](https://doi.org/10.1103/PhysRevLett.95.119903) · [AME2026 calculation](n59.csv) · [Reproduction script](n59.py)
+
+The erratum confirms extraction from the 2003 mass table. Its correction divides the plotted uncertainties by four and leaves the central values unchanged. No plotted uncertainty from that paper enters this study. For a four-pair difference divided by four, its variance scales by 1/16, including cross terms. The per-pair standard uncertainty is one half the common input uncertainty for four independent equal-precision masses. These two scaling statements refer to different denominators.
+
+The Rinta-Antila thesis abstract independently confirms the measured zirconium range. At N = 59, the unrounded AME2026 mass excesses give −864(23), +115(9) and +641(2) keV for Zr, Mo and Ru, respectively. Parentheses denote standard uncertainties under diagonal propagation. The CSV uses keV throughout. These are current recalculations, independent of the historical article.
+
+文献 49 的勘误明确指出，原图中的不确定度为正确值的四倍，中心值不变。本文未采用该图的不确定度。文献 31 的测量范围另由作者的学位论文摘要佐证。上述十篇文献的原文核查仍未完成。
+
 ## Changes checked against original sources
 
 The review recovered Refs. 2, 3, 35, 47, 48, 52, 58, 59 and 63 and replaced the partial text for Ref. 1 with the complete review. Ref. 48, Eq. (6), is a four-pair difference with midpoint coordinates. The manuscript uses the per-pair convention in Ref. 51, Eq. (1). Ref. 58 defines the unit-step interaction. Ref. 85, Eq. (19), supplies the nine-point convention. The coefficient identities were tested on the full joint basis for all four parity classes.
@@ -60,7 +70,7 @@ Run `python index.py` in Literature/evidence/full_text with openpyxl to regenera
 |4|Recent advances and precision measurements with the JYFLTRAP double Penning trap mass spectrometer|[Source](https://arxiv.org/abs/2611.21588) · [PDF](https://arxiv.org/pdf/2611.21588)|1|context checked|
 |5|Schottky Mass Measurements of Cooled Proton-Rich Nuclei at the GSI Experimental Storage Ring|[DOI](https://doi.org/10.1103/PhysRevLett.78.4701)|1|unresolved|
 |6|Masses of exotic calcium isotopes pin down nuclear forces|[DOI](https://doi.org/10.1038/nature12226) · [Record 2](https://lirias.kuleuven.be/retrieve/40aaeff3-d1df-444d-b3a0-c8a9aa733b59)|2|context checked|
-|7|Experiments with Thermalized Rare Isotope Beams from Projectile Fragmentation: A Precision Mass Measurement of the Superallowed Beta Emitter 38Ca|[DOI](https://doi.org/10.1103/PhysRevLett.96.152501)|1|unresolved|
+|7|Experiments with Thermalized Rare Isotope Beams from Projectile Fragmentation: A Precision Mass Measurement of the Superallowed Beta Emitter 38Ca|[DOI](https://doi.org/10.1103/PhysRevLett.96.152501) · [Record 2](https://pubmed.ncbi.nlm.nih.gov/16712152/)|1|unresolved|
 |8|High-Precision Mass Measurements of Neutron Deficient Silver Isotopes Probe the Robustness of the N=50 Shell Closure|[DOI](https://doi.org/10.1103/PhysRevLett.133.132503) · [PDF](https://arxiv.org/pdf/2401.07976#page=3) · [Record 3](https://jyx.jyu.fi/bitstreams/7d9048c2-0959-4ce4-85aa-4ccec25c7fe7/download)|1|passage checked|
 |9|159Dy Electron-Capture: A New Candidate for Neutrino Mass Determination|[DOI](https://doi.org/10.1103/PhysRevLett.127.272301) · [Record 2](https://jyx.jyu.fi/bitstreams/1db25533-c3fc-4983-9359-6ac907e1a33a/download)|1|passage checked|
 |10|Direct Mass Measurements of Short-Lived A=2Z-1 Nuclides 63Ge, 65As, 67Se, and 71Kr and Their Impact on Nucleosynthesis in the rp Process|[DOI](https://doi.org/10.1103/PhysRevLett.106.112501) · [Record 2](https://link.aps.org/accepted/10.1103/PhysRevLett.106.112501)|1|passage checked|
@@ -102,7 +112,7 @@ Run `python index.py` in Literature/evidence/full_text with openpyxl to regenera
 |46|Precision Mass Measurements on Neutron-Rich Rare-Earth Isotopes at JYFLTRAP: Reduced Neutron Pairing and Implications for r -Process Calculations|[DOI](https://doi.org/10.1103/PhysRevLett.120.262701) · [Record 2](https://arxiv.org/abs/1801.08940)|1|context checked|
 |47|Is there neutron-proton pairing in medium heavy nuclei?|[DOI](https://doi.org/10.1016/0370-2693%2884%2991068-2)|2|passage checked|
 |48|Empirical proton-neutron interaction energies. Linearity and saturation phenomena|[DOI](https://doi.org/10.1016/0370-2693%2889%2991273-2)|5|passage checked|
-|49|Proton-Neutron Interactions and the New Atomic Masses|[DOI](https://doi.org/10.1103/PhysRevLett.94.092501)|2|unresolved|
+|49|Proton-Neutron Interactions and the New Atomic Masses|[DOI](https://doi.org/10.1103/PhysRevLett.94.092501) · [DOI](https://doi.org/10.1103/PhysRevLett.95.119903) · [PDF](https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.95.119903)|2|unresolved|
 |50|Valence proton-neutron interactions throughout the mass surface|[DOI](https://doi.org/10.1103/PhysRevC.73.034315)|2|unresolved|
 |51|Empirical Proton-Neutron Interactions and Nuclear Density Functional Theory: Global, Regional, and Local Comparisons|[DOI](https://doi.org/10.1103/PhysRevLett.98.132502) · [Record 2](https://arxiv.org/abs/nucl-th/0611047)|2|context checked|
 |52|Test of Wigner's Spin-Isospin Symmetry from Double Binding Energy Differences|[DOI](https://doi.org/10.1103/PhysRevLett.74.4607)|2|passage checked|

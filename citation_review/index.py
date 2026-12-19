@@ -12,7 +12,7 @@ src=read(d/'sources.csv')
 review=read('source_review.csv')
 uses=read('citation_review.csv')
 counts=collections.Counter(r['ref'] for r in uses)
-extra={13:'https://research.chalmers.se/en/publication/553515',84:'https://doi.org/10.1007/978-3-642-61852-9'}
+extra={7:'https://pubmed.ncbi.nlm.nih.gov/16712152/',49:'https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.95.119903',13:'https://research.chalmers.se/en/publication/553515',84:'https://doi.org/10.1007/978-3-642-61852-9'}
 data={n:'https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-'+k+'.dat' for n,k in [(62,'ws4'),(63,'hfb27'),(64,'frdm12')]}
 links=[];table=['|Ref.|Publication or resource|Links|Uses|Source review|','|---:|---|---|---:|---|']
 def url(u):return u.replace('(','%28').replace(')','%29').replace(' ','%20')
@@ -131,9 +131,16 @@ for c,(k,en),(j,zh) in zip(uses,spans('EN'),spans('ZH'),strict=True):
   decision='Original passage required'
   proof={3:'Review record for Penning traps. Independent support from Refs. 1, 2 and 4.',5:'Schottky mass measurements. Ref. 2 independently covers the storage-ring method.',7:'Abstract reports 280 eV for Ca-38. Ref. 8 independently supports keV mass precision.',13:'Institutional abstract identifies the multireflection method for Ar-48 to Ar-50.',31:'The article abstract identifies Zr-96 through Zr-104 at JYFLTRAP. Sign of the difference follows from the mass data.',49:'The abstract describes the 2003 mass survey and average proton-neutron interactions. Ref. 51 verifies the convention.',50:'Abstract describes the mass-surface survey. The abstract connects similar orbitals to stronger interactions. Quantitative limits require the article.',60:'The abstract describes two independent relations and a least-squares fit. Ref. 59 supports the independent-particle construction.',83:'Volume I bibliographic record only. Refs. 82 and 36 cover the smooth mass formula and blocking respectively.',84:'Contents identify Sec. 6.3.4 on blocking. The BCS inequality is algebra for a fixed gap.',94:'The Berkeley report cover was accessible. The journal passage on macroscopic and shell terms remains unverified.'}[n]
  assert proof.strip(), (n,l)
- audit.append(dict(id=c['id'],ref=n,key=k,EN_line=l,ZH_line=c['ZH_line'],review=decision,role=c['role'],evidence_scope=proof.strip(),primary_url=s['primary_url'],review_url=c['url'],table_url=data.get(n,''),candidate_pages=c['candidate_pages'],EN_excerpt=en,ZH_excerpt=zh))
+ if n==49:
+  proof='Published erratum, first paragraph, confirms the AME2003 extraction and unchanged average interaction values. Published uncertainties were fourfold too large. Original article still required.'
+  if l==119:proof+=' The per-pair convention follows independently from Ref. 51 Eq. (1).'
+ if n==50 and l==119:proof='Abstract relates strong interactions to spatially similar valence orbitals. This is a qualitative interpretation. The smooth mass trend is separate.'
+ if n==31:proof='Article abstract and Rinta-Antila thesis, JYU Research Report 14/2006, abstract, confirm direct Zr-96 through Zr-104 measurements. N=59 signs independently recalculated in n59.csv. Journal full text outstanding.'
+ if n==83 and l==111:proof='The book passage on blocking was unavailable. Ref. 36 discusses blocking. E_k at fixed gap is at least the gap since the squared energy offset is nonnegative.'
+ if n==83 and l==89:proof='Book record only. The liquid-drop terms are discussed in Refs. 1 and 82. The coefficients in this work are independently fitted.'
+ audit.append(dict(id=c['id'],ref=n,key=k,EN_line=l,ZH_line=c['ZH_line'],review=decision,role=c['role'],evidence_scope=proof.strip(),primary_url=s['primary_url'],review_url=s['secondary_url'] if n==49 else c['url'],table_url=data.get(n,''),candidate_pages=c['candidate_pages'],EN_excerpt=en,ZH_excerpt=zh))
 wb=Workbook();wb.remove(wb.active)
-for title,rows in [('reference_links',links),('claim_audit',audit)]:
+for title,rows in [('reference_links',links),('claim_audit',audit),('outstanding',[x for x in audit if str(x['ref']) in openrefs])]:
  with open(title+'.csv','w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
  ws=wb.create_sheet(title);ws.append(list(rows[0]))
  for r in rows:ws.append(list(r.values()))
@@ -164,6 +171,16 @@ The source register groups 29 initial passage checks, 59 contextual checks and t
 [Exact identity checks](identities.txt) · [Python source](identities.py) · [IAEA HFB27 documentation](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.readme)
 
 An input-table check verifies provenance. A source may supply only a method, a nuclide assignment or a measurement. A grouped citation can have distinct roles. Two publications in a group need not independently establish the full sentence.
+
+## Follow-up on the 13 occurrences
+
+[Outstanding occurrences](outstanding.csv) · [Ref. 49 erratum](https://doi.org/10.1103/PhysRevLett.95.119903) · [AME2026 calculation](n59.csv) · [Reproduction script](n59.py)
+
+The erratum confirms extraction from the 2003 mass table. Its correction divides the plotted uncertainties by four and leaves the central values unchanged. No plotted uncertainty from that paper enters this study. For a four-pair difference divided by four, its variance scales by 1/16, including cross terms. The per-pair standard uncertainty is one half the common input uncertainty for four independent equal-precision masses. These two scaling statements refer to different denominators.
+
+The Rinta-Antila thesis abstract independently confirms the measured zirconium range. At N = 59, the unrounded AME2026 mass excesses give −864(23), +115(9) and +641(2) keV for Zr, Mo and Ru, respectively. Parentheses denote standard uncertainties under diagonal propagation. The CSV uses keV throughout. These are current recalculations, independent of the historical article.
+
+文献 49 的勘误明确指出，原图中的不确定度为正确值的四倍，中心值不变。本文未采用该图的不确定度。文献 31 的测量范围另由作者的学位论文摘要佐证。上述十篇文献的原文核查仍未完成。
 
 ## Changes checked against original sources
 

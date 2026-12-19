@@ -1,0 +1,4 @@
+Zr -864.3409999999858 22.59098554733724
+Mo 115.12300000000687 9.245104542405132
+Ru 640.7970000000059 1.5489480301159235
+Exact covariance scaling passed. Per-pair standard uncertainty is one quarter of that of the unnormalized difference. Equal independent mass uncertainty gain = 0.5.
