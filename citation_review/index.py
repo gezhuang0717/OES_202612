@@ -138,6 +138,10 @@ for c,(k,en),(j,zh) in zip(uses,spans('EN'),spans('ZH'),strict=True):
  if n==31:proof='Article abstract and Rinta-Antila thesis, JYU Research Report 14/2006, abstract, confirm direct Zr-96 through Zr-104 measurements. N=59 signs independently recalculated in n59.csv. Journal full text outstanding.'
  if n==83 and l==111:proof='The book passage on blocking was unavailable. Ref. 36 discusses blocking. E_k at fixed gap is at least the gap since the squared energy offset is nonnegative.'
  if n==83 and l==89:proof='Book record only. The liquid-drop terms are discussed in Refs. 1 and 82. The coefficients in this work are independently fitted.'
+ if n==17 and l==1296:
+  decision='Input status verified'
+  proof='AME2026 I Table I, Fe-67 versus Kr-84, 20Ca08. Flag B excludes the datum. The evaluation does not identify a changed ground-state assignment as the cause.'
+  c['role']='Evaluation input status'
  audit.append(dict(id=c['id'],ref=n,key=k,EN_line=l,ZH_line=c['ZH_line'],review=decision,role=c['role'],evidence_scope=proof.strip(),primary_url=s['primary_url'],review_url=s['secondary_url'] if n==49 else c['url'],table_url=data.get(n,''),candidate_pages=c['candidate_pages'],EN_excerpt=en,ZH_excerpt=zh))
 wb=Workbook();wb.remove(wb.active)
 for title,rows in [('reference_links',links),('claim_audit',audit),('outstanding',[x for x in audit if str(x['ref']) in openrefs])]:
@@ -171,6 +175,12 @@ The source register groups 29 initial passage checks, 59 contextual checks and t
 [Exact identity checks](identities.txt) · [Python source](identities.py) · [IAEA HFB27 documentation](https://github.com/IAEA-NDS/RIPL-4/blob/9fab0be/masses/mass-hfb27.readme)
 
 An input-table check verifies provenance. A source may supply only a method, a nuclide assignment or a measurement. A grouped citation can have distinct roles. Two publications in a group need not independently establish the full sentence.
+
+## December 19 submission audit
+
+The AME2026 authors report 142 newly determined masses. A separate comparison of the two mass tables finds 140 previously extrapolated and eight previously absent entries. The N,Z ≥ 8 fit excludes 9N and 18Mg. BSkG4 does not cover 28O. These three exclusions explain the 148 → 146 → 145 selections. The 142 count cannot be reconstructed from the extrapolation flags alone. Run `python Literature/evidence/coverage.py` from the project root.
+
+The LD9 AM26 Curvature row in UQ/data/history.csv gives 2.4456974617 MeV with bootstrap standard error 0.1249333399108745 MeV. The abstract and Table XXIII now use identical three-decimal precision. AME2026 Part I Table I flags the Fe-67 versus Kr-84 datum B. The evaluated ground-state spin and parity remain tentative in both editions.
 
 ## Follow-up on the 13 occurrences
 
