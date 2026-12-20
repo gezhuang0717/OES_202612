@@ -1,0 +1,7 @@
+max |K-computed vs table| keV 1.6541434888495132e-11 max |kernel-gap| 3.637978807091713e-12
+extrema -494.79200000000856 508.47149999999965 max diagonal deviation 4.949539444965012e-09 max full deviation 4.678192055962427e-09
+13 even-gap differences reproduced, complete covariance 7
+K90.pdf 9fd4c022e398f88a575932528b1ea7394bd1b54309eb12c9eb52779064b2c67d PASS 260 end faces, 130 fills, 13 missing, 20 markers and uncertainties, 3 guides
+EN caption FAIL in baseline ZIP, see proposed correction
+K90.pdf dc1220a3f2d068a1fbc454881b4ac1c283014784d33f46a80d54d4e89db62525 PASS 260 end faces, 130 fills, 13 missing, 20 markers and uncertainties, 3 guides
+ZH caption FAIL in baseline ZIP, see proposed correction

@@ -1,5 +1,9 @@
 # OES nuclear-mass diagnostics (AME2026)
 
+**[20 December · Figure 11 coordinate correction and updated v3 reports](review/20261220_K90/README.md)** · [Detailed report](review/20261220_K90/private_report_v3_en.pdf) · [Fact check](review/20261220_K90/factcheck_report_v3_en.pdf) · [Numbered cells](review/20261220_K90/K90_centres.pdf) · [130 values](review/20261220_K90/centres.csv)
+
+Before submission, correct both Fig. 11 captions. The box at 90.5 compares the gaps at 89 and 90. The review includes the proposed figure and patch. The existing submission ZIPs still contain the old captions. 投稿前须更正图 11 中英文图注，90.5 对应 89 到 90 的壳隙变化。现有投稿包尚未替换。
+
 [Liquid-drop coefficient keys](LD2026/README.md) · In coefficients.csv, use `Fixed` for manuscript LD5 and `Curvature` for LD9. The `LD5` key denotes a separate five-term fit with a cross-validated exponent. [Bootstrap replay](downloads/research/replay.log)
 
 [AME2026 pairing exponent fits / 配对指数拟合](LD2026/exponent/README.md) · [Excel](LD2026/exponent/comparison.xlsx) · [Coefficients](LD2026/exponent/parameters.csv) · [Filter errors](LD2026/exponent/filters.csv) · [Code](LD2026/exponent/refit.py)

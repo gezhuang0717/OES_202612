@@ -1,0 +1,10 @@
+Word via LibreOffice factcheck_report_v3_en 26 pages. Empty pages [] off page words [] question pairs or replacement characters []
+Word via LibreOffice private_report_v3_en 105 pages. Empty pages [] off page words [] question pairs or replacement characters []
+XeLaTeX factcheck_report_v3_en 19 pages. Empty pages [] off page words [] question pairs or replacement characters []
+XeLaTeX private_report_v3_en 80 pages. Empty pages [] off page words [] question pairs or replacement characters []
+private_report_v3_en.docx 26 tables, 26 figures. All baseline Office Math text retained in order.
+factcheck_report_v3_en.docx 8 tables, 1 figures. All baseline Office Math text retained in order.
+private_report_v3_en.md 26 resolvable PNG links
+factcheck_report_v3_en.md 1 resolvable PNG links
+All pages were rendered for automated checks. The new sections, candidate figure and repaired equation layouts were also reviewed visually. Historical claims outside Fig. 11 were not independently recertified.
+The technical report retained a LaTeX label warning. XeLaTeX passes three and four produced byte-identical .aux files and identical extracted text on all 80 pages. Neither final log reported undefined references, missing characters or overfull boxes.

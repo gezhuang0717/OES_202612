@@ -1,0 +1,18 @@
+--- a/Literature/EN/OES_EN.tex
++++ b/Literature/EN/OES_EN.tex
+@@ -1285,5 +1285,5 @@
+ \centering
+ \includegraphics[width=.95\textwidth]{K90}
+-\caption{Local changes in the two-neutron shell gap near $N=90$ for 13 isotopic chains from Xe to Dy ($Z=54$--66). (a) At each $(N+1/2,Z)$, column height and color give $K$ in keV. Positive $K$ indicates an increase in the gap from $N$ to $N+1$. (b) Projection onto the nuclide chart. The 130 colored cells each span one neutron interval and use six non-extrapolated AME2026 masses~\cite{AME2026b}. Hatching marks incomplete sets. The outlined rows correspond to (c) Ba and (d) Sm. All panels share a linear color scale. Dashed lines mark $N=90$. Error bars show one standard uncertainty from diagonal mass variances and may be smaller than the symbols.}
++\caption{Changes in the two-neutron gap near $N=90$ from Xe to Dy ($Z=54$--66). (a) At $x=N+1/2$, the signed column height and color give $K=[\delta_{2n}(N)-\delta_{2n}(N-1)]/2$ in keV. Positive $K$ indicates an increase from $N-1$ to $N$. (b) Each cell is centered at $(x,Z)$ and gives $K$ rounded to the nearest keV. The 130 colored cells use six non-extrapolated AME2026 masses each~\cite{AME2026b}. Hatching marks incomplete sets. The outlined rows give the sections for (c) Ba and (d) Sm. The dashed lines at $x=90$ separate the cells centered at 89.5 and 90.5. All panels use the same linear color scale. Error bars show one standard uncertainty from diagonal mass variances and may be smaller than the symbols.}
+ \label{fig:K90}
+ \end{figure*}
+--- a/Literature/ZH/OES_ZH.tex
++++ b/Literature/ZH/OES_ZH.tex
+@@ -1281,5 +1281,5 @@
+ \centering
+ \includegraphics[width=.95\textwidth]{K90}
+-\caption{$N=90$ 附近从 Xe 到 Dy（$Z=54$ 至 66）的 13 条同位素链上双中子壳隙的局域变化。（a）在各 $(N+1/2,Z)$ 处，柱高和颜色均表示 $K$（keV）。正 $K$ 表示壳隙从 $N$ 到 $N+1$ 增大。（b）在核素图上的投影。130 个有色单元各跨一个中子间隔，均采用六个 AME2026 非外推质量~\cite{AME2026b}。斜线表示质量不全。方框标出的两行分别对应（c）Ba 和（d）Sm。各图共用线性色标。虚线标出 $N=90$。误差棒表示由质量方差对角项传播的一个标准不确定度，可能小于符号。}
++\caption{$N=90$ 附近从 Xe 到 Dy（$Z=54$ 至 66）的双中子壳隙变化。（a）在 $x=N+1/2$ 处，柱高（含正负号）和颜色均表示 $K=[\delta_{2n}(N)-\delta_{2n}(N-1)]/2$（keV）。正 $K$ 表示壳隙从 $N-1$ 到 $N$ 增大。（b）每个单元的中心为 $(x,Z)$，格内数字为取整到 keV 的 $K$ 值。130 个有色单元各采用六个 AME2026 非外推质量~\cite{AME2026b}。斜线表示质量不全。方框标出的两行分别对应（c）Ba 和（d）Sm。$x=90$ 处的虚线位于中心为 89.5 和 90.5 的两列之间。各图共用线性色标。误差棒表示由质量方差对角项传播的一个标准不确定度，可能小于符号。}
+ \label{fig:K90}
+ \end{figure*}
