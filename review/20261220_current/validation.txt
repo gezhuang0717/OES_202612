@@ -7,3 +7,13 @@ factcheck_report_current_en.docx valid DOCX archive, tables 6 inline figures 1
 No overfull boxes, undefined references, errors or missing glyphs in final XeLaTeX log.
 private_report_current_en.docx valid DOCX archive, tables 23 inline figures 14
 No overfull boxes, undefined references, errors or missing glyphs in final XeLaTeX log.
+
+Independent replay from the original mass files matched results.txt and all four CSVs byte for byte.
+Decimal gap difference = parity-adjusted sum of increments = archived K at 130 cells. 13 incomplete. Diagonal errors agree within 1e-8 keV.
+At N=90, x=90.5, Ba and Sm (keV) -191.626 280.270
+Opposite signs for 41 of 117 available neighbouring pairs.
+EN caption only at line 1287 37 pages. All 14 original figures identical. K90 sha256 9fd4c022e398f88a575932528b1ea7394bd1b54309eb12c9eb52779064b2c67d
+ZH caption only at line 1283 32 pages. All 14 original figures identical. K90 sha256 dc1220a3f2d068a1fbc454881b4ac1c283014784d33f46a80d54d4e89db62525
+EN 37 pages reproduced at 108 dpi from extracted ZIP. Figure 11 region matched previous version at 140 dpi, page 28
+ZH 32 pages reproduced at 108 dpi from extracted ZIP. Figure 11 region matched previous version at 140 dpi, page 26
+The longer caption causes text reflow from EN p. 28 and ZH p. 26. Inline bibliographies contain 100 entries. Automatic BibTeX warns of missing database entries, but the final TeX logs have no unresolved citations or references. Underfull spacing and PDF bookmark warnings remain.

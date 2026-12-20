@@ -8,7 +8,7 @@ title: "Parity-resolved nuclear mass filters: odd\\--even staggering and local s
 
 **Parity-resolved nuclear mass filters • 20 December 2026**
 
-This edition follows the 19 December manuscript at e5b58e2, including 14 figures, 23 tables and 100 references. The full scientific text follows this review. Figure 11 uses corrected intervals and numbered cells. The manuscript's original submission archives remain separate.
+This edition follows the 19 December manuscript at e5b58e2, including 14 figures, 23 tables and 100 references. The full scientific text follows this review. Figure 11 retains the original artwork with a corrected caption. The manuscript's original submission archives remain separate.
 
 ## Which conclusions survive a fresh calculation?
 
@@ -56,7 +56,7 @@ For the change of transverse contrast $C$, the rms increases from 190.50 to 212.
 
 ## A box near the deformation onset
 
-The plot uses the midpoint of the two residual indices. Its value compares a different pair of indices. Writing $g_j=\delta_{2n}(j)$ gives
+Both $N$ and $Z$ are integers. The plot uses the midpoint of the two residual indices. Its value compares a different pair of indices. Writing $g_j=\delta_{2n}(j)$ gives
 
 $$x=N+\tfrac12,\qquad K(x)=R_n(N)+R_n(N+1)=\tfrac12(g_N-g_{N-1}).$$
 
@@ -927,7 +927,7 @@ A negative $\delta_{2n}(89)$ in Sm means that $S_{2n}(91)$ exceeds $S_{2n}(89)$.
 
 ![image](figures/K90.png){width="5.8in"}
 
-**Figure 11.** Changes in the two-neutron gap near $N=90$ from Xe to Dy ($Z=54$–66). (a) At $x=N+1/2$, the signed column height and color give $K=[\delta_{2n}(N)-\delta_{2n}(N-1)]/2$ in keV. Positive $K$ indicates an increase from $N-1$ to $N$. (b) Each cell is centered at $(x,Z)$ and gives $K$ rounded to the nearest keV. The 130 colored cells use six non-extrapolated AME2026 masses each [18]. Hatching marks incomplete sets. The outlined rows give the sections for (c) Ba and (d) Sm. The dashed lines at $x=90$ separate the cells centered at 89.5 and 90.5. All panels use the same linear color scale. Error bars show one standard uncertainty from diagonal mass variances and may be smaller than the symbols.
+**Figure 11.** Local changes in the two-neutron shell gap near $N=90$ for 13 isotopic chains from Xe to Dy ($Z=54$–66). (a) For integer neutron and proton numbers $N$ and $Z$, the horizontal coordinate $x=N+1/2$ labels the midpoint of two adjacent residuals. Column height and color give $K(x)=[\delta_{2n}(N)-\delta_{2n}(N-1)]/2$ in keV. Positive $K$ indicates an increase in the gap from $N-1$ to $N$. (b) Projection onto the nuclide chart. The 130 colored cells each span one neutron interval and use six non-extrapolated AME2026 masses [18]. Hatching marks incomplete sets. The outlined rows correspond to (c) Ba and (d) Sm. All panels share a linear color scale. Dashed lines at $x=90$ separate the cells centered at 89.5 and 90.5. Error bars show one standard uncertainty from diagonal mass variances and may be smaller than the symbols.
 
 ## Changes between evaluations
 

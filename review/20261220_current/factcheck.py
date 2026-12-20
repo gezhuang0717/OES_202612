@@ -19,9 +19,9 @@ The current English and Chinese sources at e5b58e2 contain 14 figures, 23 tables
 
 ## Decision before submission
 
-**Correct Figure 11.** Both archived captions advance the gap interval by one neutron. The current technical report corrects the interval and labels the half-integer box centres. The archived journal packages still contain the original artwork and captions.
+**Correct Figure 11.** Both archived captions advance the gap interval by one neutron. The current technical report retains the original artwork and corrects only the caption. The archived journal packages still contain the original artwork and captions.
 
-**Keep the two mass comparisons separate.** The 2,592-mass result measures a 2026 calibration. The 146-nucleus result uses frozen 2020 coefficients. LD5 and LD9 have smaller global mass errors in different proportions than their local filter errors. The local neutron increment comparison remains inconclusive overall.
+**Keep the two mass comparisons separate.** The 2,592-mass result measures a 2026 calibration. The 146-nucleus result uses frozen 2020 coefficients. LD9 reduces the global mass rms but increases the neutron transverse-change rms. The local neutron increment comparison remains inconclusive overall.
 
 **Retain the reference limitations.** The manuscript and the claim register agree on every key and source line. Thirteen passages in ten sources still require the original text. One additional occurrence is only partially supported by its individual citation. These are separate from numerical validation.
 
@@ -44,7 +44,7 @@ $$\Delta^{(3)}_n(N)=\frac{(-1)^N}{2}(m_{N+1}-2m_N+m_{N-1}),\qquad R^{\mathrm{OES
 
 **Figure 1.** Subtraction cancels the shared $m_{N-1}$ coefficient. The resulting four nonzero coefficients have squared sum 2.5. Independent equal errors of 5 keV would therefore give 7.91 keV. A common mass offset cancels. This error example is analytical.
 
-**Figure 2.** The archived 40 global scores give WS4 the largest point estimate on each of ten observables. The centred score divides the residual sum of squares by the spread around the sample mean. A negative score means predicting that mean does better. This check compares the stored scores. It does not establish pairwise significance or re-read the four raw mass-model distributions.
+**Figure 2.** The archived 40 global scores give WS4 the largest point estimate on each of ten observables. The centred score is $S_\mu=1-\sum_i(y_i-\hat y_i)^2/\sum_i(y_i-\bar y)^2$ on the same nuclei. A negative score means predicting that mean does better. This check compares the stored scores. It does not establish pairwise significance or re-read the four raw mass-model distributions.
 
 **Figure 3.** A mass has integer coordinates. The sum and average of adjacent residuals use a half-integer label. In particular, assigning a half-step field to an integer nuclide changes the interpretation without changing the array values. The K coordinate has an additional offset from the gap midpoint, detailed below.
 
@@ -98,15 +98,15 @@ r"""# Figure 11 and Table XVIII
 
 @PLATE
 
-**Correct interval.** The residual indices at 90.5 are 90 and 91. The gap indices are 89 and 90. The six masses span 87 through 92. At fixed $Z$, the plotted quantity is
+**Correct interval.** Both $N$ and $Z$ are integers. The residual indices at $x=90.5$ are 90 and 91. The gap indices are 89 and 90. The six masses span 87 through 92. At fixed $Z$, the plotted quantity is
 
 $$K(N+1/2)=\tfrac12[\delta_{2n}(N)-\delta_{2n}(N-1)].$$
 
 All 130 coloured positions agree with the six-mass calculation within $10^{-6}$ keV. The 13 hatched positions lack complete non-extrapolated inputs. The extrema are $-494.792$ and $+508.4715$ keV. The original ticks at 500 keV in magnitude were inside the actual scale, which extends to 520 keV on each side.
 
-**Geometry check.** Each original language version passed checks of 260 projected end faces, 130 colour fills, 20 section markers and error bars and three vertical guides. The replacement additionally passes a readback of all 130 printed integers and 11 centre ticks. The old caption would reverse 41 signs in 117 matched comparisons.
+**Geometry check.** Each original language version passed checks of 260 projected end faces, 130 colour fills, 20 section markers and error bars and three vertical guides. Reading the old caption literally selects a neighbouring value of opposite sign in 41 of 117 comparisons.
 
-**Ba and Sm.** The first right-hand column gives $-191.626\pm8.425$ and $+280.270\pm1.505$ keV with diagonal errors. The corresponding Sm covariance uncertainty is 0.752 keV. Ba lacks complete covariance here. Combining both adjacent columns first gives a change between the gaps at 88 and 90 of $-416.518$ keV in Ba and $+13.655$ keV in Sm.""",
+**Ba and Sm.** The column at $x=90.5$ gives $-191.626\pm8.425$ and $+280.270\pm1.505$ keV with diagonal errors. The corresponding Sm covariance uncertainty is 0.752 keV. Ba lacks complete covariance here. Combining both adjacent columns first gives a change between the gaps at 88 and 90 of $-416.518$ keV in Ba and $+13.655$ keV in Sm.""",
 r"""# Figures 12 to 14 and Tables XIV to XXIII
 
 ## Model ranking and changes between evaluations
@@ -121,9 +121,9 @@ The two strict candidates in Table XX are $^{68}$Co and $^{80}$Y. The recorded v
 
 Of 2,151 neutron increments, 425 have full covariance and 2,136 enter the liquid-drop comparison. Their intersection contains 424. The ratio of medians and the median of ratios differ. The former is 0.982 and the latter is 0.992 in the archived calculation. These estimates concern the propagated measurement uncertainty. They do not measure error in the fitted model.
 
-The 60 endpoint changes use 360 mass inputs across 11, 17, 21 and 11 isotopic chains at 28, 50, 82 and 126. Every position, coefficient, mass, standard uncertainty, weighted sum, diagonal error and correlation-independent upper bound was rechecked. Only six endpoint rows have a stored full uncertainty.
+The 60 endpoint changes use 360 input occurrences across 11, 17, 21 and 11 isotopic chains at 28, 50, 82 and 126. Every position, coefficient, mass, standard uncertainty, weighted sum, diagonal error and correlation-independent upper bound was rechecked. Only six endpoint rows have a stored full uncertainty.
 
-For Sn at 82 the two triplets contain masses 129 through 131 and 133 through 135. The $^{132}$Sn mass cancels. The measured $-513.2945$ keV has diagonal uncertainty 4.0567 keV and upper bound 8.706 keV. A smaller uncertainty on $^{132}$Sn alone cannot change this endpoint result.
+For Sn at 82 the two triplets contain masses 129 through 131 and 133 through 135. Neither triplet uses the $^{132}$Sn mass. The measured $-513.2945$ keV has diagonal uncertainty 4.0567 keV and upper bound 8.706 keV. A smaller uncertainty on $^{132}$Sn alone cannot change this endpoint result.
 
 The historical coefficients in Table XXIII remain comparisons at fixed parameters. They were not included in the independent refit.""",
 r"""# Liquid-drop calibration and transfer
@@ -163,7 +163,7 @@ for (ax,m),g in M.groupby(['axis','M']):
 pages[2]=pages[2].replace('@CLOSURE',table(['Closure','Chains','Mirrored','Simultaneous','Alternative'],cs))
 pages.append('''# All filter groups
 
-The counts refer to non-extrapolated mass combinations at central $Z$ of at least eight. Fit counts require all needed model masses. Errors are unweighted rms in keV. All 29 counts, all 29 fit counts and all 58 model rms values match the archived summary within $10^{-5}$ keV. The maximum absolute discrepancy is below $3\\\\times 10^{-8}$ keV.
+The counts refer to non-extrapolated mass combinations at central $Z$ of at least eight. Fit counts require all needed model masses. Errors are unweighted rms in keV. All 29 counts, all 29 fit counts and all 58 model rms values match the archived summary within $10^{-5}$ keV. The maximum absolute discrepancy is below $3\\times 10^{-8}$ keV.
 
 '''+table(['Axis and filter','Count','Fit count','LD5','LD9'],[[q.axis+' / '+q.filter,q.n,q.n_fit,f'{q.LD5:.2f}',f'{q.LD9:.2f}'] for q in T.itertuples()])+'''
 
@@ -176,17 +176,17 @@ The English and Chinese TeX sources each contain 318 uses of 100 distinct refere
 
 """+table(['Reference key','Ref.','Uses','English lines','Chinese lines'],[[g.key.iloc[0],n,len(g),', '.join(map(str,g.EN_line)),', '.join(map(str,g.ZH_line))] for n,g in C[C.review=='Original passage required'].groupby('ref')])+r"""
 
-The ten references account for thirteen uses. Radon, Bollen and Fu concern instrumental examples. Rinta concerns Zr measurements. The original Cakirli and Brenner passages matter for interpreting the proton-neutron interaction. The Cakirli erratum corrects the published uncertainties by a factor of four while retaining the central values. Garvey concerns the mass relations. The two books cover the mass formula or blocking. The LDM66 entry needs the journal discussion of macroscopic and shell contributions.
+The register flags thirteen uses of ten references. Two original abstracts directly support the narrow claims at English line 35. Bollen reports a 280 eV mass uncertainty for $^{38}$Ca (PMID 16712152). Fu confirms multireflection time-of-flight measurements of neutron-rich Ar (PMID 42628046). Full-text flags are retained.  The Cakirli erratum corrects the published uncertainties by a factor of four while retaining the central values. Garvey concerns the mass relations. The two books cover the mass formula or blocking. The LDM66 entry needs the journal discussion of macroscopic and shell contributions.
 
 An additional occurrence of Otsuka2020 at English line 43 and Chinese line 54 has partial support. The register assigns the specific silicon example to Ref. 20. Keep the two citations attached to the appropriate claims.
 
 ## Evidence boundary
 
-The accompanying CSV records each occurrence, the original register status, evidence scope and URL. No new external full-text clearance is inferred here. The original line numbers refer to the 19 December manuscript. The one-column technical report has its own pagination.
+The CSV preserves the original review status and source URLs. No new external full-text clearance is inferred here. Line numbers refer to the 19 December manuscript.
 
 For reproduction run recalculate.py first, then the separate Figure 11 scripts described in README.md. Repeating the original full adjustment, mass-model imports or every historical bootstrap requires the independent project packages linked there.""")
 stem='factcheck_report_current_en'
-md='\n\n---\n\n'.join(pages).replace('@PLATE','![Numbered half-integer cells](figures/K90.png)')
+md='\n\n---\n\n'.join(pages).replace('@PLATE','![Original Figure 11](figures/K90.png)')
 Path(stem+'.md').write_text(md)
 def cv(txt,out):
  return sp.check_output(['pandoc','-f','markdown','-t',out,'--wrap=none'],input=txt.encode())

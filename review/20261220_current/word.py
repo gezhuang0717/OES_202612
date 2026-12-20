@@ -30,7 +30,7 @@ for el in frommd('**Figure 11.** '+cap).paragraphs[0]._p:
 shape=d.inline_shapes[10];rel=shape._inline.graphic.graphicData.pic.blipFill.blip.embed
 part=d.part.related_parts[rel]
 part._blob=fitz.open(P/'figures/K90.pdf')[0].get_pixmap(matrix=fitz.Matrix(2.4,2.4)).tobytes('png')
-shape.width=Mm(180);shape.height=Mm(180*6.85/11.6)
+shape.width=Mm(180);shape.height=Mm(180*6.45/10.4)
 oldp=d.paragraphs
 for i,breaks in [(426,[7,13]),(434,[11,14]),(436,[6])]:
  m=max(oldp[i]._p.findall('.//'+qn('m:oMath')),key=lambda v:len(''.join(j.text or '' for j in v.iter(qn('m:t')))))

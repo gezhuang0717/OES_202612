@@ -2,7 +2,7 @@
 
 **Parity-resolved nuclear mass filters • 20 December 2026**
 
-This edition follows the 19 December manuscript at e5b58e2, including 14 figures, 23 tables and 100 references. The full scientific text follows this review. Figure 11 uses corrected intervals and numbered cells. The manuscript's original submission archives remain separate.
+This edition follows the 19 December manuscript at e5b58e2, including 14 figures, 23 tables and 100 references. The full scientific text follows this review. Figure 11 retains the original artwork with a corrected caption. The manuscript's original submission archives remain separate.
 
 ## Which conclusions survive a fresh calculation?
 
@@ -46,7 +46,7 @@ For the change of transverse contrast $C$, the rms increases from 190.50 to 212.
 
 ## A box near the deformation onset
 
-The plot uses the midpoint of the two residual indices. Its value compares a different pair of indices. Writing $g_j=\delta_{2n}(j)$ gives
+Both $N$ and $Z$ are integers. The plot uses the midpoint of the two residual indices. Its value compares a different pair of indices. Writing $g_j=\delta_{2n}(j)$ gives
 
 $$x=N+\tfrac12,\qquad K(x)=R_n(N)+R_n(N+1)=\tfrac12(g_N-g_{N-1}).$$
 

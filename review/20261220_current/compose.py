@@ -3,7 +3,7 @@ import re,sys,subprocess as sp
 P=Path(__file__).resolve().parent
 R=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else P.parents[1]
 src=(R/'Literature/EN/OES_EN.tex').read_text()
-cap=next(x[1:] for x in (R/'review/20261220_K90/Fig11.patch').read_text().splitlines() if x.startswith('+\\caption{Changes'))
+cap=next(x[1:] for x in (P/'caption_only.patch').read_text().splitlines() if x.startswith('+\\caption{Local changes'))
 old=src.split('\\includegraphics[width=.95\\textwidth]{K90}\n')[1].split('\n')[0]
 assert 'from $N$ to $N+1$' in old
 src=src.replace(old,cap)

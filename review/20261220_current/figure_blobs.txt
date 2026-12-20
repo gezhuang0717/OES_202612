@@ -1,5 +1,5 @@
-9d1a72a54c732949bd63319bb5bd63122d21f8e8  figures/K90.pdf
-025e7d5c6ae6176103b7a8316fcc9475998908e0  figures/K90.png
+5a5e753cb8a893813f5fc40864a93087dab4eddb  figures/K90.pdf
+d1afab476d9ac9b3aed1182ac2032ef63f371c42  figures/K90.png
 8a4f18e73d1a8f0e7176eca9ed53c694a6981a1e  figures/LD_cov.pdf
 3ef03c198e9bd3ef959820441e2fff141a7a597d  figures/LD_cov.png
 4e31def96af26e5da507471dbd74b6eb85edb2ec  figures/endpoint.pdf
