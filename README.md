@@ -1,6 +1,12 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-## Submission candidates · 20 December 2026
+## Current submission manuscripts · 最新投稿稿件 · 20 December 2026
+
+[English PDF](downloads/submission/20261220_all_figures/OES_EN.pdf) · [English ZIP](downloads/submission/20261220_all_figures/OES_EN_submission.zip) · [中文 PDF](downloads/submission/20261220_all_figures/OES_ZH.pdf) · [中文 ZIP](downloads/submission/20261220_all_figures/OES_ZH_submission.zip) · [Full changes · 修改前后全文](downloads/submission/20261220_all_figures/CHANGES.md) · [Verification · 核查](downloads/submission/20261220_all_figures/README.md)
+
+Revised captions for Figs. 1–10 and 12–14. All original plots and the corrected Fig. 11 caption are unchanged. 修订图 1–10 和 12–14 图注，保留全部原图和已修订的图 11 图注。
+
+### Previous candidate · 图 11 修订版
 
 [English PDF](downloads/submission/20261220_caption_only/OES_EN.pdf) · [English ZIP](downloads/submission/20261220_caption_only/OES_EN_submission.zip) · [中文 PDF](downloads/submission/20261220_caption_only/OES_ZH.pdf) · [中文 ZIP](downloads/submission/20261220_caption_only/OES_ZH_submission.zip) · [Changes and example](downloads/submission/20261220_caption_only/README.md)
 
