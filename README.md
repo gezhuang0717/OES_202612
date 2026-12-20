@@ -1,8 +1,12 @@
 # OES nuclear-mass diagnostics (AME2026)
 
-**[20 December · Figure 11 coordinate correction and updated v3 reports](review/20261220_K90/README.md)** · [Detailed report](review/20261220_K90/private_report_v3_en.pdf) · [Fact check](review/20261220_K90/factcheck_report_v3_en.pdf) · [Numbered cells](review/20261220_K90/K90_centres.pdf) · [130 values](review/20261220_K90/centres.csv)
+## Current reports · 20 December 2026
 
-Before submission, correct both Fig. 11 captions. The box at 90.5 compares the gaps at 89 and 90. The review includes the proposed figure and patch. The existing submission ZIPs still contain the old captions. 投稿前须更正图 11 中英文图注，90.5 对应 89 到 90 的壳隙变化。现有投稿包尚未替换。
+[Private technical report](review/20261220_current/private_report_current_en.pdf) · [Fact check](review/20261220_current/factcheck_report_current_en.pdf) · [TeX, Word, Markdown and verification files](review/20261220_current/README.md) · [Figure 11](review/20261220_current/figures/K90.pdf) · [130 values](review/20261220_K90/centres.csv)
+
+These reports use the 19 December manuscript at `e5b58e2`. At 90.5 the gap changes from 89 to 90. The report corrects the caption. The [bilingual patch](review/20261220_K90/Fig11.patch) and updated plate still need to be incorporated into the submission packages. [Historical v3 reports](review/20261220_K90/README.md)
+
+最新报告以 12 月 19 日论文为准。图 11 中 90.5 对应从 89 到 90 的壳隙变化。报告已更正，原中英文投稿包尚未更新。
 
 [Liquid-drop coefficient keys](LD2026/README.md) · In coefficients.csv, use `Fixed` for manuscript LD5 and `Curvature` for LD9. The `LD5` key denotes a separate five-term fit with a cross-validated exponent. [Bootstrap replay](downloads/research/replay.log)
 

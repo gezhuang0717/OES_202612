@@ -1,0 +1,44 @@
+20 e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+26 475e2b8e092ccb12855a2e0f56e51bbc72af797aaa385f173ad5afb4ec0ebe45
+nonextrapolated 2687 added 148 training 2457 2592 transfer 146
+5 20 rank 5 condition 133.79880562325488 rms 3.078469672886524
+5 frozen 4.620280505713347
+5 26 rank 5 condition 128.34214041886736 rms 3.1782593062015496
+9 20 rank 9 condition 1377.5154239575859 rms 2.4174413066563485
+9 frozen 2.918272320754007
+9 26 rank 9 condition 1331.2515771008552 rms 2.445697461695877
+Filter totals 57662 max RMS deviation 2.8614294933504425e-08
+Empty DataFrame
+Columns: [axis, filter, n, published_n, n_fit, published_n_fit, LD5, reported5, LD9, reported9]
+Index: []
+All 360 inputs, 60 endpoint values, diagonal uncertainties and upper bounds match
+Odd Z 1006 negative 1002 positive [(9, 6), (81, 101), (81, 102), (81, 103)]
+Matched [(28, 7, [126, -32, 301, -82, 365]), (50, 9, [140, 96, 184, 79, 197]), (82, 11, [128, 96, 161, 84, 173]), (126, 9, [164, 107, 219, 86, 238])]
+pairs 1525 overlap 1395 sd 118.36488749796996 156.70805448640232 ratio 1.3239403829880714 Pearson -0.2851971281876715 signed scale 83.85371289138465
+paired independent 20000 draws Roes all 2136 318.74841715620306 313.4214812225858 [-34.3856308   25.11885226]
+paired independent 20000 draws Roes even 1057 393.81502802538307 353.5557815716287 [-74.7742615 -11.4791511]
+paired independent 20000 draws Roes odd 1079 221.8139893585619 268.34707395678083 [-0.73149247 96.41367919]
+paired independent 20000 draws C all 1758 190.49853135164759 212.92638382559093 [-23.80355953  71.54342082]
+EN Figures 14 Tables 23 references 100 uses 318 line and key matches 318
+ZH Figures 14 Tables 23 references 100 uses 318 line and key matches 318
+Citation status {'Specific source evidence checked': 107, 'Input file checked, derived result separate': 76, 'Evaluation identified, derived result separate': 65, 'Original passage required': 13, 'Evaluation scope checked': 10, 'Input rows checked in numbers.csv': 9, 'Method in grouped citation': 5, 'Convention and algebra checked': 5, 'Model identified, derived result separate': 4, 'Calibration passage checked': 4, 'Experimental example plus inference': 3, 'Context for shell interpretation': 3, 'Evaluation provenance checked': 2, 'Mechanism in grouped citation': 2, 'Web resource': 2, 'AME2026 row counts checked': 2, 'Regional evidence': 1, 'Partial support': 1, 'Six evaluated spin/parity entries checked': 1, 'Historical context': 1, 'Input status verified': 1, 'Figure and table compared': 1}
+9 changes beyond 3 9
+Score leaders {'WS4': 10}
+exponents [[2020, 9, 'training', np.float64(0.3567365486812127), np.float64(2.41743631211071)], [2020, 9, 'block', np.float64(0.3649550771418693), np.float64(2.6629850176309646)], [2026, 5, 'training', np.float64(0.4702414473699996), np.float64(3.1782048377726757)], [2026, 5, 'block', np.float64(0.5520724551000513), np.float64(3.500075618591243)], [2026, 9, 'training', np.float64(0.39703446246141055), np.float64(2.445627226551168)], [2026, 9, 'block', np.float64(0.4230871268728556), np.float64(2.6971271495801896)]]
+All numerical assertions passed. Bibliographic status is inherited from the pinned register.
+Fig. 10 checked 18 rows. Ba substitution, with diagonal errors
+90.5 -191.62600000000384 8.42456403916547 -170.36750000000393 8.296882185495948
+91.5 -80.02350000000297 5.491928395381717 -108.78300000000309 5.041490974900183
+92.5 38.069500000001426 5.417673808933129 19.416000000004715 4.357162178528589
+93.5 14.601000000002387 11.53843618086957 55.89999999999782 8.441415758034903
+C 51 85 52.81549999999697 10.613987333938175 26.2685
+C 51 86 115.1239999999998 37.38311630686371 67.21925
+C 83 129 124.86899999999878 1.720189433608985 4.00675
+C 83 130 136.1890000000004 5.938050669201131 10.1255
+C 83 131 155.21925000000093 12.077562510188056 20.59975
+C 83 132 103.99774999999994 15.447024660917714 28.595000000000002
+parity E 118.36489897151226 156.70806582874914 -0.28519709741441274
+parity E_WS4 145.656466288443 106.01198627931947 0.30785093803435426
+parity E_HFB-27 178.4017089390605 250.1528619652903 -0.3606019426689
+parity E_FRDM-2012 151.11971463416762 136.4823017031806 0.10205559695556682
+parity E_BSkG4 117.96639890172091 195.5614293736846 -0.5121827946898683

@@ -1,0 +1,9 @@
+Word via LibreOffice factcheck_report_current_en 9 pages. Empty pages [] off page words [] question pairs or replacement characters []
+Word via LibreOffice private_report_current_en 64 pages. Empty pages [] off page words [] question pairs or replacement characters []
+XeLaTeX factcheck_report_current_en 9 pages. Empty pages [] off page words [] question pairs or replacement characters []
+XeLaTeX private_report_current_en 51 pages. Empty pages [] off page words [] question pairs or replacement characters []
+Test environment 3.12.16 numpy 2.3.5 pandas 2.2.3 scipy 1.17.0 python-docx 1.2.0 pymupdf 1.26.6
+factcheck_report_current_en.docx valid DOCX archive, tables 6 inline figures 1
+No overfull boxes, undefined references, errors or missing glyphs in final XeLaTeX log.
+private_report_current_en.docx valid DOCX archive, tables 23 inline figures 14
+No overfull boxes, undefined references, errors or missing glyphs in final XeLaTeX log.
