@@ -6,6 +6,17 @@
 
 Revised captions for Figs. 1–10 and 12–14. All original plots and the corrected Fig. 11 caption are unchanged. 修订图 1–10 和 12–14 图注，保留全部原图和已修订的图 11 图注。
 
+### Current internal reports · 最新内部报告
+
+[All formats and sources · 全部格式及源文件](review/20261220_bilingual/README.md)
+
+| Report · 报告 | PDF | TeX | Markdown | Word |
+|---|---|---|---|---|
+| Private technical report | [PDF](review/20261220_bilingual/EN/private_report_current_en.pdf) | [TeX](review/20261220_bilingual/EN/private_report_current_en.tex) | [MD](review/20261220_bilingual/EN/private_report_current_en.md) | [DOCX](review/20261220_bilingual/EN/private_report_current_en.docx) |
+| Fact check | [PDF](review/20261220_bilingual/EN/factcheck_report_current_en.pdf) | [TeX](review/20261220_bilingual/EN/factcheck_report_current_en.tex) | [MD](review/20261220_bilingual/EN/factcheck_report_current_en.md) | [DOCX](review/20261220_bilingual/EN/factcheck_report_current_en.docx) |
+| 内部技术报告 | [PDF](review/20261220_bilingual/ZH/private_report_current_zh.pdf) | [TeX](review/20261220_bilingual/ZH/private_report_current_zh.tex) | [MD](review/20261220_bilingual/ZH/private_report_current_zh.md) | [DOCX](review/20261220_bilingual/ZH/private_report_current_zh.docx) |
+| 事实核查报告 | [PDF](review/20261220_bilingual/ZH/factcheck_report_current_zh.pdf) | [TeX](review/20261220_bilingual/ZH/factcheck_report_current_zh.tex) | [MD](review/20261220_bilingual/ZH/factcheck_report_current_zh.md) | [DOCX](review/20261220_bilingual/ZH/factcheck_report_current_zh.docx) |
+
 ### Previous candidate · 图 11 修订版
 
 [English PDF](downloads/submission/20261220_caption_only/OES_EN.pdf) · [English ZIP](downloads/submission/20261220_caption_only/OES_EN_submission.zip) · [中文 PDF](downloads/submission/20261220_caption_only/OES_ZH.pdf) · [中文 ZIP](downloads/submission/20261220_caption_only/OES_ZH_submission.zip) · [Changes and example](downloads/submission/20261220_caption_only/README.md)

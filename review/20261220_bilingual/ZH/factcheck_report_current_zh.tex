@@ -1,0 +1,299 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=20mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,graphicx,booktabs,longtable,array,calc,fancyhdr,titlesec,xcolor,hyperref}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=Noto Serif CJK SC Bold,ItalicFont=Noto Serif CJK SC]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\definecolor{blueink}{HTML}{143F63}
+\titleformat{\section}{\Large\bfseries\sffamily\color{blueink}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{blueink}}{}{0em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily 原子核质量滤波器 \quad 事实核查}
+\fancyhead[R]{\small\sffamily 2026 年 12 月 20 日}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\section*{OES 论文事实核查}\label{oes-ux8bbaux6587ux4e8bux5b9eux6838ux67e5}
+
+\textbf{2026 年 12 月 20 日 · 按核子数奇偶性分辨的原子核质量滤波器}
+
+以 6f05f14 的投稿稿件为准。中英文版各有 14 幅图、23 张表、100 条参考文献和 318 次引用。旧版 v3、V4.5、UQ 及 Submission 的测试范围各异。本报告保留已完成的数值复核，并单列本次图注核查。
+
+\subsection*{投稿前判断}\label{ux6295ux7a3fux524dux5224ux65ad}
+
+\textbf{图注已修订。} 图 11 旧图注将壳隙区间向右移了一个中子。投稿版已更正，并补充其余 13 幅图的坐标、单位及定义。所有原图均保留。
+
+\textbf{区分两个质量样本。} 2592 例检验 2026 年拟合，146 例检验固定的 2020 年系数。LD9 降低整体质量均方根误差，但中子横向变化的均方根误差点估计增大。中子局域增量的整体改善尚无定论。
+
+\textbf{文献证据仍有限。} 已核对引用键和行号。10 篇文献的 13 处引用仍需原文，另有一处仅获部分支持。数值复核不能代替文献核实。
+
+\subsection*{复核范围}\label{ux590dux6838ux8303ux56f4}
+
+独立计算从质量过剩构造滤波器，重新拟合两个液滴模型，重复匹配链自助抽样，比较全部 29 组结果。复核还包括图 14 的 360 个质量输入、九质量对比量、替代质量及文献对应关系。
+
+图 11 另行检查矢量路径，并传播存档的 AMDC 协方差子矩阵。其他协方差、历史模型表、实验原文及文献段落保留原证据范围。未重复 AME 底层调整，也未独立确定模型预言日期。
+
+\textbf{文件。} 原数值记录见 20261220\_current 目录的 results.txt、filter\_checks.csv、closure\_checks.csv 和 exponents.csv。更新的 citation\_checks.csv 列出 318 次引用及证据范围。图表编号沿用论文。
+
+\clearpage
+\section*{图 1 至 5 及表 I 至 IV}\label{ux56fe-1-ux81f3-5-ux53caux8868-i-ux81f3-iv}
+
+\subsection*{权重核定义与输入筛选}\label{ux6743ux91cdux6838ux5b9aux4e49ux4e0eux8f93ux5165ux7b5bux9009}
+
+滤波样本要求中心质子数至少为 8，输入质量均非外推。拟合筛选则适用于每个参与拟合的核素。混用两个条件会丢失有效滤波值。评价质量还可包含质量网络的间接约束。
+
+对固定质子数，以 \(m_N\) 表示质量过剩（keV）。三点指标和双中子增量分别为
+
+\[\Delta^{(3)}_n(N)=\frac{(-1)^N}{2}(m_{N+1}-2m_N+m_{N-1}),\qquad R^{\mathrm{OES}}_n(N)=\Delta^{(3)}_n(N)-\Delta^{(3)}_n(N-2).\]
+
+\textbf{图 1。} 相减消去共同的 \(m_{N-1}\) 项，四个非零系数平方和为 2.5。若各输入独立且标准不确定度均为 5 keV，则传播结果为 7.91 keV。共同质量偏移相消。这是解析示例。
+
+\textbf{图 2。} 40 项整体评分中，WS4 在十个观测量上均有最高点估计。中心化评分为 \(S_\mu=1-\sum_i(y_i-\hat y_i)^2/\sum_i(y_i-\bar y)^2\)，采用相同核素。负值表示预测均值更好。存档分数不能证明两两差异显著。未重新导入四套原始模型质量。
+
+\textbf{图 3。} 核素坐标为整数，相邻残差的和与平均量采用半整数标签。把半整数位置指定为某个整数核素会改变物理解释。下文说明 K 与壳隙中点的偏移。
+
+\textbf{图 4 和 5。} 在共有实测位置比较各链。双中子分离能、壳隙、三点指标和增量分别有 2379、2170、2356、2151 个。差异来自输入集合。区域性变化是否源于形变仍需结构证据。
+
+表 IV 的合成扰动响应由滤波器决定。单个小质量误差不能确定结构信号的成因。
+
+\clearpage
+\section*{图 6 及表 V 至 VII}\label{ux56fe-6-ux53caux8868-v-ux81f3-vii}
+
+\subsection*{闭壳两侧匹配窗口}\label{ux95edux58f3ux4e24ux4fa7ux5339ux914dux7a97ux53e3}
+
+同一条链贡献上下窗口均值。镜像定义的下窗口从 \(M-4\) 开始，另一窗口从 \(M-5\) 开始，均取四点。上窗口从 \(M+3\) 开始。下表给出变化和同时 95\% 区间（keV）。另一窗口列采用其自身匹配样本的原始点估计。
+
+\begingroup\small\setlength{\parskip}{1pt}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+闭壳 & 链数 & 镜像窗口 & 同时区间 & 另一窗口 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+n 28 & 7 & 126 & {[}-82, 365{]} & 223 \\
+n 50 & 9 & 140 & {[}79, 197{]} & 116 \\
+n 82 & 11 & 128 & {[}84, 173{]} & 80 \\
+n 126 & 9 & 164 & {[}86, 238{]} & 126 \\
+p 28 & 3 & 226 & {[}178, 283{]} & 228 \\
+p 50 & 5 & -100 & {[}-173, -41{]} & -15 \\
+p 82 & 5 & 195 & {[}175, 213{]} & 135 \\
+\end{longtable}\endgroup
+
+种子 20261218 和 100000 次整链抽样复现中子闭壳区间。七次比较的同时百分位界为 \(0.025/7\) 和 \(1-0.025/7\)。同中子素样本小，质子估计对单条链敏感，尤其在 \(Z=28\)。
+
+\textbf{反例检验。} \(N=28\) 处另一窗口六条链给出 223 keV，镜像窗口七条链给出 126 keV，同时区间包含零。不能推断所有闭壳均有恢复。\(N=126\) 上窗口均值的同时区间为 \([-36,92]\) keV，跨窗口增幅仍显著。
+
+\subsection*{图 7 及表 VIII 至 IX}\label{ux56fe-7-ux53caux8868-viii-ux81f3-ix}
+
+1525 对中有 1395 对与下一对重叠。偶、奇标准差分别为 118.365 和 156.708 keV，比值 1.32394。令 \(D=2(\sigma_O^2-\sigma_E^2)/3\)，带符号尺度 \(\mathrm{sgn}(D)\sqrt{|D|}\) 为 83.85 keV，无法唯一确定配对机制。
+
+对 \((K,\bar A)=(E-O,(E+O)/2)\)，实测 Pearson 系数为 \(-0.2852\)。WS4、HFB-27、FRDM-2012 和 BSkG4 分别为 \(+0.3079\)、\(-0.3606\)、\(+0.1021\)、\(-0.5122\)。整体评分最高的模型给出相反的奇偶次序。逐对抽样会忽略重复增量。
+
+\clearpage
+\section*{图 8 至 10 及表 X 至 XIII}\label{ux56fe-8-ux81f3-10-ux53caux8868-x-ux81f3-xiii}
+
+\subsection*{奇质子抑制及两个核芯}\label{ux5947ux8d28ux5b50ux6291ux5236ux53caux4e24ux4e2aux6838ux82af}
+
+九质量对比量为 \(Z\) 处的中子三点指标减去 \(Z-1\) 和 \(Z+1\) 处的平均值。两个方向共用九个质量，交换轴改变奇偶因子。已将 1970 个位置的两个中心值及中子对角标准不确定度与存档表比较。
+
+1006 个奇 \(Z\) 位置中有 1002 个负值。四个正值位于 \(^{15}\)F 和 \(^{182,183,184}\)Tl，需结合具体核态解释。符号频率无法分离单一相互作用。
+
+跨两个中子数的变化需合并权重。对角方差为 \(u_d^2=\sum_i w_i^2u_i^2\)。协方差不等式给出 \(u_{\max}=\sum_i |w_i|u_i\)，它表示标准差上界。
+
+\begingroup\small\setlength{\parskip}{1pt}\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+核素 & 变化 (keV) & 对角 (keV) & 上界 (keV) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+136 Sb & 52.82 & 10.61 & 26.27 \\
+137 Sb & 115.12 & 37.38 & 67.22 \\
+212 Bi & 124.87 & 1.72 & 4.01 \\
+213 Bi & 136.19 & 5.94 & 10.13 \\
+214 Bi & 155.22 & 12.08 & 20.60 \\
+215 Bi & 104.00 & 15.45 & 28.60 \\
+\end{longtable}\endgroup
+
+用上界时，Sb 第二点的比值从 3.08 降至 1.71。Bi 各点在此保守尺度下仍超过 3.6。
+
+\subsection*{替代质量输入}\label{ux66ffux4ee3ux8d28ux91cfux8f93ux5165}
+
+使用 AME2026 和存档实验值复现 mass\_sources.csv 的全部 18 项质量变化及平方和开方结果。\(^{204}\)Pt 差值为 \(+116.274\) keV，平方和开方为 11.906 keV。共同输入会影响显著性。
+
+仅替换六个 JYFLTRAP Ba 质量后，90.5 至 93.5 处依次为 \(-170.37\)、\(-108.78\)、\(+19.42\)、\(+55.90\) keV。过零点在 91.5 与 92.5 之间。图 11 采用未替换的评价值。
+
+\clearpage
+\section*{图 11 及表 XVIII}\label{ux56fe-11-ux53caux8868-xviii}
+
+\begin{center}\includegraphics[width=.90\linewidth]{figures/K90.pdf}\end{center}
+
+\textbf{区间定义。} \(N\) 和 \(Z\) 均为整数。\(x=90.5\) 对应残差 90 和 91、壳隙 89 和 90，六个质量覆盖 87 至 92。在固定 \(Z\) 下，
+
+\[K(N+1/2)=\tfrac12[\delta_{2n}(N)-\delta_{2n}(N-1)].\]
+
+全部 130 个有色位置与六质量计算之差均小于 \(10^{-6}\) keV。13 个斜线位置缺少完整的非外推输入。极值为 \(-494.792\) 和 \(+508.4715\) keV。绝对值 500 keV 的刻度位于 \(\pm520\) keV 色标之内。
+
+\textbf{几何检查。} 中英文各核对 260 个投影端面、130 个填色单元、20 个剖面标记及误差棒、三条竖向参考线。按旧图注读取，117 组相邻比较中有 41 组符号相反。
+
+\textbf{Ba 与 Sm。} \(x=90.5\) 的对角结果为 \(-191.626\pm8.425\) 和 \(+280.270\pm1.505\) keV。Sm 完整协方差标准不确定度为 0.752 keV，Ba 缺完整矩阵。先合并相邻两列，88 到 90 的壳隙变化在 Ba 为 \(-416.518\) keV，在 Sm 为 \(+13.655\) keV。
+
+\clearpage
+\section*{图 12 至 14 及表 XIV 至 XXIII}\label{ux56fe-12-ux81f3-14-ux53caux8868-xiv-ux81f3-xxiii}
+
+\subsection*{模型排序与评价变化}\label{ux6a21ux578bux6392ux5e8fux4e0eux8bc4ux4ef7ux53d8ux5316}
+
+40 个评分覆盖十个观测量和四个模型。WS4 的整体排序并不适用于所有局域检验，其奇偶相关符号与实验相反。整体评分取决于样本和基准均值定义。
+
+表 XIX 中超过三个单位的九个变化由四个输入主导。\(^{67}\)Fe、\(^{243}\)Np 各三项，\(^{145}\)Tb 两项，\(^{30}\)Ar 一项。评价之间存在相关性，不能将筛选量解释为已校准的独立高斯显著性。
+
+表 XX 的严格候选为 \(^{68}\)Co 和 \(^{80}\)Y。\(^{68}\)As 的值为 1.996，若先舍入到 2.00 再筛选会误判。这里沿用论文排序，未重跑完整模型与归属筛选。
+
+\subsection*{协方差与局域端点}\label{ux534fux65b9ux5deeux4e0eux5c40ux57dfux7aefux70b9}
+
+2151 个中子增量中有 425 个具有完整协方差，2136 个进入液滴模型比较，交集为 424 个。中位数之比为 0.982，比值的中位数为 0.992。二者反映测量不确定度传播，不能度量拟合模型误差。
+
+28、50、82、126 处分别有 11、17、21、11 条链。60 个端点变化共用 360 个输入项。已核查位置、系数、质量、标准不确定度、加权和、对角误差及任意相关下的上界。仅六行有完整不确定度记录。
+
+Sn 在 82 处的两个三点组使用质量数 129 至 131、133 至 135。实测值 \(-513.2945\) keV，对角标准不确定度 4.0567 keV，上界 8.706 keV。单独提高 \(^{132}\)Sn 精度不改变该结果。
+
+表 XXIII 的历史系数只作固定参数比较，未纳入独立重拟合。
+
+\clearpage
+\section*{液滴模型拟合与迁移}\label{ux6db2ux6ef4ux6a21ux578bux62dfux5408ux4e0eux8fc1ux79fb}
+
+\textbf{重建。} 固定指数，按列缩放后用奇异值分解求最小二乘解。两个设计矩阵均列满秩。AME2026 的归一化条件数为 128.34 和 1331.25，后者提示需谨慎解释单一系数。
+
+\begingroup\small\setlength{\parskip}{1pt}\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+评价及选取 & 数量 & LD5 rms (MeV) & LD9 rms (MeV) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AME2020 拟合 & 2457 & 3.07847 & 2.41744 \\
+AME2026 拟合 & 2592 & 3.17826 & 2.44570 \\
+固定 2020 参数的新增样本 & 146 & 4.62028 & 2.91827 \\
+\end{longtable}\endgroup
+
+质量表新增 148 个核素，AME2026 第一部分正文写作 142。原图核对得到 148 个红色标记，未找到排除六例的依据。拟合去掉 \(^{9}\)N 和 \(^{18}\)Mg，四模型比较再去掉 \(^{28}\)O。三种计数的适用范围不同。
+
+\subsection*{指数敏感性}\label{ux6307ux6570ux654fux611fux6027}
+
+AME2026 的 LD5、LD9 质量最优指数为 0.47024 和 0.39703。十个连续质子数分块给出 0.55207 和 0.42309。AME2020 的 LD9 分块值为 0.36496。正式比较保留 0.5 和 0.36496，系数档案中分别为 Fixed 和 Curvature。
+
+\subsection*{独立配对自助抽样}\label{ux72ecux7acbux914dux5bf9ux81eaux52a9ux62bdux6837}
+
+两模型用相同链进行 20000 次固定系数抽样，种子为 91001。表内为 LD9 减 LD5 的均方根误差差值（keV），区间为边际区间。
+
+\begingroup\small\setlength{\parskip}{1pt}\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+观测量 & 数量 & 变化 & 95\% 区间 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+中子增量 & 2136 & −5.33 & {[}−34.39, 25.12{]} \\
+偶数子集 & 1057 & −40.26 & {[}−74.77, −11.48{]} \\
+奇数子集 & 1079 & +46.53 & {[}−0.73, 96.41{]} \\
+横向变化 C & 1758 & +22.43 & {[}−23.80, 71.54{]} \\
+\end{longtable}\endgroup
+
+仅偶数子集区间不含零。该检验分析固定拟合时链组成的影响，未校正多滤波器选择及链重叠依赖。
+
+\clearpage
+\section*{全部滤波器组}\label{ux5168ux90e8ux6ee4ux6ce2ux5668ux7ec4}
+
+中心质子数至少为 8，质量组合均非外推。拟合要求模型质量齐全。误差为等权均方根（keV）。29 个样本数、29 个拟合数与存档相符，58 个误差均在 \(10^{-5}\) keV 内一致，最大绝对差小于 \(3\times10^{-8}\) keV。
+
+\begingroup\small\setlength{\parskip}{1pt}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+方向与滤波器 & 数量 & 拟合数 & LD5 & LD9 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+n / Abar & 2040 & 2025 & 229.74 & 230.42 \\
+n / C & 1773 & 1758 & 190.50 & 212.93 \\
+n / CD & 1970 & 1953 & 381.32 & 330.00 \\
+n / D3 & 2356 & 2341 & 383.73 & 330.20 \\
+n / D4 & 2246 & 2231 & 348.75 & 295.91 \\
+n / D5 & 2141 & 2126 & 335.41 & 282.65 \\
+n / End & 60 & 60 & 312.84 & 309.70 \\
+n / G & 1848 & 1833 & 377.57 & 373.05 \\
+n / K & 2040 & 2025 & 448.29 & 422.91 \\
+n / R & 2151 & 2136 & 318.75 & 313.42 \\
+n / Roes & 2151 & 2136 & 318.75 & 313.42 \\
+n / S1 & 2473 & 2458 & 777.07 & 622.09 \\
+n / S2 & 2379 & 2364 & 1317.96 & 1046.73 \\
+n / V1 & 2258 & 2235 & 456.31 & 382.13 \\
+n / Vpn & 2077 & 2049 & 177.74 & 110.33 \\
+n / gap & 2170 & 2155 & 1042.90 & 930.95 \\
+p / Abar & 1781 & 1749 & 251.91 & 251.38 \\
+p / C & 1686 & 1659 & 197.18 & 215.16 \\
+p / CD & 1970 & 1953 & 381.32 & 330.00 \\
+p / D3 & 2234 & 2215 & 371.32 & 315.59 \\
+p / D4 & 2083 & 2056 & 311.18 & 267.26 \\
+p / D5 & 1924 & 1900 & 291.96 & 248.80 \\
+p / G & 1488 & 1461 & 391.35 & 387.80 \\
+p / K & 1781 & 1749 & 480.54 & 453.73 \\
+p / R & 1945 & 1910 & 351.00 & 344.72 \\
+p / Roes & 1945 & 1910 & 351.00 & 344.72 \\
+p / S1 & 2401 & 2377 & 940.33 & 601.05 \\
+p / S2 & 2304 & 2272 & 1612.93 & 982.61 \\
+p / gap & 1987 & 1963 & 1294.67 & 985.92 \\
+\end{longtable}\endgroup
+
+57662 行包含重叠窗口、两个方向及符号相关的量。R 与 Roes 仅差奇偶符号，均方根相同。CD 表示横向对比量，C 是其两步变化。End 为六质量端点。V1、Vpn 的步长分别为一和二。
+
+\clearpage
+\section*{参考文献核查及待查证据}\label{ux53c2ux8003ux6587ux732eux6838ux67e5ux53caux5f85ux67e5ux8bc1ux636e}
+
+中英文 TeX 各引用 100 篇文献共 318 次。逐项核对引用键、文献序号及更新的行号，两个版本均匹配 318 次。对应关系正确不能保证文献支持具体推断。
+
+\subsection*{仍需核查的原文}\label{ux4ecdux9700ux6838ux67e5ux7684ux539fux6587}
+
+\begingroup\small\setlength{\parskip}{1pt}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+文献键 & 序号 & 次数 & 英文行号 & 中文行号 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Radon1997 & 5 & 1 & 35 & 46 \\
+Bollen2006 & 7 & 1 & 35 & 46 \\
+Fu2026 & 13 & 1 & 35 & 46 \\
+Rinta2004 & 31 & 1 & 47 & 58 \\
+Cakirli2005 & 49 & 2 & 67, 119 & 79, 122 \\
+Brenner2006 & 50 & 2 & 67, 119 & 79, 123 \\
+Garvey1969 & 60 & 1 & 74 & 86 \\
+BohrMottelson1969 & 83 & 2 & 89, 111 & 100, 117 \\
+RingSchuck1980 & 84 & 1 & 111 & 117 \\
+LDM66 & 94 & 1 & 1353 & 1352 \\
+\end{longtable}\endgroup
+
+10 篇文献的 13 处引用需查全文。两篇摘要支持英文第 35 行的有限论断。Bollen 给出 \(^{38}\)Ca 的 280 eV 质量不确定度（PMID 16712152）。Fu 确认用多次反射飞行时间方法测量富中子 Ar（PMID 42628046）。仍保留全文待查标记。Cakirli 勘误涉及四倍的不确定度修正，中心值不变。Garvey 涉及质量关系，两本书涉及质量公式或阻塞。LDM66 需查宏观与壳贡献的期刊原文。
+
+Otsuka2020 在英文第 43 行、中文第 54 行另有一处仅获部分支持。登记表把具体 Si 例子归于文献 20，应让引用与各自论断对应。
+
+\subsection*{证据范围}\label{ux8bc1ux636eux8303ux56f4}
+
+CSV 保留原审核状态及来源网址。本次未新增外部全文认证。行号对应 6f05f14 投稿版。
+
+复现时先运行 20261220\_current 中的 recalculate.py，再按说明执行图 11 专项脚本及投稿目录的 verify.py。完整评价调整、质量模型原始导入及历史自助抽样需另用原项目资料。
+
+\clearpage
+\section*{修订图注的读法}\label{ux4feeux8ba2ux56feux6ce8ux7684ux8bfbux6cd5}
+
+\textbf{坐标与单位。} 图 1 的偏移为整数，权重无量纲，增益与频率均用对数轴。图 2 的归一化频率采用线性轴。图 3 和图 10 将相邻残差对标在 \(N+1/2\)。图 4 仅前两行采用 MeV。图 5 全部采用 keV。
+
+\textbf{色标。} 重算图 3 全部 8004 个单元，最大绝对偏差小于 \(3\times10^{-11}\) keV。超出四个色标范围的单元分别为 175、33、191、74 个。比较饱和区域时应读取数值表。
+
+\textbf{选取与刻度。} 图 6（a）的点线标记距离零点，（b）的虚线分隔中子和质子组。图 7 在不确定度上限为 5、10、20、50、100 keV 时分别保留 366、625、979、1351、1484 对，包含等于上限者。图 8 的 1857 个横坐标均为正，范围为 130.13 至 4078.43 keV。图 9 使用相对 Ni、Sn 和 Pb 核芯的整数偏移。
+
+\textbf{解释。} 图 11 保留修订后的残差坐标。图 12 的 12 个变化均按 AME2026 减去 AME2020 计算。图 13 先逐核求比值再取中位数。图 14 每条链使用六个输入，不含闭壳处的质量。
+
+\end{document}
