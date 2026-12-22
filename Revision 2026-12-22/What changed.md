@@ -22,6 +22,8 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 12. **Captions (23 December) · 图注.** Every line, band, frame and symbol is now explained, with the neutron or proton number of each dashed line. Corrected: the caption of Fig. 9 gave the meaning of the colours in (a) for (b) as well. American spelling throughout. 逐一说明图中的线条、阴影带、方框和符号，并给出各虚线对应的中子数或质子数。更正：图 9 图注原把 (a) 的颜色含义也用于 (b)。
 13. **Independent check (23 December) · 独立核对.** 185,702 plotted and tabulated values recalculated from the original mass tables with separate code. One correction: in Fig. S12 (d) the local peak or dip was formed before subtracting LD9, now after (change below 0.9 keV). The data files of Figs. 6 and 8 were missing and are added. 用独立代码由原始质量表重算 185702 个值。一处更正：图 S12 (d) 的局部峰谷现于扣除 LD9 后计算（变化小于 0.9 keV）。补上图 6、图 8 的数据文件。
 
+14. **Book extended (23 December) · 手册扩充.** For each of the 16 filters: a figure with three chains (1D), columns (3D) and a nuclide chart with printed values (2D), the calculation in steps, and three to six explained cases with values. New chapters: five complete chains (Ca, Zr, Sn, Sm, Pb), typical sizes of the effects, required mass precision. 每个滤波量新增三条链（一维）、柱状图（三维）和标有数值的核素图（二维）、分步计算及三至六个带数值的实例说明。新增章节：五条完整的链（Ca、Zr、Sn、Sm、Pb）、效应的典型大小、所需质量精度。
+
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |
 |---|---|---|

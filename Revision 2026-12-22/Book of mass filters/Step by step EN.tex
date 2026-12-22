@@ -62,7 +62,7 @@
 % get rid of language-specific shorthands (see #6817):
 \let\LanguageShortHands\languageshorthands
 \def\languageshorthands#1{}
-\usepackage{booktabs,longtable,array,microtype}\usepackage{fancyhdr}\pagestyle{fancy}\fancyhead{}\fancyhead[L]{\nouppercase{\leftmark}}\fancyhead[R]{\thepage}\fancyfoot{}
+\usepackage{booktabs,longtable,array,microtype}\clubpenalty=10000\widowpenalty=10000\usepackage{fancyhdr}\pagestyle{fancy}\fancyhead{}\fancyhead[L]{\nouppercase{\leftmark}}\fancyhead[R]{\thepage}\fancyfoot{}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi

@@ -1,0 +1,124 @@
+r"""Worked cases of the book. Used by script 10. For each filter: map = (first Z, last Z, first N, last N), chains = Z values drawn in 1D,
+cases = list of (English title, English text, Chinese title, Chinese text).
+<K,62,89> is replaced by value and uncertainty from AME2026; <+K,62,89> by the rounded value alone. K and Abar belong to N+1/2, so <K,62,89> is K(89.5)."""
+E={}
+E['S1']=dict(map=(46,55,76,88),chains=(49,50,51),cases=[
+("Crossing $N=82$ in Sn","$S_n$ is <S1,50,82> keV in $^{132}$Sn and <S1,50,83> keV in $^{133}$Sn. The 83rd neutron is bound by only one third as much as the 82nd. Half of this difference is $\\Delta^{(3)}(82)=$ <D3,50,82> keV.","Sn 链跨越 $N=82$","$^{132}$Sn 的 $S_n$ 为 <S1,50,82> keV，$^{133}$Sn 为 <S1,50,83> keV，第 83 个中子的束缚仅为第 82 个的三分之一。差值的一半即 $\\Delta^{(3)}(82)=$ <D3,50,82> keV。"),
+("The ordinary zigzag","Two neutrons earlier there is no closure, yet $S_n$ still jumps: <S1,50,80> keV at $N=80$ and <S1,50,81> keV at $N=81$. The difference is about $2\\Delta$, because the 80th neutron completes a pair and the 81st does not.","普通锯齿","再往前并无闭壳，$S_n$ 仍然跳变：$N=80$ 为 <S1,50,80> keV，$N=81$ 为 <S1,50,81> keV。差值约为 $2\\Delta$，因为第 80 个中子完成配对，第 81 个没有。"),
+("$^{40}$Ca, a closure on the $N=Z$ line","$S_n$ falls from <S1,20,20> to <S1,20,21> keV. Two effects add up here, the closure at $N=20$ and the extra binding at $N=Z$. Masses along one chain cannot separate them.","$^{40}$Ca：$N=Z$ 线上的闭壳","$S_n$ 由 <S1,20,20> 降至 <S1,20,21> keV。这里两种效应叠加：$N=20$ 闭壳和 $N=Z$ 的附加结合。仅凭一条链的质量无法将其分开。"),
+("Weakly bound neutrons","In $^{55}$Ca the last neutron is bound by <S1,20,35> keV. The value is small and its relative uncertainty is 10%. Near the drip line the uncertainty of the mass often decides what can be said.","弱束缚中子","$^{55}$Ca 最后一个中子的结合能为 <S1,20,35> keV，数值小，相对不确定度达 10%。在滴线附近，能得出什么结论往往取决于质量的不确定度。")])
+E['S2']=dict(map=(36,46,54,66),chains=(38,40,42),cases=[
+("Closure in Sn","$S_{2n}$ falls from <S2,50,82> at $N=82$ to <S2,50,84> keV at $N=84$. The drop is the shell gap $\\delta_{2n}(82)=$ <gap,50,82> keV. Before the closure $S_{2n}$ fell by only <gap,50,80> keV between $N=80$ and 82.","Sn 链的闭壳","$S_{2n}$ 由 $N=82$ 的 <S2,50,82> 降至 $N=84$ 的 <S2,50,84> keV，下降量即壳隙 $\\delta_{2n}(82)=$ <gap,50,82> keV。而在闭壳之前，从 $N=80$ 到 82 仅下降 <gap,50,80> keV。"),
+("Onset of deformation in Zr","$S_{2n}$ is <S2,40,59> keV at $N=59$, <S2,40,60> at 60 and <S2,40,61> at 61. It rises although each added neutron should be less bound. The nucleus gains energy by becoming strongly deformed.","Zr 的形变开始","$S_{2n}$ 在 $N=59$、60、61 处为 <S2,40,59>、<S2,40,60> 和 <S2,40,61> keV。本应逐渐减弱的束缚反而增强，因为原子核通过强形变获得能量。"),
+("The same in Sm, but weaker","At $N=89$ $S_{2n}$ has a minimum of <S2,62,89> keV and rises to <S2,62,91> keV at $N=91$. The rise is about 0.5 MeV, compared with 0.9 MeV in Zr.","Sm 中较弱的同类现象","$S_{2n}$ 在 $N=89$ 处取极小值 <S2,62,89> keV，至 $N=91$ 升到 <S2,62,91> keV，上升约 0.5 MeV，而 Zr 为 0.9 MeV。"),
+("Two gaps in one chain, Ca","From $N=28$ to 30 $S_{2n}$ drops from <S2,20,28> to <S2,20,30> keV, and from $N=32$ to 34 from <S2,20,32> to <S2,20,34> keV. The second step shows the $N=32$ gap in Ca.","一条链上的两个壳隙：Ca","$N=28$ 至 30，$S_{2n}$ 由 <S2,20,28> 降至 <S2,20,30> keV；$N=32$ 至 34，由 <S2,20,32> 降至 <S2,20,34> keV。第二个台阶显示 Ca 中的 $N=32$ 壳隙。")])
+E['D3']=dict(map=(47,58,78,88),chains=(50,51,52),cases=[
+("Peak at a closure, $^{132}$Sn","The values at $N=81$, 82 and 83 are <D3,50,81>, <D3,50,82> and <D3,50,83> keV. The peak does not mean strong pairing. At even $N$ the filter contains half of the level spacing, which is large at the closure.","闭壳处的峰：$^{132}$Sn","$N=81$、82、83 处为 <D3,50,81>、<D3,50,82> 和 <D3,50,83> keV。峰并不表示对关联强。偶 $N$ 处该量包含能级间距的一半，在闭壳处很大。"),
+("Below and above the closure","Compare the two odd positions: <D3,50,81> keV below and <D3,50,83> keV above. The staggering drops by 40% across $N=82$ in Sn. Next to $N=82$ the odd values are the cleaner measure of pairing.","闭壳的下方和上方","比较两个奇数位置：下方 <D3,50,81> keV，上方 <D3,50,83> keV。Sn 中跨越 $N=82$ 后交错减小 40%。在 $N=82$ 附近，奇 $N$ 的数值更能反映对关联。"),
+("One orbit left, $^{207}$Pb","At $N=125$ the value is only <D3,82,125> keV, less than half of <D3,82,123> keV at $N=123$. Just below $N=126$ mainly one orbit with room for a single pair is still open, so pairs have few places to scatter into.","只剩一条轨道：$^{207}$Pb","$N=125$ 处仅为 <D3,82,125> keV，不到 $N=123$ 处 <D3,82,123> keV 的一半。紧邻 $N=126$ 下方主要只剩一条仅能容纳一对核子的轨道，核子对可散射的位置很少。"),
+("Maximum in Sm","The staggering reaches <D3,62,89> keV at $N=89$ and falls to <D3,62,97> keV at $N=97$. The maximum marks the change of shape, and the fall reflects the low level density in the well-deformed nuclei.","Sm 中的极大值","交错在 $N=89$ 达到 <D3,62,89> keV，至 $N=97$ 降为 <D3,62,97> keV。极大值对应形状变化，随后的下降反映了良好形变核中较低的能级密度。")])
+E['D4']=dict(map=(78,88,120,130),chains=(81,82,83),cases=[
+("The closure is spread over two positions","In Sn $\\Delta^{(4)}$ is <D4,50,82> at $N=82$ and <D4,50,83> keV at $N=83$, whereas $\\Delta^{(3)}$ has a single peak of <D3,50,82> keV. The four-point filter averages the positions $N$ and $N-1$, so the peak is lower and wider.","闭壳信号分布在两个位置","Sn 中 $\\Delta^{(4)}$ 在 $N=82$ 为 <D4,50,82>，在 $N=83$ 为 <D4,50,83> keV，而 $\\Delta^{(3)}$ 只有一个峰 <D3,50,82> keV。四点式对 $N$ 与 $N-1$ 取平均，峰因此更低更宽。"),
+("Away from the closure it is smoother","At $N=79$, 80, 81 it gives <D4,50,79>, <D4,50,80>, <D4,50,81> keV, an even decrease. $\\Delta^{(3)}$ at the same places zigzags: <D3,50,79>, <D3,50,80>, <D3,50,81> keV.","远离闭壳处更平滑","$N=79$、80、81 处为 <D4,50,79>、<D4,50,80>、<D4,50,81> keV，平稳下降。同一位置的 $\\Delta^{(3)}$ 呈锯齿：<D3,50,79>、<D3,50,80>、<D3,50,81> keV。"),
+("A wide maximum in Sm","$N=89$ and 90 give <D4,62,89> and <D4,62,90> keV, the same within 2 keV. The filter cannot tell at which $N$ the maximum lies, because it belongs to $N-\\frac12$.","Sm 中的宽极大值","$N=89$ 和 90 处为 <D4,62,89> 和 <D4,62,90> keV，相差不到 2 keV。该量属于 $N-\\frac12$，无法判断极大值究竟位于哪个 $N$。")])
+E['D5']=dict(map=(56,66,86,96),chains=(60,62,64),cases=[
+("Smallest background, lowest resolution","In Sn the closure gives <D5,50,82> keV, two thirds of $\\Delta^{(3)}$, and also raises both neighbors, <D5,50,81> and <D5,50,83> keV. Five masses always see a closure within two neutrons.","背景最小，分辨最低","Sn 的闭壳处为 <D5,50,82> keV，是 $\\Delta^{(3)}$ 的三分之二，同时抬高了两侧 <D5,50,81> 和 <D5,50,83> keV。五个质量总能感受到两个中子以内的闭壳。"),
+("A clear maximum in Sm","$N=88$, 89, 90 give <D5,62,88>, <D5,62,89>, <D5,62,90> keV. Nearly symmetric around $N=89$, this is the best picture of the average staggering.","Sm 中清楚的极大值","$N=88$、89、90 处为 <D5,62,88>、<D5,62,89>、<D5,62,90> keV，几乎关于 $N=89$ 对称，最能体现平均交错。"),
+("Pb below the closure","The minimum of <D5,82,124> keV lies at $N=124$, two neutrons below the closure. In $\\Delta^{(3)}$ the minimum is at $N=125$. Quote the filter whenever you quote a position.","Pb 闭壳下方","极小值 <D5,82,124> keV 位于 $N=124$，在闭壳下方两个中子处；而 $\\Delta^{(3)}$ 的极小值在 $N=125$。给出位置时应同时说明所用的滤波量。")])
+E['R']=dict(map=(18,26,24,34),chains=(20,22,24),cases=[
+("Closure at $N=82$ in Sn","$R_n$ is <R,50,82> at $N=82$ and <R,50,84> keV at $N=84$. Both come from the same peak of $\\Delta^{(3)}$. The value at 82 compares the peak with the staggering at 80, the value at 84 compares the peak with the staggering at 84.","Sn 中 $N=82$ 闭壳","$R_n$ 在 $N=82$ 为 <R,50,82>，在 $N=84$ 为 <R,50,84> keV。两者来自 $\\Delta^{(3)}$ 的同一个峰：前者将峰与 80 处的交错比较，后者将峰与 84 处的交错比较。"),
+("Three signals in Ca","$N=28$ gives <R,20,28>, $N=30$ gives <R,20,30> and $N=32$ gives <R,20,32> keV. Plus, minus, plus: the peak at 28 rises and falls, then the peak at 32 rises.","Ca 中的三个信号","$N=28$、30、32 处为 <R,20,28>、<R,20,30> 和 <R,20,32> keV。正、负、正：28 处的峰升起又落下，随后 32 处的峰升起。"),
+("No signal beyond the closure","At $N=85$ in Sn the value is <R,50,85> keV, zero within the uncertainty. The staggering at $N=85$ equals that at $N=83$.","闭壳之后没有信号","Sn 在 $N=85$ 处为 <R,50,85> keV，在不确定度内为零，即 $N=85$ 与 $N=83$ 的交错相等。")])
+E['Roes']=dict(map=(36,46,50,61),chains=(39,40,42),cases=[
+("Closure at $N=50$ in Zr","The increment is <Roes,40,50> at $N=50$ and <Roes,40,52> keV at $N=52$. At $N=51$ it is <Roes,40,51> keV. This last value contains no peak: it is the real drop of the odd-$N$ staggering across the closure.","Zr 中 $N=50$ 闭壳","增量在 $N=50$ 为 <Roes,40,50>，在 $N=52$ 为 <Roes,40,52> keV，在 $N=51$ 为 <Roes,40,51> keV。最后一个值不含峰，是奇 $N$ 交错跨越闭壳时的真实下降。"),
+("Deformation shows at odd $N$","In Zr $N=59$ gives <Roes,40,59> and $N=61$ gives <Roes,40,61> keV. A closure peaks at even $N$, while the onset of deformation peaks at the odd position $N=59$. The parity of the position tells the two apart.","形变出现在奇 $N$","Zr 在 $N=59$ 为 <Roes,40,59>，在 $N=61$ 为 <Roes,40,61> keV。闭壳的峰在偶 $N$，而形变开始的峰在奇数位置 $N=59$，由位置的奇偶性可以区分两者。"),
+("Up and down in Sm","$N=89$ gives <Roes,62,89> and $N=91$ gives <Roes,62,91> keV. The two cancel almost exactly, so the odd-$N$ staggering at $N=91$ is back near its value at $N=87$.","Sm 中的一升一降","$N=89$ 为 <Roes,62,89>，$N=91$ 为 <Roes,62,91> keV，几乎正好抵消，即 $N=91$ 的奇 $N$ 交错回到接近 $N=87$ 的数值。"),
+("$N=126$ differs from $N=82$","Just above the closure the increment is <Roes,82,127> keV in Pb and <Roes,50,83> keV in Sn. The staggering grows across $N=126$ and shrinks across $N=82$.","$N=126$ 不同于 $N=82$","紧邻闭壳上方，Pb 的增量为 <Roes,82,127> keV，Sn 为 <Roes,50,83> keV。跨越 $N=126$ 时交错增大，跨越 $N=82$ 时减小。")])
+E['gap']=dict(map=(18,28,26,34),chains=(20,22,24),cases=[
+("Strongest at doubly magic nuclei","At $N=82$ the gap is <gap,48,82> in Cd, <gap,50,82> in Sn, <gap,52,82> in Te and <gap,58,82> keV in Ce. It is largest where the protons are closed too. Part of the excess at $Z=50$ comes from correlation energies of the neighbors and not from a wider level spacing.","双幻核处最强","$N=82$ 处的壳隙在 Cd、Sn、Te、Ce 中为 <gap,48,82>、<gap,50,82>、<gap,52,82> 和 <gap,58,82> keV，质子也闭壳时最大。$Z=50$ 处的增强有一部分来自邻核的关联能，并不都是能级间距变大。"),
+("Three neutron numbers in Ca","$N=28$: <gap,20,28> keV. $N=32$: <gap,20,32> keV. $N=30$, between them: <gap,20,30> keV. The two gaps stand out by a factor of more than five.","Ca 中的三个中子数","$N=28$：<gap,20,28> keV；$N=32$：<gap,20,32> keV；两者之间的 $N=30$：<gap,20,30> keV。两个壳隙高出五倍以上。"),
+("A gap that is local","$N=32$ gives <gap,20,32> in Ca, <gap,22,32> in Ti and <gap,24,32> keV in Cr. Four protons beyond $Z=20$ remove the signal.","局部的壳隙","$N=32$ 处 Ca、Ti、Cr 为 <gap,20,32>、<gap,22,32> 和 <gap,24,32> keV，$Z=20$ 之外再加四个质子，信号即消失。"),
+("A gap that is lost","At $N=20$ Ca has <gap,20,20> keV and Mg only <gap,12,20> keV. In $^{32}$Mg deformed configurations lie lower than the closed shell. This is the island of inversion.","消失的壳隙","$N=20$ 处 Ca 为 <gap,20,20> keV，Mg 仅 <gap,12,20> keV。$^{32}$Mg 中形变组态的能量低于闭壳组态，这就是反转岛。"),
+("Negative values","Zr at $N=59$ gives <gap,40,59> and Sm at $N=89$ gives <gap,62,89> keV. A negative shell gap is meaningless as a level spacing. It says that $S_{2n}$ rises.","负值","Zr 在 $N=59$ 为 <gap,40,59>，Sm 在 $N=89$ 为 <gap,62,89> keV。负的壳隙不能理解为能级间距，它表示 $S_{2n}$ 在上升。"),
+("A deformed gap","Fm at $N=152$ has <gap,100,152> keV against <gap,100,148> keV at $N=148$. The gap is small, but it stands clearly above the smooth background of a few hundred keV.","形变壳隙","Fm 在 $N=152$ 为 <gap,100,152> keV，$N=148$ 为 <gap,100,148> keV。壳隙虽小，但明显高出几百 keV 的光滑背景。")])
+E['K']=dict(map=(56,66,86,95),chains=(60,62,64),cases=[
+("A closure gives plus, then minus","In Pb $K(125.5)=$ <K,82,125> and $K(127.5)=$ <K,82,127> keV. The gap rises to its peak at $N=126$ and falls again. The two values are almost equal and opposite.","闭壳：先正后负","Pb 的 $K(125.5)=$ <K,82,125>，$K(127.5)=$ <K,82,127> keV。壳隙在 $N=126$ 升到峰值后下降，两值几乎大小相等、符号相反。"),
+("Deformation gives minus, then plus","In Sm $K(89.5)=$ <K,62,89> and $K(90.5)=$ <K,62,90> keV. The gap first falls to its negative minimum at $N=89$ and then recovers.","形变：先负后正","Sm 的 $K(89.5)=$ <K,62,89>，$K(90.5)=$ <K,62,90> keV。壳隙先降到 $N=89$ 处的负极小值，然后回升。"),
+("The strongest onset, Zr","$K(58.5)=$ <K,40,58> and $K(61.5)=$ <K,40,61> keV. The change is three times as large as in Sm and extends over five neutrons.","最强的形变开始：Zr","$K(58.5)=$ <K,40,58>，$K(61.5)=$ <K,40,61> keV。变化是 Sm 的三倍，并延续约五个中子。"),
+("Reading one number","$K(88.5)=$ <K,62,88> keV in Sm means that $\\delta_{2n}$ decreases by twice this amount, from <gap,62,87> keV at $N=87$ to <gap,62,88> keV at $N=88$.","解读一个数值","Sm 的 $K(88.5)=$ <K,62,88> keV 表示 $\\delta_{2n}$ 减小其两倍，即由 $N=87$ 的 <gap,62,87> keV 变为 $N=88$ 的 <gap,62,88> keV。")])
+E['Abar']=dict(map=(56,66,86,96),chains=(60,62,64),cases=[
+("The maximum in Gd","$\\bar A(89.5)=$ <Abar,64,89> and $\\bar A(90.5)=$ <Abar,64,90> keV. The mean staggering still grows at 89.5 and already shrinks one neutron later, so it peaks near $N=90$.","Gd 中的极大值","$\\bar A(89.5)=$ <Abar,64,89>，$\\bar A(90.5)=$ <Abar,64,90> keV。平均交错在 89.5 处仍在增大，一个中子之后已在减小，极大值位于 $N=90$ 附近。"),
+("A slow change in Sn","$\\bar A$ is <Abar,50,67> at 67.5, <Abar,50,70> at 70.5 and <Abar,50,74> keV at 74.5. It passes zero near $N=71$. The staggering grows up to there and then declines gently, by about 25 keV per neutron at $N=74$.","Sn 中的缓慢变化","$\\bar A$ 在 67.5、70.5、74.5 处为 <Abar,50,67>、<Abar,50,70> 和 <Abar,50,74> keV，在 $N=71$ 附近过零。交错先增大到此处，然后缓慢减小，在 $N=74$ 处每个中子约减小 25 keV。"),
+("From value to slope","$\\bar A$ is the growth over **two** neutrons. In Sm $\\bar A(92.5)=$ <Abar,62,92> keV therefore means a decrease of about 110 keV per neutron.","由数值求斜率","$\\bar A$ 是**两个**中子上的增长量。Sm 的 $\\bar A(92.5)=$ <Abar,62,92> keV 表示每个中子约减小 110 keV。"),
+("A closure is not removed","Sn gives <Abar,50,81> keV at 81.5 and <Abar,50,83> keV at 83.5. These are effects of the peak at $N=82$. Use $\\bar A$ at least three neutrons away from a closure.","闭壳并未消去","Sn 在 81.5 处为 <Abar,50,81> keV，在 83.5 处为 <Abar,50,83> keV，均来自 $N=82$ 的峰。应在离闭壳至少三个中子处使用 $\\bar A$。")])
+E['G']=dict(map=(56,66,86,94),chains=(56,60,62),cases=[
+("Downward curvature in Sm","$G_{\\mathrm{OES}}$ is <G,62,88> at $N_0=88$ and <G,62,89> keV at $N_0=89$. The growth of the staggering changes from $\\bar A(89.5)=$ <Abar,62,89> to $\\bar A(91.5)=$ <Abar,62,91> keV, and $G$ is this difference.","Sm 中的向下弯曲","$G_{\\mathrm{OES}}$ 在 $N_0=88$、89 处为 <G,62,88> 和 <G,62,89> keV。交错的增长由 $\\bar A(89.5)=$ <Abar,62,89> 变为 $\\bar A(91.5)=$ <Abar,62,91> keV，$G$ 即两者之差。"),
+("No curvature minimum in Ba","At $N_0=89$ Ba gives <G,56,89> keV, a positive value. Six protons fewer, and the sharp maximum is gone.","Ba 中没有极小值","Ba 在 $N_0=89$ 处为 <G,56,89> keV，为正值。少六个质子，尖锐的极大值便不存在。"),
+("A gentle maximum in Sn","At $N_0=69$ the value is <G,50,69> keV and at $N_0=72$ <G,50,72> keV. The staggering is curved, but less than a third as strongly as in Sm.","Sn 中平缓的极大值","$N_0=69$ 处为 <G,50,69> keV，$N_0=72$ 处为 <G,50,72> keV。交错有弯曲，但不到 Sm 的三分之一。"),
+("Do not interpret this one","$N_0=81$ in Sn gives <G,50,81> keV. The window runs from $N=78$ to 85 and contains the closure, so the value measures the shell gap and not pairing.","不应解读的例子","Sn 在 $N_0=81$ 处为 <G,50,81> keV。窗口为 $N=78$ 至 85，包含闭壳，因此该值反映壳隙而非对关联。")])
+E['T']=dict(map=(48,60,78,86),chains=(50,51,56),cases=[
+("Large drop near $Z=50$","At $M=82$ $T_n$ is <T,50,82> in Sn, <T,51,82> in Sb and <T,58,82> keV in Ce. The staggering is smaller above the closure, and most strongly so near $Z=50$.","$Z=50$ 附近下降最大","$M=82$ 处 Sn、Sb、Ce 的 $T_n$ 为 <T,50,82>、<T,51,82> 和 <T,58,82> keV。闭壳上方交错较小，在 $Z=50$ 附近最明显。"),
+("$N=126$: the sign depends on $Z$","Pb gives <T,82,126>, Bi <T,83,126> and Po <T,84,126> keV. In Pb the staggering is equal on both sides within 5 keV, in Bi smaller above and in Po larger above.","$N=126$：符号取决于 $Z$","Pb、Bi、Po 为 <T,82,126>、<T,83,126> 和 <T,84,126> keV。Pb 两侧相差不到 5 keV，Bi 上方较小，Po 上方较大。"),
+("A trap at $M=28$","Fe gives <T,26,28> keV, seven times as much as Cr with <T,24,28> keV. The lower triplet is centered on $^{52}$Fe, a nucleus with $N=Z$. The extra binding at $N=Z$ causes the large value, not the closure.","$M=28$ 处的陷阱","Fe 为 <T,26,28> keV，约为 Cr（<T,24,28> keV）的七倍。下方三联体以 $^{52}$Fe 为中心，该核 $N=Z$。数值偏大源于 $N=Z$ 的附加结合，而非闭壳。")])
+E['CD']=dict(map=(48,56,76,86),chains=(50,51,53),cases=[
+("Odd and even $Z$","At $N=82$ Sn ($Z=50$) gives <CD,50,82> and Sb ($Z=51$) <CD,51,82> keV. The signs alternate with $Z$, because the odd proton reduces the neutron staggering in Sb, and Sn is compared with its two odd neighbors.","奇 $Z$ 与偶 $Z$","$N=82$ 处 Sn（$Z=50$）为 <CD,50,82>，Sb（$Z=51$）为 <CD,51,82> keV。符号随 $Z$ 交替，因为奇质子减小 Sb 的中子交错，而 Sn 是与两个奇 $Z$ 邻核比较。"),
+("Strongest just beyond the core, Bi","From $N=125$ to 127 the value jumps from <CD,83,125> to <CD,83,127> keV. One proton and one neutron outside $^{208}$Pb attract each other strongly.","紧邻核芯之外最强：Bi","从 $N=125$ 到 127，数值由 <CD,83,125> 跃变至 <CD,83,127> keV。$^{208}$Pb 之外的一个质子和一个中子之间吸引很强。"),
+("The opposite in Tl","With one proton hole the value changes from <CD,81,125> to <CD,81,127> keV. A proton hole and a neutron particle interact weakly.","Tl 的情况相反","有一个质子空穴时，数值由 <CD,81,125> 变为 <CD,81,127> keV。质子空穴与中子粒子之间的相互作用较弱。"),
+("How strong is the reduction?","In Sb at $N=83$ the staggering is <D3,51,83> keV. In Sn and Te it is <D3,50,83> and <D3,52,83> keV. The difference from their mean is $C_\\Delta=$ <CD,51,83> keV, so the odd proton removes more than half of the staggering.","减小有多强？","Sb 在 $N=83$ 处的交错为 <D3,51,83> keV，Sn 和 Te 为 <D3,50,83> 和 <D3,52,83> keV。与两者平均值之差即 $C_\\Delta=$ <CD,51,83> keV，可见奇质子使交错减小一半以上。")])
+E['C']=dict(map=(80,87,122,131),chains=(81,82,83),cases=[
+("Bi across $N=126$","$C_n(127)=$ <C,83,127> keV. The contrast becomes more negative by this amount between $N=125$ and 127. Later $C_n$ is positive, <C,83,129> and <C,83,131> keV: the contrast returns toward its usual size.","Bi 跨越 $N=126$","$C_n(127)=$ <C,83,127> keV，即 $N=125$ 至 127 之间对比值变得更负。此后 $C_n$ 为正，<C,83,129> 和 <C,83,131> keV，对比值恢复到通常大小。"),
+("Sb across $N=82$","$C_n(83)=$ <C,51,83> keV, and at $N=86$ <C,51,86> keV. The first value is certain at more than 50 standard deviations, the second at three. The mass of $^{138}$Sb limits it.","Sb 跨越 $N=82$","$C_n(83)=$ <C,51,83> keV，$N=86$ 处为 <C,51,86> keV。前者显著性超过 50 个标准差，后者约为三个，受 $^{138}$Sb 质量的限制。"),
+("The largest value, $^{68}$As","$C_n$ is <C,33,35> keV at $N=35$. The nucleus lies at $N-Z=2$ and the filter uses masses down to $N=32$, across the $N=Z$ line. The value contains the cusp and cannot be read as a change of pairing.","最大值：$^{68}$As","$N=35$ 处 $C_n$ 为 <C,33,35> keV。该核 $N-Z=2$，所用质量延伸到 $N=32$，跨过 $N=Z$ 线，数值包含尖点，不能解读为对关联的变化。")])
+E['Vpn']=dict(map=(78,88,120,132),chains=(80,82,84),cases=[
+("Four quadrants around $^{208}$Pb","Protons and neutrons both below the closures: <Vpn,82,126> keV in $^{208}$Pb. Both above: <Vpn,84,128> keV in $^{212}$Po. Mixed: <Vpn,82,128> keV in $^{210}$Pb and <Vpn,84,126> keV in $^{210}$Po. Similar orbits overlap well and give values two to three times larger.","$^{208}$Pb 周围的四个象限","质子和中子均在闭壳以下：$^{208}$Pb 为 <Vpn,82,126> keV；均在以上：$^{212}$Po 为 <Vpn,84,128> keV；一上一下：$^{210}$Pb 为 <Vpn,82,128> keV，$^{210}$Po 为 <Vpn,84,126> keV。相似轨道重叠较好，数值大两到三倍。"),
+("The same pattern at $^{132}$Sn","$^{132}$Sn gives <Vpn,50,82>, $^{134}$Sn <Vpn,50,84>, $^{134}$Te <Vpn,52,82> and $^{136}$Te <Vpn,52,84> keV.","$^{132}$Sn 处的同一图样","$^{132}$Sn、$^{134}$Sn、$^{134}$Te、$^{136}$Te 为 <Vpn,50,82>、<Vpn,50,84>、<Vpn,52,82> 和 <Vpn,52,84> keV。"),
+("The $N=Z$ line in Ge","$N=32$ gives <Vpn,32,32> and $N=34$ gives <Vpn,32,34> keV. The excess of about 640 keV equals the cusp strength $W$ in the simple picture of this chapter.","Ge 的 $N=Z$ 线","$N=32$ 为 <Vpn,32,32>，$N=34$ 为 <Vpn,32,34> keV。在本章的简单图像中，约 640 keV 的差值即尖点强度 $W$。")])
+E['V1']=dict(map=(29,39,29,41),chains=(33,35,37),cases=[
+("Odd–odd $N=Z$ nuclei","$^{66}$As gives <V1,33,33>, $^{74}$Rb <V1,37,37> and $^{78}$Y <V1,39,39> keV. These values contain the cusp twice and the odd–odd binding once.","奇奇 $N=Z$ 核","$^{66}$As、$^{74}$Rb、$^{78}$Y 为 <V1,33,33>、<V1,37,37> 和 <V1,39,39> keV，其中尖点计入两次，奇奇束缚计入一次。"),
+("Alternation along As","$N=33$, 34, 35, 36 give <V1,33,33>, <V1,33,34>, <V1,33,35> and <V1,33,36> keV. The large values belong to odd–odd nuclei. The two-step filter averages this alternation away.","As 链的交替","$N=33$、34、35、36 处为 <V1,33,33>、<V1,33,34>、<V1,33,35> 和 <V1,33,36> keV。大的数值属于奇奇核。两步式通过平均消去这种交替。"),
+("One proton and one neutron outside $^{208}$Pb","$^{210}$Bi gives <V1,83,127> keV. This is the interaction energy of the 83rd proton with the 127th neutron, as close to a single pair as masses can come.","$^{208}$Pb 之外的一个质子和一个中子","$^{210}$Bi 为 <V1,83,127> keV，即第 83 个质子与第 127 个中子的相互作用能，这是由质量所能得到的最接近单个核子对的数值。"),
+("From one step to two steps","The four one-step values at $^{212}$Po and its neighbors below are <+V1,84,128>, <+V1,84,127>, <+V1,83,128> and <+V1,83,127> keV. Their mean is $\\delta V_{pn}=$ <Vpn,84,128> keV.","由一步式到两步式","$^{212}$Po 方格内的四个一步值为 <+V1,84,128>、<+V1,84,127>、<+V1,83,128> 和 <+V1,83,127> keV，平均值为 $\\delta V_{pn}=$ <Vpn,84,128> keV。")])
+# complete chains: Z, first N, last N, English and Chinese title and comment
+CHAINS=[(20,24,34,"Ca: closures at $N=28$ and 32",[
+"$S_{2n}$ falls slowly up to $N=28$, then by <gap,20,28> keV within two neutrons, and again by <gap,20,32> keV after $N=32$.",
+"$\\Delta^{(3)}$ peaks at both numbers, <D3,20,28> and <D3,20,32> keV. The odd values fall from <D3,20,27> at $N=27$ to <D3,20,29> keV at $N=29$.",
+"$K(28.5)=$ <K,20,28> keV, because the gap rises from $N=27$ to 28. $K(29.5)=$ <K,20,29> keV, because it falls from $N=28$ to 29.",
+"From $N=33$ the uncertainties exceed 40 keV. The gap at $N=34$, <gap,20,34> keV, waits for a better mass of $^{56}$Ca."],"Ca：$N=28$ 和 32 的壳隙",[
+"$S_{2n}$ 在 $N=28$ 之前缓慢下降，随后两个中子内下降 <gap,20,28> keV，在 $N=32$ 之后又下降 <gap,20,32> keV。",
+"$\\Delta^{(3)}$ 在两处均有峰，<D3,20,28> 和 <D3,20,32> keV。奇 $N$ 值由 $N=27$ 的 <D3,20,27> 降至 $N=29$ 的 <D3,20,29> keV。",
+"$K(28.5)=$ <K,20,28> keV，因为壳隙从 $N=27$ 到 28 增大；$K(29.5)=$ <K,20,29> keV，因为从 $N=28$ 到 29 减小。",
+"自 $N=33$ 起不确定度超过 40 keV。$N=34$ 的壳隙 <gap,20,34> keV 有待更精确的 $^{56}$Ca 质量。"]),
+(40,50,63,"Zr: closure, subshell and shape change in one chain",[
+"$N=50$: $\\delta_{2n}=$ <gap,40,50> keV, the shell closure.",
+"$N=56$: $\\delta_{2n}=$ <gap,40,56> and $\\Delta^{(3)}=$ <D3,40,56> keV, a subshell gap that exists only near Zr.",
+"$N=59$: $\\delta_{2n}=$ <gap,40,59> keV, negative. The ground state changes to a strongly deformed shape, and $\\Delta^{(3)}$ jumps from <D3,40,57> at $N=57$ to <D3,40,59> keV.",
+"$K$ separates the events: positive from 55.5 to 57.5, where the subshell gap builds up, <K,40,58> keV at 58.5, positive again from 60.5."],"Zr：一条链上的闭壳、次壳层和形变",[
+"$N=50$：$\\delta_{2n}=$ <gap,40,50> keV，闭壳。",
+"$N=56$：$\\delta_{2n}=$ <gap,40,56>，$\\Delta^{(3)}=$ <D3,40,56> keV，仅见于 Zr 附近的次壳隙。",
+"$N=59$：$\\delta_{2n}=$ <gap,40,59> keV，为负。基态变为强形变，$\\Delta^{(3)}$ 由 $N=57$ 的 <D3,40,57> 跃升至 <D3,40,59> keV。",
+"$K$ 将各事件分开：55.5 至 57.5 为正（次壳隙形成），58.5 处为 <K,40,58> keV，自 60.5 起再次为正。"]),
+(50,76,87,"Sn: a textbook closure",[
+"Up to $N=80$ all quantities change little: $\\bar A$ stays between about $-90$ and $-30$ keV.",
+"At $N=82$ $\\delta_{2n}$ is <gap,50,82> keV, more than sixteen times its value at $N=80$, <gap,50,80> keV.",
+"$R^{\\mathrm{OES}}$ is <Roes,50,82> at 82, <Roes,50,83> at 83 and <Roes,50,84> keV at 84. Only the value at 83 compares two positions without the peak.",
+"From $N=86$ the uncertainties of the filters reach 20 to 40 keV, because the masses are less precise."],"Sn：典型的闭壳",[
+"至 $N=80$ 各量变化很小，$\\bar A$ 约在 $-90$ 至 $-30$ keV 之间。",
+"$N=82$ 处 $\\delta_{2n}$ 为 <gap,50,82> keV，是 $N=80$ 处 <gap,50,80> keV 的十六倍以上。",
+"$R^{\\mathrm{OES}}$ 在 82、83、84 处为 <Roes,50,82>、<Roes,50,83> 和 <Roes,50,84> keV，只有 83 处的数值比较的是两个不含峰的位置。",
+"自 $N=86$ 起，质量精度较低，滤波量的不确定度达 20 至 40 keV。"]),
+(62,84,96,"Sm: onset of deformation at $N=90$",[
+"$S_{2n}$ has a minimum at $N=89$, <S2,62,89> keV, and a maximum at $N=91$, <S2,62,91> keV.",
+"$\\delta_{2n}$ falls from <gap,62,86> at $N=86$ to <gap,62,89> keV at $N=89$ and rises above 1 MeV at $N=93$.",
+"$\\Delta^{(3)}$ grows to <D3,62,89> keV at $N=89$ and is only <D3,62,93> keV at $N=93$.",
+"$\\bar A$ changes sign between 89.5, <Abar,62,89> keV, and 90.5, <Abar,62,90> keV. $K$ changes sign at the same place, from <K,62,89> to <K,62,90> keV."],"Sm：$N=90$ 处的形变开始",[
+"$S_{2n}$ 在 $N=89$ 取极小值 <S2,62,89> keV，在 $N=91$ 取极大值 <S2,62,91> keV。",
+"$\\delta_{2n}$ 由 $N=86$ 的 <gap,62,86> 降至 $N=89$ 的 <gap,62,89> keV，在 $N=93$ 升至 1 MeV 以上。",
+"$\\Delta^{(3)}$ 在 $N=89$ 增至 <D3,62,89> keV，在 $N=93$ 仅为 <D3,62,93> keV。",
+"$\\bar A$ 在 89.5 处 <Abar,62,89> keV 与 90.5 处 <Abar,62,90> keV 之间变号；$K$ 在同一位置由 <K,62,89> 变为 <K,62,90> keV。"]),
+(82,120,130,"Pb: precise masses around $^{208}$Pb",[
+"From $N=124$ to 129 nearly all uncertainties are below 2 keV, so every structure there is real.",
+"The staggering falls toward the closure, from <D3,82,122> at $N=122$ to <D3,82,125> keV at $N=125$, and is constant beyond it, between 630 and 710 keV up to $N=130$.",
+"$\\delta_{2n}(126)=$ <gap,82,126> keV, while the values at $N=124$ and 128 are <gap,82,124> and <gap,82,128> keV."],"Pb：$^{208}$Pb 附近的精密质量",[
+"$N=124$ 至 129 几乎所有不确定度都低于 2 keV，其中每个结构都是真实的。",
+"交错在接近闭壳时减小，由 $N=122$ 的 <D3,82,122> 降至 $N=125$ 的 <D3,82,125> keV；越过闭壳后直到 $N=130$ 基本不变，在 630 至 710 keV 之间。",
+"$\\delta_{2n}(126)=$ <gap,82,126> keV，而 $N=124$ 和 128 处为 <gap,82,124> 和 <gap,82,128> keV。"])]

@@ -40,6 +40,7 @@ Python 3.10 or newer with numpy, pandas, scipy, matplotlib and fonttools. TeX Li
 - **Another model in the plots**: add its column to inputs/model_masses.csv (script 6) and one line to `MODEL` in script 2. Both scripts then draw it.
 - **Main-text figures**: they keep their original look. Frame and ticks of all figures: `closed()` in `restyle.py`. Colours, labels, ranges and content are in the original script named in `Figure atlas.md`. Then run script 9. Fig. 12 is `K90` in script 2.
 - **Two versions of the uncertainties**: `OES_EN.tex` and `OES_ZH.tex` are the main versions with 1093.2 ± 4.1. `OES_EN_parentheses.tex` and `OES_ZH_parentheses.tex` give AME values as 1093.2(41), and as integers when the uncertainty is 10 keV or more, 3824(12). Script 4 writes both from the same text, so never edit the second one. Fit results keep ±: list `FITS`. Model values have no uncertainty.
+- **Cases of the book**: `text/examples.py`. `map` sets the region, `chains` the 1D curves, `cases` the texts. `<K,62,89>` inserts value and uncertainty. Then run script 10.
 - **Spelling**: script 4 writes American spelling in the English paper.
 - **Condition on N−Z**: `CUT=4` in script 1. Then update the text.
 

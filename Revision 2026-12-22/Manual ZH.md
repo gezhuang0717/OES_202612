@@ -38,6 +38,7 @@ Python 3.10 或更高版本，含 numpy、pandas、scipy、matplotlib 和 fontto
 - **图 S17–S20**：程序 7 中的函数 `S17()` 至 `S20()`。S17 的列表 `C` 为（N，起始 Z，终止 Z），S20 为（Z，起始 N，终止 N）；S18 和 S19 修改元素和范围元组。`ST` 为模型及线型，`CH` 为链的颜色和标记，`set_xlabel`、`set_ylabel`、`set_title` 为标签，`figsize` 为尺寸，`fig.savefig` 为格式。
 - **增加模型**：在 inputs/model_masses.csv 中加入一列（程序 6），并在程序 2 的 `MODEL` 中加一行，两个程序即会绘出。
 - **正文图**：保持原有样式。全部图的边框和刻度见 `restyle.py` 的 `closed()`；颜色、标签、范围和内容见 `Figure atlas.md` 所列原程序，修改后运行程序 9。图 12 为程序 2 中的 `K90`。
+- **手册实例**：`text/examples.py`。`map` 为区域，`chains` 为一维曲线，`cases` 为文字；`<K,62,89>` 自动插入数值和不确定度。修改后运行程序 10。
 - **全部图注中对线条、阴影带和符号的说明**：`text/lines.py`。
 - **两种不确定度写法**：`OES_EN.tex` 和 `OES_ZH.tex` 为主版本，写作 1093.2 ± 4.1。`OES_EN_parentheses.tex` 和 `OES_ZH_parentheses.tex` 将 AME 数值写作 1093.2(41)，不确定度不小于 10 keV 时取整数，如 3824(12)。两者均由程序 4 从同一文本生成，请勿直接修改第二版。拟合结果保留 ±，见列表 `FITS`。模型数值不带不确定度。
 - **N−Z 条件**：程序 1 中的 `CUT=4`，之后需更新正文。

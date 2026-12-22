@@ -108,7 +108,7 @@ def response(f,zh):
     r=responses(f);u=lambda x:', '.join(fr(v) for v in x) if len(set(x))>1 else fr(x[0]);E=['| 检验 | 结果 |' if zh else '| Test | Result |','|---|---|']
     E+=[f"| {'质量个数' if zh else 'Number of masses'} | {r['n']} |",f"| {'常数奇偶交错 $\\Delta=1$，$N=60$–63' if zh else 'Constant staggering $\\Delta=1$, at $N=60$–63'} | {u(r['constant'])} |",
      f"| {'线性增长的奇偶交错 $\\Delta=N-60$，$N=60$–63' if zh else 'Growing staggering $\\Delta=N-60$, at $N=60$–63'} | {u(r['slope'])} |",
-     f"| {'$S_{2n}$ 下降 1 MeV 的折点，最大响应 (keV)' if zh else 'Kink with a 1 MeV drop of $S_{2n}$, largest response (keV)'} | {fr(Q(r['kink']))} ({r['nk']} {'个位置' if zh else 'positions'}) |" if f not in('S1','S2') else '',
+     f"| {'$S_{2n}$ 下降 1 MeV 的折点，最大响应 (keV)' if zh else 'Kink with a 1 MeV drop of $S_{2n}$, largest response (keV)'} | {fr(Q(r['kink']))} ({r['nk']} {'个位置' if zh else 'position' if r['nk']==1 else 'positions'}) |" if f not in('S1','S2') else '',
      f"| {'等大独立质量误差的放大倍数 $\\sqrt{\\sum w^2}$' if zh else 'Gain for equal independent mass errors, $\\sqrt{\\sum w^2}$'} | {r['gain']:.3f} |",f"| {'频率响应 $|H|$' if zh else 'Frequency response $|H|$'} | ${GT[f]}$ |".replace('|H|',r'\lvert H\rvert') ]
     return '\n'.join(x for x in E if x)+'\n'
 # worked examples
@@ -178,6 +178,92 @@ def ld(zh):
     v,e,_=value('gap',50,70);k,ek,_=value('K',50,70)
     return (f'| {"项" if zh else "Term"} | $\\partial^2E/\\partial N^2$ (keV) |\n|---|---|\n| {"对称能" if zh else "symmetry"} $8a_aZ^2/A^3$ | {1e3*s:.1f} |\n| {"表面" if zh else "surface"} $-\\frac29a_sA^{{-4/3}}$ | {1e3*u:.1f} |\n| {"库仑" if zh else "Coulomb"} $\\frac49a_cZ(Z-1)A^{{-7/3}}$ | {1e3*c:.1f} |\n\n'
      +(f'三项之和为 {1e3*(s+u+c):.0f} keV，故 $\\delta_{{2n}}\\simeq4\\times{1e3*(s+u+c):.0f}={4e3*(s+u+c):.0f}$ keV，AME2026 给出 ${v:.1f}\\pm{e:.1f}$ keV。三阶导数给出 $K\\simeq2\\,\\partial_N^3E={2e3*t3:.0f}$ keV，AME2026 给出 ${k:.1f}\\pm{ek:.1f}$ keV。' if zh else f'The sum is {1e3*(s+u+c):.0f} keV, so $\\delta_{{2n}}\\simeq4\\times{1e3*(s+u+c):.0f}={4e3*(s+u+c):.0f}$ keV, while AME2026 gives ${v:.1f}\\pm{e:.1f}$ keV. The third derivative gives $K\\simeq2\\,\\partial_N^3E={2e3*t3:.0f}$ keV, while AME2026 gives ${k:.1f}\\pm{ek:.1f}$ keV.')+'\n')
+# ---------------------------------------------------------------- worked cases: figures in one, two and three dimensions, steps, chains, amounts
+X=runpy.run_path(str(B/'text/examples.py'));CASES,CHAINS=X['E'],X['CHAINS'];C0=lambda f:NEUT*(1 if f=='S1' else 2 if f=='S2' else 0);HALF=('K','Abar')
+def num(f,Z,N,d=1):
+    v,u,ok=value(f,Z,N);assert ok,('extrapolated',f,Z,N);d=d if u>=.05 else 2 if u>=.005 else 3;return f'${v+C0(f):.{d}f}\\pm{u:.{d}f}$'
+def tokens(t):
+    t=re.sub(r'<\+(\w+),(\d+),(\d+)>',lambda m:f'${value(m[1],int(m[2]),int(m[3]))[0]+C0(m[1]):+.0f}$',t)
+    return re.sub(r'<(\w+),(\d+),(\d+)>',lambda m:num(m[1],int(m[2]),int(m[3])),t)
+# how each filter follows from simpler ones: (formula with {} for the values, [(filter, dZ, dN)], function)
+STEP=dict(D3=(r'\tfrac{s}{2}\left[S_n(N)-S_n(N+1)\right]',[('S1',0,0),('S1',0,1)],lambda s,a,b:s*(a-b)/2),D4=(r'\tfrac12\left[\Delta^{(3)}(N)+\Delta^{(3)}(N-1)\right]',[('D3',0,0),('D3',0,-1)],lambda s,a,b:(a+b)/2),
+ D5=(r'\tfrac14\left[\Delta^{(3)}(N-1)+2\Delta^{(3)}(N)+\Delta^{(3)}(N+1)\right]',[('D3',0,-1),('D3',0,0),('D3',0,1)],lambda s,a,b,c:(a+2*b+c)/4),S2=(r'S_n(N)+S_n(N-1)',[('S1',0,0),('S1',0,-1)],lambda s,a,b:a+b),
+ R=(r'S_{2n}(N)-\tfrac12\left[S_{2n}(N-1)+S_{2n}(N+1)\right]',[('S2',0,0),('S2',0,-1),('S2',0,1)],lambda s,a,b,c:a-(b+c)/2),Roes=(r'\Delta^{(3)}(N)-\Delta^{(3)}(N-2)',[('D3',0,0),('D3',0,-2)],lambda s,a,b:a-b),
+ gap=(r'S_{2n}(N)-S_{2n}(N+2)',[('S2',0,0),('S2',0,2)],lambda s,a,b:a-b),K=(r'\tfrac12\left[\delta_{2n}(N)-\delta_{2n}(N-1)\right]',[('gap',0,0),('gap',0,-1)],lambda s,a,b:(a-b)/2),
+ Abar=(r'\tfrac12\left[R^{\mathrm{OES}}(N)+R^{\mathrm{OES}}(N+1)\right]',[('Roes',0,0),('Roes',0,1)],lambda s,a,b:(a+b)/2),G=(r'\bar A(N_0+\tfrac52)-\bar A(N_0+\tfrac12)',[('Abar',0,2),('Abar',0,0)],lambda s,a,b:a-b),
+ T=(r'\Delta^{(3)}(M+2)-\Delta^{(3)}(M-2)',[('D3',0,2),('D3',0,-2)],lambda s,a,b:a-b),CD=(r'\Delta^{(3)}(Z,N)-\tfrac12\left[\Delta^{(3)}(Z-1,N)+\Delta^{(3)}(Z+1,N)\right]',[('D3',0,0),('D3',-1,0),('D3',1,0)],lambda s,a,b,c:a-(b+c)/2),
+ C=(r'C_\Delta(N)-C_\Delta(N-2)',[('CD',0,0),('CD',0,-2)],lambda s,a,b:a-b),Vpn=(r'\tfrac14\left[S_{2n}(Z,N)-S_{2n}(Z-2,N)\right]',[('S2',0,0),('S2',-2,0)],lambda s,a,b:(a-b)/4),V1=(r'S_n(Z,N)-S_n(Z-1,N)',[('S1',0,0),('S1',-1,0)],lambda s,a,b:a-b))
+def steps(f,zh):
+    if f not in STEP:return ''
+    Z,N=EX[f];eq,parts,fn=STEP[f];x=[];o=[]
+    for g,dz,dn in parts:
+        v=value(g,Z+dz,N+dn)[0]+C0(g);x.append(v);at=f'{N+dn}'+('.5' if g in HALF else '');o.append(f'${TEX[g]}({EL[Z+dz]},{at})={v:.1f}$'.replace(EL[Z+dz],r'\mathrm{'+EL[Z+dz]+'}'))
+    r=fn(sg(N),*x);assert abs(r-value(f,Z,N)[0]-C0(f))<1e-6,f
+    return ('**同一结果的分步计算。** ' if zh else '**The same result in steps.** ')+('由' if zh else 'From ')+('、' if zh else ', ').join(o)+(' keV 得' if zh else ' keV follows ')+f'$${TEX[f]}={eq}={r:.1f}\\ \\mathrm{{keV}}'+('' if f not in('D3',) else r',\qquad s=(-1)^N')+'.$$\n'
+def cases(f,zh):
+    o=['**'+('一维、二维和三维实例' if zh else 'Examples in one, two and three dimensions')+'**\\\n'+exfigure(f,zh)]
+    for i,(a,b,c,d) in enumerate(CASES[f]['cases']):o.append(f'{i+1}. **{c if zh else a}{"。" if zh else "."}** '+tokens(d if zh else b)+'\n')
+    return '\n'.join(o)
+def exfigure(f,zh):
+    t=lambda a,b:b if zh else a;z0,z1,n0,n1=CASES[f]['map'];mev=f in('S1','S2');k=1e-3 if mev else 1;U='MeV' if mev else 'keV';h=.5 if f in HALF else 0;D={}
+    for z in range(z0,z1+1):
+        for n in range(n0,n1+1):
+            try:v,u,ok=value(f,z,n)
+            except KeyError:continue
+            if ok:D[z,n]=((v+C0(f))*k,u*k)
+    x=np.array(list(D));v=np.array([a for a,_ in D.values()]);signed=v.min()<-.12*v.max();top=abs(v).max();q=np.percentile(abs(v),96)
+    norm,cm=(mpl.colors.Normalize(-q,q),P['DIV']) if signed else (mpl.colors.Normalize(np.percentile(v,2),np.percentile(v,97)),P['PAL'].get(f if f in('D3','gap','Vpn') else 'D3' if f in('D4','D5') else 'gap'))
+    xl={'K':'$N+1/2$','Abar':'$N+1/2$','G':'$N_0$','T':'$M$'}.get(f,'$N$');lab='$'+TEX[f]+f'$ ({U})'
+    nz=z1-z0+1;g=plt.figure(figsize=(7.2,3.35+.31*nz));H=g.get_figheight();a=g.add_axes([.09,1-2.55/H,.40,2.2/H])
+    def guides(ax,diag=True):
+        for m in(28,50,82,126,60,90):
+            if n0-.5<=m<=n1+.5 and not(f in('V1',) and m in(60,90)):ax.axvline(m,color='black',lw=.7,ls=(0,(4,3)) if m in(28,50,82,126) else ':',zorder=3)
+        if diag and z0<=n1 and n0<=z1:s=np.array([max(n0-.5,z0-.5),min(n1+.5,z1+.5)]);ax.plot(s,s,color='black',lw=.8,zorder=3)
+    for Z,c,m in zip(CASES[f]['chains'],('#0072B2','#E69F00','#009E73'),'os^'):
+        n=[i for i in range(n0,n1+1) if (Z,i) in D];y=np.array([D[Z,i] for i in n]);full=np.arange(n[0],n[-1]+1);yy=[D[Z,i][0] if (Z,i) in D else np.nan for i in full];ee=[D[Z,i][1] if (Z,i) in D else np.nan for i in full]
+        a.errorbar(full+h,yy,ee,color=c,marker=m,ms=3.2,lw=1.1,elinewidth=.8,capsize=1.4,label=EL[Z])
+    guides(a,False);a.set_xlim(n0-.7+h,n1+.7+h)
+    if v.min()<0:a.axhline(0,color='black',lw=.6)
+    a.margins(y=.12);a.set(xlabel=xl,ylabel=lab);a.xaxis.set_major_locator(mpl.ticker.MaxNLocator(7,integer=True));a.legend(frameon=False,fontsize=7);closed(a);a.set_title('(a) '+t('three chains','三条链'),loc='left',fontsize=8.5)
+    b=g.add_axes([.50,1-2.75/H,.50,2.75/H],projection='3d');b.set_proj_type('ortho');b.view_init(30,-60);b.set_box_aspect((1.3,1,.85),zoom=.9)
+    for ax in(b.xaxis,b.yaxis,b.zaxis):ax.pane.fill=False;ax.pane.set_edgecolor('#d5dadd');ax._axinfo['grid'].update(color='#e4e7e9',linewidth=.45)
+    b.bar3d(x[:,1]+h-.4,x[:,0]-.4,np.minimum(v,0),.8,.8,abs(v),color=cm(norm(v)),edgecolor='#4a4a4a',linewidth=.12,shade=False);b.tick_params(pad=-1.5,labelsize=6.5);b.set_xlabel(xl,labelpad=-3);b.set_ylabel('$Z$',labelpad=-3);b.set_zlabel(lab,labelpad=0)
+    b.xaxis.set_major_locator(mpl.ticker.MaxNLocator(5,integer=True));b.yaxis.set_major_locator(mpl.ticker.MaxNLocator(5,integer=True));b.zaxis.set_major_locator(mpl.ticker.MaxNLocator(4));g.text(.52,1-.27/H,'(b) '+t('columns','柱状图'),fontsize=8.5)
+    y0=.42/H;d=g.add_axes([.09,y0,.80,1-3.25/H-y0])
+    for (z,n),(w,_) in D.items():
+        c=cm(norm(w));d.add_patch(mpl.patches.Rectangle((n+h-.5,z-.5),1,1,fc=c,ec='white',lw=.6));d.text(n+h,z,(f'{w:.2f}' if mev else f'{w:.0f}').replace('-','\u2212'),ha='center',va='center',fontsize=6.3,color='white' if np.dot(c[:3],[.299,.587,.114])<.5 else 'black',zorder=5)
+    guides(d);d.set(xlim=(n0-.5+h,n1+.5+h),ylim=(z0-.5,z1+.5),xlabel=xl);d.set_xticks([i+h for i in range(n0,n1+1)]);d.set_yticks(range(z0,z1+1),[f'{EL[z]} {z}' for z in range(z0,z1+1)]);d.tick_params(labelsize=7);closed(d);d.set_title('(c) '+t(f'nuclide chart, values in {U}',f'核素图，数值单位 {U}'),loc='left',fontsize=8.5)
+    cb=g.colorbar(mpl.cm.ScalarMappable(norm=norm,cmap=cm),cax=g.add_axes([.905,y0,.014,1-3.25/H-y0]),extend='both');cb.ax.tick_params(labelsize=6.5,length=2);n=f"examples {f} {'ZH' if zh else 'EN'}.png";g.savefig(FIG/n,dpi=190);plt.close(g)
+    if not zh:pd.DataFrame([dict(Z=z,N=n,element=EL[z],value=w,uncertainty=u,unit=U) for (z,n),(w,u) in D.items()]).to_csv(FIG/f'examples {f}.csv',index=False,float_format='%.4f')
+    return f'![{("实例" if zh else "Examples of")} ${TEX[f]}$](figures/{n.replace(" ","%20")}){{width=100%}}\n'
+def chains(zh):
+    o=[];Fs=('S2','D3','Roes','gap','K','Abar')
+    for Z,a,b,te,ce,tz,cz in CHAINS:
+        o+=[f'## {tz if zh else te}\n','| $N$ | '+' | '.join(f'${TEX[f]}$' for f in Fs)+' |\n|'+'---|'*(len(Fs)+1)]
+        for n in range(a,b+1):
+            r=[]
+            for f in Fs:
+                try:v,u,ok=value(f,Z,n)
+                except KeyError:ok=False
+                r.append(f'${v+C0(f):.0f}\\pm{max(u,.1):.{0 if u>=.95 else 1}f}$' if ok else '–')
+            o.append(f'| {n} | '+' | '.join(r)+' |')
+        o+=['']+[f'- {tokens(x)}' for x in (cz if zh else ce)]+['']
+    return '\n'.join(o)
+AMT=None
+def amounts(zh):
+    global AMT
+    if AMT is None:
+        d=pd.read_csv(R/'UQ/data/filters.csv');d=d[(d.axis!='p')&(d.Z>=20)];AMT=[]
+        for f in ('D3','D5','Roes','gap','K','Abar','G','CD','C','Vpn'):
+            q=d[d['filter']==f];c=q.N+(.5 if f in HALF else .5 if f=='G' else 0);dist=np.min([abs(c-m) for m in(28,50,82,126)],axis=0);w=[]
+            for s in (q[dist<=2.5],q[dist>=5]):w+=[len(s),s.measured.abs().median(),*np.percentile(s.measured,[5,95])]
+            AMT.append((f,*w,q.diag.median()))
+    l=['| 滤波量 | 闭壳附近：个数 | 中位数 | 5%–95% | 远离：个数 | 中位数 | 5%–95% | 不确定度 |' if zh else '| Filter | Near: values | Median | 5%–95% | Away: values | Median | 5%–95% | Uncertainty |','|'+'---|'*8]
+    return '\n'.join(l+[f'| ${TEX[f]}$ | {a} | {m:.0f} | ${p:.0f}$ … ${q:.0f}$ | {a2} | {m2:.0f} | ${p2:.0f}$ … ${q2:.0f}$ | {u:.1f} |' for f,a,m,p,q,a2,m2,p2,q2,u in AMT])+'\n'
+def precision(zh):
+    l=['| 滤波量 | $\\sqrt{\\sum w^2}$ | $E=50$ keV | $E=100$ keV | $E=500$ keV |' if zh else '| Filter | $\\sqrt{\\sum w^2}$ | $E=50$ keV | $E=100$ keV | $E=500$ keV |','|---|---|---|---|---|']
+    for f in ('D3','D5','Roes','gap','K','Abar','G','CD','C','Vpn','V1'):s=float(sum(w*w for w in F[f](1,1).values()))**.5;l.append(f'| ${TEX[f]}$ | {s:.2f} | '+' | '.join(f'{e/3/s:.0f} keV' for e in(50,100,500))+' |')
+    return '\n'.join(l)+'\n'
 BIB={m[1]:(m[2],re.search(r'https?://[^}]+',m[2])) for m in re.finditer(r'\\bibitem\{([^}]+)\}(.*)',(B/'manuscript/EN/OES_EN.tex').read_text(encoding='utf8'))}
 def refs(t,zh):
     use=[]
@@ -193,16 +279,16 @@ def refs(t,zh):
     return t.replace('{{references}}','\n'.join(L))
 TIME=('On a Linux computer with two processor cores this takes about 4 minutes. The figures and manuscripts were tested on 22 December 2026 with a fresh download in an empty folder: 39 figures, 412 checked numbers, 0 problems. macOS and Windows were not tested.','在双核 Linux 电脑上，全部约需 4 分钟。图和论文于 2026 年 12 月 22 日在空文件夹中重新下载后测试：39 幅图，核对 412 个数值，问题数 0。macOS 和 Windows 未经测试。')
 def fill(t,zh):
-    fn=dict(weights=weights,response=response,example=example,figure=figure)
+    fn=dict(weights=weights,response=response,example=example,figure=figure,steps=steps,cases=cases)
     def val(m):v,u,ok=value(m[1],int(m[2]),int(m[3]));assert ok;return f'${v:.1f}\\pm{u:.1f}$'
     t=re.sub(r'\{\{val:(\w+),(\d+),(\d+)\}\}',val,t)
-    t=re.sub(r'\{\{(weights|response|example|figure):(\w+)\}\}',lambda m:fn[m[1]](m[2],zh),t)
+    t=re.sub(r'\{\{(weights|response|example|figure|steps|cases):(\w+)\}\}',lambda m:fn[m[1]](m[2],zh),t)
     seen={}
     for n,ok in LOG:seen.setdefault(re.sub(r' \[N .*','',n),ok)
-    t=t.replace('{{table:all}}',alltable(zh)).replace('{{ld}}',ld(zh)).replace('{{checks}}','\n'.join(f'- {n}' for n in seen));t=t.replace('{{timing}}',TIME[zh]);t=refs(t,zh);assert '{{' not in t,re.findall(r'\{\{[^}]*\}\}',t)[:4];return t
-HEAD=dict(EN=r'''\usepackage{booktabs,longtable,array,microtype}\usepackage{fancyhdr}\pagestyle{fancy}\fancyhead{}\fancyhead[L]{\nouppercase{\leftmark}}\fancyhead[R]{\thepage}\fancyfoot{}''',ZH=r'''\usepackage{booktabs,longtable,array}\usepackage{xeCJK}
+    t=t.replace('{{table:all}}',alltable(zh)).replace('{{ld}}',ld(zh)).replace('{{chains}}',chains(zh) if '{{chains}}' in t else '').replace('{{amounts}}',amounts(zh) if '{{amounts}}' in t else '').replace('{{precision}}',precision(zh)).replace('{{checks}}','\n'.join(f'- {n}' for n in seen));t=t.replace('{{timing}}',TIME[zh]);t=refs(t,zh);assert '{{' not in t,re.findall(r'\{\{[^}]*\}\}',t)[:4];return t
+HEAD=dict(EN=r'''\usepackage{booktabs,longtable,array,microtype}\clubpenalty=10000\widowpenalty=10000\usepackage{fancyhdr}\pagestyle{fancy}\fancyhead{}\fancyhead[L]{\nouppercase{\leftmark}}\fancyhead[R]{\thepage}\fancyfoot{}''',ZH=r'''\usepackage{booktabs,longtable,array}\usepackage{xeCJK}
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}\setCJKmonofont{Noto Sans Mono CJK SC}}{\IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}\setCJKsansfont{Songti SC}\setCJKmonofont{Songti SC}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setCJKsansfont{FandolHei-Regular.otf}\setCJKmonofont{FandolFang-Regular.otf}}}
-\usepackage{fancyhdr}\pagestyle{fancy}\fancyhead{}\fancyhead[L]{\nouppercase{\leftmark}}\fancyhead[R]{\thepage}\fancyfoot{}''')
+\clubpenalty=10000\widowpenalty=10000\usepackage{fancyhdr}\pagestyle{fancy}\fancyhead{}\fancyhead[L]{\nouppercase{\leftmark}}\fancyhead[R]{\thepage}\fancyfoot{}''')
 def make(src,name,zh):
     L='ZH' if zh else 'EN';t=fill((B/'text'/f'{src}_{L}.md').read_text(encoding='utf8'),zh);f=OUT/f'{name} {L}.md';f.write_text(t,encoding='utf8');book=src=='book'
     (OUT/'.head.tex').write_text(HEAD[L],encoding='utf8');base=['pandoc',f.name,'--from','markdown+tex_math_dollars-implicit_figures','--toc','--toc-depth=2','--number-sections'];run=lambda *a:subprocess.run([*base,*a],cwd=OUT,check=True)

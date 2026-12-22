@@ -10,7 +10,9 @@ lang: en
 
 A mass filter is a small recipe: take a few neighbouring nuclear masses, multiply each by a fixed number, and add. The recipe is chosen so that the large, smooth part of the binding energy cancels and one piece of nuclear structure remains. This book explains every filter used in the manuscript, derives it step by step, shows what it does and does not see, and calculates one real example with AME2026 masses [1].
 
-Each filter has the same parts: **definition**, **weights**, **derivation**, **what it responds to**, a **worked example**, and **how to read it**. The four-panel figure of each filter shows (a) its weights, (b) its frequency response with $\Delta^{(3)}$ in gray for comparison, (c) its response to simple test surfaces, and (d) real values with the four mass models.
+Each filter has the same parts: **definition**, **weights**, **derivation**, **what it responds to**, a **worked example** with the calculation in steps, **several explained cases** in one, two and three dimensions, and **how to read it**. The four-panel figure of each filter shows (a) its weights, (b) its frequency response with $\Delta^{(3)}$ in gray for comparison, (c) its response to simple test surfaces, and (d) real values with the four mass models.
+
+The second figure of each filter shows real data: (a) three chains with their uncertainties, (b) the same region as columns, and (c) the nuclide chart with the value printed in each cell. Values are in keV, except for the separation energies, which are in MeV. Dashed lines mark $N=28$, 50, 82 or 126, dotted lines $N=60$ and 90, and the solid diagonal $N=Z$. Cells are empty where a mass is not measured.
 
 All weights and identities were checked by a program with exact fractions, and all example values were computed from the AME2026 table. The list of checks is in Appendix B.
 
@@ -153,6 +155,20 @@ $$S_n(N)=M(N-1)-M(N)+M(n),\qquad M(n)=8071.318\ \mathrm{keV}.$$
 The sum is $S_n(Z=50,N=83)=2398.7\pm2.7$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $S_n$](figures/examples%20S1%20EN.png){width=100%}
+
+1. **Crossing $N=82$ in Sn.** $S_n$ is $7339.5\pm2.7$ keV in $^{132}$Sn and $2398.7\pm2.7$ keV in $^{133}$Sn. The 83rd neutron is bound by only one third as much as the 82nd. Half of this difference is $\Delta^{(3)}(82)=$ $2470.4\pm2.4$ keV.
+
+2. **The ordinary zigzag.** Two neutrons earlier there is no closure, yet $S_n$ still jumps: $7608.0\pm2.2$ keV at $N=80$ and $5220.0\pm2.3$ keV at $N=81$. The difference is about $2\Delta$, because the 80th neutron completes a pair and the 81st does not.
+
+3. **$^{40}$Ca, a closure on the $N=Z$ line.** $S_n$ falls from $15635.0\pm0.6$ to $8362.9\pm0.1$ keV. Two effects add up here, the closure at $N=20$ and the extra binding at $N=Z$. Masses along one chain cannot separate them.
+
+4. **Weakly bound neutrons.** In $^{55}$Ca the last neutron is bound by $1602.3\pm160.7$ keV. The value is small and its relative uncertainty is 10%. Near the drip line the uncertainty of the mass often decides what can be said.
+
+
 **How to read it.** $S_n$ is large for even $N$ and small for odd $N$, because an odd neutron is unpaired. Structure is hidden under this zigzag, so one goes on to $S_{2n}$.
 
 ## Two neutrons, $S_{2n}$
@@ -178,6 +194,21 @@ $$S_{2n}(N)=M(N-2)-M(N)+2M(n).$$
 The sum is $S_{2n}(Z=50,N=83)=9738.2\pm2.7$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+**The same result in steps.** From $S_n(\mathrm{Sn},83)=2398.7$, $S_n(\mathrm{Sn},82)=7339.5$ keV follows $$S_{2n}=S_n(N)+S_n(N-1)=9738.2\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $S_{2n}$](figures/examples%20S2%20EN.png){width=100%}
+
+1. **Closure in Sn.** $S_{2n}$ falls from $12559.6\pm2.3$ at $N=82$ to $6029.9\pm3.7$ keV at $N=84$. The drop is the shell gap $\delta_{2n}(82)=$ $6529.7\pm5.2$ keV. Before the closure $S_{2n}$ fell by only $393.8\pm11.8$ keV between $N=80$ and 82.
+
+2. **Onset of deformation in Zr.** $S_{2n}$ is $10822.6\pm10.5$ keV at $N=59$, $11233.6\pm11.7$ at 60 and $11687.0\pm13.4$ at 61. It rises although each added neutron should be less bound. The nucleus gains energy by becoming strongly deformed.
+
+3. **The same in Sm, but weaker.** At $N=89$ $S_{2n}$ has a minimum of $13583.2\pm1.2$ keV and rises to $14125.3\pm1.2$ keV at $N=91$. The rise is about 0.5 MeV, compared with 0.9 MeV in Zr.
+
+4. **Two gaps in one chain, Ca.** From $N=28$ to 30 $S_{2n}$ drops from $17229.72\pm0.02$ to $11507.0\pm1.6$ keV, and from $N=32$ to 34 from $10819.7\pm1.7$ to $6995.7\pm12.1$ keV. The second step shows the $N=32$ gap in Ca.
+
+
 **How to read it.** $S_{2n}$ falls smoothly with $N$. A sudden drop marks a closure, a plateau or a rise marks the onset of deformation. The smooth part is $-2\,\partial_NM$ plus the constant.
 
 # Odd–even staggering: $\Delta^{(3)}$, $\Delta^{(4)}$, $\Delta^{(5)}$
@@ -201,7 +232,7 @@ $$\Delta^{(3)}_n(N)=\frac{(-1)^N}{2}\left[M(N-1)-2M(N)+M(N+1)\right]=\frac{(-1)^
 | Number of masses | 3 |
 | Constant staggering $\Delta=1$, at $N=60$–63 | 1 |
 | Growing staggering $\Delta=N-60$, at $N=60$–63 | 0, 1, 2, 3 |
-| Kink with a 1 MeV drop of $S_{2n}$, largest response (keV) | 250 (1 positions) |
+| Kink with a 1 MeV drop of $S_{2n}$, largest response (keV) | 250 (1 position) |
 | Gain for equal independent mass errors, $\sqrt{\sum w^2}$ | 1.225 |
 | Frequency response $\lvert H\rvert$ | $2\sin^2\frac k2$ |
 
@@ -216,6 +247,21 @@ $$\Delta^{(3)}_n(N)=\frac{(-1)^N}{2}\left[M(N-1)-2M(N)+M(N+1)\right]=\frac{(-1)^
 | $^{134}$Sn | 50 | 84 | $-1/2$ | $-66433.759\pm3.167$ | $33216.880$ |
 
 The sum is $\Delta^{(3)}_n(Z=50,N=83)=616.3\pm2.7$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
+
+
+**The same result in steps.** From $S_n(\mathrm{Sn},83)=2398.7$, $S_n(\mathrm{Sn},84)=3631.2$ keV follows $$\Delta^{(3)}_n=\tfrac{s}{2}\left[S_n(N)-S_n(N+1)\right]=616.3\ \mathrm{keV},\qquad s=(-1)^N.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $\Delta^{(3)}_n$](figures/examples%20D3%20EN.png){width=100%}
+
+1. **Peak at a closure, $^{132}$Sn.** The values at $N=81$, 82 and 83 are $1059.7\pm2.2$, $2470.4\pm2.4$ and $616.3\pm2.7$ keV. The peak does not mean strong pairing. At even $N$ the filter contains half of the level spacing, which is large at the closure.
+
+2. **Below and above the closure.** Compare the two odd positions: $1059.7\pm2.2$ keV below and $616.3\pm2.7$ keV above. The staggering drops by 40% across $N=82$ in Sn. Next to $N=82$ the odd values are the cleaner measure of pairing.
+
+3. **One orbit left, $^{207}$Pb.** At $N=125$ the value is only $315.0\pm0.1$ keV, less than half of $677.5\pm0.2$ keV at $N=123$. Just below $N=126$ mainly one orbit with room for a single pair is still open, so pairs have few places to scatter into.
+
+4. **Maximum in Sm.** The staggering reaches $1330.2\pm1.0$ keV at $N=89$ and falls to $534.8\pm6.5$ keV at $N=97$. The maximum marks the change of shape, and the fall reflects the low level density in the well-deformed nuclei.
 
 
 **How to read it.** The value contains pairing, level spacing (even $N$) and curvature of the background. The high peak at a closure is mainly the level spacing and must not be read as strong pairing.
@@ -255,6 +301,19 @@ $$\Delta^{(4)}_n(N)=\frac{(-1)^N}{4}\left[M(N+1)-3M(N)+3M(N-1)-M(N-2)\right].$$
 The sum is $\Delta^{(4)}_n(Z=50,N=83)=1543.3\pm2.3$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+**The same result in steps.** From $\Delta^{(3)}_n(\mathrm{Sn},83)=616.3$, $\Delta^{(3)}_n(\mathrm{Sn},82)=2470.4$ keV follows $$\Delta^{(4)}_n=\tfrac12\left[\Delta^{(3)}(N)+\Delta^{(3)}(N-1)\right]=1543.3\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $\Delta^{(4)}_n$](figures/examples%20D4%20EN.png){width=100%}
+
+1. **The closure is spread over two positions.** In Sn $\Delta^{(4)}$ is $1765.1\pm2.1$ at $N=82$ and $1543.3\pm2.3$ keV at $N=83$, whereas $\Delta^{(3)}$ has a single peak of $2470.4\pm2.4$ keV. The four-point filter averages the positions $N$ and $N-1$, so the peak is lower and wider.
+
+2. **Away from the closure it is smoother.** At $N=79$, 80, 81 it gives $1209.5\pm8.9$, $1162.7\pm3.3$, $1126.9\pm1.8$ keV, an even decrease. $\Delta^{(3)}$ at the same places zigzags: $1131.3\pm6.0$, $1194.0\pm1.8$, $1059.7\pm2.2$ keV.
+
+3. **A wide maximum in Sm.** $N=89$ and 90 give $1262.7\pm1.0$ and $1262.3\pm0.9$ keV, the same within 2 keV. The filter cannot tell at which $N$ the maximum lies, because it belongs to $N-\frac12$.
+
+
 ## Five points
 
 $$\Delta^{(5)}_n(N)=-\frac{(-1)^N}{8}\left[M(N+2)-4M(N+1)+6M(N)-4M(N-1)+M(N-2)\right].$$
@@ -289,6 +348,19 @@ $$\Delta^{(5)}_n(N)=-\frac{(-1)^N}{8}\left[M(N+2)-4M(N+1)+6M(N)-4M(N-1)+M(N-2)\r
 | $^{135}$Sn | 50 | 85 | $1/8$ | $-60632.253\pm3.074$ | $-7579.032$ |
 
 The sum is $\Delta^{(5)}_n(Z=50,N=83)=1095.9\pm2.4$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
+
+
+**The same result in steps.** From $\Delta^{(3)}_n(\mathrm{Sn},82)=2470.4$, $\Delta^{(3)}_n(\mathrm{Sn},83)=616.3$, $\Delta^{(3)}_n(\mathrm{Sn},84)=680.7$ keV follows $$\Delta^{(5)}_n=\tfrac14\left[\Delta^{(3)}(N-1)+2\Delta^{(3)}(N)+\Delta^{(3)}(N+1)\right]=1095.9\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $\Delta^{(5)}_n$](figures/examples%20D5%20EN.png){width=100%}
+
+1. **Smallest background, lowest resolution.** In Sn the closure gives $1654.2\pm2.0$ keV, two thirds of $\Delta^{(3)}$, and also raises both neighbors, $1446.0\pm1.9$ and $1095.9\pm2.4$ keV. Five masses always see a closure within two neutrons.
+
+2. **A clear maximum in Sm.** $N=88$, 89, 90 give $1194.6\pm0.9$, $1262.5\pm0.9$, $1192.0\pm0.9$ keV. Nearly symmetric around $N=89$, this is the best picture of the average staggering.
+
+3. **Pb below the closure.** The minimum of $585.4\pm0.1$ keV lies at $N=124$, two neutrons below the closure. In $\Delta^{(3)}$ the minimum is at $N=125$. Quote the filter whenever you quote a position.
 
 
 **Which one to use?** $\Delta^{(5)}$ has the smallest background, $\Delta^{(3)}$ the best resolution and the clearest separation of even and odd $N$ [5]. The manuscript builds on $\Delta^{(3)}$ because the two parities carry different physics.
@@ -331,6 +403,19 @@ The mass at $N-1$ appears twice with opposite sign and drops out. Four masses re
 The sum is $R_n(Z=50,N=83)=443.5\pm3.2$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+**The same result in steps.** From $S_{2n}(\mathrm{Sn},83)=9738.2$, $S_{2n}(\mathrm{Sn},82)=12559.6$, $S_{2n}(\mathrm{Sn},84)=6029.9$ keV follows $$R_n=S_{2n}(N)-\tfrac12\left[S_{2n}(N-1)+S_{2n}(N+1)\right]=443.5\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $R_n$](figures/examples%20R%20EN.png){width=100%}
+
+1. **Closure at $N=82$ in Sn.** $R_n$ is $1276.4\pm2.7$ at $N=82$ and $-1789.7\pm4.1$ keV at $N=84$. Both come from the same peak of $\Delta^{(3)}$. The value at 82 compares the peak with the staggering at 80, the value at 84 compares the peak with the staggering at 84.
+
+2. **Three signals in Ca.** $N=28$ gives $843.1\pm0.1$, $N=30$ gives $-1630.8\pm1.6$ and $N=32$ gives $633.2\pm22.0$ keV. Plus, minus, plus: the peak at 28 rises and falls, then the peak at 32 rises.
+
+3. **No signal beyond the closure.** At $N=85$ in Sn the value is $-5.4\pm15.1$ keV, zero within the uncertainty. The staggering at $N=85$ equals that at $N=83$.
+
+
 ## The central identity
 
 $$\boxed{\,R^{\mathrm{OES}}_n(N)=(-1)^NR_n(N)=\Delta^{(3)}_n(N)-\Delta^{(3)}_n(N-2)\,}$$
@@ -358,6 +443,21 @@ $M(N-1)$ cancels, and what is left is $s\left[M(N-2)-M(N)-\frac12M(N-3)+\frac12M
 | $^{134}$Sn | 50 | 84 | $-1/2$ | $-66433.759\pm3.167$ | $33216.880$ |
 
 The sum is $R^{\mathrm{OES}}_n(Z=50,N=83)=-443.5\pm3.2$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
+
+
+**The same result in steps.** From $\Delta^{(3)}_n(\mathrm{Sn},83)=616.3$, $\Delta^{(3)}_n(\mathrm{Sn},81)=1059.7$ keV follows $$R^{\mathrm{OES}}_n=\Delta^{(3)}(N)-\Delta^{(3)}(N-2)=-443.5\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $R^{\mathrm{OES}}_n$](figures/examples%20Roes%20EN.png){width=100%}
+
+1. **Closure at $N=50$ in Zr.** The increment is $869.2\pm5.8$ at $N=50$ and $-1435.5\pm1.4$ keV at $N=52$. At $N=51$ it is $-602.9\pm3.9$ keV. This last value contains no peak: it is the real drop of the odd-$N$ staggering across the closure.
+
+2. **Deformation shows at odd $N$.** In Zr $N=59$ gives $787.0\pm11.3$ and $N=61$ gives $-394.5\pm14.7$ keV. A closure peaks at even $N$, while the onset of deformation peaks at the odd position $N=59$. The parity of the position tells the two apart.
+
+3. **Up and down in Sm.** $N=89$ gives $272.5\pm1.4$ and $N=91$ gives $-281.2\pm1.4$ keV. The two cancel almost exactly, so the odd-$N$ staggering at $N=91$ is back near its value at $N=87$.
+
+4. **$N=126$ differs from $N=82$.** Just above the closure the increment is $316.5\pm0.5$ keV in Pb and $-443.5\pm3.2$ keV in Sn. The staggering grows across $N=126$ and shrinks across $N=82$.
 
 
 **How to read it.** Positive means that the staggering is larger at $N$ than at $N-2$. A peak of $\Delta^{(3)}$ at a closure $N_c$ appears twice, positive at $N_c$ and negative at $N_c+2$. Both signals carry the same information.
@@ -401,6 +501,25 @@ $$\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N+2)=M(N-2)-2M(N)+M(N+2).$$
 The sum is $\delta_{2n}(Z=50,N=82)=6529.7\pm5.2$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+**The same result in steps.** From $S_{2n}(\mathrm{Sn},82)=12559.6$, $S_{2n}(\mathrm{Sn},84)=6029.9$ keV follows $$\delta_{2n}=S_{2n}(N)-S_{2n}(N+2)=6529.7\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $\delta_{2n}$](figures/examples%20gap%20EN.png){width=100%}
+
+1. **Strongest at doubly magic nuclei.** At $N=82$ the gap is $4531.5\pm75.2$ in Cd, $6529.7\pm5.2$ in Sn, $5454.5\pm6.9$ in Te and $4049.6\pm3.5$ keV in Ce. It is largest where the protons are closed too. Part of the excess at $Z=50$ comes from correlation energies of the neighbors and not from a wider level spacing.
+
+2. **Three neutron numbers in Ca.** $N=28$: $5722.7\pm1.6$ keV. $N=32$: $3824.0\pm12.3$ keV. $N=30$, between them: $687.3\pm3.2$ keV. The two gaps stand out by a factor of more than five.
+
+3. **A gap that is local.** $N=32$ gives $3824.0\pm12.3$ in Ca, $2599.8\pm28.2$ in Ti and $1638.3\pm2.7$ keV in Cr. Four protons beyond $Z=20$ remove the signal.
+
+4. **A gap that is lost.** At $N=20$ Ca has $9086.6\pm0.2$ keV and Mg only $1093.2\pm4.1$ keV. In $^{32}$Mg deformed configurations lie lower than the closed shell. This is the island of inversion.
+
+5. **Negative values.** Zr at $N=59$ gives $-864.3\pm22.6$ and Sm at $N=89$ gives $-542.1\pm2.1$ keV. A negative shell gap is meaningless as a level spacing. It says that $S_{2n}$ rises.
+
+6. **A deformed gap.** Fm at $N=152$ has $1348.1\pm11.6$ keV against $476.7\pm21.9$ keV at $N=148$. The gap is small, but it stands clearly above the smooth background of a few hundred keV.
+
+
 **How to read it.** A peak at even $N$ marks a closure. A negative value means that $S_{2n}$ rises with $N$, as at the onset of deformation. Reorientation or gain of deformation in one of the three nuclei also changes $\delta_{2n}$.
 
 ## Half-difference of the gap, $K$
@@ -439,6 +558,21 @@ $$K(N+\tfrac12)=R_n(N)+R_n(N+1)=\tfrac12\left[\delta_{2n}(N)-\delta_{2n}(N-1)\ri
 | $^{134}$Sn | 50 | 84 | $1/2$ | $-66433.759\pm3.167$ | $-33216.880$ |
 
 The sum is $K_n(Z=50,N+\tfrac12=82.5)=1719.9\pm3.5$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
+
+
+**The same result in steps.** From $\delta_{2n}(\mathrm{Sn},82)=6529.7$, $\delta_{2n}(\mathrm{Sn},81)=3089.9$ keV follows $$K_n=\tfrac12\left[\delta_{2n}(N)-\delta_{2n}(N-1)\right]=1719.9\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $K_n$](figures/examples%20K%20EN.png){width=100%}
+
+1. **A closure gives plus, then minus.** In Pb $K(125.5)=$ $1407.2\pm0.2$ and $K(127.5)=$ $-1356.7\pm0.5$ keV. The gap rises to its peak at $N=126$ and falls again. The two values are almost equal and opposite.
+
+2. **Deformation gives minus, then plus.** In Sm $K(89.5)=$ $-273.4\pm1.5$ and $K(90.5)=$ $280.3\pm1.5$ keV. The gap first falls to its negative minimum at $N=89$ and then recovers.
+
+3. **The strongest onset, Zr.** $K(58.5)=$ $-922.4\pm10.8$ and $K(61.5)=$ $507.0\pm14.9$ keV. The change is three times as large as in Sm and extends over five neutrons.
+
+4. **Reading one number.** $K(88.5)=$ $-212.3\pm1.6$ keV in Sm means that $\delta_{2n}$ decreases by twice this amount, from $429.4\pm2.3$ keV at $N=87$ to $4.8\pm2.2$ keV at $N=88$.
 
 
 **How to read it.** Positive $K$ means that the gap increases from $N-1$ to $N$. A closure gives a positive value followed by a negative one, because $\delta_{2n}$ rises to its peak and falls again. The onset of deformation gives a valley followed by a ridge. The value belongs to the half-integer position $N+\frac12$.
@@ -488,6 +622,21 @@ A correlation between $K$ and $\bar A$ is a statement about the spreads at the t
 The sum is $\bar A_n(Z=50,N+\tfrac12=82.5)=416.5\pm2.4$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+**The same result in steps.** From $R^{\mathrm{OES}}_n(\mathrm{Sn},82)=1276.4$, $R^{\mathrm{OES}}_n(\mathrm{Sn},83)=-443.5$ keV follows $$\bar A_n=\tfrac12\left[R^{\mathrm{OES}}(N)+R^{\mathrm{OES}}(N+1)\right]=416.5\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $\bar A_n$](figures/examples%20Abar%20EN.png){width=100%}
+
+1. **The maximum in Gd.** $\bar A(89.5)=$ $168.2\pm2.8$ and $\bar A(90.5)=$ $-107.3\pm1.3$ keV. The mean staggering still grows at 89.5 and already shrinks one neutron later, so it peaks near $N=90$.
+
+2. **A slow change in Sn.** $\bar A$ is $147.0\pm0.2$ at 67.5, $28.8\pm0.9$ at 70.5 and $-50.6\pm2.4$ keV at 74.5. It passes zero near $N=71$. The staggering grows up to there and then declines gently, by about 25 keV per neutron at $N=74$.
+
+3. **From value to slope.** $\bar A$ is the growth over **two** neutrons. In Sm $\bar A(92.5)=$ $-223.9\pm2.3$ keV therefore means a decrease of about 110 keV per neutron.
+
+4. **A closure is not removed.** Sn gives $602.4\pm3.7$ keV at 81.5 and $-1116.6\pm3.2$ keV at 83.5. These are effects of the peak at $N=82$. Use $\bar A$ at least three neutrons away from a closure.
+
+
 ## Curvature
 
 $$G_{\mathrm{OES}}(N_0)=\bar A(N_0+\tfrac52)-\bar A(N_0+\tfrac12)=\tfrac12\left[\delta_2^2\Delta^{(3)}(N_0)+\delta_2^2\Delta^{(3)}(N_0+1)\right],$$
@@ -528,6 +677,21 @@ with $\delta_2^2f(N)=f(N+2)-2f(N)+f(N-2)$.
 The sum is $G_{\mathrm{OES}}(Z=62,N_0=89)=-333.6\pm1.9$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+**The same result in steps.** From $\bar A_n(\mathrm{Sm},91.5)=-197.8$, $\bar A_n(\mathrm{Sm},89.5)=135.8$ keV follows $$G_{\mathrm{OES}}=\bar A(N_0+\tfrac52)-\bar A(N_0+\tfrac12)=-333.6\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $G_{\mathrm{OES}}$](figures/examples%20G%20EN.png){width=100%}
+
+1. **Downward curvature in Sm.** $G_{\mathrm{OES}}$ is $-307.4\pm1.9$ at $N_0=88$ and $-333.6\pm1.9$ keV at $N_0=89$. The growth of the staggering changes from $\bar A(89.5)=$ $135.8\pm1.2$ to $\bar A(91.5)=$ $-197.8\pm1.2$ keV, and $G$ is this difference.
+
+2. **No curvature minimum in Ba.** At $N_0=89$ Ba gives $143.3\pm10.3$ keV, a positive value. Six protons fewer, and the sharp maximum is gone.
+
+3. **A gentle maximum in Sn.** At $N_0=69$ the value is $-92.6\pm1.7$ keV and at $N_0=72$ $-8.5\pm3.3$ keV. The staggering is curved, but less than a third as strongly as in Sm.
+
+4. **Do not interpret this one.** $N_0=81$ in Sn gives $-1719.0\pm5.3$ keV. The window runs from $N=78$ to 85 and contains the closure, so the value measures the shell gap and not pairing.
+
+
 **How to read it.** A negative value means that the staggering passes through a maximum. This is seen at the onset of deformation near $N=90$. The eight-mass window $N_0-3$ to $N_0+4$ also reacts to a closure anywhere inside it, so check the neighbourhood first.
 
 # Across a closure: $T_n$ and window means
@@ -565,6 +729,19 @@ $$T_n(N_c)=\Delta^{(3)}(N_c+2)-\Delta^{(3)}(N_c-2)=R^{\mathrm{OES}}(N_c)+R^{\mat
 | $^{135}$Sn | 50 | 85 | $1/2$ | $-60632.253\pm3.074$ | $-30316.126$ |
 
 The sum is $T_n(Z=50,M=82)=-513.3\pm4.1$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
+
+
+**The same result in steps.** From $\Delta^{(3)}_n(\mathrm{Sn},84)=680.7$, $\Delta^{(3)}_n(\mathrm{Sn},80)=1194.0$ keV follows $$T_n=\Delta^{(3)}(M+2)-\Delta^{(3)}(M-2)=-513.3\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $T_n$](figures/examples%20T%20EN.png){width=100%}
+
+1. **Large drop near $Z=50$.** At $M=82$ $T_n$ is $-513.3\pm4.1$ in Sn, $-596.4\pm8.5$ in Sb and $-113.0\pm3.0$ keV in Ce. The staggering is smaller above the closure, and most strongly so near $Z=50$.
+
+2. **$N=126$: the sign depends on $Z$.** Pb gives $4.5\pm0.8$, Bi $-207.1\pm4.5$ and Po $116.8\pm3.8$ keV. In Pb the staggering is equal on both sides within 5 keV, in Bi smaller above and in Po larger above.
+
+3. **A trap at $M=28$.** Fe gives $-988.7\pm1.0$ keV, seven times as much as Cr with $-133.4\pm1.1$ keV. The lower triplet is centered on $^{52}$Fe, a nucleus with $N=Z$. The extra binding at $N=Z$ causes the large value, not the closure.
 
 
 **Window means.** The mean of four successive increments is also a difference of end points,
@@ -620,6 +797,21 @@ a $3\times3$ pattern. It does not change when $N$ and $Z$ are exchanged, except 
 The sum is $C_{\Delta,n}(Z=51,N=83)=-396.8\pm3.8$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+**The same result in steps.** From $\Delta^{(3)}_n(\mathrm{Sb},83)=286.6$, $\Delta^{(3)}_n(\mathrm{Sn},83)=616.3$, $\Delta^{(3)}_n(\mathrm{Te},83)=750.5$ keV follows $$C_{\Delta,n}=\Delta^{(3)}(Z,N)-\tfrac12\left[\Delta^{(3)}(Z-1,N)+\Delta^{(3)}(Z+1,N)\right]=-396.8\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $C_{\Delta,n}$](figures/examples%20CD%20EN.png){width=100%}
+
+1. **Odd and even $Z$.** At $N=82$ Sn ($Z=50$) gives $487.6\pm8.5$ and Sb ($Z=51$) $-242.1\pm2.7$ keV. The signs alternate with $Z$, because the odd proton reduces the neutron staggering in Sb, and Sn is compared with its two odd neighbors.
+
+2. **Strongest just beyond the core, Bi.** From $N=125$ to 127 the value jumps from $-43.7\pm2.4$ to $-415.1\pm1.0$ keV. One proton and one neutron outside $^{208}$Pb attract each other strongly.
+
+3. **The opposite in Tl.** With one proton hole the value changes from $-246.3\pm2.7$ to $-61.4\pm5.8$ keV. A proton hole and a neutron particle interact weakly.
+
+4. **How strong is the reduction?.** In Sb at $N=83$ the staggering is $286.6\pm3.4$ keV. In Sn and Te it is $616.3\pm2.7$ and $750.5\pm2.5$ keV. The difference from their mean is $C_\Delta=$ $-396.8\pm3.8$ keV, so the odd proton removes more than half of the staggering.
+
+
 **How to read it.** At odd $Z$ a negative value means that the odd proton reduces the neutron staggering. This holds for almost all measured nuclei. Near $N=Z$ the cusp contributes too.
 
 ## Its change
@@ -668,6 +860,19 @@ The table holds for even $N$. All signs are reversed for odd $N$.
 The sum is $C_n(Z=51,N=83)=-220.8\pm4.2$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
 
 
+**The same result in steps.** From $C_{\Delta,n}(\mathrm{Sb},83)=-396.8$, $C_{\Delta,n}(\mathrm{Sb},81)=-176.0$ keV follows $$C_n=C_\Delta(N)-C_\Delta(N-2)=-220.8\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $C_n$](figures/examples%20C%20EN.png){width=100%}
+
+1. **Bi across $N=126$.** $C_n(127)=$ $-371.4\pm2.6$ keV. The contrast becomes more negative by this amount between $N=125$ and 127. Later $C_n$ is positive, $124.9\pm1.7$ and $155.2\pm12.1$ keV: the contrast returns toward its usual size.
+
+2. **Sb across $N=82$.** $C_n(83)=$ $-220.8\pm4.2$ keV, and at $N=86$ $115.1\pm37.4$ keV. The first value is certain at more than 50 standard deviations, the second at three. The mass of $^{138}$Sb limits it.
+
+3. **The largest value, $^{68}$As.** $C_n$ is $1169.9\pm26.8$ keV at $N=35$. The nucleus lies at $N-Z=2$ and the filter uses masses down to $N=32$, across the $N=Z$ line. The value contains the cusp and cannot be read as a change of pairing.
+
+
 **How to read it.** Always give the starting value as well. For a negative $C_\Delta$, a positive $C$ means that the reduction becomes weaker.
 
 # Proton–neutron interaction: $\delta V_{pn}$
@@ -705,6 +910,19 @@ $$\delta V_{pn}(Z,N)=-\tfrac14\left[M(Z,N)-M(Z,N-2)-M(Z-2,N)+M(Z-2,N-2)\right].$
 | $^{208}$Pb | 82 | 126 | $-1/4$ | $-21749.925\pm0.013$ | $5437.481$ |
 
 The sum is $\delta V_{pn}(Z=82,N=126)=429.8\pm1.9$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
+
+
+**The same result in steps.** From $S_{2n}(\mathrm{Pb},126)=14105.7$, $S_{2n}(\mathrm{Hg},126)=12386.6$ keV follows $$\delta V_{pn}=\tfrac14\left[S_{2n}(Z,N)-S_{2n}(Z-2,N)\right]=429.8\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $\delta V_{pn}$](figures/examples%20Vpn%20EN.png){width=100%}
+
+1. **Four quadrants around $^{208}$Pb.** Protons and neutrons both below the closures: $429.8\pm1.9$ keV in $^{208}$Pb. Both above: $359.2\pm0.2$ keV in $^{212}$Po. Mixed: $159.7\pm4.5$ keV in $^{210}$Pb and $130.1\pm0.3$ keV in $^{210}$Po. Similar orbits overlap well and give values two to three times larger.
+
+2. **The same pattern at $^{132}$Sn.** $^{132}$Sn gives $634.4\pm5.8$, $^{134}$Sn $134.8\pm16.1$, $^{134}$Te $232.2\pm1.3$ and $^{136}$Te $501.0\pm1.3$ keV.
+
+3. **The $N=Z$ line in Ge.** $N=32$ gives $1258.2\pm9.3$ and $N=34$ gives $613.8\pm1.1$ keV. The excess of about 640 keV equals the cusp strength $W$ in the simple picture of this chapter.
 
 
 **How to read it.** The value is large when the last protons and neutrons occupy orbits with similar spatial distribution. Around $^{208}$Pb it is large when both numbers are below or both above the closures [8].
@@ -753,6 +971,21 @@ For the cusp the central nucleus and the opposite corner have $N=Z$, and the oth
 | $^{74}$Rb | 37 | 37 | $-1$ | $-51916.017\pm3.027$ | $51916.017$ |
 
 The sum is $\delta V_{pn}^{1p1n}(Z=37,N=37)=3293.2\pm42.2$ keV, with the uncertainty $\sqrt{\sum w_i^2u_i^2}$.
+
+
+**The same result in steps.** From $S_n(\mathrm{Rb},37)=13975.7$, $S_n(\mathrm{Kr},37)=10682.5$ keV follows $$\delta V_{pn}^{1p1n}=S_n(Z,N)-S_n(Z-1,N)=3293.2\ \mathrm{keV}.$$
+
+
+**Examples in one, two and three dimensions**\
+![Examples of $\delta V_{pn}^{1p1n}$](figures/examples%20V1%20EN.png){width=100%}
+
+1. **Odd–odd $N=Z$ nuclei.** $^{66}$As gives $3030.8\pm38.2$, $^{74}$Rb $3293.2\pm42.2$ and $^{78}$Y $1880.0\pm12.8$ keV. These values contain the cusp twice and the odd–odd binding once.
+
+2. **Alternation along As.** $N=33$, 34, 35, 36 give $3030.8\pm38.2$, $-566.7\pm6.6$, $1240.9\pm5.3$ and $-63.2\pm5.8$ keV. The large values belong to odd–odd nuclei. The two-step filter averages this alternation away.
+
+3. **One proton and one neutron outside $^{208}$Pb.** $^{210}$Bi gives $675.1\pm1.1$ keV. This is the interaction energy of the 83rd proton with the 127th neutron, as close to a single pair as masses can come.
+
+4. **From one step to two steps.** The four one-step values at $^{212}$Po and its neighbors below are $+874$, $-54$, $-58$ and $+675$ keV. Their mean is $\delta V_{pn}=$ $359.2\pm0.2$ keV.
 
 
 # Proton filters
@@ -813,6 +1046,168 @@ The maps of the appendix show $f(N)-\frac12\left[f(N-2)+f(N+2)\right]$. It compa
 | BSkG4 [13] | self-consistent, Skyrme functional on a spatial grid | 632 |
 
 A small mass rms does not guarantee correct filters. The errors of neighbouring nuclei may cancel or add. This is why each filter needs its own comparison, as in panel (d) of the figures.
+
+# Five chains worked out completely
+
+Each table gives all filters along one chain. Values in keV with one standard deviation. $K$ and $\bar A$ belong to $N+\frac12$. Read a table row by row and compare it with the comments below it.
+
+## Ca: closures at $N=28$ and 32
+
+| $N$ | $S_{2n}$ | $\Delta^{(3)}_n$ | $R^{\mathrm{OES}}_n$ | $\delta_{2n}$ | $K_n$ | $\bar A_n$ |
+|---|---|---|---|---|---|---|
+| 24 | $19063\pm0.1$ | $1858\pm0.1$ | $84\pm0.1$ | $1251\pm0.1$ | $191\pm0.2$ | $-12\pm0.2$ |
+| 25 | $18545\pm0.2$ | $1491\pm0.2$ | $-108\pm0.2$ | $873\pm0.4$ | $-189\pm0.2$ | $-202\pm0.2$ |
+| 26 | $17812\pm0.1$ | $1561\pm0.1$ | $-297\pm0.1$ | $582\pm0.1$ | $-145\pm0.2$ | $-224\pm0.1$ |
+| 27 | $17673\pm0.2$ | $1339\pm0.1$ | $-152\pm0.2$ | $2572\pm0.3$ | $995\pm0.1$ | $346\pm0.1$ |
+| 28 | $17230\pm0.1$ | $2404\pm0.1$ | $843\pm0.1$ | $5723\pm2$ | $1575\pm0.8$ | $55\pm0.4$ |
+| 29 | $15101\pm0.1$ | $607\pm0.8$ | $-732\pm0.8$ | $3926\pm0.5$ | $-899\pm0.8$ | $-1181\pm1$ |
+| 30 | $11507\pm2$ | $773\pm2$ | $-1631\pm2$ | $687\pm3$ | $-1619\pm2$ | $-821\pm0.9$ |
+| 31 | $11175\pm0.5$ | $595\pm1$ | $-12\pm0.6$ | $1977\pm44$ | $645\pm22$ | $311\pm11$ |
+| 32 | $10820\pm2$ | $1406\pm22$ | $633\pm22$ | $3824\pm12$ | $923\pm23$ | $171\pm33$ |
+| 33 | $9198\pm44$ | $305\pm44$ | $-290\pm44$ | $3793\pm183$ | $-16\pm91$ | $-298\pm47$ |
+| 34 | $6996\pm12$ | $1100\pm84$ | $-306\pm81$ | $2462\pm251$ | $-665\pm155$ | $27\pm137$ |
+
+- $S_{2n}$ falls slowly up to $N=28$, then by $5722.7\pm1.6$ keV within two neutrons, and again by $3824.0\pm12.3$ keV after $N=32$.
+- $\Delta^{(3)}$ peaks at both numbers, $2403.9\pm0.1$ and $1406.3\pm21.9$ keV. The odd values fall from $1339.3\pm0.1$ at $N=27$ to $607.1\pm0.8$ keV at $N=29$.
+- $K(28.5)=$ $1575.3\pm0.8$ keV, because the gap rises from $N=27$ to 28. $K(29.5)=$ $-898.6\pm0.8$ keV, because it falls from $N=28$ to 29.
+- From $N=33$ the uncertainties exceed 40 keV. The gap at $N=34$, $2462.1\pm250.8$ keV, waits for a better mass of $^{56}$Ca.
+
+## Zr: closure, subshell and shape change in one chain
+
+| $N$ | $S_{2n}$ | $\Delta^{(3)}_n$ | $R^{\mathrm{OES}}_n$ | $\delta_{2n}$ | $K_n$ | $\bar A_n$ |
+|---|---|---|---|---|---|---|
+| 50 | $21286\pm5$ | $2386\pm1$ | $869\pm6$ | $5457\pm5$ | $1472\pm4$ | $133\pm4$ |
+| 51 | $19161\pm3$ | $720\pm0.1$ | $-603\pm4$ | $3792\pm3$ | $-833\pm3$ | $-1019\pm2$ |
+| 52 | $15829\pm0.1$ | $950\pm0.2$ | $-1435\pm1$ | $877\pm0.3$ | $-1458\pm1$ | $-707\pm0.8$ |
+| 53 | $15369\pm0.5$ | $742\pm0.5$ | $22\pm0.5$ | $689\pm1$ | $-94\pm0.6$ | $-25\pm0.3$ |
+| 54 | $14953\pm0.2$ | $878\pm0.5$ | $-72\pm0.5$ | $641\pm0.4$ | $-24\pm0.7$ | $-60\pm0.7$ |
+| 55 | $14681\pm1$ | $694\pm0.9$ | $-48\pm1$ | $1261\pm2$ | $310\pm0.9$ | $107\pm0.6$ |
+| 56 | $14312\pm0.2$ | $1141\pm0.5$ | $262\pm0.3$ | $2327\pm8$ | $533\pm4$ | $-4\pm2$ |
+| 57 | $13419\pm0.9$ | $424\pm4$ | $-270\pm4$ | $2597\pm11$ | $135\pm7$ | $-203\pm7$ |
+| 58 | $11986\pm8$ | $1005\pm10$ | $-135\pm10$ | $752\pm19$ | $-922\pm11$ | $326\pm9$ |
+| 59 | $10823\pm10$ | $1211\pm12$ | $787\pm11$ | $-864\pm23$ | $-808\pm15$ | $383\pm9$ |
+| 60 | $11234\pm12$ | $984\pm11$ | $-21\pm12$ | $-118\pm20$ | $373\pm15$ | $-208\pm11$ |
+| 61 | $11687\pm13$ | $816\pm10$ | $-394\pm15$ | $896\pm22$ | $507\pm15$ | $-141\pm12$ |
+| 62 | $11351\pm12$ | $1096\pm11$ | $113\pm14$ | $1072\pm21$ | $88\pm15$ | $68\pm12$ |
+| 63 | $10791\pm12$ | $841\pm11$ | $24\pm14$ | $999\pm24$ | $-37\pm16$ | $6\pm12$ |
+
+- $N=50$: $\delta_{2n}=$ $5456.8\pm5.4$ keV, the shell closure.
+- $N=56$: $\delta_{2n}=$ $2326.6\pm8.4$ and $\Delta^{(3)}=$ $1140.5\pm0.5$ keV, a subshell gap that exists only near Zr.
+- $N=59$: $\delta_{2n}=$ $-864.3\pm22.6$ keV, negative. The ground state changes to a strongly deformed shape, and $\Delta^{(3)}$ jumps from $423.6\pm4.2$ at $N=57$ to $1210.6\pm12.0$ keV.
+- $K$ separates the events: positive from 55.5 to 57.5, where the subshell gap builds up, $-922.4\pm10.8$ keV at 58.5, positive again from 60.5.
+
+## Sn: a textbook closure
+
+| $N$ | $S_{2n}$ | $\Delta^{(3)}_n$ | $R^{\mathrm{OES}}_n$ | $\delta_{2n}$ | $K_n$ | $\bar A_n$ |
+|---|---|---|---|---|---|---|
+| 76 | $13921\pm7$ | $1328\pm8$ | $-49\pm8$ | $469\pm17$ | $-17\pm10$ | $-41\pm8$ |
+| 77 | $13719\pm9$ | $1195\pm11$ | $-32\pm11$ | $453\pm18$ | $-8\pm13$ | $-36\pm10$ |
+| 78 | $13452\pm13$ | $1288\pm12$ | $-40\pm13$ | $499\pm24$ | $23\pm15$ | $-52\pm9$ |
+| 79 | $13266\pm9$ | $1131\pm6$ | $-63\pm10$ | $438\pm10$ | $-30\pm13$ | $-78\pm9$ |
+| 80 | $12953\pm11$ | $1194\pm2$ | $-94\pm12$ | $394\pm12$ | $-22\pm8$ | $-83\pm9$ |
+| 81 | $12828\pm3$ | $1060\pm2$ | $-72\pm6$ | $3090\pm5$ | $1348\pm6$ | $602\pm4$ |
+| 82 | $12560\pm2$ | $2470\pm2$ | $1276\pm3$ | $6530\pm5$ | $1720\pm3$ | $416\pm2$ |
+| 83 | $9738\pm3$ | $616\pm3$ | $-443\pm3$ | $3837\pm5$ | $-1346\pm4$ | $-1117\pm3$ |
+| 84 | $6030\pm4$ | $681\pm4$ | $-1790\pm4$ | $247\pm30$ | $-1795\pm15$ | $-892\pm8$ |
+| 85 | $5901\pm4$ | $622\pm15$ | $5\pm15$ | $281\pm12$ | $17\pm16$ | $14\pm22$ |
+| 86 | $5783\pm29$ | $703\pm30$ | $22\pm30$ | $272\pm62$ | $-4\pm32$ | $24\pm17$ |
+| 87 | $5620\pm10$ | $648\pm21$ | $26\pm15$ | – | – | – |
+
+- Up to $N=80$ all quantities change little: $\bar A$ stays between about $-90$ and $-30$ keV.
+- At $N=82$ $\delta_{2n}$ is $6529.7\pm5.2$ keV, more than sixteen times its value at $N=80$, $393.8\pm11.8$ keV.
+- $R^{\mathrm{OES}}$ is $1276.4\pm2.7$ at 82, $-443.5\pm3.2$ at 83 and $-1789.7\pm4.1$ keV at 84. Only the value at 83 compares two positions without the peak.
+- From $N=86$ the uncertainties of the filters reach 20 to 40 keV, because the masses are less precise.
+
+## Sm: onset of deformation at $N=90$
+
+| $N$ | $S_{2n}$ | $\Delta^{(3)}_n$ | $R^{\mathrm{OES}}_n$ | $\delta_{2n}$ | $K_n$ | $\bar A_n$ |
+|---|---|---|---|---|---|---|
+| 84 | $15173\pm3$ | $1037\pm3$ | $-844\pm4$ | $691\pm6$ | $-914\pm4$ | $-387\pm2$ |
+| 85 | $14757\pm2$ | $900\pm2$ | $70\pm2$ | $745\pm3$ | $27\pm3$ | $84\pm2$ |
+| 86 | $14483\pm3$ | $1135\pm1$ | $97\pm3$ | $624\pm4$ | $-60\pm2$ | $128\pm2$ |
+| 87 | $14013\pm1$ | $1058\pm1$ | $158\pm2$ | $429\pm2$ | $-97\pm2$ | $109\pm1$ |
+| 88 | $13858\pm1$ | $1195\pm1$ | $60\pm2$ | $5\pm2$ | $-212\pm2$ | $166\pm1$ |
+| 89 | $13583\pm1$ | $1330\pm1$ | $273\pm1$ | $-542\pm2$ | $-273\pm2$ | $136\pm1$ |
+| 90 | $13853\pm1$ | $1194\pm1$ | $-1\pm1$ | $18\pm2$ | $280\pm2$ | $-141\pm1$ |
+| 91 | $14125\pm1$ | $1049\pm1$ | $-281\pm1$ | $352\pm2$ | $167\pm2$ | $-198\pm1$ |
+| 92 | $13835\pm1$ | $1080\pm1$ | $-114\pm2$ | $789\pm8$ | $219\pm4$ | $-224\pm2$ |
+| 93 | $13774\pm1$ | $716\pm4$ | $-333\pm4$ | $1146\pm5$ | $178\pm5$ | $-244\pm6$ |
+| 94 | $13046\pm8$ | $925\pm8$ | $-155\pm8$ | $1011\pm16$ | $-67\pm9$ | $-121\pm5$ |
+| 95 | $12628\pm5$ | $628\pm6$ | $-88\pm5$ | $955\pm11$ | $-28\pm10$ | $-102\pm6$ |
+| 96 | $12035\pm9$ | $809\pm6$ | $-116\pm10$ | $911\pm12$ | $-22\pm8$ | $-104\pm8$ |
+
+- $S_{2n}$ has a minimum at $N=89$, $13583.2\pm1.2$ keV, and a maximum at $N=91$, $14125.3\pm1.2$ keV.
+- $\delta_{2n}$ falls from $624.4\pm3.7$ at $N=86$ to $-542.1\pm2.1$ keV at $N=89$ and rises above 1 MeV at $N=93$.
+- $\Delta^{(3)}$ grows to $1330.2\pm1.0$ keV at $N=89$ and is only $715.8\pm4.1$ keV at $N=93$.
+- $\bar A$ changes sign between 89.5, $135.8\pm1.2$ keV, and 90.5, $-141.0\pm1.1$ keV. $K$ changes sign at the same place, from $-273.4\pm1.5$ to $280.3\pm1.5$ keV.
+
+## Pb: precise masses around $^{208}$Pb
+
+| $N$ | $S_{2n}$ | $\Delta^{(3)}_n$ | $R^{\mathrm{OES}}_n$ | $\delta_{2n}$ | $K_n$ | $\bar A_n$ |
+|---|---|---|---|---|---|---|
+| 120 | $15831\pm11$ | $911\pm8$ | $-89\pm12$ | $518\pm13$ | $-4\pm14$ | $-87\pm11$ |
+| 121 | $15658\pm14$ | $738\pm7$ | $-85\pm15$ | $531\pm18$ | $6\pm11$ | $-82\pm10$ |
+| 122 | $15313\pm4$ | $832\pm3$ | $-79\pm7$ | $495\pm4$ | $-18\pm9$ | $-70\pm5$ |
+| 123 | $15127\pm6$ | $678\pm0.2$ | $-61\pm7$ | $302\pm6$ | $-96\pm4$ | $-109\pm5$ |
+| 124 | $14818\pm0.2$ | $674\pm0.1$ | $-157\pm3$ | $713\pm0.3$ | $205\pm3$ | $-260\pm2$ |
+| 125 | $14824\pm0.1$ | $315\pm0.1$ | $-362\pm0.2$ | $3527\pm0.4$ | $1407\pm0.2$ | $341\pm0.1$ |
+| 126 | $14106\pm0.1$ | $1719\pm0.2$ | $1045\pm0.2$ | $4984\pm0.8$ | $728\pm0.4$ | $681\pm0.3$ |
+| 127 | $11297\pm0.3$ | $632\pm0.5$ | $316\pm0.5$ | $2270\pm0.7$ | $-1357\pm0.5$ | $-362\pm0.6$ |
+| 128 | $9122\pm0.8$ | $679\pm0.8$ | $-1040\pm0.8$ | $155\pm2$ | $-1058\pm0.9$ | $-511\pm0.5$ |
+| 129 | $9027\pm0.4$ | $649\pm0.5$ | $17\pm0.4$ | $174\pm7$ | $10\pm3$ | $22\pm2$ |
+| 130 | $8967\pm0.9$ | $706\pm3$ | $27\pm3$ | $194\pm2$ | $10\pm3$ | $22\pm5$ |
+
+- From $N=124$ to 129 nearly all uncertainties are below 2 keV, so every structure there is real.
+- The staggering falls toward the closure, from $831.6\pm3.2$ at $N=122$ to $315.0\pm0.1$ keV at $N=125$, and is constant beyond it, between 630 and 710 keV up to $N=130$.
+- $\delta_{2n}(126)=$ $4983.6\pm0.8$ keV, while the values at $N=124$ and 128 are $712.7\pm0.3$ and $154.9\pm1.6$ keV.
+
+
+# How large are the effects?
+
+## Typical amounts
+
+The table uses all measured neutron filters with $Z\ge20$. "Near" means that a neutron closure 28, 50, 82 or 126 lies at most 2.5 neutrons from the center, "away" that it is at least five neutrons away. The columns give the median of the absolute value and the range that holds the central 90% of the values. The last column is the median uncertainty.
+
+| Filter | Near: values | Median | 5%–95% | Away: values | Median | 5%–95% | Uncertainty |
+|---|---|---|---|---|---|---|---|
+| $\Delta^{(3)}_n$ | 330 | 962 | $427$ … $2088$ | 1566 | 975 | $513$ … $1569$ | 7.3 |
+| $\Delta^{(5)}_n$ | 314 | 1079 | $599$ … $1662$ | 1415 | 986 | $576$ … $1568$ | 5.9 |
+| $R^{\mathrm{OES}}_n$ | 308 | 331 | $-1137$ … $890$ | 1435 | 65 | $-205$ … $171$ | 10.0 |
+| $\delta_{2n}$ | 316 | 2447 | $439$ … $5448$ | 1438 | 687 | $255$ … $1774$ | 14.6 |
+| $K_n$ | 354 | 735 | $-1225$ … $1222$ | 1305 | 57 | $-229$ … $184$ | 10.9 |
+| $\bar A_n$ | 354 | 268 | $-799$ … $471$ | 1305 | 58 | $-181$ … $142$ | 8.5 |
+| $G_{\mathrm{OES}}$ | 334 | 557 | $-1163$ … $877$ | 1171 | 68 | $-230$ … $186$ | 13.0 |
+| $C_{\Delta,n}$ | 295 | 247 | $-481$ … $478$ | 1280 | 227 | $-454$ … $456$ | 9.5 |
+| $C_n$ | 271 | 92 | $-277$ … $295$ | 1160 | 47 | $-151$ … $150$ | 13.0 |
+| $\delta V_{pn}$ | 300 | 357 | $167$ … $871$ | 1386 | 323 | $197$ … $690$ | 3.4 |
+
+
+Three uses of this table:
+
+- **Is my value unusual?** Compare it with the range "away". $\delta_{2n}=1300$ keV is ordinary for a light nucleus and a clear gap at $N=152$, so also compare with neighbors in the same chain.
+- **Which filter is quiet?** Away from closures $\bar A$ has a small median, so a change of 100 keV already stands out.
+- **Is the uncertainty a problem?** Its median is 5 to 15 keV, well below the signals near closures. It matters for the most exotic nuclei at the end of a chain.
+
+## What precision is needed?
+
+To see an effect of size $E$ at three standard deviations, the filter needs $\sigma_F=E/3$. If all its masses have the same uncertainty, each needs $\sigma_m=E/(3\sqrt{\sum w^2})$.
+
+| Filter | $\sqrt{\sum w^2}$ | $E=50$ keV | $E=100$ keV | $E=500$ keV |
+|---|---|---|---|---|
+| $\Delta^{(3)}_n$ | 1.22 | 14 keV | 27 keV | 136 keV |
+| $\Delta^{(5)}_n$ | 1.05 | 16 keV | 32 keV | 159 keV |
+| $R^{\mathrm{OES}}_n$ | 1.58 | 11 keV | 21 keV | 105 keV |
+| $\delta_{2n}$ | 2.45 | 7 keV | 14 keV | 68 keV |
+| $K_n$ | 1.73 | 10 keV | 19 keV | 96 keV |
+| $\bar A_n$ | 1.32 | 13 keV | 25 keV | 126 keV |
+| $G_{\mathrm{OES}}$ | 2.12 | 8 keV | 16 keV | 79 keV |
+| $C_{\Delta,n}$ | 1.50 | 11 keV | 22 keV | 111 keV |
+| $C_n$ | 1.94 | 9 keV | 17 keV | 86 keV |
+| $\delta V_{pn}$ | 0.50 | 33 keV | 67 keV | 333 keV |
+| $\delta V_{pn}^{1p1n}$ | 2.00 | 8 keV | 17 keV | 83 keV |
+
+
+If one mass dominates, only that one has to be improved: $\sigma_m\approx E/(3|w|)$ with its own weight $w$.
 
 # How to interpret a signal
 

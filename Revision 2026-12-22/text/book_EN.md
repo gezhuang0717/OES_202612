@@ -10,7 +10,9 @@ lang: en
 
 A mass filter is a small recipe: take a few neighbouring nuclear masses, multiply each by a fixed number, and add. The recipe is chosen so that the large, smooth part of the binding energy cancels and one piece of nuclear structure remains. This book explains every filter used in the manuscript, derives it step by step, shows what it does and does not see, and calculates one real example with AME2026 masses {{ref:AME2026b}}.
 
-Each filter has the same parts: **definition**, **weights**, **derivation**, **what it responds to**, a **worked example**, and **how to read it**. The four-panel figure of each filter shows (a) its weights, (b) its frequency response with $\Delta^{(3)}$ in gray for comparison, (c) its response to simple test surfaces, and (d) real values with the four mass models.
+Each filter has the same parts: **definition**, **weights**, **derivation**, **what it responds to**, a **worked example** with the calculation in steps, **several explained cases** in one, two and three dimensions, and **how to read it**. The four-panel figure of each filter shows (a) its weights, (b) its frequency response with $\Delta^{(3)}$ in gray for comparison, (c) its response to simple test surfaces, and (d) real values with the four mass models.
+
+The second figure of each filter shows real data: (a) three chains with their uncertainties, (b) the same region as columns, and (c) the nuclide chart with the value printed in each cell. Values are in keV, except for the separation energies, which are in MeV. Dashed lines mark $N=28$, 50, 82 or 126, dotted lines $N=60$ and 90, and the solid diagonal $N=Z$. Cells are empty where a mass is not measured.
 
 All weights and identities were checked by a program with exact fractions, and all example values were computed from the AME2026 table. The list of checks is in Appendix B.
 
@@ -135,6 +137,10 @@ $$S_n(N)=M(N-1)-M(N)+M(n),\qquad M(n)=8071.318\ \mathrm{keV}.$$
 
 {{example:S1}}
 
+{{steps:S1}}
+
+{{cases:S1}}
+
 **How to read it.** $S_n$ is large for even $N$ and small for odd $N$, because an odd neutron is unpaired. Structure is hidden under this zigzag, so one goes on to $S_{2n}$.
 
 ## Two neutrons, $S_{2n}$
@@ -148,6 +154,10 @@ $$S_{2n}(N)=M(N-2)-M(N)+2M(n).$$
 {{figure:S2}}
 
 {{example:S2}}
+
+{{steps:S2}}
+
+{{cases:S2}}
 
 **How to read it.** $S_{2n}$ falls smoothly with $N$. A sudden drop marks a closure, a plateau or a rise marks the onset of deformation. The smooth part is $-2\,\partial_NM$ plus the constant.
 
@@ -169,6 +179,10 @@ $$\Delta^{(3)}_n(N)=\frac{(-1)^N}{2}\left[M(N-1)-2M(N)+M(N+1)\right]=\frac{(-1)^
 
 {{example:D3}}
 
+{{steps:D3}}
+
+{{cases:D3}}
+
 **How to read it.** The value contains pairing, level spacing (even $N$) and curvature of the background. The high peak at a closure is mainly the level spacing and must not be read as strong pairing.
 
 ## Four points
@@ -185,6 +199,10 @@ $$\Delta^{(4)}_n(N)=\frac{(-1)^N}{4}\left[M(N+1)-3M(N)+3M(N-1)-M(N-2)\right].$$
 
 {{example:D4}}
 
+{{steps:D4}}
+
+{{cases:D4}}
+
 ## Five points
 
 $$\Delta^{(5)}_n(N)=-\frac{(-1)^N}{8}\left[M(N+2)-4M(N+1)+6M(N)-4M(N-1)+M(N-2)\right].$$
@@ -198,6 +216,10 @@ $$\Delta^{(5)}_n(N)=-\frac{(-1)^N}{8}\left[M(N+2)-4M(N+1)+6M(N)-4M(N-1)+M(N-2)\r
 {{figure:D5}}
 
 {{example:D5}}
+
+{{steps:D5}}
+
+{{cases:D5}}
 
 **Which one to use?** $\Delta^{(5)}$ has the smallest background, $\Delta^{(3)}$ the best resolution and the clearest separation of even and odd $N$ {{ref:Bender2000}}. The manuscript builds on $\Delta^{(3)}$ because the two parities carry different physics.
 
@@ -219,6 +241,10 @@ The mass at $N-1$ appears twice with opposite sign and drops out. Four masses re
 
 {{example:R}}
 
+{{steps:R}}
+
+{{cases:R}}
+
 ## The central identity
 
 $$\boxed{\,R^{\mathrm{OES}}_n(N)=(-1)^NR_n(N)=\Delta^{(3)}_n(N)-\Delta^{(3)}_n(N-2)\,}$$
@@ -234,6 +260,10 @@ $M(N-1)$ cancels, and what is left is $s\left[M(N-2)-M(N)-\frac12M(N-3)+\frac12M
 {{figure:Roes}}
 
 {{example:Roes}}
+
+{{steps:Roes}}
+
+{{cases:Roes}}
 
 **How to read it.** Positive means that the staggering is larger at $N$ than at $N-2$. A peak of $\Delta^{(3)}$ at a closure $N_c$ appears twice, positive at $N_c$ and negative at $N_c+2$. Both signals carry the same information.
 
@@ -257,6 +287,10 @@ $$\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N+2)=M(N-2)-2M(N)+M(N+2).$$
 
 {{example:gap}}
 
+{{steps:gap}}
+
+{{cases:gap}}
+
 **How to read it.** A peak at even $N$ marks a closure. A negative value means that $S_{2n}$ rises with $N$, as at the onset of deformation. Reorientation or gain of deformation in one of the three nuclei also changes $\delta_{2n}$.
 
 ## Half-difference of the gap, $K$
@@ -274,6 +308,10 @@ $$K(N+\tfrac12)=R_n(N)+R_n(N+1)=\tfrac12\left[\delta_{2n}(N)-\delta_{2n}(N-1)\ri
 {{figure:K}}
 
 {{example:K}}
+
+{{steps:K}}
+
+{{cases:K}}
 
 **How to read it.** Positive $K$ means that the gap increases from $N-1$ to $N$. A closure gives a positive value followed by a negative one, because $\delta_{2n}$ rises to its peak and falls again. The onset of deformation gives a valley followed by a ridge. The value belongs to the half-integer position $N+\frac12$.
 
@@ -299,6 +337,10 @@ A correlation between $K$ and $\bar A$ is a statement about the spreads at the t
 
 {{example:Abar}}
 
+{{steps:Abar}}
+
+{{cases:Abar}}
+
 ## Curvature
 
 $$G_{\mathrm{OES}}(N_0)=\bar A(N_0+\tfrac52)-\bar A(N_0+\tfrac12)=\tfrac12\left[\delta_2^2\Delta^{(3)}(N_0)+\delta_2^2\Delta^{(3)}(N_0+1)\right],$$
@@ -313,6 +355,10 @@ with $\delta_2^2f(N)=f(N+2)-2f(N)+f(N-2)$.
 {{figure:G}}
 
 {{example:G}}
+
+{{steps:G}}
+
+{{cases:G}}
 
 **How to read it.** A negative value means that the staggering passes through a maximum. This is seen at the onset of deformation near $N=90$. The eight-mass window $N_0-3$ to $N_0+4$ also reacts to a closure anywhere inside it, so check the neighbourhood first.
 
@@ -329,6 +375,10 @@ $$T_n(N_c)=\Delta^{(3)}(N_c+2)-\Delta^{(3)}(N_c-2)=R^{\mathrm{OES}}(N_c)+R^{\mat
 {{figure:T}}
 
 {{example:T}}
+
+{{steps:T}}
+
+{{cases:T}}
 
 **Window means.** The mean of four successive increments is also a difference of end points,
 $$\tfrac14\sum_{j=0}^{3}R^{\mathrm{OES}}(a+j)=\tfrac14\left[\Delta^{(3)}(a+3)+\Delta^{(3)}(a+2)-\Delta^{(3)}(a-1)-\Delta^{(3)}(a-2)\right].$$
@@ -354,6 +404,10 @@ a $3\times3$ pattern. It does not change when $N$ and $Z$ are exchanged, except 
 
 {{example:CD}}
 
+{{steps:CD}}
+
+{{cases:CD}}
+
 **How to read it.** At odd $Z$ a negative value means that the odd proton reduces the neutron staggering. This holds for almost all measured nuclei. Near $N=Z$ the cusp contributes too.
 
 ## Its change
@@ -369,6 +423,10 @@ $$C_n(Z,N)=C_{\Delta,n}(Z,N)-C_{\Delta,n}(Z,N-2)=R^{\mathrm{OES}}(Z,N)-\tfrac12\
 {{figure:C}}
 
 {{example:C}}
+
+{{steps:C}}
+
+{{cases:C}}
 
 **How to read it.** Always give the starting value as well. For a negative $C_\Delta$, a positive $C$ means that the reduction becomes weaker.
 
@@ -387,6 +445,10 @@ $$\delta V_{pn}(Z,N)=-\tfrac14\left[M(Z,N)-M(Z,N-2)-M(Z-2,N)+M(Z-2,N-2)\right].$
 {{figure:Vpn}}
 
 {{example:Vpn}}
+
+{{steps:Vpn}}
+
+{{cases:Vpn}}
 
 **How to read it.** The value is large when the last protons and neutrons occupy orbits with similar spatial distribution. Around $^{208}$Pb it is large when both numbers are below or both above the closures {{ref:Cakirli2005}}.
 
@@ -414,6 +476,10 @@ For the cusp the central nucleus and the opposite corner have $N=Z$, and the oth
 {{figure:V1}}
 
 {{example:V1}}
+
+{{steps:V1}}
+
+{{cases:V1}}
 
 # Proton filters
 
@@ -473,6 +539,34 @@ The maps of the appendix show $f(N)-\frac12\left[f(N-2)+f(N+2)\right]$. It compa
 | BSkG4 {{ref:BSkG4}} | self-consistent, Skyrme functional on a spatial grid | 632 |
 
 A small mass rms does not guarantee correct filters. The errors of neighbouring nuclei may cancel or add. This is why each filter needs its own comparison, as in panel (d) of the figures.
+
+# Five chains worked out completely
+
+Each table gives all filters along one chain. Values in keV with one standard deviation. $K$ and $\bar A$ belong to $N+\frac12$. Read a table row by row and compare it with the comments below it.
+
+{{chains}}
+
+# How large are the effects?
+
+## Typical amounts
+
+The table uses all measured neutron filters with $Z\ge20$. "Near" means that a neutron closure 28, 50, 82 or 126 lies at most 2.5 neutrons from the center, "away" that it is at least five neutrons away. The columns give the median of the absolute value and the range that holds the central 90% of the values. The last column is the median uncertainty.
+
+{{amounts}}
+
+Three uses of this table:
+
+- **Is my value unusual?** Compare it with the range "away". $\delta_{2n}=1300$ keV is ordinary for a light nucleus and a clear gap at $N=152$, so also compare with neighbors in the same chain.
+- **Which filter is quiet?** Away from closures $\bar A$ has a small median, so a change of 100 keV already stands out.
+- **Is the uncertainty a problem?** Its median is 5 to 15 keV, well below the signals near closures. It matters for the most exotic nuclei at the end of a chain.
+
+## What precision is needed?
+
+To see an effect of size $E$ at three standard deviations, the filter needs $\sigma_F=E/3$. If all its masses have the same uncertainty, each needs $\sigma_m=E/(3\sqrt{\sum w^2})$.
+
+{{precision}}
+
+If one mass dominates, only that one has to be improved: $\sigma_m\approx E/(3|w|)$ with its own weight $w$.
 
 # How to interpret a signal
 

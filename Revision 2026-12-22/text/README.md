@@ -10,6 +10,8 @@ Edit here, then run script 4 (papers) or 10 (book and guide). 在此修改后运
 | `acknowledgments_*`, `data_*` | Acknowledgments, data availability | 致谢、数据可用性 |
 | `edits.py` | Single replacements in the 20 December text | 对 12 月 20 日文本的逐条替换 |
 | `book_*`, `steps_*` | Book of mass filters, step-by-step guide | 滤波量手册、逐步指南 |
+| `examples.py` | Worked cases of the book: region, chains and explanation of each case | 手册实例：区域、链及说明 |
+| `lines.py` | Explanations of lines, bands and symbols added to the captions | 图注中对线条、阴影带和符号的说明 |
 
 
 [Front page](../README.md) · [首页](../README%20ZH.md)
