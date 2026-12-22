@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np,pandas as pd
 B=Path(__file__).resolve().parents[1];R=B.parent;SRC=R/'downloads/submission/20261220_all_figures';OUT=B/'manuscript';OUT.mkdir(exist_ok=True)
 J=json.load(open(B/'results/numbers.json'));C=lambda n:pd.read_csv(B/'results'/n)
-SUP=runpy.run_path(str(B/'text/supplement.py'));ED=runpy.run_path(str(B/'text/edits.py'));EDIT,NOTE=ED['EDIT'],ED['NOTE']
+SUP=runpy.run_path(str(B/'text/supplement.py'));ED=runpy.run_path(str(B/'text/edits.py'));EDIT,NOTE=ED['EDIT'],ED['NOTE'];LIN=runpy.run_path(str(B/'text/lines.py'))
 i0=lambda x:f'{x:.0f}'.replace('-','$-$') if round(x) else '0'
 iv=lambda a,b:'---' if a!=a else f'$[{a:.0f},{b:.0f}]$'
 def tabular(cols,head,rows):return '\\begin{tabular}{'+cols+'}\n\\toprule\n'+head+'\\\\\n\\midrule\n'+'\\\\\n'.join(rows)+'\\\\\n\\bottomrule\n\\end{tabular}'
@@ -143,10 +143,11 @@ def build(L):
         er+=f' The rms deviations of WS4~\\cite{{WS4}}, HFB-27~\\cite{{HFB27}}, FRDM-2012~\\cite{{FRDM2012}} and BSkG4~\\cite{{BSkG4}} in the two chains are {w:.0f}, {b:.0f}, {fr:.0f} and {g:.0f}~keV.'+x[0]
         zr+=f'两条链中 WS4~\\cite{{WS4}}、HFB-27~\\cite{{HFB27}}、FRDM-2012~\\cite{{FRDM2012}} 和 BSkG4~\\cite{{BSkG4}} 的均方根偏差为 {w:.0f}、{b:.0f}、{fr:.0f} 和 {g:.0f}~keV。'+x[1].strip()
         c=(zt+'。'+SUP['COMMON'][1]) if zh else (et+'. '+SUP['COMMON'][0])
+        c+=LIN['COMMON3D'][zh]+(LIN['DIAG'][zh] if f in('S09','S10','S11') else '')
         if f in SUP['G']:c+=SUP['GUIDE'][zh].replace('@',SUP['G'][f].replace(' and ',' 和 ') if zh else SUP['G'][f])
         if f in SUP['ASINH']:c+=(f"颜色按 $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$ 标度。" if zh else f"Colors scale as $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$, heights are linear. ")
         c+=(zr+'质量取自文献~\\cite{AME2026b,Wang2021}，可在文献~\\cite{JYUchart} 中交互绘制。') if zh else er+' Masses from Refs.~\\cite{AME2026b,Wang2021}. Interactive version in Ref.~\\cite{JYUchart}.'
-        figs.append(f'\\begin{{figure*}}[p]\n\\centering\n\\includegraphics[width=.96\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n\\end{{figure*}}\n')
+        figs.append(f'\\begin{{figure*}}[p]\n\\centering\n\\includegraphics[width=.94\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n\\end{{figure*}}\n')
       return ''.join(figs)
     s=fill(X('supplement'))+put(fill(X('cases')));s=s.replace('%%CASEFIGURES%%',captions(SUP['CASE3D'])).replace('%%FIGURES%%',captions(SUP['S'])).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))
     t=t.replace('\\end{thebibliography}','\\end{thebibliography}\n\n'+s)
@@ -160,6 +161,22 @@ def build(L):
     t=t[:i]+h+''.join(D[k].rstrip('\n')+'\n' for k in seq)+t[j:]
     assert '@@' not in t and '%%' not in t
     lab=re.findall(r'\\label\{([^}]+)\}',t);ref=set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}',t));assert len(lab)==len(set(lab)),[x for x in lab if lab.count(x)>1];assert not ref-set(lab),ref-set(lab)
+    # ---- explain every line, band and marker (text/lines.py) ----
+    t=sub(t,*LIN['SWAP'][L],n=1)
+    t=re.sub(r'\\includegraphics\[[^\]]*\]\{figC_chains\}',lambda m:'\\includegraphics[width=.93\\textwidth]{figC_chains}',t)      # leaves room for the longer caption
+    for f,x in LIN['ADD'].items():
+        i=t.index('{'+f+'}');i=t.index('\\caption{',i)+8;d=0
+        for j in range(i,len(t)):
+            d+=(t[j]=='{')-(t[j]=='}')
+            if d==0:break
+        t=t[:j].rstrip()+('' if zh else ' ')+x[zh]+t[j:]
+    i=t.index('\\label{fig:K90}');i=t.rindex('$x=90$',0,i);i=max(t.rfind('Dashed lines at',0,i),t.rfind('。',0,i)+1);t=t[:i]+LIN['COMMON3D'][zh]+t[i:]
+    if L=='EN':                                     # one spelling (American) throughout; the reference list is not touched
+        i,j=t.index('\\begin{thebibliography}'),t.index('\\end{thebibliography}')
+        def us(x):
+            for a,b in (('eighbour','eighbor'),('olour','olor'),('ehaviour','ehavior'),('avour','avor'),('entred','entered'),('entres','enters'),('entre','enter'),('odelled','odeled'),('nalysed','nalyzed'),('ormalis','ormaliz'),('arametris','arametriz')):x=re.sub(r'(?<=\w)'+a if a[0]!='e' or a in('eighbour','ehaviour','entred','entres','entre') else a,b,x)
+            return x
+        t=us(t[:i])+t[i:j]+us(t[j:]).replace('``Color','``Colour')     # the button on the website is called Colour by
     (OUT/L).mkdir(exist_ok=True);(OUT/L/f'OES_{L}.tex').write_text(t,encoding='utf8')
     q,n=parentheses(t);(OUT/L/f'OES_{L}_parentheses.tex').write_text(q,encoding='utf8');print(L,n,'values in the parentheses version')
     with zipfile.ZipFile(SRC/f'OES_{L}_submission.zip') as z:

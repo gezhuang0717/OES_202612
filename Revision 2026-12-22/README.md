@@ -1,57 +1,145 @@
-# Revision of 22 December 2026 · 2026 年 12 月 22 日修订
+# OES mass-filter paper: revision of 22–23 December 2026
 
-| File · 文件 | English | 中文 |
+**English** · [中文](README%20ZH.md)
+
+Everything for the paper is in this folder: the manuscripts, every figure with its data and program, the statistics, a book that derives all filters, and a guide to redo it all. Masses are from AME2026.
+
+## I want to …
+
+| Task | Open |
+|---|---|
+| read the paper | [Paper, PDF](manuscript/EN/OES_EN.pdf) |
+| see what changed | [What changed.md](What%20changed.md) · [changes marked, PDF](manuscript/Changes%20since%2020%20December%20EN.pdf) |
+| see all figures | [Figure atlas](Figure%20atlas.md) |
+| understand a filter | [Book of mass filters](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) |
+| redo a figure or everything | [Step-by-step guide](Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) |
+| change a figure | [Manual](Manual%20EN.md) |
+| get the numbers behind a figure | table of figures below |
+| submit the paper | [ZIP](manuscript/OES_EN_submission.zip) |
+| find any file | [File list.csv](File%20list.csv) |
+
+## Documents
+
+| Document | Files |
+|---|---|
+| Paper, main version, 1093.2 ± 4.1 | [PDF](manuscript/EN/OES_EN.pdf) · [TEX](manuscript/EN/OES_EN.tex) · [ZIP](manuscript/OES_EN_submission.zip) |
+| Paper, second version, 1093.2(41) | [PDF](manuscript/EN/OES_EN_parentheses.pdf) · [TEX](manuscript/EN/OES_EN_parentheses.tex) · [ZIP](manuscript/OES_EN_parentheses_submission.zip) |
+| Book of mass filters | [PDF](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) · [DOCX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.docx) · [HTML](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.html) · [MD](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.md) · [TEX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.tex) |
+| Step-by-step guide | [PDF](Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) · [DOCX](Book%20of%20mass%20filters/Step%20by%20step%20EN.docx) · [HTML](Book%20of%20mass%20filters/Step%20by%20step%20EN.html) · [MD](Book%20of%20mass%20filters/Step%20by%20step%20EN.md) · [TEX](Book%20of%20mass%20filters/Step%20by%20step%20EN.tex) |
+| Manual for changing figures and text | [MD](Manual%20EN.md) |
+
+## How to use the programs
+
+Download, install the packages, and go to the code folder (details for Windows, macOS and Linux are in the step-by-step guide):
+
+```
+git clone --depth 1 --branch claude/revision-2026-12-22 https://github.com/gezhuang0717/OES_202612.git
+cd OES_202612
+pip install -r "Revision 2026-12-22/code/requirements.txt"
+cd "Revision 2026-12-22/code"
+```
+
+| To | Type |
+|---|---|
+| calculate one filter, here K for ¹³²Sn | `python "11 calculate one filter.py" K 50 82` |
+| redraw one figure, here S6 | `python "2 plot 3D examples.py" S06` |
+| check all values | `python "12 independent check.py"` |
+| redo everything | `sh "run all.sh"` |
+
+## Figures: picture, data, program
+
+Run the program in the folder `code`. Add the name in brackets to draw only that figure with programs 2 and 7.
+
+| Fig. | What it shows | Picture | Data | Program |
+|---|---|---|---|---|
+| 1 | Weights and frequency response of the filters | [PDF](manuscript/EN/figures/fig1_kernels.pdf) · [PNG](figure%20previews/Figure%201.png) | [CSV](data%20for%20main%20figures/fig1_kernels.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 2 | OES filters compared with the usual indicators; model scores | [PDF](manuscript/EN/figures/figB_comparison.pdf) · [PNG](figure%20previews/Figure%202.png) | [CSV](data%20for%20main%20figures/figB_comparison.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 3 | Four filters on the nuclide chart | [PDF](manuscript/EN/figures/fig2_maps_neutron.pdf) · [PNG](figure%20previews/Figure%203.png) | [CSV](data%20for%20main%20figures/fig2_maps_neutron.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 4 | Six regions, three chains each, AME2026 | [PDF](manuscript/EN/figures/figC_chains.pdf) · [PNG](figure%20previews/Figure%204.png) | [CSV](data%20for%20main%20figures/figC_chains.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 5 | Six chains with the four models | [PDF](manuscript/EN/figures/figC_models.pdf) · [PNG](figure%20previews/Figure%205.png) | [CSV](data%20for%20main%20figures/figC_models.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 6 | Staggering around shell closures | [PDF](manuscript/EN/figures/figD6_closures.pdf) · [PNG](figure%20previews/Figure%206.png) | [CSV](data%20for%20main%20figures/figD6_closures.csv) | [3](code/3%20plot%20figures%206%208%20and%20S15.py) |
+| 7 | Change T_n across the closures, 60 chains | [PDF](manuscript/EN/figures/endpoint.pdf) · [PNG](figure%20previews/Figure%207.png) | [CSV](data%20for%20main%20figures/endpoint.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 8 | Even N and odd N scatter differently | [PDF](manuscript/EN/figures/figE6_parity.pdf) · [PNG](figure%20previews/Figure%208.png) | [CSV](data%20for%20main%20figures/figE6_parity.csv) | [3](code/3%20plot%20figures%206%208%20and%20S15.py) |
+| 9 | Odd-proton contrast against δVpn | [PDF](manuscript/EN/figures/figF6_pn.pdf) · [PNG](figure%20previews/Figure%209.png) | [CSV](data%20for%20main%20figures/figF6_pn.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 10 | Odd-proton contrast near ⁵⁶Ni, ¹³²Sn, ²⁰⁸Pb | [PDF](manuscript/EN/figures/figG6_odd_proton.pdf) · [PNG](figure%20previews/Figure%2010.png) | [CSV](data%20for%20main%20figures/figG6_odd_proton.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 11 | Effect of recent mass measurements | [PDF](manuscript/EN/figures/figJ7_recent.pdf) · [PNG](figure%20previews/Figure%2011.png) | [CSV](data%20for%20main%20figures/figJ7_recent.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| 12 | Shell-gap change near N = 90 [K90] | [PDF](manuscript/EN/figures/K90.pdf) · [PNG](figure%20previews/Figure%2012.png) | [CSV](data%20for%203D%20figures/K90.csv) | [2](code/2%20plot%203D%20examples.py) |
+| 13 | AME2020 to AME2026: largest changes | [PDF](manuscript/EN/figures/figI6_screen.pdf) · [PNG](figure%20previews/Figure%2013.png) | [CSV](data%20for%20main%20figures/figI6_screen.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| S1 | Δ³ around N = 82 [S01] | [PDF](manuscript/EN/figures/S01.pdf) · [PNG](figure%20previews/Figure%20S1.png) | [CSV](data%20for%203D%20figures/S01.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S2 | Shell gap, S to Co (N = 28, 32) [S02] | [PDF](manuscript/EN/figures/S02.pdf) · [PNG](figure%20previews/Figure%20S2.png) | [CSV](data%20for%203D%20figures/S02.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S3 | OES increment around N = 50 [S03] | [PDF](manuscript/EN/figures/S03.pdf) · [PNG](figure%20previews/Figure%20S3.png) | [CSV](data%20for%203D%20figures/S03.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S4 | OES increment around N = 126 [S04] | [PDF](manuscript/EN/figures/S04.pdf) · [PNG](figure%20previews/Figure%20S4.png) | [CSV](data%20for%203D%20figures/S04.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S5 | K near N = 60 [S05] | [PDF](manuscript/EN/figures/S05.pdf) · [PNG](figure%20previews/Figure%20S5.png) | [CSV](data%20for%203D%20figures/S05.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S6 | Mean increment Ā near N = 90 [S06] | [PDF](manuscript/EN/figures/S06.pdf) · [PNG](figure%20previews/Figure%20S6.png) | [CSV](data%20for%203D%20figures/S06.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S7 | Odd-proton contrast around ¹³²Sn [S07] | [PDF](manuscript/EN/figures/S07.pdf) · [PNG](figure%20previews/Figure%20S7.png) | [CSV](data%20for%203D%20figures/S07.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S8 | Odd-proton contrast around ²⁰⁸Pb [S08] | [PDF](manuscript/EN/figures/S08.pdf) · [PNG](figure%20previews/Figure%20S8.png) | [CSV](data%20for%203D%20figures/S08.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S9 | δVpn near N = Z [S09] | [PDF](manuscript/EN/figures/S09.pdf) · [PNG](figure%20previews/Figure%20S9.png) | [CSV](data%20for%203D%20figures/S09.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S10 | OES increment near N = Z [S10] | [PDF](manuscript/EN/figures/S10.pdf) · [PNG](figure%20previews/Figure%20S10.png) | [CSV](data%20for%203D%20figures/S10.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S11 | ⁸⁰Y in AME2020 and AME2026 [S11] | [PDF](manuscript/EN/figures/S11.pdf) · [PNG](figure%20previews/Figure%20S11.png) | [CSV](data%20for%203D%20figures/S11.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S12 | Shell gap minus liquid drop LD9 [S12] | [PDF](manuscript/EN/figures/S12.pdf) · [PNG](figure%20previews/Figure%20S12.png) | [CSV](data%20for%203D%20figures/S12.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S13 | Proton OES increment around Z = 82 [S13] | [PDF](manuscript/EN/figures/S13.pdf) · [PNG](figure%20previews/Figure%20S13.png) | [CSV](data%20for%203D%20figures/S13.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S14 | Curvature G beyond N = 82 [S14] | [PDF](manuscript/EN/figures/S14.pdf) · [PNG](figure%20previews/Figure%20S14.png) | [CSV](data%20for%203D%20figures/S14.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S15 | Parity ratio against the N − Z limit | [PDF](manuscript/EN/figures/S15.pdf) · [PNG](figure%20previews/Figure%20S15.png) | [CSV](data%20for%20main%20figures/S15.csv) | [3](code/3%20plot%20figures%206%208%20and%20S15.py) |
+| S16 | AME2026 uncertainties and liquid-drop errors | [PDF](manuscript/EN/figures/LD_cov.pdf) · [PNG](figure%20previews/Figure%20S16.png) | [CSV](data%20for%20main%20figures/LD_cov.csv) | [9](code/9%20draw%20other%20main%20figures.sh) |
+| S17 | Shell gaps at nine neutron numbers [S17] | [PDF](manuscript/EN/figures/S17.pdf) · [PNG](figure%20previews/Figure%20S17.png) | [CSV](data%20for%20published%20cases/S17.csv) | [7](code/7%20plot%20published%20cases.py) |
+| S18 | δVpn in published cases [S18] | [PDF](manuscript/EN/figures/S18.pdf) · [PNG](figure%20previews/Figure%20S18.png) | [CSV](data%20for%20published%20cases/S18.csv) | [7](code/7%20plot%20published%20cases.py) |
+| S19 | Onset of deformation, N = 60 and 90 [S19] | [PDF](manuscript/EN/figures/S19.pdf) · [PNG](figure%20previews/Figure%20S19.png) | [CSV](data%20for%20published%20cases/S19.csv) | [7](code/7%20plot%20published%20cases.py) |
+| S20 | Δ³ in published cases [S20] | [PDF](manuscript/EN/figures/S20.pdf) · [PNG](figure%20previews/Figure%20S20.png) | [CSV](data%20for%20published%20cases/S20.csv) | [7](code/7%20plot%20published%20cases.py) |
+| S21 | Island of inversion, N = 20 [S21] | [PDF](manuscript/EN/figures/S21.pdf) · [PNG](figure%20previews/Figure%20S21.png) | [CSV](data%20for%203D%20figures/S21.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S22 | Deformed gap N = 152 [S22] | [PDF](manuscript/EN/figures/S22.pdf) · [PNG](figure%20previews/Figure%20S22.png) | [CSV](data%20for%203D%20figures/S22.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S23 | δVpn around ²⁰⁸Pb [S23] | [PDF](manuscript/EN/figures/S23.pdf) · [PNG](figure%20previews/Figure%20S23.png) | [CSV](data%20for%203D%20figures/S23.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S24 | Δ³ in the rare earths [S24] | [PDF](manuscript/EN/figures/S24.pdf) · [PNG](figure%20previews/Figure%20S24.png) | [CSV](data%20for%203D%20figures/S24.csv) | [2](code/2%20plot%203D%20examples.py) |
+| S25 | Four models, chain by chain [S25] | [PDF](manuscript/EN/figures/S25.pdf) · [PNG](figure%20previews/Figure%20S25.png) | [CSV](data%20for%20published%20cases/S25.csv) | [7](code/7%20plot%20published%20cases.py) |
+| S26 | Model errors as a heat map [S26] | [PDF](manuscript/EN/figures/S26.pdf) · [PNG](figure%20previews/Figure%20S26.png) | [CSV](data%20for%20published%20cases/S26.csv) | [7](code/7%20plot%20published%20cases.py) |
+
+## Programs
+
+| Program | Does | Writes |
 |---|---|---|
-| Manuscript PDF · 稿件 | [OES_EN.pdf](manuscript/EN/OES_EN.pdf) (67 p.) | [OES_ZH.pdf](manuscript/ZH/OES_ZH.pdf) (63 页) |
-| Second version, AME values as 1093.2(41) · 括号版 | [PDF](manuscript/EN/OES_EN_parentheses.pdf) · [TeX](manuscript/EN/OES_EN_parentheses.tex) · [ZIP](manuscript/OES_EN_parentheses_submission.zip) | [PDF](manuscript/ZH/OES_ZH_parentheses.pdf) · [TeX](manuscript/ZH/OES_ZH_parentheses.tex) · [ZIP](manuscript/OES_ZH_parentheses_submission.zip) |
-| TeX (main, 1093.2 ± 4.1 · 主版本) | [OES_EN.tex](manuscript/EN/OES_EN.tex) | [OES_ZH.tex](manuscript/ZH/OES_ZH.tex) |
-| Submission ZIP · 投稿包 | [OES_EN_submission.zip](manuscript/OES_EN_submission.zip) | [OES_ZH_submission.zip](manuscript/OES_ZH_submission.zip) |
-| Changes marked · 修改标记 | [Changes since 20 December EN.pdf](manuscript/Changes%20since%2020%20December%20EN.pdf) | — |
-| **All figures with captions, scripts and data · 图集** | [Figure atlas.md](Figure%20atlas.md) | 同左 |
-| **Step-by-step guide: download, run, change · 逐步复现指南** | [PDF](Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) · [DOCX](Book%20of%20mass%20filters/Step%20by%20step%20EN.docx) · [HTML](Book%20of%20mass%20filters/Step%20by%20step%20EN.html) · [MD](Book%20of%20mass%20filters/Step%20by%20step%20EN.md) · [TEX](Book%20of%20mass%20filters/Step%20by%20step%20EN.tex) | [PDF](Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) · [DOCX](Book%20of%20mass%20filters/Step%20by%20step%20ZH.docx) · [HTML](Book%20of%20mass%20filters/Step%20by%20step%20ZH.html) · [MD](Book%20of%20mass%20filters/Step%20by%20step%20ZH.md) · [TEX](Book%20of%20mass%20filters/Step%20by%20step%20ZH.tex) |
-| **Book of mass filters: derivations, meaning, examples · 滤波量手册：推导、含义、算例** | [PDF](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) · [DOCX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.docx) · [HTML](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.html) · [MD](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.md) · [TEX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.tex) | [PDF](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) · [DOCX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.docx) · [HTML](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.html) · [MD](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.md) · [TEX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.tex) |
-| How to redo and change everything · 复现与修改 | [Manual EN.md](Manual%20EN.md) | [Manual ZH.md](Manual%20ZH.md) |
-| All files · 文件清单 | [File list.csv](File%20list.csv) | 同左 |
+| [1 statistics.py](code/1%20statistics.py) | All statistics: closures, parity ratio, liquid drop, ⁸⁰Y | results/ |
+| [2 plot 3D examples.py](code/2%20plot%203D%20examples.py) | Figs. 12, S1–S14, S21–S24 | figures/, data for 3D figures/ |
+| [3 plot figures 6 8 and S15.py](code/3%20plot%20figures%206%208%20and%20S15.py) | Figs. 6, 8, S15 | figures/, data for main figures/ |
+| [4 build manuscript.py](code/4%20build%20manuscript.py) | TeX files of the four manuscripts | manuscript/ |
+| [5 check numbers.py](code/5%20check%20numbers.py) | 412 numbers in the text against the data | screen |
+| [6 make model masses.py](code/6%20make%20model%20masses.py) | One table with the four models | inputs/model_masses.csv |
+| [7 plot published cases.py](code/7%20plot%20published%20cases.py) | Figs. S17–S20, S25, S26 | figures/, data for published cases/ |
+| [8 atlas file list and ZIPs.py](code/8%20atlas%20file%20list%20and%20ZIPs.py) | Figure atlas, file list, submission ZIPs | Figure atlas.md, File list.csv |
+| [9 draw other main figures.sh](code/9%20draw%20other%20main%20figures.sh) | Figs. 1–5, 7, 9–11, 13, S16 | figures/, data for main figures/ |
+| [10 build book.py](code/10%20build%20book.py) | Book of mass filters and step-by-step guide | Book of mass filters/ |
+| [11 calculate one filter.py](code/11%20calculate%20one%20filter.py) | One filter for one nucleus, every step shown | screen |
+| [12 independent check.py](code/12%20independent%20check.py) | Recalculates 185,702 values from the original mass tables with separate code | results/independent check.txt |
+| [13 check tables and captions.py](code/13%20check%20tables%20and%20captions.py) | Tables, captions, English against Chinese | screen |
+| [14 write READMEs.py](code/14%20write%20READMEs.py) | These front pages | README files |
+| [restyle.py](code/restyle.py) | Common look: closed frame, ticks inside | used by 2, 3, 7, 9, 10 |
+| [run all.sh](code/run%20all.sh) | Everything in the right order, about 4 minutes | all folders |
 
-Base text: the 20 December submission, with the author block, shorter abstract and acknowledgments of the version Zhuang sent on 22 December. Nothing in the older folders was changed. 以 12 月 20 日投稿版为底本，并入作者 12 月 22 日发来的作者信息、较短摘要和致谢。旧文件夹未作改动。
+## Folders
 
-## What changed · 主要修改
-1. **Closures (Sec. VI).** The quantity is stated exactly (Eq. 27): staggering 1–2 neutrons from the closure compared with 5–6 neutrons away. New Table VI gives the four levels. Intervals are Student t instead of bootstrap, because there are only 5–21 chains. The cross-shell difference T_n moved here from the liquid-drop section.
-2. **Parity contrast (Sec. VII).** Main sample N−Z ≥ 4 (1480 pairs): 1.40 [1.23, 1.60]. All 1525 pairs: 1.32 [1.08, 1.60], Table S2. The 84 keV scale is no longer a result. A direct test excludes independent fluctuations.
-3. **Liquid drop.** Moved to Appendix S3. The main text states that neither fit predicts the increments better than their mean.
-4. **80Y and 68As.** Table S1 and Fig. S11 trace the change to 80Zr, 79Y and 81Zr. 80Zr uses AME2026 only. H4 rewritten.
-5. **Notation.** Covariance Σ (was C), exponent κ (was p), background b, slope β and noise gain Γ (all were g), change 𝒟 (was D).
-6. **Appendix after the references.** 18 three-dimensional examples, Figs. S15–S20, S25, S26 and Tables S1–S7. Every 3D figure now shows the quantity in several styles (columns, ridges, map with named critical points, local peaks and dips) and compares two chains with all four models: WS4, HFB-27, FRDM-2012 and BSkG4. Data availability and captions cite the JYU chart and atlas.
-7. **References** are numbered in order of first citation (110 entries).
-8. **New Appendix S4: published cases recomputed with AME2026 · 新附录 S4.** Shell gaps at N = 20, 28, 32, 34, 40, 50, 82, 126 and 152 (S17), δVpn along N = Z and around ¹³²Sn and ²⁰⁸Pb (S18), onset of deformation at N = 60 and 90 (S19), pairing in the rare earths, near ¹⁰⁰Sn and in light Pt–Hg–Pb (S20), 3D views S21–S24, the four models chain by chain (S25), a heat map of model errors (S26) and Table S7. Nine references added: Chaudhuri 2013, Meisel 2015, Michimasa 2018, Guénaut 2007, Mougeot 2018, Welker 2017, Wang 2023, Chen 2009, Mougeot 2021. They were checked from abstracts and bibliographic records, not the full papers.
+Each folder has its own README that explains its files.
 
-9. **All main figures in the common style · 正文图统一样式.** The plotted values are the same as before. One colour per element, filter or model. Fig. 12 (N = 90) now also shows AME2020 and the four models.
-10. **Two versions of the uncertainties · 两种不确定度写法.** Main version 1093.2 ± 4.1, second version 1093.2(41). Fit results keep ±.
+| Folder | Contents |
+|---|---|
+| [manuscript](manuscript/README.md) | The papers: PDF, TeX, submission ZIPs, marked changes |
+| [Book of mass filters](Book%20of%20mass%20filters/README.md) | Book of derivations and step-by-step guide |
+| [code](code/README.md) | All programs |
+| [figures](figures/README.md) | All figures as PDF, English and Chinese |
+| [figure previews](figure%20previews/README.md) | The same figures as PNG |
+| [data for main figures](data%20for%20main%20figures/README.md) | Plotted values of Figs. 1–11, 13, S15, S16 |
+| [data for 3D figures](data%20for%203D%20figures/README.md) | Plotted values of Figs. 12, S1–S14, S21–S24 |
+| [data for published cases](data%20for%20published%20cases/README.md) | Plotted values of Figs. S17–S20, S25, S26 |
+| [inputs](inputs/README.md) | Input tables prepared for the programs |
+| [results](results/README.md) | Results of the statistics and checks |
+| [text](text/README.md) | Text blocks of the papers, book and guide |
 
-11. **Book and step-by-step guide · 手册与逐步指南.** 16 filters derived one by one, each with a worked AME2026 example, plus 8 exercises. 76 checks of the formulas and values run before the book is built ([list](Book%20of%20mass%20filters/checks.txt)). 逐一推导 16 个滤波量，各附 AME2026 算例，另有 8 道习题；生成前自动完成 76 项检验。
+## Checks
 
-## Numbers that changed · 改变的数值
-| Quantity | 20 December | 22 December |
-|---|---|---|
-| Simultaneous interval N=50 / 82 / 126 (keV) | [79,197] / [84,173] / [86,238] | [55,226] / [69,187] / [54,273] |
-| σO/σE | 1.32 [1.08, 1.61], all pairs | 1.40 [1.23, 1.60], N−Z ≥ 4 |
-| σO/σE at 5 keV or better | 1.14 [0.79, 1.70] | 1.51 [1.28, 1.73] |
-| σO/σE even Z / odd Z | 1.05 / 1.68 | 1.46 / 1.35 |
+- Every filter value, uncertainty and model value in the figures was recalculated from the original mass tables with separate code: 185,702 values, no difference beyond rounding ([report](results/independent%20check.txt)).
+- 412 numbers in the text and 542 in tables and captions agree with the data. English and Chinese contain the same numbers.
+- The formulas in the book pass 76 checks ([list](Book%20of%20mass%20filters/checks.txt)).
+- ⁸⁰Zr is taken from AME2026 only.
 
-## Still open · 尚待处理
-- The AI-use statement (Zhuang adds it). Shortening of the abstract and contents (decided later).
-- Original passages of 10 references (13 uses) remain unread: [outstanding.csv](../Literature/evidence/full_text/outstanding.csv).
-- The filters of the 18 new examples are in the interactive chart, but not yet as ready-made 3D pages: [Website brief.md](Website%20brief.md).
+## Still open
 
-## Figure, script, data · 图、程序、数据
-| Figure | Script | Input | Command |
-|---|---|---|---|
-| 6, 8, S15 | code/3 plot figures 6 8 and S15.py | results/, inputs/ | `python "3 plot figures 6 8 and S15.py"` |
-| S1–S14, S21–S24 | code/2 plot 3D examples.py | LD2026/input, UQ/data/filters.csv, inputs/model_masses.csv | `python "2 plot 3D examples.py" S06` |
-| S17–S20, S25, S26 | code/7 plot published cases.py | LD2026/input, inputs/model_masses.csv | `python "7 plot published cases.py" S18` |
-| 1–5, 7, 9–11, 13, S16 | code/9 draw other main figures.sh, code/restyle.py | archives and folders of this repository | `sh "9 draw other main figures.sh"` |
-| 12 | code/2 plot 3D examples.py | LD2026/input, inputs/model_masses.csv | `python "2 plot 3D examples.py" K90` |
-| Book figures · 手册插图 | code/10 build book.py | LD2026/input, inputs/model_masses.csv | `python "10 build book.py"` |
-| One filter, no figure · 单个滤波量 | code/11 calculate one filter.py | same · 同上 | `python "11 calculate one filter.py" K 50 82` |
-
-Every plotted value · 全部绘图数据: `data for 3D figures/`, `data for published cases/`, `data for main figures/`, `results/`. One line per figure with its own script and data file: [Figure atlas.md](Figure%20atlas.md).
+- AI-use statement: Zhuang adds it. Shortening of the abstract and contents: decided later.
+- The original passages of 10 references (13 uses) have not been read: [list](../Literature/evidence/full_text/outstanding.csv).
+- Ready-made 3D pages on the website for the 18 new examples: [brief](Website%20brief.md).

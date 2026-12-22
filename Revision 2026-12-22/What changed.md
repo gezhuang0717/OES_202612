@@ -1,0 +1,31 @@
+# What changed since 20 December 2026 · 自 12 月 20 日以来的修改
+
+[Back to the front page](README.md) · [返回首页](README%20ZH.md)
+
+Base text: the 20 December submission, with the author block, shorter abstract and acknowledgments of the version Zhuang sent on 22 December. Nothing in the older folders was changed. 以 12 月 20 日投稿版为底本，并入作者 12 月 22 日发来的作者信息、较短摘要和致谢。旧文件夹未作改动。
+
+## What changed · 主要修改
+1. **Closures (Sec. VI).** The quantity is stated exactly (Eq. 27): staggering 1–2 neutrons from the closure compared with 5–6 neutrons away. New Table VI gives the four levels. Intervals are Student t instead of bootstrap, because there are only 5–21 chains. The cross-shell difference T_n moved here from the liquid-drop section.
+2. **Parity contrast (Sec. VII).** Main sample N−Z ≥ 4 (1480 pairs): 1.40 [1.23, 1.60]. All 1525 pairs: 1.32 [1.08, 1.60], Table S2. The 84 keV scale is no longer a result. A direct test excludes independent fluctuations.
+3. **Liquid drop.** Moved to Appendix S3. The main text states that neither fit predicts the increments better than their mean.
+4. **80Y and 68As.** Table S1 and Fig. S11 trace the change to 80Zr, 79Y and 81Zr. 80Zr uses AME2026 only. H4 rewritten.
+5. **Notation.** Covariance Σ (was C), exponent κ (was p), background b, slope β and noise gain Γ (all were g), change 𝒟 (was D).
+6. **Appendix after the references.** 18 three-dimensional examples, Figs. S15–S20, S25, S26 and Tables S1–S7. Every 3D figure now shows the quantity in several styles (columns, ridges, map with named critical points, local peaks and dips) and compares two chains with all four models: WS4, HFB-27, FRDM-2012 and BSkG4. Data availability and captions cite the JYU chart and atlas.
+7. **References** are numbered in order of first citation (110 entries).
+8. **New Appendix S4: published cases recomputed with AME2026 · 新附录 S4.** Shell gaps at N = 20, 28, 32, 34, 40, 50, 82, 126 and 152 (S17), δVpn along N = Z and around ¹³²Sn and ²⁰⁸Pb (S18), onset of deformation at N = 60 and 90 (S19), pairing in the rare earths, near ¹⁰⁰Sn and in light Pt–Hg–Pb (S20), 3D views S21–S24, the four models chain by chain (S25), a heat map of model errors (S26) and Table S7. Nine references added: Chaudhuri 2013, Meisel 2015, Michimasa 2018, Guénaut 2007, Mougeot 2018, Welker 2017, Wang 2023, Chen 2009, Mougeot 2021. They were checked from abstracts and bibliographic records, not the full papers.
+
+9. **Figure style · 图的样式.** Figs. 1–5, 7, 9–11, 13 and S16 have their original look: closed black frame, ticks inside, (a) (b) (c), original colours. The redesigned Figs. 6, 8, 12 and all appendix figures follow the same style. An open-frame style tried on 22 December was dropped. 图 1–5、7、9–11、13 和 S16 恢复原样（封闭黑框、内刻度、原配色）；重新设计的图 6、8、12 及全部附录图采用同一样式。Fig. 12 (N = 90) now also shows AME2020 and the four models.
+10. **Two versions of the uncertainties · 两种不确定度写法.** Main version 1093.2 ± 4.1, second version 1093.2(41). Fit results keep ±.
+
+11. **Book and step-by-step guide · 手册与逐步指南.** 16 filters derived one by one, each with a worked AME2026 example, plus 8 exercises. 76 checks of the formulas and values run before the book is built ([list](Book%20of%20mass%20filters/checks.txt)). 逐一推导 16 个滤波量，各附 AME2026 算例，另有 8 道习题；生成前自动完成 76 项检验。
+
+12. **Captions (23 December) · 图注.** Every line, band, frame and symbol is now explained, with the neutron or proton number of each dashed line. Corrected: the caption of Fig. 9 gave the meaning of the colours in (a) for (b) as well. American spelling throughout. 逐一说明图中的线条、阴影带、方框和符号，并给出各虚线对应的中子数或质子数。更正：图 9 图注原把 (a) 的颜色含义也用于 (b)。
+13. **Independent check (23 December) · 独立核对.** 185,702 plotted and tabulated values recalculated from the original mass tables with separate code. One correction: in Fig. S12 (d) the local peak or dip was formed before subtracting LD9, now after (change below 0.9 keV). The data files of Figs. 6 and 8 were missing and are added. 用独立代码由原始质量表重算 185702 个值。一处更正：图 S12 (d) 的局部峰谷现于扣除 LD9 后计算（变化小于 0.9 keV）。补上图 6、图 8 的数据文件。
+
+## Numbers that changed · 改变的数值
+| Quantity | 20 December | 22 December |
+|---|---|---|
+| Simultaneous interval N=50 / 82 / 126 (keV) | [79,197] / [84,173] / [86,238] | [55,226] / [69,187] / [54,273] |
+| σO/σE | 1.32 [1.08, 1.61], all pairs | 1.40 [1.23, 1.60], N−Z ≥ 4 |
+| σO/σE at 5 keV or better | 1.14 [0.79, 1.70] | 1.51 [1.28, 1.73] |
+| σO/σE even Z / odd Z | 1.05 / 1.68 | 1.46 / 1.35 |

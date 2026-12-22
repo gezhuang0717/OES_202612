@@ -5,8 +5,8 @@
 # Figures 2 and 3: Literature/axes/figures.py.  7: analysis/endpoint.py.  S16: V45/atlas.py.
 # Output: ../figures/<name>_EN.pdf and _ZH.pdf, plotted values in ../data for main figures/<name>.csv
 set -e
-H=$(cd "$(dirname "$0")" && pwd); F="$H/../figures"; export FIGURE_DATA="$H/../data for main figures"; mkdir -p "$FIGURE_DATA"
-ROOT=$(cd "$H/../.." && pwd); W=$(mktemp -d); export MPLBACKEND=Agg
+H=$(cd "$(dirname "$0")" && pwd); F="$H/../figures"; D="$H/../data for main figures"; mkdir -p "$D"
+ROOT=$(cd "$H/../.." && pwd); W=$(mktemp -d); export MPLBACKEND=Agg FIGURE_DATA="$W/plotted"; mkdir -p "$FIGURE_DATA"
 cd "$W"; unzip -q "$ROOT/downloads/research/OES_Analysis.zip"; unzip -qo "$ROOT/downloads/research/OES_Models.zip"
 # everything runs on copies in a temporary folder, so nothing in the repository is overwritten
 mkdir -p LD2026; cp -r "$ROOT/UQ" UQ; cp -r "$ROOT/LD2026/input" LD2026/input; cp -r "$ROOT/Literature" Literature; cp -r "$ROOT/V45" V45
@@ -30,5 +30,6 @@ for U in EN ZH; do
 cp "$W/analysis/$U/figures/endpoint.pdf" "$W/V45/$U/figures/LD_cov.pdf" "$W/out$U"/
 for n in fig1_kernels figB_comparison fig2_maps_neutron figC_chains figC_models endpoint figF6_pn figG6_odd_proton figJ7_recent figI6_screen LD_cov; do cp "$W/out$U/$n.pdf" "$F/${n}_$U.pdf"; done
 done
-rm -f "$FIGURE_DATA/figD6_closures.csv" "$FIGURE_DATA/figE6_parity.csv"     # older versions; script 3 draws these two
+rm -f "$FIGURE_DATA/figD6_closures.csv" "$FIGURE_DATA/figE6_parity.csv"     # older versions: script 3 draws Figs. 6 and 8 and writes their data
+cp "$FIGURE_DATA"/*.csv "$D"/
 echo "main figures written"

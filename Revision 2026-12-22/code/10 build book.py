@@ -12,7 +12,7 @@ import numpy as np,pandas as pd,matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
 H=Path(__file__).resolve().parent;B=H.parent;R=B.parent;OUT=B/'Book of mass filters';FIG=OUT/'figures';FIG.mkdir(parents=True,exist_ok=True)
-P=runpy.run_path(str(H/'2 plot 3D examples.py'));M,EL,MOD,MC=P['M26'],P['EL'],P['MOD'],P['MODEL'];INK=P['INK'];NEUT=8071.31806
+P=runpy.run_path(str(H/'2 plot 3D examples.py'));M,EL,MOD,MC=P['M26'],P['EL'],P['MOD'],P['MODEL'];INK='black';closed=P['closed'];NEUT=8071.31806
 h,q=Q(1,2),Q(1,4)
 # ---------------------------------------------------------------- filters: weights on ME(Z+a,N+b); s=(-1)^N, p=(-1)^Z
 def lin(*t):
@@ -125,7 +125,7 @@ def example(f,zh):
 CH=dict(S1=[50],S2=[50],D3=[50],D4=[50],D5=[50],R=[50],Roes=[50],gap=[50],K=[40],Abar=[62],G=[62],T=None,CD=[51],C=[51],Vpn=[82],V1=None)
 RNG=dict(K=(52,65),Abar=(84,98),G=(82,96),CD=(72,87),C=(74,87),Vpn=(118,129))
 def figure(f,zh):
-    plt.rcParams.update({'font.family':['Noto Sans CJK SC','DejaVu Sans'] if zh else 'DejaVu Sans','axes.unicode_minus':not zh,'mathtext.fontset':'dejavusans','font.size':8,'axes.spines.top':False,'axes.spines.right':False});t=lambda a,b:b if zh else a
+    plt.rcParams.update({'font.family':['Noto Sans CJK SC','DejaVu Sans'] if zh else 'DejaVu Sans','axes.unicode_minus':not zh,'mathtext.fontset':'dejavusans','font.size':8,});t=lambda a,b:b if zh else a
     g,ax=plt.subplots(2,2,figsize=(7.2,4.9),width_ratios=(1,1.2));w=F[f](1,1);two=any(a for a,b in w);ax=ax.ravel();a=ax[0]
     if two:
         for (z,n),v in w.items():c='#d13b55' if v>0 else '#1976b5';a.scatter(n,z,s=90+420*abs(float(v)),color=c,zorder=3);a.text(n,z,fr(v),ha='center',va='center',fontsize=7,color='white',zorder=4)
@@ -133,12 +133,12 @@ def figure(f,zh):
     else:
         for (_,n),v in w.items():c='#d13b55' if v>0 else '#1976b5';a.plot([n,n],[0,float(v)],c=c,lw=2.4);a.plot(n,float(v),'o',c=c,ms=5)
         a.axhline(0,c=INK,lw=.7);a.set(xlabel=t('neutron offset $j$','中子偏移 $j$'));a.margins(.12);a.xaxis.set_major_locator(mpl.ticker.MaxNLocator(integer=True))
-    a.set_title('a  '+t('weights, even $N$','权重，偶 $N$'),loc='left',fontsize=8.5)
+    a.set_title('(a) '+t('weights, even $N$','权重，偶 $N$'),loc='left',fontsize=8.5)
     k=np.linspace(0,np.pi,300);b=ax[1]
     for ff,c,l in (('D3','#b5babd','-'),(f,'#7b2382','-')):
         if ff in GAIN:b.plot(k/np.pi,abs(GAIN[ff](k)),c=c,lw=1.8 if ff==f else 1.1,label='$'+TEX[ff]+'$')
     if two:y={'CD':4*np.sin(k/2)**2,'C':8*abs(np.sin(k))*np.sin(k/2)**2,'Vpn':abs(np.sin(k)),'V1':4*np.sin(k/2)}[f];b.plot(k/np.pi,y,c='#7b2382',lw=1.8,label='$'+TEX[f]+'$'+t(', best $k_Z$','，最大 $k_Z$'))
-    b.set(xlabel=r'$k/\pi$',ylabel='$|H|$');b.legend(frameon=False,fontsize=7);b.set_title('b  '+t('frequency response','频率响应'),loc='left',fontsize=8.5)
+    b.set(xlabel=r'$k/\pi$',ylabel='$|H|$');b.legend(frameon=False,fontsize=7);b.set_title('(b) '+t('frequency response','频率响应'),loc='left',fontsize=8.5)
     d=ax[2];n=np.arange(70,101)
     if two:
         s1=lambda z,n:-400*Q(n%2)*(z%2);s2=lambda z,n:Q(-3)*z*n
@@ -146,7 +146,7 @@ def figure(f,zh):
     else:
         for su,c,l in ((stag(lambda n:Q(1000)),'#b5babd',t('constant OES','常数奇偶交错')),(stag(lambda n:Q(1000)+60*max(0,min(n,92)-88)),'#f58b3a',t('growing OES','增长的奇偶交错')),(lambda z,n:Q(500*max(0,n-82)),'#1f8f83',t('shell kink at 82','82 处壳折点'))):
             y=[float(ap(f,su,50,int(x))) for x in n];d.plot(n,y,c=c,lw=1.3,marker='o',ms=2.2,label=l)
-    d.axhline(0,c='#b5babd',lw=.5);d.margins(y=.35);d.set_ylim(*((-1,1) if d.dataLim.height<1e-9 else d.get_ylim()));d.set(xlabel='$N$',ylabel='keV');d.legend(frameon=False,fontsize=6.5,loc='upper left');d.set_title('c  '+t('response to test surfaces','对检验质量面的响应'),loc='left',fontsize=8.5)
+    d.axhline(0,c='#b5babd',lw=.5);d.margins(y=.35);d.set_ylim(*((-1,1) if d.dataLim.height<1e-9 else d.get_ylim()));d.set(xlabel='$N$',ylabel='keV');d.legend(frameon=False,fontsize=6.5,loc='upper left');d.set_title('(c) '+t('response to test surfaces','对检验质量面的响应'),loc='left',fontsize=8.5)
     e=ax[3];tabs=[('AME2026',M,dict(color='black',marker='o',ms=3.2,lw=1.2,zorder=5))]+[(m,MOD[m],dict(color=MC[m][0],ls=MC[m][1],lw=.9)) for m in MC]
     if f=='V1':xs=[(z,z) for z in range(21,41,2)];x=[2*z for z,_ in xs];e.set_xlabel(t('$A$, odd–odd $N=Z$','$A$，奇奇 $N=Z$'))
     elif f=='T':xs=[(z,82) for z in range(49,70)];x=[z for z,_ in xs];e.set_xlabel('$Z$, $M=82$')
@@ -162,8 +162,8 @@ def figure(f,zh):
         e.plot(x,y,label=nm,**st)
         if nm=='AME2026':e.errorbar(x,y,u,color='black',ls='',elinewidth=.7,zorder=5)
     if f not in('S1','S2'):e.axhline(0,c='#b5babd',lw=.5)
-    e.set_ylabel('$'+TEX[f]+'$ (keV)');e.xaxis.set_major_locator(mpl.ticker.MaxNLocator(6,integer=True));e.legend(frameon=False,fontsize=6,ncol=2,columnspacing=.8,handlelength=1.6);e.margins(y=.2);e.set_title('d  AME2026 '+t('and models','与模型'),loc='left',fontsize=8.5)
-    g.tight_layout(w_pad=1.5,h_pad=1.2);n=f"{f} {'ZH' if zh else 'EN'}.png";g.savefig(FIG/n,dpi=170);plt.close(g);return f'![{("滤波量" if zh else "Anatomy of")} ${TEX[f]}$](figures/{n.replace(" ","%20")}){{width=100%}}\n'
+    e.set_ylabel('$'+TEX[f]+'$ (keV)');e.xaxis.set_major_locator(mpl.ticker.MaxNLocator(6,integer=True));e.legend(frameon=False,fontsize=6,ncol=2,columnspacing=.8,handlelength=1.6);e.margins(y=.2);e.set_title('(d) AME2026 '+t('and models','与模型'),loc='left',fontsize=8.5)
+    [closed(x) for x in ax];g.tight_layout(w_pad=1.5,h_pad=1.2);n=f"{f} {'ZH' if zh else 'EN'}.png";g.savefig(FIG/n,dpi=170);plt.close(g);return f'![{("滤波量" if zh else "Anatomy of")} ${TEX[f]}$](figures/{n.replace(" ","%20")}){{width=100%}}\n'
 def alltable(zh):
     l=['| 滤波量 | 质量数 | 常数 OES | 斜率 | 折点 (keV) | $\\sqrt{\\sum w^2}$ | 光滑主项 |' if zh else '| Filter | Masses | Constant OES | Slope | Kink (keV) | $\\sqrt{\\sum w^2}$ | Leading smooth term |','|---|---|---|---|---|---|---|']
     sm=dict(S1='$-\\partial_NM$',S2='$-2\\partial_NM$',D3='$\\frac s2\\partial_N^2M$',D4='$\\frac s4\\partial_N^3M$',D5='$-\\frac s8\\partial_N^4M$',R='$\\partial_N^3M$',Roes='$s\\,\\partial_N^3M$',gap='$4\\partial_N^2M$',K='$2\\partial_N^3M$',Abar='$-\\frac s2\\partial_N^4M$',G='$-s\\,\\partial_N^5M$',T='$2\\partial_N^3M$',CD='$-\\frac s4\\partial_N^2\\partial_Z^2M$',C='$-\\frac s2\\partial_N^3\\partial_Z^2M$',Vpn='$-\\partial_N\\partial_ZM$',V1='$-\\partial_N\\partial_ZM$')

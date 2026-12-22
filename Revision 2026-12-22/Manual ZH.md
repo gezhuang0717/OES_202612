@@ -22,7 +22,10 @@ Python 3.10 或更高版本，含 numpy、pandas、scipy、matplotlib 和 fontto
 | 9 draw other main figures.sh | 图 1–5、7、9–11、13 和 S16：在临时副本中运行原有程序并套用统一样式（需 Unix shell，Windows 用 Git Bash 或 WSL；中文图需 Noto Sans CJK） | figures/、data for main figures/ |
 | 10 build book.py | 检验全部滤波量公式，并由 `text/book_*.md` 和 `text/steps_*.md` 生成手册与逐步指南（需要 pandoc 和 xelatex） | Book of mass filters/ |
 | 11 calculate one filter.py 滤波量 Z N | 列出一个滤波量的每个质量、权重和乘积 | 屏幕 |
-| restyle.py | 图 1–11、13、S15 和 S16 的边框、分图字母和颜色，并输出绘图数据 | 供程序 3、7、9 调用 |
+| 12 independent check.py | 用独立代码由原始质量表重算全部滤波值 | results/independent check.txt |
+| 13 check tables and captions.py | 核对表格、图注及中英文一致性 | 屏幕 |
+| 14 write READMEs.py | 生成首页和各文件夹说明 | README 文件 |
+| restyle.py | 统一边框：封闭、黑色、内刻度，并输出旧程序的绘图数据 | 供程序 2、3、7、9、10 调用 |
 
 ## 修改方法
 - **正文**：修改 `text/` 中的文件（`_EN`、`_ZH`），再运行程序 4。`edits.py` 为单处替换。程序 4 会覆盖 `manuscript/` 中的 TeX。
@@ -34,7 +37,8 @@ Python 3.10 或更高版本，含 numpy、pandas、scipy、matplotlib 和 fontto
 - **附录 S4 的数字**由程序填入。`@{S17,a,gap,12,20}` 表示图 S17、分图 a、滤波量 gap、Z = 12、N = 20、AME2026；末尾加 `,AME2020`、`,WS4` 或 `,BSkG4` 可换表。`@{S21,12,19}` 读取三维数据文件（Z, N）。
 - **图 S17–S20**：程序 7 中的函数 `S17()` 至 `S20()`。S17 的列表 `C` 为（N，起始 Z，终止 Z），S20 为（Z，起始 N，终止 N）；S18 和 S19 修改元素和范围元组。`ST` 为模型及线型，`CH` 为链的颜色和标记，`set_xlabel`、`set_ylabel`、`set_title` 为标签，`figsize` 为尺寸，`fig.savefig` 为格式。
 - **增加模型**：在 inputs/model_masses.csv 中加入一列（程序 6），并在程序 2 的 `MODEL` 中加一行，两个程序即会绘出。
-- **正文图**：颜色见 `restyle.py` 的 `COLOR` 表（图名、原颜色、新颜色）；标签、范围和内容见 `Figure atlas.md` 所列原程序，修改后运行程序 9。图 12 为程序 2 中的 `K90`。
+- **正文图**：保持原有样式。全部图的边框和刻度见 `restyle.py` 的 `closed()`；颜色、标签、范围和内容见 `Figure atlas.md` 所列原程序，修改后运行程序 9。图 12 为程序 2 中的 `K90`。
+- **全部图注中对线条、阴影带和符号的说明**：`text/lines.py`。
 - **两种不确定度写法**：`OES_EN.tex` 和 `OES_ZH.tex` 为主版本，写作 1093.2 ± 4.1。`OES_EN_parentheses.tex` 和 `OES_ZH_parentheses.tex` 将 AME 数值写作 1093.2(41)，不确定度不小于 10 keV 时取整数，如 3824(12)。两者均由程序 4 从同一文本生成，请勿直接修改第二版。拟合结果保留 ±，见列表 `FITS`。模型数值不带不确定度。
 - **N−Z 条件**：程序 1 中的 `CUT=4`，之后需更新正文。
 

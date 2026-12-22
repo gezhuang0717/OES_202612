@@ -12,7 +12,7 @@ import numpy as np,pandas as pd,matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
 H=Path(__file__).resolve().parent;sys.path.insert(0,str(H))
-from restyle import paren
+from restyle import paren,closed
 P=runpy.run_path(str(H/'2 plot 3D examples.py'))
 M26,M20,EL,INK,value,MOD,MODEL,DEP=(P[k] for k in ('M26','M20','EL','INK','value','MOD','MODEL','DEP'))
 FIG=H.parent/'figures';DAT=H.parent/'data for published cases';DAT.mkdir(exist_ok=True)
@@ -42,12 +42,12 @@ def full(ax,R,p,f,pts,x,models=True):
     o,e=R.get(p,f,pts,'AME2020');ax.errorbar(x,o,e,color=OLD,ls='',marker='s',mfc='none',ms=4.6,mew=.7,elinewidth=.6,zorder=2)
     ax.errorbar(x,v,u,color='black',ls='-',lw=1.2,marker='o',ms=2.8,elinewidth=.8,capsize=1.2,zorder=3);return v
 def tidy(ax,n=6):
-    ax.spines[['top','right']].set_visible(False);ax.xaxis.set_major_locator(mpl.ticker.MaxNLocator(n,integer=True));ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(5));ax.tick_params(labelsize=7);ax.margins(x=.05,y=.09)
+    closed(ax);ax.xaxis.set_major_locator(mpl.ticker.MaxNLocator(n,integer=True));ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(5));ax.tick_params(labelsize=7);ax.margins(x=.05,y=.09)
 def key(fig,y,extra=()):
     L=mpl.lines.Line2D;h=[L([],[],color='black',marker='o',ms=2.8,lw=1.2,label='AME2026'),L([],[],color=OLD,marker='s',mfc='none',ls='',ms=4.6,mew=.7,label='AME2020')]+[L([],[],lw=1,label=k,**s) for k,s in ST.items()]
     fig.legend(handles=h+list(extra),loc='upper center',bbox_to_anchor=(.5,y),ncol=7,frameon=False,fontsize=7.5)
-def letter(ax,t):ax.text(-.02,1.03,t,transform=ax.transAxes,weight='bold',size=9,ha='right',va='bottom')
-CH=[('#2c1258','o'),('#7b2382','s'),('#d13b55','^'),('#f58b3a','D'),('#c9a800','v'),('#1f8f83','P'),('#5b6b73','X')]
+def letter(ax,t):ax.text(0,1.03,f'({t})',transform=ax.transAxes,size=8,ha='left',va='bottom')
+CH=[('#0072B2','o'),('#E69F00','s'),('#009E73','^'),('#D55E00','D'),('#CC79A7','v'),('#000000','P'),('#56B4E9','X')]
 def chains(ax,R,p,f,Zs,Ns,odd=None,lab=True):
     """One line per element, AME2026 only; names in the legend."""
     for (c,k),Z in zip(CH,Zs):
@@ -74,7 +74,7 @@ def S18(check):
     ax.text(64,560,'even–even',ha='center',fontsize=7.5);ax.text(70,3450,'odd–odd, one step',ha='center',fontsize=7.5);ax.set_ylim(350,4000)
     ax=a[0,1];z=np.arange(20,41)
     for q,mk,nm in ((0,'o','even–even'),(1,'D','odd–odd')):
-        s=z[z%2==q];v,u=R.get('b','Vpn',[(Z,Z) for Z in s],'AME2026');ax.errorbar(2*s,v,u,color=INK if q==0 else '#8a4fa3',marker=mk,ms=3,lw=.9,elinewidth=.7,label=nm)
+        s=z[z%2==q];v,u=R.get('b','Vpn',[(Z,Z) for Z in s],'AME2026');ax.errorbar(2*s,v,u,color=INK if q==0 else '#D55E00',marker=mk,ms=3,lw=.9,elinewidth=.7,label=nm)
     ax.legend(frameon=False,fontsize=7.5)
     for ax in a[0]:ax.set_xlabel('$A$ at $N=Z$',labelpad=1)
     for ax,p,Zs,Ns,g in ((a[1,0],'c',(48,49,50,51,52,54),range(76,90),82),(a[1,1],'d',(80,81,82,83,84,86),range(120,134),126)):
@@ -127,8 +127,8 @@ def S26(check,style='pm'):
     ax.set_xticks(np.arange(-.5,4),minor=True);ax.set_yticks(np.arange(-.5,len(C)),minor=True);ax.grid(which='minor',color='white',lw=1);ax.tick_params(which='minor',length=0)
     b=fig.add_axes([.81,.06,.17,.885],sharey=ax);rm=np.abs(M);y=np.arange(len(C))                     # size of the errors relative to the measured value
     for j,k in enumerate(K):b.plot(rm[:,j],y,ls='',marker=MODEL[k][2],color=MODEL[k][0],ms=3.6,mew=0,label=k)
-    b.set_xscale('symlog',linthresh=10);b.set_xlim(0,4000);b.set_xticks([0,10,100,1000],['0','10','100','1000']);b.axvspan(0,100,color='#e9ecee',zorder=0);b.set_ylim(len(C)-.5,-.5);b.tick_params(left=False,labelleft=False);b.spines[['top','right','left']].set_visible(False);b.set_xlabel('|model $-$ exp.| (keV)',labelpad=1);b.legend(loc='lower center',bbox_to_anchor=(.45,1.0),ncol=2,fontsize=7,frameon=False,handletextpad=.1,columnspacing=.6)
-    fig.text(.08,.965,'a',weight='bold',size=9.5);fig.text(.775,.965,'b',weight='bold',size=9.5);done(fig,R,'S26' if style=='pm' else 'S26_parentheses',check)
+    b.set_xscale('symlog',linthresh=10);b.set_xlim(0,4000);b.set_xticks([0,10,100,1000],['0','10','100','1000']);b.axvspan(0,100,color='#e9ecee',zorder=0);b.set_ylim(len(C)-.5,-.5);b.tick_params(left=False,labelleft=False);closed(b);b.tick_params(left=False,right=False);b.set_xlabel('|model $-$ exp.| (keV)',labelpad=1);b.legend(loc='lower center',bbox_to_anchor=(.45,1.0),ncol=2,fontsize=7,frameon=False,handletextpad=.1,columnspacing=.6)
+    fig.text(.08,.962,'(a)',size=9);fig.text(.765,.93,'(b)',size=9);done(fig,R,'S26' if style=='pm' else 'S26_parentheses',check)
     if style=='pm':S26(check,'paren')
 def main(names=(),check=None):
     for n,f in (('S17',S17),('S18',S18),('S19',S19),('S20',S20),('S25',S25),('S26',S26)):
