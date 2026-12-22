@@ -1,0 +1,72 @@
+\section{Odd--even staggering across shell closures}\label{sec:closures}
+The mean of $\Roes$ over a window of four positions is an endpoint difference of $\Dthree$. For the window
+$M+3\ldots M+6$ above a closure $M$,
+\begin{align}
+\tfrac14\sum_{N=M+3}^{M+6}\Roes(N)&=\tfrac14\big[\Dthree(M{+}6)+\Dthree(M{+}5)\nonumber\\
+&\qquad-\Dthree(M{+}2)-\Dthree(M{+}1)\big],
+\label{eq:telescope}
+\end{align}
+so the four values within a chain are correlated. Each complete chain contributes the mean of its four values, and all chain means carry equal weight. The main comparison pairs this window with its mirror image $M-4\ldots M-1$, whose endpoints are $\Dthree$ at $M-6$, $M-5$, $M-2$ and $M-1$. The difference of the two window means is then exactly
+\begin{align}
+\Delta\langle\Roes\rangle=\tfrac12\big[&\overline{\Delta}(-6,-5)+\overline{\Delta}(5,6)\nonumber\\
+&-\overline{\Delta}(-2,-1)-\overline{\Delta}(1,2)\big],
+\label{eq:valley}
+\end{align}
+where $\overline{\Delta}(i,j)$ is the mean of $\Dthree(M+i)$ and $\Dthree(M+j)$. A positive value means that the staggering one or two neutrons from the closure is smaller than five or six neutrons away. It measures the depth of a valley around the closure and is not by itself evidence for a recovery above it. The value $\Dthree(M)$ at the closure enters neither window. A second choice, $M-5\ldots M-2$, tests the sensitivity to the lower window.
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figD6_closures}
+\caption{Neutron and proton OES around shell closures. (a) Mean three-point staggering $\Dthree_n$ of the matched chains against the distance $N-M$ from the closure, with standard errors of the mean. The four shaded bands mark the inner and outer positions that enter Eq.~\eqref{eq:valley}. Points are shown where all matched chains have data. (b) Mean paired change for the mirrored windows (filled) with 95\% (thick) and simultaneous (thin, seven closures) $t$ intervals, and the value of every chain (open). (c) Window means of $\Roes$ below (open) and above (filled) each closure over all chains complete on that side, with 95\% (thick) and simultaneous (thin, 14 windows) $t$ intervals. Coloured symbols give the model means for the same chains. The windows are $M-5$ to $M-2$ and $M+3$ to $M+6$ along $N$ or $Z$. The dashed line separates neutron and proton closures. (d) The four proton OES increments of each isotonic chain in the window below $Z=82$ and their mean. The shaded band is $N=102$--114. Masses from AME2026~\cite{AME2026b}. Model predictions from Refs.~\cite{WS4,HFB27,FRDM2012,BSkG4}.}
+\label{fig:closures}
+\end{figure*}
+
+\paragraph{Matched chains.} Table~\ref{tab:matched} and Fig.~\ref{fig:closures}b compare chains complete on both sides. For the mirrored windows the changes at $N=50$, 82 and 126 are 140, 128 and 164~keV, with simultaneous intervals of $[55,226]$, $[69,187]$ and $[54,273]$~keV. All chains have a positive change at these three closures. Reversing the signs of the chain values in every possible way gives two-sided $p=0.0039$, 0.0010 and 0.0039, the smallest values attainable with 9, 11 and 9 chains. At $N=28$ the seven chains range from $-206$ to 556~keV and the interval includes zero. At $Z=50$ five isotones ($N=67$--71) give $-100$~keV. The ordinary interval excludes zero but the simultaneous one does not. The three isotones at $Z=28$ are too few for an interval.
+
+\paragraph{Shape of the valley.} Table~\ref{tab:levels} separates the two sides. The fall from the outer to the inner positions below the closure supplies 58\%, 72\% and 84\% of the change at $N=50$, 82 and 126, respectively, and the rise above it the remainder. The crossing itself behaves differently at the three closures. Between the inner positions the mean $\Dthree_n$ drops by 498~keV at $N=50$ and by 89~keV at $N=82$, whereas it increases by 175~keV at $N=126$. The lower of the two inner pairs therefore lies above $N=50$ and $N=82$ but below $N=126$ (Fig.~\ref{fig:closures}a).
+
+\begin{table*}[tb]
+\centering\small
+\caption{Matched chains across closures. Each group gives the number of chains complete on both sides, the mean paired change (above minus below, keV), its 95\% Student $t$ interval and the simultaneous interval for seven closures. Both comparisons use $M+3$ through $M+6$ above the closure. The lower windows start at $M-5$ (alternative) and $M-4$ (mirrored) and span four positions. A dash marks samples of fewer than four chains. Masses from AME2026~\cite{AME2026b}.}
+\label{tab:matched}
+@@MATCHED@@
+\end{table*}
+
+\begin{table*}[tb]
+\centering\small
+\caption{Mean $\Dthree$ (keV) at four pairs of distances $N-M$ (or $Z-M$) from the closure, for the chains of the mirrored comparison in Table~\ref{tab:matched}. Fall and rise are half the difference between the outer and inner pairs below and above the closure. Their sum is the mirrored change of Eq.~\eqref{eq:valley}. Step is the inner pair above minus the inner pair below. Masses from AME2026~\cite{AME2026b}.}
+\label{tab:levels}
+@@LEVELS@@
+\end{table*}
+
+\paragraph{Difference across the closure.} The difference $T_n(M)=\Dthree_n(M+2)-\Dthree_n(M-2)$ of Eq.~\eqref{eq:crossshell} tests the same asymmetry chain by chain (Fig.~\ref{newendpoint}). Its mean is $-407$~keV $[-513,-300]$ over 17 chains at $N=50$, $-214$~keV $[-282,-145]$ over 21 chains at $N=82$ and $+43$~keV $[-31,118]$ over 11 chains at $N=126$. In Sn at $M=82$ it is $-513.29\pm4.06$~keV, whereas in Pb at $M=126$ it is $+4.52\pm0.83$~keV. The staggering of a semimagic chain thus drops strongly across $N=82$ and is unchanged across $N=126$. At $N=126$ the five even-$Z$ chains average $+103$~keV $[34,171]$ and the six odd-$Z$ chains $-6$~keV $[-137,125]$. The interval of the odd-$Z$ chains is wide because their values extend from $-207$ to 123~keV.
+
+@@ENDPOINT@@
+
+\paragraph{Separate windows.} Figure~\ref{fig:closures}c and Table~\ref{tab:closures} give all 14{} windows, each with every chain that is complete on its own side. Below $N=50$, 82 and 126 the mean is negative with simultaneous intervals, so $\Dthree$ decreases over the last isotopes before these closures (for example $-$62~keV per two neutrons below $N=82$). Below $N=28$ only the ordinary interval excludes zero. The windows above $N=50$ and 82 and above $Z=28$, 50 and 82 have positive means (61, 56, 156, 66\ and 85~keV). Above $N=28$ and $N=126$, and below $Z=28$ and $Z=50$, the intervals include zero. Clean values of $\Roes$ outside all closure regions average $-$19~keV [$-$27, $-$9] for neutrons and 17~keV [5, 28] for protons.
+
+\paragraph{Robustness.} Dropping any one chain moves no window mean across zero; the largest change is for $N=28$ below,
+[$-$191, $-$110]~keV. Shifting the windows by one position, or using two or six positions, keeps the
+sign of every window below $N=50$, 82, 126 and above $N=50$, 82, $Z=28$, 50, 82 (Table~\ref{tab:closrobust}).
+Chains of even and odd spectator number give the same sign in each of these windows; their sizes can differ, for
+example above $N=82$: 83~keV for even $Z$ and 31~keV for odd $Z$.
+
+\paragraph{The window below $Z=82$.} One window has the opposite sign: below $Z=82$ the mean is positive,
+58~keV [27, 88], and remains positive with the simultaneous interval. Figure~\ref{fig:closures}d
+shows the chains behind it. The positive mean comes from the neutron mid-shell, $N=102$--114, where the isotonic means
+average 90~keV, against $-$2~keV for the other 7{} chains; within the window the increments at Ir, Au
+and, for $N\ge106$, Hg are positive, those at Pt negative. Shape coexistence~\cite{HeydeWood2011} and the shape staggering observed in neutron-deficient Hg~\cite{Marsh2018} suggest that deformation may affect the proton OES near $Z=82$. The mass differences alone cannot isolate this effect. The window is also less robust than the others: moved one
+position closer to the closure ($Z=78$--81) its mean is $-$25~keV.
+
+\paragraph{Models.} The models reproduce the pattern only in part (Fig.~\ref{fig:closures}c). HFB-27 and BSkG4 predict
+larger post-closure rises than observed above $N=28$, 50, 82 and $Z=28$, 50, by factors of up to five. WS4 comes closest
+overall. FRDM-2012 gives no rise above $N=50$, 82 and 126.
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.1pt}
+\caption{Chain-balanced means of $\Roes$ (keV) below and above each closure, over the $n$ chains with all four values,
+with ordinary 95\% and simultaneous (99.64\%) Student $t$ intervals. Masses from AME2026~\cite{AME2026b}.}
+\label{tab:closures}
+@@WINDOWS@@
+\end{table*}
+

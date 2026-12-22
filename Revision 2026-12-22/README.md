@@ -1,0 +1,41 @@
+# Revision of 22 December 2026 · 2026 年 12 月 22 日修订
+
+| File · 文件 | English | 中文 |
+|---|---|---|
+| Manuscript PDF · 稿件 | [OES_EN.pdf](manuscript/EN/OES_EN.pdf) (47 p.) | [OES_ZH.pdf](manuscript/ZH/OES_ZH.pdf) (43 页) |
+| TeX | [OES_EN.tex](manuscript/EN/OES_EN.tex) | [OES_ZH.tex](manuscript/ZH/OES_ZH.tex) |
+| Submission ZIP · 投稿包 | [OES_EN_submission.zip](manuscript/OES_EN_submission.zip) | [OES_ZH_submission.zip](manuscript/OES_ZH_submission.zip) |
+| Changes marked · 修改标记 | [Changes since 20 December EN.pdf](manuscript/Changes%20since%2020%20December%20EN.pdf) | — |
+| How to redo and change everything · 复现与修改 | [Manual EN.md](Manual%20EN.md) | [Manual ZH.md](Manual%20ZH.md) |
+| All files · 文件清单 | [File list.csv](File%20list.csv) | 同左 |
+
+Base text: the 20 December submission, with the author block, shorter abstract and acknowledgments of the version Zhuang sent on 22 December. Nothing in the older folders was changed. 以 12 月 20 日投稿版为底本，并入作者 12 月 22 日发来的作者信息、较短摘要和致谢。旧文件夹未作改动。
+
+## What changed · 主要修改
+1. **Closures (Sec. VI).** The quantity is stated exactly (Eq. 27): staggering 1–2 neutrons from the closure compared with 5–6 neutrons away. New Table VI gives the four levels. Intervals are Student t instead of bootstrap, because there are only 5–21 chains. The cross-shell difference T_n moved here from the liquid-drop section.
+2. **Parity contrast (Sec. VII).** Main sample N−Z ≥ 4 (1480 pairs): 1.40 [1.23, 1.60]. All 1525 pairs: 1.32 [1.08, 1.60], Table S2. The 84 keV scale is no longer a result. A direct test excludes independent fluctuations.
+3. **Liquid drop.** Moved to Appendix S3. The main text states that neither fit predicts the increments better than their mean.
+4. **80Y and 68As.** Table S1 and Fig. S11 trace the change to 80Zr, 79Y and 81Zr. 80Zr uses AME2026 only. H4 rewritten.
+5. **Notation.** Covariance Σ (was C), exponent κ (was p), background b, slope β and noise gain Γ (all were g), change 𝒟 (was D).
+6. **Appendix after the references.** 14 three-dimensional examples, Figs. S15–S16 and Tables S1–S6. Data availability and captions cite the JYU chart and atlas.
+7. **References** are numbered in order of first citation (101 entries).
+
+## Numbers that changed · 改变的数值
+| Quantity | 20 December | 22 December |
+|---|---|---|
+| Simultaneous interval N=50 / 82 / 126 (keV) | [79,197] / [84,173] / [86,238] | [55,226] / [69,187] / [54,273] |
+| σO/σE | 1.32 [1.08, 1.61], all pairs | 1.40 [1.23, 1.60], N−Z ≥ 4 |
+| σO/σE at 5 keV or better | 1.14 [0.79, 1.70] | 1.51 [1.28, 1.73] |
+| σO/σE even Z / odd Z | 1.05 / 1.68 | 1.46 / 1.35 |
+
+## Still open · 尚待处理
+- The AI-use statement (Zhuang adds it). Shortening of the abstract and contents (decided later).
+- Original passages of 10 references (13 uses) remain unread: [outstanding.csv](../Literature/evidence/full_text/outstanding.csv).
+- The filters of the 14 new examples are in the interactive chart, but not yet as ready-made 3D pages: [Website brief.md](Website%20brief.md).
+
+## Figure, script, data · 图、程序、数据
+| Figure | Script | Input | Command |
+|---|---|---|---|
+| 6, 8, S15 | code/3 plot figures 6 8 and S15.py | results/, inputs/ | `python "3 plot figures 6 8 and S15.py"` |
+| S1–S14 | code/2 plot 3D examples.py | LD2026/input, UQ/data/filters.csv | `python "2 plot 3D examples.py" S06` |
+| 1–5, 7, 9–13, S16 | unchanged since 20 December | see downloads/submission/20261220_all_figures | — |

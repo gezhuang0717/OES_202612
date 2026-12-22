@@ -1,0 +1,51 @@
+\clearpage
+\onecolumngrid
+\setcounter{section}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}\renewcommand{\theHequation}{supp.\arabic{equation}}
+\renewcommand{\theHsection}{supp.\arabic{section}}\renewcommand{\theHfigure}{supp.\arabic{figure}}\renewcommand{\theHtable}{supp.\arabic{table}}
+
+\section{Three-dimensional examples}\label{app:three}
+Figures~\ref{fig:S01}--\ref{fig:S14} show the filters as functions of $N$ and $Z$ in the regions discussed in the text. Every value is recomputed from the AME2026 mass excesses~\cite{AME2026b} with the weights of Sec.~\ref{sec:theory}, and only positions without extrapolated input are drawn. Column heights are linear in all figures. Uncertainties in this section use the diagonal approximation.
+
+The same quantities can be displayed interactively in the University of Jyv\"askyl\"a Chart of Nuclides~\cite{JYUchart}. Select AME2026, choose the filter under ``Colour by'' for the map or under ``Quantity'' for a chain, restrict the plot to measured AME inputs, and export the values as CSV. The entries $\Delta_n^{(3)}$, $\delta_{2n}$, $R_n^{\mathrm{OES}}$, $R_p^{\mathrm{OES}}$, $K_n$, $\bar A_n$, $G_n^{\mathrm{OES}}$, $C\Delta_n$ and $\delta V_{pn}$ correspond to the figures below. Rotatable views of $\Roes_n$ over the whole chart, its LD9 residual, its change since AME2020, the two parity sequences, the effect of covariance and $K$ near $N=90$ are given in Ref.~\cite{JYUatlas}.
+
+\begin{table}[h!]
+\centering\small
+\caption{Contributions to the change of $C_{\Delta}$ in $^{80}$Y from AME2020~\cite{Wang2021} to AME2026~\cite{AME2026b}. Mass excesses and contributions are in keV. The contribution is the weight times the mass change. The last column gives the share of each mass in the diagonal variance of the AME2020 value. An asterisk marks an AME2020 extrapolation.}
+\label{tab:y80}
+@@Y80@@
+\end{table}
+
+\clearpage
+%%FIGURES%%
+
+\clearpage
+\section{Parity contrast for all pairs and assumed correlations}\label{app:parity}
+Table~\ref{tab:parityall} repeats the analysis of Table~\ref{tab:parity} without the condition on $N-Z$. Figure~\ref{fig:paritysupp}(a) shows the dependence on this condition. Table~\ref{tab:sens} and Fig.~\ref{fig:paritysupp}(b) convert the contrast of the restricted sample into an amplitude $s_q$ with Eq.~\eqref{eq:gammas} for a correlation $\rho_1$ between neighbouring odd nuclei and $\rho_2=\rho_1^2$. The data do not determine $\rho_1$ in this model. They exclude $\rho_1=0$ as a complete description because independent values would give a correlation of $-\tfrac12$ between successive odd-$N$ increments (Sec.~\ref{sec:KA}).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=.85\textwidth]{S15}
+\caption{(a) Ratio $\sigma_O/\sigma_E$ in AME2026~\cite{AME2026b} for pairs whose lower member has $N-Z$ at or above the value on the abscissa, with 95\% chain-bootstrap intervals. The dashed line marks the condition adopted in Sec.~\ref{sec:KA}. (b) Amplitude $s_q$ implied by the contrast for an assumed correlation $\rho_1$, with $N-Z\geq4$. Model predictions from Refs.~\cite{HFB27,BSkG4}.}
+\label{fig:paritysupp}
+\end{figure}
+
+\begin{table}[h!]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{As Table~\ref{tab:parity}, for all 1525 adjacent pairs away from shell closures. Masses from AME2026~\cite{AME2026b}. Model predictions from Refs.~\cite{WS4,HFB27,FRDM2012,BSkG4}.}
+\label{tab:parityall}
+@@PARITYALL@@
+\end{table}
+
+\begin{table}[h!]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Amplitude $s_q$ implied by the AME2026~\cite{AME2026b} contrast at $N-Z\geq4$ for an assumed correlation $\rho_1$ of neighbouring odd
+nuclei, without and with subtraction of the measurement variance.}
+\label{tab:sens}
+@@SENS@@
+\end{table}
+
+\clearpage
+\twocolumngrid
+%%LIQUIDDROP%%

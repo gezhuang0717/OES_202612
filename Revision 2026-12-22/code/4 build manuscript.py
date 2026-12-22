@@ -1,0 +1,114 @@
+"""Build OES_EN.tex and OES_ZH.tex of the 22 December 2026 revision from the 20 December submission.
+Run after scripts 1-3:  python "4 build manuscript.py"
+Inputs: ../../downloads/submission/20261220_all_figures/OES_*.tex, ../text/*, ../results/*
+Then compile: in ../manuscript/EN run pdflatex OES_EN three times, in ../manuscript/ZH run xelatex OES_ZH three times.
+Every table marked @@...@@ in ../text is filled from the CSV files, so numbers are never typed twice."""
+import json,re,runpy,shutil,zipfile
+from pathlib import Path
+import pandas as pd
+B=Path(__file__).resolve().parents[1];R=B.parent;SRC=R/'downloads/submission/20261220_all_figures';OUT=B/'manuscript';OUT.mkdir(exist_ok=True)
+J=json.load(open(B/'results/numbers.json'));C=lambda n:pd.read_csv(B/'results'/n)
+SUP=runpy.run_path(str(B/'text/supplement.py'));ED=runpy.run_path(str(B/'text/edits.py'));EDIT,NOTE=ED['EDIT'],ED['NOTE']
+i0=lambda x:f'{x:.0f}'.replace('-','$-$') if round(x) else '0'
+iv=lambda a,b:'---' if a!=a else f'$[{a:.0f},{b:.0f}]$'
+def tabular(cols,head,rows):return '\\begin{tabular}{'+cols+'}\n\\toprule\n'+head+'\\\\\n\\midrule\n'+'\\\\\n'.join(rows)+'\\\\\n\\bottomrule\n\\end{tabular}'
+def tables(zh):
+    N=lambda r:f"${'N' if r.axis=='n' else 'Z'}={r.M}$";T={}
+    m=C('matched closures.csv');rows=[]
+    for (a,M),q in m.groupby(['axis','M'],sort=False):
+        o=q[q.window=='original'].iloc[0];r=q[q.window=='mirrored'].iloc[0]
+        rows.append(' & '.join([N(r)]+[x for t in (r,o) for x in (str(t.n),i0(t['mean']),iv(t.t95_lo,t.t95_hi),iv(t.sim_lo,t.sim_hi))]))
+    T['MATCHED']=tabular('lrrrrrrrr',('壳闭合 & $n$ & 镜像 & 95\\% & 联合 & $n$ & 备选 & 95\\% & 联合' if zh else 'Closure & $n$ & Mirrored & 95\\% & simult. & $n$ & Alternative & 95\\% & simult.'),rows)
+    v=C('valley levels.csv')
+    T['LEVELS']=tabular('lrrrrrrrrr',('壳闭合 & $n$ & $-6,-5$ & $-2,-1$ & $+1,+2$ & $+5,+6$ & 下降 & 回升 & 总和 & 跨越' if zh else 'Closure & $n$ & $-6,-5$ & $-2,-1$ & $+1,+2$ & $+5,+6$ & Fall & Rise & Sum & Step'),[' & '.join([N(r),str(r.n)]+[i0(x) for x in (r.outer_below,r.inner_below,r.inner_above,r.outer_above,r.fall_below,r.rise_above,r.outer_minus_inner,r.step)]) for r in v.itertuples()])
+    s=C('single windows.csv');rows=[]
+    for (a,M),q in s.groupby(['axis','M'],sort=False):
+        rows.append(' & '.join([N(q.iloc[0])]+[x for t in q.itertuples() for x in (str(t.n),i0(t.mean),iv(t.t95_lo,t.t95_hi),iv(t.sim_lo,t.sim_hi))]))
+    h=(' & \\multicolumn{4}{c}{下方，$M-5\\ldots M-2$} & \\multicolumn{4}{c}{上方，$M+3\\ldots M+6$}\\\\\n壳闭合 & $n$ & 均值 & 95\\% & 联合 & $n$ & 均值 & 95\\% & 联合' if zh else ' & \\multicolumn{4}{c}{below, $M-5\\ldots M-2$} & \\multicolumn{4}{c}{above, $M+3\\ldots M+6$}\\\\\nClosure & $n$ & mean & 95\\% & simult. & $n$ & mean & 95\\% & simult.')
+    T['WINDOWS']=tabular('lrrrrrrrr',h,rows)
+    def par(k):
+        f=lambda x,n:f'{x:.{n}f}'.replace('-','$-$')
+        return tabular('lrrrrrrrrr',('质量表' if zh else 'Table')+' & $\\sigma_E$ & $\\sigma_O$ & $\\sigma_O/\\sigma_E$ [95\\%] & $\\mathrm{Cov}(E,O)$ & $\\rho_P(K,\\Ab)$ & $\\rho_P^{\\rm calc}$ & $\\rho_S(K,\\Ab)$ & $D_{\\rm OES}$ & $Q_{\\rm OES}$ [95\\%]\\\\\n & keV & keV & & $10^3$keV$^2$ & & & & $10^3$keV$^2$ & keV',
+        [' & '.join([n,f(t['sE'],0),f(t['sO'],0),f"{t['ratio']:.2f} [{t['ratio_ci'][0]:.2f}, {t['ratio_ci'][1]:.2f}]",f(t['cov']/1e3,1),f(t['rhoP'],3),f(t['rhoP_calc'],3),f(t['rhoS'],2),f(t['D']/1e3,1),f"{f(t['Q'],0)} [{f(t['Q_ci'][0],0)}, {f(t['Q_ci'][1],0)}]"]) for n,t in J[k]['tables'].items()])
+    T['PARITY']=par('cut');T['PARITYALL']=par('all')
+    a=J['cut']['ar1']
+    T['SENS']=tabular('lrrrrr','$\\rho_1$ & $-$0.3 & 0.0 & 0.3 & 0.5 & 0.7',['$s_q$ (keV) & '+' & '.join(f'{x[0]:.0f}' for x in a.values()),('扣除噪声' if zh else 'noise-corrected')+' & '+' & '.join(f'{x[1]:.0f}' for x in a.values())])
+    y=C('80Y contributions.csv');E={38:'Sr',39:'Y',40:'Zr'};g=y.var2020.sum()
+    T['Y80']=tabular('lrrrrr',('核素 & 权重 & AME2020 & AME2026 & 对变化的贡献 & 方差占比 (\\%)' if zh else 'Nuclide & Weight & AME2020 & AME2026 & Contribution & Variance (\\%)'),[f"$^{{{r.Z+r.N}}}${E[r.Z]} & ${r.weight:+.2f}$ & ${r.ME2020:.3f}\\pm{r.u2020:.3f}${'$^*$' if r.extrapolated2020 else ''} & ${r.ME2026:.3f}\\pm{r.u2026:.3f}$ & ${r.shift:+.1f}$ & {100*r.var2020/g:.1f}" for r in y.itertuples()]+[f"{'总和' if zh else 'Sum'} & & & & ${y['shift'].sum():+.1f}$ & 100"])
+    return T
+BIB=dict(EN='''\\bibitem{JYUchart} Z.~Ge, \\href{https://users.jyu.fi/~zgexy/CoN_PT/}{Chart of Nuclides and Periodic Table}, University of Jyv\\"askyl\\"a (accessed 22 December 2026).
+\\bibitem{JYUatlas} Z.~Ge, \\href{https://users.jyu.fi/~zgexy/oes/atlas.html}{OES: AME2026, six interactive examples}, University of Jyv\\"askyl\\"a (accessed 22 December 2026).
+''',ZH='''\\bibitem{JYUchart} 葛壮，\\href{https://users.jyu.fi/~zgexy/CoN_PT/}{核素图与元素周期表}，于韦斯屈莱大学（访问日期：2026 年 12 月 22 日）。
+\\bibitem{JYUatlas} 葛壮，\\href{https://users.jyu.fi/~zgexy/oes/atlas.html?lang=zh}{奇偶交错：AME2026，六个交互实例}，于韦斯屈莱大学（访问日期：2026 年 12 月 22 日）。
+''')
+def between(t,a,b):
+    i=t.index(a);return i,t.index(b,i)
+def sub(t,*pairs,n=None):
+    for a,b in pairs:
+        k=t.count(a);assert k>=1 and (n is None or k==n),(k,a[:90]);t=t.replace(a,b)
+    return t
+def cut(t,a,b,new=''):
+    i,j=between(t,a,b);return t[:i]+new+t[j:],t[i:j]
+def build(L):
+    zh=L=='ZH';t=(SRC/f'OES_{L}.tex').read_text(encoding='utf8').replace('\r\n','\n');X=lambda f:(B/'text'/f'{f}_{L}.tex').read_text(encoding='utf8')
+    T=tables(zh);fill=lambda s:re.sub(r'@@(\w+)@@',lambda m:T[m[1]],s)
+    # ---- front matter ----
+    t,_=cut(t,'\\begin{abstract}','\\maketitle',X('abstract'))
+    t=sub(t,('\\date{2026 年 12 月 19 日}','\\date{2026 年 12 月 22 日}')) if zh else sub(t,('\\date{19 December 2026}','\\date{22 December 2026}'),('\\author{Zhuang Ge}','\\author{Zhuang~Ge}'))
+    # ---- cross-shell figure moves to the closure section; liquid-drop section moves behind the references ----
+    i=t.rindex('\\begin{figure}[tb]',0,t.index('\\label{newendpoint}'));j=t.index('\\end{figure}',i)+len('\\end{figure}');T['ENDPOINT']=t[i:j];t=t[:i]+t[j:]
+    head='\\section{平滑结合能与局部核结构}\\label{ldsec}' if zh else '\\section{Smooth binding and local structure}\\label{ldsec}'
+    t,ld=cut(t,head,'\\section{讨论}' if zh else '\\section{Discussion}',X('smooth'))
+    # ---- closures ----
+    a='\\section{跨越壳闭合的奇偶交错}' if zh else '\\section{Odd--even staggering across shell closures}'
+    b='\\section{奇偶交错的奇偶性相关涨落}' if zh else '\\section{Parity-dependent fluctuations of the odd--even staggering}'
+    i,j=between(t,a,b);old=t[i:j];k=old.rindex('\\begin{table*}');assert 'tab:closrobust' in old[k:]
+    t=t[:i]+fill(X('closures'))+old[k:]+t[j:]
+    # ---- parity ----
+    a='对于远离壳闭合的 1525{} 个相邻对' if zh else 'For the 1525{} pairs away from shell closures'
+    t,_=cut(t,a,'\\paragraph{带符号的方差对比。}' if zh else '\\paragraph{A signed variance contrast.}',X('parity1'))
+    if zh:t=sub(t,('$Q_{\\rm OES}=84$~keV [45, 113]。自洽质量表给出更大的对比：$D_{\\rm OES}$ 为数据的\n2.9{} 倍（HFB-27）和 2.3{} 倍（BSkG4）。WS4 给出负的对比，$Q_{\\rm OES}=-82$~keV，','$Q_{\\rm OES}=77$~keV [58, 94]。自洽质量表给出更大的对比：$D_{\\rm OES}$ 为数据的\n2.8{} 倍（HFB-27）和 2.0{} 倍（BSkG4）。WS4 给出负的对比，$Q_{\\rm OES}=-71$~keV [$-$84, $-$57]，'))
+    else:t=sub(t,('$Q_{\\rm OES}=84$~keV [45, 113]','$Q_{\\rm OES}=77$~keV [58, 94]'),('2.9{} (HFB-27) and 2.3{} (BSkG4) times','2.8{} (HFB-27) and 2.0{} (BSkG4) times'),('$Q_{\\rm OES}=-82$~keV,','$Q_{\\rm OES}=-71$~keV [$-$84, $-$57],'))
+    t,_=cut(t,'\\paragraph{该尺度取决于相邻奇核之间的相关。}' if zh else '\\paragraph{The scale depends on the correlation of neighbouring odd nuclei.}','\\section{奇质子抑制' if zh else '\\section{Odd-proton suppression',fill(X('parity2')))
+    # ---- 80Y and 68As ----
+    t=sub(t,*EDIT[L])
+    # ---- notation: covariance matrix, background, slope, gain, pairing exponent ----
+    for s,r in (('\\boldsymbol w^{\\mathsf T} C\\boldsymbol w','\\boldsymbol w^{\\mathsf T}\\boldsymbol\\Sigma\\boldsymbol w'),('w_i^2 C_{ii}','w_i^2\\Sigma_{ii}'),('w_i w_j C_{ij}','w_i w_j\\Sigma_{ij}'),('$C_{ii}$','$\\Sigma_{ii}$'),('\\boldsymbol\\Sigma_m=C$','\\boldsymbol\\Sigma_m=\\boldsymbol\\Sigma$')):t=sub(t,(s,r))
+    t=re.sub(r'(?<![\\a-zA-Z])g_(N|\{N)',r'b_\1',t)
+    t=sub(t,('S_{2n}(N)=g(N)+(-1)^N A(N)','S_{2n}(N)=b(N)+(-1)^N A(N)'),('S_{2n}=g+(-1)^NA','S_{2n}=b+(-1)^NA'),('\\Delta(N)=\\Delta_0+g(N-N_0)','\\Delta(N)=\\Delta_0+\\beta(N-N_0)'),('$2g=120$','$2\\beta=120$'),('return $2g$','return $2\\beta$') if not zh else ('$2g$','$2\\beta$'),(' g=\\sqrt{\\sum_i w_i^2}',' \\Gamma=\\sqrt{\\sum_i w_i^2}'),('\\frac{P(a)}{2g}','\\frac{P(a)}{2\\Gamma}'),('$g\\sigma$','$\\Gamma\\sigma$'))
+    t=sub(t,*NOTE[L])
+    ld=re.sub(r'A\^\{-p\}',r'A^{-\\kappa}',ld).replace('100^{-p}','100^{-\\kappa}').replace('$p$','$\\kappa$').replace('$p=1/2$','$\\kappa=1/2$').replace('0\\leq p\\leq1','0\\leq\\kappa\\leq1').replace('$p=0.47024$','$\\kappa=0.47024$').replace('h^{T}C_a h','h^{T}\\Sigma_a h').replace('$C_a$','$\\Sigma_a$')
+    # In the filter table of the liquid-drop appendix p labels the proton axis, not the exponent.
+    for u,w in ((r'\$\\kappa\$( varies proton)',r'$p$\1'),(r'\$\\kappa\$( ?表示沿质子| ?改变质子)',r'$p$\1')):ld=re.sub(u,w,ld)
+    # ---- acknowledgments, data, references, supplement ----
+    t=t.replace('\\appendix\n',X('acknowledgments')+'\n\\appendix\n',1)
+    i,j=between(t,'\\section*{数据可用性}' if zh else '\\section*{Data availability}','\\begin{thebibliography}');t=t[:i]+X('data')+'\n'+t[j:]
+    i=t.index('\\bibitem{JYUchart}');j=t.index('\\end{thebibliography}');t=t[:i]+BIB[L]+t[j:]
+    figs=[]
+    for k,(f,(et,er,zt,zr)) in enumerate(SUP['S'].items()):
+        c=(zt+'。'+SUP['COMMON'][1]) if zh else (et+'. '+SUP['COMMON'][0])
+        if f in SUP['G']:c+=SUP['GUIDE'][zh].replace('@',SUP['G'][f].replace(' and ',' 和 ') if zh else SUP['G'][f])
+        if f in SUP['ASINH']:c+=(f"颜色按 $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$ 标度。" if zh else f"Colors scale as $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$, heights are linear. ")
+        c+=(zr+'质量取自 AME2026~\\cite{AME2026b}，可在文献~\\cite{JYUchart} 中交互绘制。') if zh else er+' Masses from AME2026~\\cite{AME2026b}. Interactive version in Ref.~\\cite{JYUchart}.'
+        figs.append(('\\begin{figure*}[p]\n\\centering\n' if k%2==0 else '\\vspace{2mm}\n')+f'\\includegraphics[width=.95\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n'+('\\end{figure*}\n' if k%2 else ''))
+    s=fill(X('supplement'));s=s.replace('%%FIGURES%%',''.join(figs)).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))
+    t=t.replace('\\end{thebibliography}','\\end{thebibliography}\n\n'+s)
+    # ---- order the bibliography by first citation ----
+    i,j=between(t,'\\begin{thebibliography}{99}','\\end{thebibliography}');h='\\begin{thebibliography}{99}\n';items=re.split(r'(?=\\bibitem\{)',t[i+len(h):j].strip()+'\n');D={re.match(r'\\bibitem\{([^}]+)\}',x)[1]:x for x in items if x.strip()}
+    seq=[];rest=t[:i]+t[j:]
+    for m in re.finditer(r'\\cite\{([^}]+)\}',re.sub(r'(?m)(?<!\\)%.*$','',rest)):
+        for k in m[1].split(','):
+            if k.strip() not in seq:seq.append(k.strip())
+    assert not set(seq)-set(D),set(seq)-set(D);un=[k for k in D if k not in seq];print(L,'references',len(seq),'uncited removed',un)
+    t=t[:i]+h+''.join(D[k].rstrip('\n')+'\n' for k in seq)+t[j:]
+    assert '@@' not in t and '%%' not in t
+    lab=re.findall(r'\\label\{([^}]+)\}',t);ref=set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}',t));assert len(lab)==len(set(lab)),[x for x in lab if lab.count(x)>1];assert not ref-set(lab),ref-set(lab)
+    (OUT/L).mkdir(exist_ok=True);(OUT/L/f'OES_{L}.tex').write_text(t,encoding='utf8')
+    with zipfile.ZipFile(SRC/f'OES_{L}_submission.zip') as z:
+        for n in z.namelist():
+            if n.startswith(('fonts/','figures/')) and not n.endswith('/'):
+                p=OUT/L/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
+    F=OUT/L/'figures'
+    for s in ('figD6_closures','figE6_parity'):shutil.copy(B/'figures'/f'{s}_{L}.pdf',F/f'{s}.pdf')
+    for s in [*SUP['S'],'S15']:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
+for L in ('EN','ZH'):build(L)

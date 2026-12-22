@@ -1,0 +1,30 @@
+# 本次修订的复现与修改
+
+## 环境
+Python 3.10 或更高版本，含 numpy、pandas、scipy、matplotlib 和 fonttools；TeX Live，含 REVTeX 4.2 和 xeCJK。程序会读取 `LD2026/input` 和 `UQ/data`，请克隆整个仓库。
+
+## 全部重做
+- Linux 或 macOS：`sh "Revision 2026-12-22/code/run all.sh"`，加参数 `tex` 则只重建稿件。
+- Windows：在 `Revision 2026-12-22\code` 打开终端，按编号依次运行，例如 `python "1 statistics.py"`。然后在 `manuscript\EN` 运行三次 `pdflatex OES_EN`，在 `manuscript\ZH` 运行三次 `xelatex OES_ZH`。程序 4 会还原旧的中文字体文件，其中缺少少数新增汉字，因此运行后请从 GitHub 重新取回 `manuscript/ZH/fonts` 中的两个文件，或在装有 fonts-noto-cjk 的 Linux 上运行 `make Chinese font subset.py`。
+
+| 程序 | 作用 | 输出 |
+|---|---|---|
+| 1 statistics.py | 奇偶性对比、壳闭合、T_n、液滴评分、80Y | results/ |
+| 2 plot 3D examples.py | 图 S1–S14，由 AME2026 质量表重算并与 UQ/data/filters.csv 核对 | figures/、data for 3D figures/ |
+| 3 plot figures 6 8 and S15.py | 图 6、8、S15（图 6、8 有中英文版） | figures/ |
+| 4 build manuscript.py | 将 text/ 和表格并入 12 月 20 日的 TeX | manuscript/ |
+| 5 check numbers.py | 核对正文数字与 results/ | 屏幕 |
+
+## 修改方法
+- **正文**：修改 `text/` 中的文件（`_EN`、`_ZH`），再运行程序 4。`edits.py` 为单处替换。程序 4 会覆盖 `manuscript/` 中的 TeX。
+- **三维图的核区、链和参考线**：修改程序 2 中 `CASES` 的对应行。`Z`、`N` 为范围，`pick` 为两条链，`guide` 为虚线，`w` 为 arsinh 色标宽度（keV），省略则为线性色标。
+- **视角、尺寸、颜色**：程序 2 中的 `view_init(29,-59)`、`figsize`、`DIV` 和 `SEQ`。
+- **图 6、8 的标签**：程序 3 中的 `T('...')` 和字典 `ZH`。
+- **S1–S14 图注**：`text/supplement.py`。
+- **N−Z 条件**：程序 1 中的 `CUT=4`，之后需更新正文。
+
+## 三维数据文件的列
+`Z, N`；`x, y` 为绘图坐标（K 和奇偶平均量取 x = N+1/2）；`AME2026_keV`、`sigma_diag_keV`；`AME2020_keV`、`sigma2020_diag_keV`、`AME2020_extrapolated`；`LD9_keV`；`plotted_keV`。单位均为 keV，不确定度为对角传播的一倍标准差。
+
+## 在 JYU 网站上绘制同样的图
+打开 https://users.jyu.fi/~zgexy/CoN_PT/ ，在着色菜单（核素图）或物理量菜单（同位素链）中选择滤波器，选择 AME 实验输入，点击 CSV。现成三维视图：https://users.jyu.fi/~zgexy/oes/atlas.html
