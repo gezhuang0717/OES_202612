@@ -3,7 +3,7 @@ Run after scripts 1-3:  python "4 build manuscript.py"
 Inputs: ../../downloads/submission/20261220_all_figures/OES_*.tex, ../text/*, ../results/*
 Then compile: in ../manuscript/EN run pdflatex OES_EN three times, in ../manuscript/ZH run xelatex OES_ZH three times.
 Every table marked @@...@@ in ../text is filled from the CSV files, so numbers are never typed twice."""
-import json,re,runpy,shutil,zipfile
+import json,re,runpy,shutil,sys,zipfile
 from pathlib import Path
 import numpy as np,pandas as pd
 B=Path(__file__).resolve().parents[1];R=B.parent;SRC=R/'downloads/submission/20261220_all_figures';OUT=B/'manuscript';OUT.mkdir(exist_ok=True)
@@ -56,7 +56,7 @@ CASEBIB='''\\bibitem{Meisel2015} Z.~Meisel \\emph{et al.}, \\href{https://doi.or
 '''
 BIB={k:v+CASEBIB for k,v in BIB.items()}
 # Values of the appendix text: @{S17,panel,filter,Z,N[,table]} or @{S21,Z,N}, read from the CSV files behind the figures.
-DP={k:pd.read_csv(B/'data for published cases'/f'{k}.csv') for k in ('S17','S18','S19','S20','S25','S26')};D3={p.stem:pd.read_csv(p) for p in (B/'data for 3D figures').glob('S*.csv')}
+DP={k:pd.read_csv(B/'data for published cases'/f'{k}.csv') for k in ('S17','S18','S19','S20','S25','S26')};D3={p.stem:pd.read_csv(p) for p in (B/'data for 3D figures').glob('*.csv') if p.stem!='summary'}
 def number(m,plain=False):
     a=m if isinstance(m,list) else m[1].split(',')
     if a[0] in DP:
@@ -81,6 +81,18 @@ def sub(t,*pairs,n=None):
     return t
 def cut(t,a,b,new=''):
     i,j=between(t,a,b);return t[:i]+new+t[j:],t[i:j]
+sys.path.insert(0,str(B/'code'))
+from restyle import paren
+FITS=('3.178','2.446','4.620','2.918','318.7','313.4','50')                 # fits, bootstrap errors and an isomer energy keep +-
+LDMEAS=('1102.84318','-513.29','+4.52','-988.7')                            # measured values quoted in the liquid-drop appendix
+def parentheses(t):
+    """Second version of the paper: AME values as 1093.2(41) instead of 1093.2 +- 4.1. Fit results keep +-."""
+    i=t.rindex('\\label{ldsec}');j=t.index('\\label{app:cases}');n=[0]
+    def f(m,ld):
+        if (m[1] not in LDMEAS) if ld else m[1].lstrip('+-') in FITS:return m[0]
+        n[0]+=1;return paren(m[1],m[2])
+    X=lambda s,ld:re.sub(r'([+-]?\d+\.?\d*)\\pm\s*(\d+\.?\d*)',lambda m:f(m,ld),s)
+    t=X(t[:i],False)+X(t[i:j],True)+X(t[j:],False);return t.replace('{S26}\n','{S26_parentheses}\n').replace('Uncertainties are diagonal.','Uncertainties are diagonal and given in parentheses, in the last quoted digits.').replace('不确定度取对角近似。','不确定度取对角近似，以括号给出末位数字的不确定度。'),n[0]
 def build(L):
     zh=L=='ZH';t=(SRC/f'OES_{L}.tex').read_text(encoding='utf8').replace('\r\n','\n');X=lambda f:(B/'text'/f'{f}_{L}.tex').read_text(encoding='utf8')
     T=tables(zh);fill=lambda s:re.sub(r'@@(\w+)@@',lambda m:T[m[1]],s)
@@ -104,6 +116,13 @@ def build(L):
     t,_=cut(t,'\\paragraph{该尺度取决于相邻奇核之间的相关。}' if zh else '\\paragraph{The scale depends on the correlation of neighbouring odd nuclei.}','\\section{奇质子抑制' if zh else '\\section{Odd-proton suppression',fill(X('parity2')))
     # ---- 80Y and 68As ----
     t=sub(t,*EDIT[L])
+    # ---- float placement: tall figures may share a page with little text, so that figures stay near their sections ----
+    t=sub(t,('\\begin{document}','\\setcounter{topnumber}{4}\\setcounter{dbltopnumber}{4}\\setcounter{totalnumber}{6}\n\\renewcommand{\\topfraction}{.95}\\renewcommand{\\dbltopfraction}{.95}\\renewcommand{\\bottomfraction}{.6}\\renewcommand{\\textfraction}{.04}\\renewcommand{\\floatpagefraction}{.8}\\renewcommand{\\dblfloatpagefraction}{.8}\n\\begin{document}'),n=1)
+    i=t.index('{endpoint}');i=t.rindex('\\begin{figure}[tb]',0,i);j=t.index('\\end{figure}',i);t=t[:i]+'\\begin{figure*}[!t]'+t[i+18:j].replace('width=\\columnwidth','width=.55\\textwidth')+'\\end{figure*}'+t[j+12:]   # Fig. 7
+    # ---- captions of the restyled figures ----
+    t=sub(t,*ED['CAPTION'][L],n=1);t=sub(t,('\\ref{fig:K90}(b)','\\ref{fig:K90}(c)')) if not zh else sub(t,('\\ref{fig:K90}（b）','\\ref{fig:K90}（c）'))
+    i=t.index('\\label{fig:K90}');i=t.rindex('\\caption{',0,i);t=t[:i]+'\\caption{'+ED['K90'][L].format(*(f'{x:.0f}' for x in rms('K90')))+'}\n'+t[t.index('\\label{fig:K90}'):]
+    i=t.rindex('\\begin{figure*}',0,t.index('\\label{fig:K90}'));t=t[:i]+re.sub(r'\\begin\{figure\*\}\[[^\]]*\]',lambda m:'\\begin{figure*}[p]',t[i:],count=1)   # Fig. 12 fills a page
     # ---- notation: covariance matrix, background, slope, gain, pairing exponent ----
     for s,r in (('\\boldsymbol w^{\\mathsf T} C\\boldsymbol w','\\boldsymbol w^{\\mathsf T}\\boldsymbol\\Sigma\\boldsymbol w'),('w_i^2 C_{ii}','w_i^2\\Sigma_{ii}'),('w_i w_j C_{ij}','w_i w_j\\Sigma_{ij}'),('$C_{ii}$','$\\Sigma_{ii}$'),('\\boldsymbol\\Sigma_m=C$','\\boldsymbol\\Sigma_m=\\boldsymbol\\Sigma$')):t=sub(t,(s,r))
     t=re.sub(r'(?<![\\a-zA-Z])g_(N|\{N)',r'b_\1',t)
@@ -142,11 +161,12 @@ def build(L):
     assert '@@' not in t and '%%' not in t
     lab=re.findall(r'\\label\{([^}]+)\}',t);ref=set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}',t));assert len(lab)==len(set(lab)),[x for x in lab if lab.count(x)>1];assert not ref-set(lab),ref-set(lab)
     (OUT/L).mkdir(exist_ok=True);(OUT/L/f'OES_{L}.tex').write_text(t,encoding='utf8')
+    q,n=parentheses(t);(OUT/L/f'OES_{L}_parentheses.tex').write_text(q,encoding='utf8');print(L,n,'values in the parentheses version')
     with zipfile.ZipFile(SRC/f'OES_{L}_submission.zip') as z:
         for n in z.namelist():
             if n.startswith(('fonts/','figures/')) and not n.endswith('/'):
                 p=OUT/L/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
     F=OUT/L/'figures'
-    for s in ('figD6_closures','figE6_parity'):shutil.copy(B/'figures'/f'{s}_{L}.pdf',F/f'{s}.pdf')
-    for s in [*SUP['S'],'S15',*DP,*SUP['CASE3D']]:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
+    for s in ('fig1_kernels','figB_comparison','fig2_maps_neutron','figC_chains','figC_models','figD6_closures','endpoint','figE6_parity','figF6_pn','figG6_odd_proton','figJ7_recent','K90','figI6_screen','LD_cov'):shutil.copy(B/'figures'/f'{s}_{L}.pdf',F/f'{s}.pdf')
+    for s in [*SUP['S'],'S15',*DP,'S26_parentheses',*SUP['CASE3D']]:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
 for L in ('EN','ZH'):build(L)

@@ -11,7 +11,9 @@ from pathlib import Path
 import numpy as np,pandas as pd,matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
-H=Path(__file__).resolve().parent;P=runpy.run_path(str(H/'2 plot 3D examples.py'))
+H=Path(__file__).resolve().parent;sys.path.insert(0,str(H))
+from restyle import paren
+P=runpy.run_path(str(H/'2 plot 3D examples.py'))
 M26,M20,EL,INK,value,MOD,MODEL,DEP=(P[k] for k in ('M26','M20','EL','INK','value','MOD','MODEL','DEP'))
 FIG=H.parent/'figures';DAT=H.parent/'data for published cases';DAT.mkdir(exist_ok=True)
 TAB={'AME2026':M26,'AME2020':M20,**{k:MOD[k] for k in MODEL}}
@@ -52,7 +54,7 @@ def chains(ax,R,p,f,Zs,Ns,odd=None,lab=True):
         n=[N for N in Ns if odd is None or N%2==odd];v,u=R.get(p,f,[(Z,N) for N in n],'AME2026')
         ax.errorbar(n,v,u,color=c,marker=k,ms=3,lw=.9,elinewidth=.7,label=EL[Z] if lab else None)
 def done(fig,R,n,check):
-    R.save(n);fig.savefig(FIG/f'{n}.pdf')
+    R.save(n.split('_')[0]);fig.savefig(FIG/f'{n}.pdf')
     if check:check(fig,n)
     plt.close(fig)
 def S17(check):
@@ -107,24 +109,27 @@ def S25(check):
     for ax in a[3]:ax.set_xlabel('$N$',labelpad=1)
     for ax,l in zip(a[:,0],(r'$\delta_{2n}$ (keV)',)*2+(r'$\delta V_{pn}$ (keV)',)*2):ax.set_ylabel(l,labelpad=2)
     key(fig,.995);done(fig,R,'S25',check)
-def S26(check):
-    """Heat map: rows are cases (filter, Z, N), columns the measured value and model minus AME2026."""
+def S26(check,style='pm'):
+    """Heat map: rows are cases (filter, Z, N), columns the measured value and model minus AME2026.
+    style 'pm' writes 1093.2 ± 4.1 (S26.pdf), 'paren' writes 1093.2(41) (S26_parentheses.pdf)."""
     C=[('gap',12,20),('gap',18,28),('gap',20,32),('gap',20,34),('gap',28,40),('gap',32,50),('gap',48,82),('gap',50,82),('gap',82,126),('gap',100,152),('gap',102,152),
        ('gap',36,59),('gap',40,59),('gap',62,89),('oo',33,33),('oo',37,37),('oo',39,39),('Vpn',36,36),('Vpn',50,82),('Vpn',82,126),('Vpn',84,128),('D3',62,97),('D3',50,51),('D3',80,103),('D3',50,82)]
     R=Rec();nm={'gap':r'$\delta_{2n}$','oo':r'$\delta V_{pn}^{\rm oo}$','Vpn':r'$\delta V_{pn}$','D3':r'$\Delta^{(3)}_n$'};K=list(MODEL)
-    E=np.array([R.get('a',f,[(Z,N)],'AME2026') for f,Z,N in C])[:,:,0];M=np.array([[R.get('a',f,[(Z,N)],k)[0][0] for k in K] for f,Z,N in C])-E[:,:1]
-    fig=plt.figure(figsize=(7.2,6.4));ax=fig.add_axes([.3,.06,.42,.885]);n=mpl.colors.AsinhNorm(200,vmin=-2000,vmax=2000);cm=P['DIV'];ax.imshow(M,cmap=cm,norm=n,aspect='auto')
+    E=np.array([R.get('a',f,[(Z,N)],'AME2026') for f,Z,N in C])[:,:,0]   # value and uncertainty
+    M=np.array([[R.get('a',f,[(Z,N)],k)[0][0] for k in K] for f,Z,N in C])-E[:,:1]
+    fig=plt.figure(figsize=(7.2,6.4));ax=fig.add_axes([.34,.06,.40,.885]);n=mpl.colors.AsinhNorm(200,vmin=-2000,vmax=2000);cm=P['DIV'];ax.imshow(M,cmap=cm,norm=n,aspect='auto')
     for i in range(len(C)):
         for j in range(4):
             c=cm(n(M[i,j]));ax.text(j,i,f'{M[i,j]:+.0f}'.replace('-','\u2212'),ha='center',va='center',fontsize=7.5,color='white' if np.dot(c[:3],[.299,.587,.114])<.5 else 'black')
-        f,Z,N=C[i];ax.text(-1.78,i,nm[f],ha='right',va='center',fontsize=7.5);ax.text(-1.68,i,f'$^{{{Z+N}}}${EL[Z]}',ha='left',va='center',fontsize=7.5);ax.text(-.6,i,f'{E[i,0]:.0f}'.replace('-','\u2212'),ha='right',va='center',fontsize=7.5)
+        f,Z,N=C[i];ax.text(-2.48,i,nm[f],ha='right',va='center',fontsize=7.5);ax.text(-2.38,i,f'$^{{{Z+N}}}${EL[Z]}',ha='left',va='center',fontsize=7.5);ax.text(-.6,i,(f'{E[i,0]:.1f} ± {E[i,1]:.1f}' if style=='pm' else paren(f'{E[i,0]:.1f}',f'{E[i,1]:.1f}')).replace('-','\u2212'),ha='right',va='center',fontsize=7.5)
     ax.text(-.6,-.75,'AME2026',ha='right',va='bottom',fontsize=7.5);ax.set_xticks(range(4),K);ax.xaxis.tick_top();ax.set_yticks([]);ax.tick_params(length=0);ax.spines[:].set_visible(False)
     for i in (10.5,13.5,20.5):ax.axhline(i,color='white',lw=4)
     ax.set_xticks(np.arange(-.5,4),minor=True);ax.set_yticks(np.arange(-.5,len(C)),minor=True);ax.grid(which='minor',color='white',lw=1);ax.tick_params(which='minor',length=0)
-    b=fig.add_axes([.8,.06,.18,.885],sharey=ax);rm=np.abs(M);y=np.arange(len(C))                     # size of the errors relative to the measured value
+    b=fig.add_axes([.81,.06,.17,.885],sharey=ax);rm=np.abs(M);y=np.arange(len(C))                     # size of the errors relative to the measured value
     for j,k in enumerate(K):b.plot(rm[:,j],y,ls='',marker=MODEL[k][2],color=MODEL[k][0],ms=3.6,mew=0,label=k)
     b.set_xscale('symlog',linthresh=10);b.set_xlim(0,4000);b.set_xticks([0,10,100,1000],['0','10','100','1000']);b.axvspan(0,100,color='#e9ecee',zorder=0);b.set_ylim(len(C)-.5,-.5);b.tick_params(left=False,labelleft=False);b.spines[['top','right','left']].set_visible(False);b.set_xlabel('|model $-$ exp.| (keV)',labelpad=1);b.legend(loc='lower center',bbox_to_anchor=(.45,1.0),ncol=2,fontsize=7,frameon=False,handletextpad=.1,columnspacing=.6)
-    fig.text(.15,.965,'a',weight='bold',size=9.5);fig.text(.775,.965,'b',weight='bold',size=9.5);done(fig,R,'S26',check)
+    fig.text(.08,.965,'a',weight='bold',size=9.5);fig.text(.775,.965,'b',weight='bold',size=9.5);done(fig,R,'S26' if style=='pm' else 'S26_parentheses',check)
+    if style=='pm':S26(check,'paren')
 def main(names=(),check=None):
     for n,f in (('S17',S17),('S18',S18),('S19',S19),('S20',S20),('S25',S25),('S26',S26)):
         if not names or n in names:f(check)

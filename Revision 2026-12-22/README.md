@@ -2,8 +2,9 @@
 
 | File · 文件 | English | 中文 |
 |---|---|---|
-| Manuscript PDF · 稿件 | [OES_EN.pdf](manuscript/EN/OES_EN.pdf) (66 p.) | [OES_ZH.pdf](manuscript/ZH/OES_ZH.pdf) (62 页) |
-| TeX | [OES_EN.tex](manuscript/EN/OES_EN.tex) | [OES_ZH.tex](manuscript/ZH/OES_ZH.tex) |
+| Manuscript PDF · 稿件 | [OES_EN.pdf](manuscript/EN/OES_EN.pdf) (67 p.) | [OES_ZH.pdf](manuscript/ZH/OES_ZH.pdf) (63 页) |
+| Second version, AME values as 1093.2(41) · 括号版 | [PDF](manuscript/EN/OES_EN_parentheses.pdf) · [TeX](manuscript/EN/OES_EN_parentheses.tex) · [ZIP](manuscript/OES_EN_parentheses_submission.zip) | [PDF](manuscript/ZH/OES_ZH_parentheses.pdf) · [TeX](manuscript/ZH/OES_ZH_parentheses.tex) · [ZIP](manuscript/OES_ZH_parentheses_submission.zip) |
+| TeX (main, 1093.2 ± 4.1 · 主版本) | [OES_EN.tex](manuscript/EN/OES_EN.tex) | [OES_ZH.tex](manuscript/ZH/OES_ZH.tex) |
 | Submission ZIP · 投稿包 | [OES_EN_submission.zip](manuscript/OES_EN_submission.zip) | [OES_ZH_submission.zip](manuscript/OES_ZH_submission.zip) |
 | Changes marked · 修改标记 | [Changes since 20 December EN.pdf](manuscript/Changes%20since%2020%20December%20EN.pdf) | — |
 | **All figures with captions, scripts and data · 图集** | [Figure atlas.md](Figure%20atlas.md) | 同左 |
@@ -18,9 +19,12 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 3. **Liquid drop.** Moved to Appendix S3. The main text states that neither fit predicts the increments better than their mean.
 4. **80Y and 68As.** Table S1 and Fig. S11 trace the change to 80Zr, 79Y and 81Zr. 80Zr uses AME2026 only. H4 rewritten.
 5. **Notation.** Covariance Σ (was C), exponent κ (was p), background b, slope β and noise gain Γ (all were g), change 𝒟 (was D).
-6. **Appendix after the references.** 18 three-dimensional examples, Figs. S15–S20, S25, S26 and Tables S1–S7. Every 3D figure now shows the quantity in several styles (columns, ridges, map with named critical points, departure from neighbours) and compares two chains with all four models: WS4, HFB-27, FRDM-2012 and BSkG4. Data availability and captions cite the JYU chart and atlas.
+6. **Appendix after the references.** 18 three-dimensional examples, Figs. S15–S20, S25, S26 and Tables S1–S7. Every 3D figure now shows the quantity in several styles (columns, ridges, map with named critical points, local peaks and dips) and compares two chains with all four models: WS4, HFB-27, FRDM-2012 and BSkG4. Data availability and captions cite the JYU chart and atlas.
 7. **References** are numbered in order of first citation (110 entries).
 8. **New Appendix S4: published cases recomputed with AME2026 · 新附录 S4.** Shell gaps at N = 20, 28, 32, 34, 40, 50, 82, 126 and 152 (S17), δVpn along N = Z and around ¹³²Sn and ²⁰⁸Pb (S18), onset of deformation at N = 60 and 90 (S19), pairing in the rare earths, near ¹⁰⁰Sn and in light Pt–Hg–Pb (S20), 3D views S21–S24, the four models chain by chain (S25), a heat map of model errors (S26) and Table S7. Nine references added: Chaudhuri 2013, Meisel 2015, Michimasa 2018, Guénaut 2007, Mougeot 2018, Welker 2017, Wang 2023, Chen 2009, Mougeot 2021. They were checked from abstracts and bibliographic records, not the full papers.
+
+9. **All main figures in the common style · 正文图统一样式.** The plotted values are the same as before. One colour per element, filter or model. Fig. 12 (N = 90) now also shows AME2020 and the four models.
+10. **Two versions of the uncertainties · 两种不确定度写法.** Main version 1093.2 ± 4.1, second version 1093.2(41). Fit results keep ±.
 
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |
@@ -41,6 +45,7 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 | 6, 8, S15 | code/3 plot figures 6 8 and S15.py | results/, inputs/ | `python "3 plot figures 6 8 and S15.py"` |
 | S1–S14, S21–S24 | code/2 plot 3D examples.py | LD2026/input, UQ/data/filters.csv, inputs/model_masses.csv | `python "2 plot 3D examples.py" S06` |
 | S17–S20, S25, S26 | code/7 plot published cases.py | LD2026/input, inputs/model_masses.csv | `python "7 plot published cases.py" S18` |
-| 1–5, 7, 9–13, S16 (unchanged · 未改动) | code/9 redraw unchanged figures.sh | archives and folders of this repository | `sh "9 redraw unchanged figures.sh" OUTPUT_FOLDER` |
+| 1–5, 7, 9–11, 13, S16 | code/9 draw other main figures.sh, code/restyle.py | archives and folders of this repository | `sh "9 draw other main figures.sh"` |
+| 12 | code/2 plot 3D examples.py | LD2026/input, inputs/model_masses.csv | `python "2 plot 3D examples.py" K90` |
 
-Every plotted value · 全部绘图数据: `data for 3D figures/`, `data for published cases/`, `results/`. One line per figure with its own script and data file: [Figure atlas.md](Figure%20atlas.md).
+Every plotted value · 全部绘图数据: `data for 3D figures/`, `data for published cases/`, `data for main figures/`, `results/`. One line per figure with its own script and data file: [Figure atlas.md](Figure%20atlas.md).

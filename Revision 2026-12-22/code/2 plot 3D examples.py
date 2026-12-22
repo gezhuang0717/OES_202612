@@ -4,7 +4,7 @@ Run:  python "2 plot 3D examples.py"          all figures
       python "2 plot 3D examples.py" S06      one figure
 Output: ../figures/S01.pdf ... and ../data for 3D figures/S01.csv ...
 Every figure shows the same quantity in several styles: (a) columns, (b) one ridge per chain, (c) map with the
-critical points named, (d) departure from the two same-parity neighbours, (e,f) two chains with the four mass
+critical points named, (d) local peak or dip: value minus the mean of the two same-parity neighbours, (e,f) two chains with the four mass
 models, (g,h) model minus AME2026.
 How to change a figure: edit its line in CASES below (region, highlighted chains, colour width w, ticks).
 Colours: PAL (one palette per quantity), DIV (signed values), DEP (departure map), MODEL (the four models)."""
@@ -72,7 +72,8 @@ CASES=dict(
  S21=dict(f='gap',Z=(9,20),N=(14,26),pick=(12,16),guide=[20]),
  S22=dict(f='gap',Z=(92,103),N=(143,158),pick=(98,100),guide=[152]),
  S23=dict(f='Vpn',Z=(77,91),N=(119,136),pick=(82,84),guide=[126]),
- S24=dict(f='D3',Z=(56,72),N=(88,110),pick=(62,63),guide=[]))
+ S24=dict(f='D3',Z=(56,72),N=(88,110),pick=(62,63),guide=[]),
+ K90=dict(f='K',Z=(54,66),N=(86,96),pick=(56,62),guide=[90]))      # main-text Fig. 12, English and Chinese
 INK='#142e43';DIV=LinearSegmentedColormap.from_list('div',['#123b78','#1976b5','#70b8db','#f6f7f5','#f8b37c','#de552e','#981937'])
 PAL={'D3':['#fff4d6','#fdcf6f','#f58b3a','#d13b55','#7b2382','#2c1258'],'gap':['#fbf7cf','#cfe07a','#6dbb6c','#1f8f83','#1d5a7a','#2b2355'],'Vpn':['#fdf0e8','#fbc0a4','#f0707f','#b9328d','#5c1b7c','#280f45']}
 PAL={k:LinearSegmentedColormap.from_list(k,v) for k,v in PAL.items()}
@@ -106,7 +107,9 @@ def critical(d,c,n=4):
         if all(abs(d.x[i]-d.x[j])>2 or abs(d.y[i]-d.y[j])>max(3,.28*(d.y.max()-d.y.min())) for j in o):o.append(i)
         if len(o)==n:break
     return o
-def draw(name,c,check=None):
+TEXT={'EN':('local peak or dip','model $-$ exp.'),'ZH':('局域峰或谷','模型 $-$ 实验')}
+def draw(name,c,check=None,lang='EN'):
+    plt.rcParams['font.family']=['Noto Sans CJK SC','DejaVu Sans'] if lang=='ZH' else 'DejaVu Sans';plt.rcParams['axes.unicode_minus']=False if lang=='ZH' else True
     d=table(c);f=c['f'];prot=f=='RoesP';half=.5 if f in('K','Abar') else 0
     d.insert(2,'x',(d.Z if prot else d.N)+half);d['y']=d.N if prot else d.Z
     for k in MODEL:d[k.replace('-','')+'_keV']=[value(MOD[k],f,z,n)[0] for z,n in zip(d.Z,d.N)]
@@ -134,7 +137,7 @@ def draw(name,c,check=None):
         a.set(xlim=(x0,x1),ylim=(y0,y1),zlim=(lo-(pad if lo<0 else 0),hi+pad),zticks=ticks(lo,hi))
         a.xaxis.set_major_locator(I(5));a.yaxis.set_major_locator(I(5));a.tick_params(pad=-1.5,labelsize=7);a.set_xlabel(xl,labelpad=-3);a.set_ylabel(yl,labelpad=-3);a.set_zlabel(lab+' (keV)',labelpad=1)
     w=d.departure_keV.abs().max();dn=AsinhNorm(.1*w,vmin=-w,vmax=w)
-    for k,(left,col,nm,cm,t) in enumerate(((.075,'plotted_keV',norm,cmap,lab+' (keV)'),(.565,'departure_keV',dn,DEP,'departure from neighbors (keV)'))):   # (c) values, (d) departures
+    for k,(left,col,nm,cm,t) in enumerate(((.075,'plotted_keV',norm,cmap,lab+' (keV)'),(.565,'departure_keV',dn,DEP,TEXT[lang][0]))):   # (c) values, (d) departures
         b=fig.add_axes([left,.415,.355,.25]);b.set(xlim=(x0,x1),ylim=(y0,y1),ylabel=yl);b.set_xlabel(xl,labelpad=1)
         for e in d.itertuples():
             q=getattr(e,col);b.add_patch(Rectangle((e.x-.5,e.y-.5),1,1,fc=cm(nm(q)) if q==q else '#e3e5e7',ec='white',lw=.35))
@@ -170,15 +173,16 @@ def draw(name,c,check=None):
         g.errorbar(q.index,q.plotted_keV,yerr=q.sigma_diag_keV,color='black',lw=1.2,capsize=1.5,elinewidth=.8,marker='o',ms=3.2,zorder=4,label='AME2026')
         n=q.index[q.named_in_map==True];g.plot(n,q.plotted_keV[n],ls='',marker='o',ms=6.5,mfc='none',mec='#00a7b5',mew=1.4,zorder=5)
         g.margins(x=.03,y=.1);h.margins(y=.1);g.xaxis.set_major_locator(I(8));g.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4));h.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4));g.tick_params(labelbottom=False);h.set_xlabel(xl,labelpad=1.5)
-        if j==0:g.set_ylabel(lab+(' (keV)' if not c.get('minus') else ''),labelpad=1,fontsize=7.5);h.set_ylabel('model $-$ exp.',labelpad=1,fontsize=7);H=g.get_legend_handles_labels()
+        if j==0:g.set_ylabel(lab+(' (keV)' if not c.get('minus') else ''),labelpad=1,fontsize=7.5);h.set_ylabel(TEXT[lang][1],labelpad=1,fontsize=7);H=g.get_legend_handles_labels()
         g.set_title(f'$N={z}$' if prot else f'{EL[z]} ($Z={z}$)',loc='right',fontsize=8,pad=2)
     o=[H[1].index(k) for k in ('AME2026','AME2020',*MODEL)];fig.legend([H[0][i] for i in o],[H[1][i] for i in o],loc='lower center',bbox_to_anchor=(.5,-.006),ncol=6,frameon=False,fontsize=7.5)
     for t,x,y in (('a',.012,.975),('b',.515,.975),('c',.012,.668),('d',.503,.668),('e',.012,.36),('f',.503,.36),('g',.012,.19),('h',.503,.19)):fig.text(x,y,t,weight='bold',size=9.5)
-    fig.savefig(FIG/(name+'.pdf'))
+    fig.savefig(FIG/(name+(f'_{lang}' if name=='K90' else '')+'.pdf'))
     if check:check(fig,name)
     plt.close(fig)
     return dict(figure=name,filter=f,n=len(d),min=v.min(),min_at=tuple(d.iloc[v.argmin()][['Z','N']].astype(int)),max=v.max(),max_at=tuple(d.iloc[v.argmax()][['Z','N']].astype(int)))
 def main(names=(),check=None):
-    s=pd.DataFrame([draw(k,c,check) for k,c in CASES.items() if not names or k in names]);print(s.to_string())
+    s=pd.DataFrame([draw(k,c,check) for k,c in CASES.items() if not names or k in names])
+    if not names or 'K90' in names:draw('K90',CASES['K90'],check,'ZH');print(s.to_string())
     if not names:s.to_csv(DAT/'summary.csv',index=False)
 if __name__=='__main__':main(sys.argv[1:])

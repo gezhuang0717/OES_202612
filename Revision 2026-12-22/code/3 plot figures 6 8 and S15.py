@@ -10,11 +10,14 @@ mpl.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from scipy import stats
-H=Path(__file__).resolve().parent;R=H.parents[1];B=H.parent;FIG=B/'figures';RES=B/'results'
+import sys
+H=Path(__file__).resolve().parent;sys.path.insert(0,str(H))
+from restyle import restyle,dump
+R=H.parents[1];B=H.parent;FIG=B/'figures';RES=B/'results'
 J=json.load(open(RES/'numbers.json'));MOD=['WS4','HFB-27','FRDM-2012','BSkG4']
-COL={'AME2026':'#14222e','WS4':'#0072B2','HFB-27':'#D55E00','FRDM-2012':'#009E73','BSkG4':'#B4528C'}
+COL={'AME2026':'#14222e','WS4':'#0072B2','HFB-27':'#D55E00','FRDM-2012':'#009E73','BSkG4':'#CC79A7'}
 MK={'AME2026':'o','WS4':'s','HFB-27':'^','FRDM-2012':'D','BSkG4':'v'}
-CC={28:'#c98500',50:'#0072B2',82:'#00805d',126:'#B4528C'}
+CC={28:'#c9a800',50:'#f58b3a',82:'#d13b55',126:'#2c1258'}
 ZH={'Mean staggering, matched chains':'匹配链的平均奇偶交错','Change of the mean increment':'平均增量的变化','Window means':'窗口均值','Window below $Z=82$':'$Z=82$ 下方窗口','distance from closure':'距壳闭合的距离','below':'下方','above':'上方','95%':'95%','simultaneous':'联合','mean':'均值','single chain':'单条链',
  'Spread by parity':'按奇偶性的离散','Signed contrast':'带符号对比','Correlation two neutrons apart':'相隔两个中子的相关','Mass-uncertainty limit':'质量不确定度上限','even $N$':'偶 $N$','odd $N$':'奇 $N$','even $N$, $\\sigma_E$ (keV)':'偶 $N$，$\\sigma_E$ (keV)','odd $N$, $\\sigma_O$ (keV)':'奇 $N$，$\\sigma_O$ (keV)','correlation coefficient':'相关系数','largest input uncertainty (keV)':'输入质量的最大不确定度 (keV)','all':'全部','$N-Z\\geq4$':'$N-Z\\geq4$','all pairs':'全部对','independent, odd $N$':'独立涨落，奇 $N$'}
 def style(zh):
@@ -51,7 +54,7 @@ def fig6(zh,check):
     c.legend(handles=[Line2D([],[],ls='',marker='o',mfc='white',mec='#14222e',ms=4,label=T('below')),Line2D([],[],ls='',marker='o',c='#14222e',ms=4,label=T('above'))]+[Line2D([],[],ls='',marker=MK[m],c=COL[m],ms=3,label=m) for m in MOD],ncol=3,loc='upper center',bbox_to_anchor=(.5,-.11),handletextpad=.2,columnspacing=1)
     d=ax[1,1];t=F[(F['filter']=='Roes')&(F.axis=='p')].pivot(index='N',columns='Z',values='measured')[[77,78,79,80]].dropna()
     d.axvspan(101.5,114.5,color='#f8e6da',lw=0,zorder=0)
-    for z,m,k,n in((77,'o','#c98500','Ir'),(78,'s','#0072B2','Pt'),(79,'^','#00805d','Au'),(80,'D','#B4528C','Hg')):d.plot(t.index,t[z],m,c=k,ms=2.8,label=f'{n} ($Z={z}$)')
+    for z,m,k,n in((77,'o','#c9a800','Ir'),(78,'s','#f58b3a','Pt'),(79,'^','#d13b55','Au'),(80,'D','#2c1258','Hg')):d.plot(t.index,t[z],m,c=k,ms=2.8,label=f'{n} ($Z={z}$)')
     d.plot(t.index,t.mean(axis=1),c='#14222e',lw=1.2,label=T('mean'));d.axhline(0,c='#65798c',lw=.6);d.set(xlabel='$N$',ylabel=r'$R^{\mathrm{OES}}_p$ (keV)');d.set_title('(d)  '+T('Window below $Z=82$'));d.legend(ncol=3,loc='upper center',bbox_to_anchor=(.5,-.19),handletextpad=.3,columnspacing=1)
     f.tight_layout(w_pad=1.6,h_pad=1.4);done(f,'figD6_closures_'+('ZH' if zh else 'EN'),check)
 def fig7(zh,check):
@@ -84,6 +87,9 @@ def s15(check):
     for m in('AME2026','HFB-27','BSkG4'):b.plot(x,(1.5*J['cut']['tables'][m]['D']/(1.5-2*x+.5*x*x))**.5,c=COL[m],ls={'AME2026':'-','HFB-27':'--','BSkG4':':'}[m],lw=1.2,label=m)
     b.set(xlabel=r'$\rho_1$',ylabel='$s_q$ (keV)',yscale='log',yticks=[50,100,200,400]);b.yaxis.set_major_formatter('{x:g}');b.yaxis.set_minor_formatter('');b.legend();b.set_title('(b)');f.tight_layout(w_pad=2);done(f,'S15',check)
 def done(f,n,check):
+    D=B/'data for main figures';D.mkdir(exist_ok=True)
+    if not n.endswith('ZH'):dump(f,D/(n.replace('_EN','')+'.csv'))
+    restyle(f,n)
     f.savefig(FIG/(n+'.pdf'))
     if check:check(f,n)
     plt.close(f)
