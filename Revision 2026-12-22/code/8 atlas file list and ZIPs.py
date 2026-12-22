@@ -15,7 +15,7 @@ OLD={'fig1_kernels':('../analysis/scripts/make_figures.py','filter weights in th
  'K90':('../OES3D/N90/plate.py','OES3D/N90'),'endpoint':('../analysis/endpoint.py','UQ/data/filters.csv'),'LD_cov':('../V45/atlas.py','V45')}
 def source(f):
     if re.fullmatch(r'S(0\d|1[0-4]|2[1-4])',f):return S2,f'data for 3D figures/{f}.csv',f'python "2 plot 3D examples.py" {f}'
-    if re.fullmatch(r'S(17|18|19|20)',f):return S7,f'data for published cases/{f}.csv',f'python "7 plot published cases.py" {f}'
+    if re.fullmatch(r'S(17|18|19|20|25|26)',f):return S7,f'data for published cases/{f}.csv',f'python "7 plot published cases.py" {f}'
     if f in('figD6_closures','figE6_parity','S15'):return S3,'results/, inputs/','python "3 plot figures 6 8 and S15.py"'
     return (*OLD[f],'')
 def braces(t,i):
@@ -51,7 +51,7 @@ for L in ('EN','ZH'):
         used={Path(x).stem for x in re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}',tex[L])}
         for p in [M/f'OES_{L}.tex',M/f'OES_{L}.pdf',*sorted((M/'figures').glob('*.pdf')),*sorted((M/'fonts').glob('*'))]:
             if p.parent.name!='figures' or p.stem in used:z.write(p,p.relative_to(M))
-DESC=[('code/1','Statistics of the parity contrast, closures and liquid-drop scores'),('code/2','Draws Figs. S1-S14 and S21-S24'),('code/3','Draws Figs. 6, 8 and S15'),('code/4','Builds both TeX manuscripts'),('code/5','Checks every quoted number'),('code/6','Collects the four model mass tables'),('code/7','Draws Figs. S17-S20'),('code/8','Makes the atlas, this list and the ZIPs'),('code/9','Redraws the unchanged Figs. 1-5, 7, 9-13 and S16'),('code/make','Chinese font subset'),('code/run','Runs all steps'),('data for 3D','Plotted values of a 3D figure'),('data for pub','Plotted values of a published-case figure'),('figure previews','PNG preview used by the atlas'),('figures/','Vector figure made by the scripts'),('inputs/model_masses','Mass excesses of WS4, HFB-27, FRDM-2012 and BSkG4 (keV)'),('inputs/','Input table for script 1 or 3'),('results/','Result table of script 1'),('text/','Text block, caption or replacement used by script 4'),('manuscript/','Manuscript file, figure or font')]
+DESC=[('code/1','Statistics of the parity contrast, closures and liquid-drop scores'),('code/2','Draws Figs. S1-S14 and S21-S24'),('code/3','Draws Figs. 6, 8 and S15'),('code/4','Builds both TeX manuscripts'),('code/5','Checks every quoted number'),('code/6','Collects the four model mass tables'),('code/7','Draws Figs. S17-S20, S25 and S26'),('code/8','Makes the atlas, this list and the ZIPs'),('code/9','Redraws the unchanged Figs. 1-5, 7, 9-13 and S16'),('code/make','Chinese font subset'),('code/run','Runs all steps'),('data for 3D','Plotted values of a 3D figure'),('data for pub','Plotted values of a published-case figure'),('figure previews','PNG preview used by the atlas'),('figures/','Vector figure made by the scripts'),('inputs/model_masses','Mass excesses of WS4, HFB-27, FRDM-2012 and BSkG4 (keV)'),('inputs/','Input table for script 1 or 3'),('results/','Result table of script 1'),('text/','Text block, caption or replacement used by script 4'),('manuscript/','Manuscript file, figure or font')]
 fs=[p for p in sorted(B.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix not in('.aux','.log','.out') and not p.name.endswith('Notes.bib')]
 with open(B/'File list.csv','w',newline='',encoding='utf-8-sig') as g:
     w=csv.writer(g);w.writerow(['File','What it is','Link'])

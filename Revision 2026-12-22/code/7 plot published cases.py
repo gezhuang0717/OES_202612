@@ -1,6 +1,7 @@
-"""Published physics cases recomputed with AME2026: Figs. S17-S20, shared by the English and Chinese paper.
-S17 shell gaps, S18 proton-neutron double differences, S19 onset of deformation, S20 pairing and shape changes.
-Run:  python "7 plot published cases.py"        all four
+"""Published physics cases recomputed with AME2026: Figs. S17-S20, S25 and S26, shared by the English and Chinese paper.
+S17 shell gaps, S18 proton-neutron double differences, S19 onset of deformation, S20 pairing and shape changes,
+S25 deformation and p-n interaction against the four models, S26 model errors of all cases as a heat map.
+Run:  python "7 plot published cases.py"        all six
       python "7 plot published cases.py" S18    one figure
 Inputs: LD2026/input/mass_1.mas26 and .mas20, ../inputs/model_masses.csv (made by script 6).
 Output: ../figures/S17.pdf ... and ../data for published cases/S17.csv ... (every plotted point).
@@ -11,10 +12,10 @@ import numpy as np,pandas as pd,matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
 H=Path(__file__).resolve().parent;P=runpy.run_path(str(H/'2 plot 3D examples.py'))
-M26,M20,EL,INK,value,MOD=(P[k] for k in ('M26','M20','EL','INK','value','MOD'))
+M26,M20,EL,INK,value,MOD,MODEL,DEP=(P[k] for k in ('M26','M20','EL','INK','value','MOD','MODEL','DEP'))
 FIG=H.parent/'figures';DAT=H.parent/'data for published cases';DAT.mkdir(exist_ok=True)
-TAB={'AME2026':M26,'AME2020':M20,**{k:MOD[k] for k in ('WS4','BSkG4')}}
-OLD,ST='#c2571f',{'WS4':dict(color='#2d7fb8',ls='--'),'BSkG4':dict(color='#3f8f5b',ls=':')}
+TAB={'AME2026':M26,'AME2020':M20,**{k:MOD[k] for k in MODEL}}
+OLD,ST='#6f757a',{k:dict(color=c,ls=l) for k,(c,l,_) in MODEL.items()}
 mpl.rcParams['axes.titlesize']=8
 def linear(m,k,Z,N):
     x=[(w,m.get((Z+a,N+b))) for (a,b),w in k.items()]
@@ -31,20 +32,20 @@ class Rec(list):
         s.extend((panel,f,t,Z,N,*r) for (Z,N),r in zip(pts,o) if r[0]==r[0]);return o[:,0],o[:,1]
     def save(s,n):pd.DataFrame(s,columns='panel filter table Z N value_keV sigma_diag_keV'.split()).to_csv(DAT/f'{n}.csv',index=False,float_format='%.4f')
 def full(ax,R,p,f,pts,x,models=True):
-    """AME2026 filled, AME2020 open, two models as lines (drawn only next to measured positions)."""
+    """AME2026 filled, AME2020 open, four models as lines (drawn only next to measured positions)."""
     v,u=R.get(p,f,pts,'AME2026');ok=np.isfinite(v)
     if models:
         for k in ST:
             w,_=R.get(p,f,pts,k);w=np.where(ok,w,np.nan);ax.plot(x,w,lw=1,**ST[k],zorder=1)
     o,e=R.get(p,f,pts,'AME2020');ax.errorbar(x,o,e,color=OLD,ls='',marker='s',mfc='none',ms=4.6,mew=.7,elinewidth=.6,zorder=2)
-    ax.errorbar(x,v,u,color=INK,ls='-',lw=.9,marker='o',ms=2.8,elinewidth=.8,capsize=1.2,zorder=3);return v
+    ax.errorbar(x,v,u,color='black',ls='-',lw=1.2,marker='o',ms=2.8,elinewidth=.8,capsize=1.2,zorder=3);return v
 def tidy(ax,n=6):
     ax.spines[['top','right']].set_visible(False);ax.xaxis.set_major_locator(mpl.ticker.MaxNLocator(n,integer=True));ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(5));ax.tick_params(labelsize=7);ax.margins(x=.05,y=.09)
 def key(fig,y,extra=()):
-    L=mpl.lines.Line2D;h=[L([],[],color=INK,marker='o',ms=2.8,lw=.9,label='AME2026'),L([],[],color=OLD,marker='s',mfc='none',ls='',ms=4.6,mew=.7,label='AME2020')]+[L([],[],lw=1,label=k,**s) for k,s in ST.items()]
-    fig.legend(handles=h+list(extra),loc='upper center',bbox_to_anchor=(.5,y),ncol=6,frameon=False,fontsize=7.5)
+    L=mpl.lines.Line2D;h=[L([],[],color='black',marker='o',ms=2.8,lw=1.2,label='AME2026'),L([],[],color=OLD,marker='s',mfc='none',ls='',ms=4.6,mew=.7,label='AME2020')]+[L([],[],lw=1,label=k,**s) for k,s in ST.items()]
+    fig.legend(handles=h+list(extra),loc='upper center',bbox_to_anchor=(.5,y),ncol=7,frameon=False,fontsize=7.5)
 def letter(ax,t):ax.text(-.02,1.03,t,transform=ax.transAxes,weight='bold',size=9,ha='right',va='bottom')
-CH=[('#142e43','o'),('#c2571f','s'),('#2d7fb8','^'),('#3f8f5b','D'),('#8a4fa3','v'),('#8c7a1f','P'),('#777777','X')]
+CH=[('#2c1258','o'),('#7b2382','s'),('#d13b55','^'),('#f58b3a','D'),('#c9a800','v'),('#1f8f83','P'),('#5b6b73','X')]
 def chains(ax,R,p,f,Zs,Ns,odd=None,lab=True):
     """One line per element, AME2026 only; names in the legend."""
     for (c,k),Z in zip(CH,Zs):
@@ -97,7 +98,34 @@ def S20(check):
     for ax in a[2]:ax.set_xlabel('$N$',labelpad=1)
     for ax in a[:,0]:ax.set_ylabel(r'$\Delta^{(3)}_n$ (keV)',labelpad=2)
     key(fig,.995);done(fig,R,'S20',check)
+def S25(check):
+    R=Rec();fig,a=plt.subplots(4,4,figsize=(7.2,7.6));fig.subplots_adjust(.08,.05,.99,.94,.33,.42)
+    C=[('gap',Z,54,65,60) for Z in (36,38,40,42)]+[('gap',Z,84,97,90) for Z in (56,60,62,64)]+[('Vpn',Z,76,90,82) for Z in (50,51,52,54)]+[('Vpn',Z,120,133,126) for Z in (81,82,83,84)]
+    for ax,(f,Z,lo,hi,g),t in zip(a.flat,C,'abcdefghijklmnop'):
+        n=np.arange(lo,hi+1);full(ax,R,t,f,[(Z,N) for N in n],n);tidy(ax,4);ax.axvline(g,c='#8a8f94',lw=.6,ls='--',zorder=0);ax.set_title(f'{EL[Z]} ($Z={Z}$)',loc='right',pad=2);letter(ax,t)
+        if f=='gap':ax.axhline(0,c='#b5babd',lw=.5,zorder=0)
+    for ax in a[3]:ax.set_xlabel('$N$',labelpad=1)
+    for ax,l in zip(a[:,0],(r'$\delta_{2n}$ (keV)',)*2+(r'$\delta V_{pn}$ (keV)',)*2):ax.set_ylabel(l,labelpad=2)
+    key(fig,.995);done(fig,R,'S25',check)
+def S26(check):
+    """Heat map: rows are cases (filter, Z, N), columns the measured value and model minus AME2026."""
+    C=[('gap',12,20),('gap',18,28),('gap',20,32),('gap',20,34),('gap',28,40),('gap',32,50),('gap',48,82),('gap',50,82),('gap',82,126),('gap',100,152),('gap',102,152),
+       ('gap',36,59),('gap',40,59),('gap',62,89),('oo',33,33),('oo',37,37),('oo',39,39),('Vpn',36,36),('Vpn',50,82),('Vpn',82,126),('Vpn',84,128),('D3',62,97),('D3',50,51),('D3',80,103),('D3',50,82)]
+    R=Rec();nm={'gap':r'$\delta_{2n}$','oo':r'$\delta V_{pn}^{\rm oo}$','Vpn':r'$\delta V_{pn}$','D3':r'$\Delta^{(3)}_n$'};K=list(MODEL)
+    E=np.array([R.get('a',f,[(Z,N)],'AME2026') for f,Z,N in C])[:,:,0];M=np.array([[R.get('a',f,[(Z,N)],k)[0][0] for k in K] for f,Z,N in C])-E[:,:1]
+    fig=plt.figure(figsize=(7.2,6.4));ax=fig.add_axes([.3,.06,.42,.885]);n=mpl.colors.AsinhNorm(200,vmin=-2000,vmax=2000);cm=P['DIV'];ax.imshow(M,cmap=cm,norm=n,aspect='auto')
+    for i in range(len(C)):
+        for j in range(4):
+            c=cm(n(M[i,j]));ax.text(j,i,f'{M[i,j]:+.0f}'.replace('-','\u2212'),ha='center',va='center',fontsize=7.5,color='white' if np.dot(c[:3],[.299,.587,.114])<.5 else 'black')
+        f,Z,N=C[i];ax.text(-1.78,i,nm[f],ha='right',va='center',fontsize=7.5);ax.text(-1.68,i,f'$^{{{Z+N}}}${EL[Z]}',ha='left',va='center',fontsize=7.5);ax.text(-.6,i,f'{E[i,0]:.0f}'.replace('-','\u2212'),ha='right',va='center',fontsize=7.5)
+    ax.text(-.6,-.75,'AME2026',ha='right',va='bottom',fontsize=7.5);ax.set_xticks(range(4),K);ax.xaxis.tick_top();ax.set_yticks([]);ax.tick_params(length=0);ax.spines[:].set_visible(False)
+    for i in (10.5,13.5,20.5):ax.axhline(i,color='white',lw=4)
+    ax.set_xticks(np.arange(-.5,4),minor=True);ax.set_yticks(np.arange(-.5,len(C)),minor=True);ax.grid(which='minor',color='white',lw=1);ax.tick_params(which='minor',length=0)
+    b=fig.add_axes([.8,.06,.18,.885],sharey=ax);rm=np.abs(M);y=np.arange(len(C))                     # size of the errors relative to the measured value
+    for j,k in enumerate(K):b.plot(rm[:,j],y,ls='',marker=MODEL[k][2],color=MODEL[k][0],ms=3.6,mew=0,label=k)
+    b.set_xscale('symlog',linthresh=10);b.set_xlim(0,4000);b.set_xticks([0,10,100,1000],['0','10','100','1000']);b.axvspan(0,100,color='#e9ecee',zorder=0);b.set_ylim(len(C)-.5,-.5);b.tick_params(left=False,labelleft=False);b.spines[['top','right','left']].set_visible(False);b.set_xlabel('|model $-$ exp.| (keV)',labelpad=1);b.legend(loc='lower center',bbox_to_anchor=(.45,1.0),ncol=2,fontsize=7,frameon=False,handletextpad=.1,columnspacing=.6)
+    fig.text(.15,.965,'a',weight='bold',size=9.5);fig.text(.775,.965,'b',weight='bold',size=9.5);done(fig,R,'S26',check)
 def main(names=(),check=None):
-    for n,f in (('S17',S17),('S18',S18),('S19',S19),('S20',S20)):
+    for n,f in (('S17',S17),('S18',S18),('S19',S19),('S20',S20),('S25',S25),('S26',S26)):
         if not names or n in names:f(check)
 if __name__=='__main__':main(sys.argv[1:])

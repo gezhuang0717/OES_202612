@@ -15,24 +15,25 @@ Python 3.10 or newer with numpy, pandas, scipy, matplotlib and fonttools. TeX Li
 | 4 build manuscript.py | puts text/ and the tables into the 20 December TeX | manuscript/ |
 | 5 check numbers.py | compares numbers quoted in the text and captions with the data files | screen |
 | 6 make model masses.py FOLDER | collects WS4, HFB-27, FRDM-2012 and BSkG4 from the raw tables in downloads/research/OES_Models.zip (needed only to add a model) | inputs/model_masses.csv |
-| 7 plot published cases.py | Figs. S17–S20 | figures/, data for published cases/ |
+| 7 plot published cases.py | Figs. S17–S20, S25 (four models, chain by chain) and S26 (heat map of model errors) | figures/, data for published cases/ |
 | 8 atlas file list and ZIPs.py | figure atlas, file list and submission ZIPs, after the PDFs are compiled | Figure atlas.md, figure previews/, File list.csv, ZIPs |
 | 9 redraw unchanged figures.sh | Figs. 1–5, 7, 9–13 and S16 from the older scripts, on temporary copies (needs a Unix shell; on Windows use Git Bash or WSL). `zh` as second word gives the Chinese figures and needs Noto Sans CJK | the folder you name |
 
 ## Change something
 - **Text**: edit the files in `text/` (`_EN`, `_ZH`), then run script 4. `edits.py` holds single replacements. Script 4 overwrites the TeX in `manuscript/`, so edit that TeX directly only when you no longer need script 4.
 - **Region, chains, guide lines of a 3D figure**: the line of that figure in `CASES` of script 2. `Z=(a,b)`, `N=(a,b)` set the range, `pick` the two chains, `guide` the dashed lines, `w` the width of the arsinh colour scale in keV (leave it out for a linear scale).
-- **View, size, colours**: `view_init(29,-59)`, `figsize`, `DIV` and `SEQ` in script 2.
+- **Styles in a 3D figure**: (a) columns, (b) ridges, (c) map with named critical points, (d) departure from the two same-parity neighbours, (e,f) chains with four models, (g,h) model minus AME2026. All are drawn in `draw()` of script 2, each under a comment with its letter; delete a block to drop a style. `critical(d,c,n=4)` sets how many points are named.
+- **View, size, colours**: in script 2 `view_init(29,-59)` for (a) and `view_init(34,-68)` for (b), `figsize`, `PAL` (one palette per quantity: `D3`, `gap`, `Vpn`), `DIV` (signed values), `DEP` (departure map), `MODEL` (colour, line and marker of the four models, used by script 7 too).
 - **Labels and titles of Figs. 6 and 8**: the `T('...')` strings and the dictionary `ZH` in script 3.
 - **Captions of S1–S14 and S21–S24**: `text/supplement.py`. **Text and captions of Appendix S4 (S17–S20)**: `text/cases_EN.tex` and `cases_ZH.tex`.
 - **Numbers in Appendix S4** are not typed. `@{S17,a,gap,12,20}` means figure S17, panel a, filter gap, Z = 12, N = 20, AME2026. Add `,AME2020`, `,WS4` or `,BSkG4` for another table. `@{S21,12,19}` reads a 3D data file (Z, N).
 - **Figs. S17–S20**: each figure is one function `S17()` to `S20()` in script 7. The list `C` at its top holds (N, first Z, last Z) in S17 and (Z, first N, last N) in S20. In S18 and S19 change the element and range tuples. Change `ST` for the models and their line styles, `CH` for chain colours and markers, `set_xlabel`, `set_ylabel` and `set_title` for labels, `figsize` for the size, `fig.savefig` for the format.
-- **Another model in the plots**: add its name to `TAB` and `ST` in script 7, and to the tuple with `WS4` in `draw()` of script 2.
+- **Another model in the plots**: add its column to inputs/model_masses.csv (script 6) and one line to `MODEL` in script 2. Both scripts then draw it.
 - **Unchanged figures**: edit the script named in `Figure atlas.md`, then run script 9.
 - **Condition on N−Z**: `CUT=4` in script 1. Then update the text.
 
 ## Columns of the 3D data files
-`Z, N`; `x, y` plotted coordinates (x = N+1/2 for K and the parity average); `AME2026_keV`, `sigma_diag_keV`; `AME2020_keV`, `sigma2020_diag_keV`, `AME2020_extrapolated`; `LD9_keV`; `plotted_keV`. All values in keV, uncertainties one standard deviation from diagonal propagation.
+`Z, N`; `x, y` plotted coordinates (x = N+1/2 for K and the parity average); `AME2026_keV`, `sigma_diag_keV`; `AME2020_keV`, `sigma2020_diag_keV`, `AME2020_extrapolated`; `LD9_keV`; `plotted_keV`; `departure_keV` (value minus mean of the two same-parity neighbours); `WS4_keV`, `HFB27_keV`, `FRDM2012_keV`, `BSkG4_keV`; `named_in_map`. All values in keV, uncertainties one standard deviation from diagonal propagation.
 
 ## Columns of the published-case data files
 `panel`, `filter` (gap = δ2n, Vpn = two-step δVpn, oo = one-step odd–odd δVpn, S2n, D3 = Δ³), `table` (AME2026, AME2020, WS4, BSkG4), `Z`, `N`, `value_keV`, `sigma_diag_keV` (0 for models). Positions with extrapolated input are left out.
