@@ -2,7 +2,7 @@
 
 ## Revision for review · 待审修订稿 · 22 December 2026
 
-[Start here · 从这里开始](Revision%202026-12-22/README.md) · [English PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [Changes marked · 修改标记](Revision%202026-12-22/manuscript/Changes%20since%2020%20December%20EN.pdf) · [Figure atlas · 图集](Revision%202026-12-22/Figure%20atlas.md) · [Manual](Revision%202026-12-22/Manual%20EN.md) · [手册](Revision%202026-12-22/Manual%20ZH.md)
+[Start here · 从这里开始](Revision%202026-12-22/README.md) · [English PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [Changes marked · 修改标记](Revision%202026-12-22/manuscript/Changes%20since%2020%20December%20EN.pdf) · [Figure atlas · 图集](Revision%202026-12-22/Figure%20atlas.md) · [Step by step](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) · [逐步指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) · [Book of mass filters](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) · [滤波量手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) · [Manual](Revision%202026-12-22/Manual%20EN.md) · [手册](Revision%202026-12-22/Manual%20ZH.md)
 
 ## Current submission manuscripts · 最新投稿稿件 · 20 December 2026
 

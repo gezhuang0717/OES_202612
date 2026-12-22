@@ -1,0 +1,479 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{chinese}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\usepackage{booktabs,longtable,array}\usepackage{xeCJK}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}\setCJKmonofont{Noto Sans Mono CJK SC}}{\IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}\setCJKsansfont{Songti SC}\setCJKmonofont{Songti SC}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setCJKsansfont{FandolHei-Regular.otf}\setCJKmonofont{FandolFang-Regular.otf}}}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhead{}\fancyhead[L]{\nouppercase{\leftmark}}\fancyhead[R]{\thepage}\fancyfoot{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={逐步复现全部图表与数值},
+  pdflang={zh},
+  colorlinks=true,
+  linkcolor={NavyBlue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={NavyBlue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{逐步复现全部图表与数值}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{从 GitHub 下载到论文成稿，适用于 Windows、macOS 和 Linux}
+\author{}
+\date{2026 年 12 月 22 日}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{ux53efux4ee5ux5f97ux5230ux4ec0ux4e48}{%
+\section{可以得到什么}\label{ux53efux4ee5ux5f97ux5230ux4ec0ux4e48}}
+
+完成全部步骤后，电脑会由 AME2026
+质量表重新计算滤波量、全部统计量、论文的 39 幅图（中英文）、绘图数据
+CSV、滤波量手册和论文 PDF。每一步都写明应看到的结果，可在任何一步停下。
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+我想\ldots\ldots{} & 阅读 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+查看一个核的一个滤波量 & 第 1--3 步，再看第 4 步 \\
+重画一幅图 & 第 1--3 步，再看第 6 步 \\
+修改标题、颜色或范围 & 第 7 步 \\
+全部重做 & 第 1--10 步 \\
+理解公式 &
+\href{Book\%20of\%20mass\%20filters\%20ZH.pdf}{质量滤波量手册} \\
+\end{longtable}
+
+\hypertarget{ux7b2c-1-ux6b65ux5b89ux88c5ux7a0bux5e8f}{%
+\section{第 1
+步：安装程序}\label{ux7b2c-1-ux6b65ux5b89ux88c5ux7a0bux5e8f}}
+
+\textbf{画图必需：} Git 和 Python 3.11 或更新版本。 \textbf{仅生成 PDF
+需要：} TeX Live（或 MacTeX）、pandoc 和 poppler。
+
+\textbf{Windows}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  从 \url{https://git-scm.com} 安装 Git，保留默认选项，同时会装好
+  \emph{Git Bash}。
+\item
+  从 \url{https://www.python.org} 安装 Python，在第一页勾选 \textbf{Add
+  python.exe to PATH}。
+\item
+  需要生成 PDF 时，从 \url{https://tug.org/texlive/} 安装 TeX Live，从
+  \url{https://pandoc.org} 安装 pandoc。
+\item
+  要运行以 \texttt{.sh} 结尾的脚本，先装一次 Ubuntu：以管理员身份打开
+  PowerShell，输入 \texttt{wsl\ -\/-install}，然后重启。在 Ubuntu
+  中使用本指南的 Linux 命令。
+\end{enumerate}
+
+\textbf{macOS}
+
+\begin{verbatim}
+brew install git python pandoc poppler
+brew install --cask mactex font-noto-sans-cjk-sc
+\end{verbatim}
+
+\textbf{Linux（Ubuntu、Debian）以及 Windows 中的 Ubuntu}
+
+\begin{verbatim}
+sudo apt install git python3 python3-venv unzip
+sudo apt install pandoc poppler-utils fonts-noto-cjk
+sudo apt install texlive-publishers texlive-xetex
+sudo apt install texlive-lang-chinese texlive-latex-extra
+\end{verbatim}
+
+\hypertarget{ux7b2c-2-ux6b65ux4e0bux8f7dux4ed3ux5e93}{%
+\section{第 2
+步：下载仓库}\label{ux7b2c-2-ux6b65ux4e0bux8f7dux4ed3ux5e93}}
+
+在工作文件夹中打开终端（Windows 用 \emph{Git Bash}）。
+
+\begin{verbatim}
+git clone --depth 1 --branch claude/revision-2026-12-22 \
+  https://github.com/gezhuang0717/OES_202612.git
+cd OES_202612
+\end{verbatim}
+
+仓库是私有的，GitHub 会要求登录。约需 1.3 GB 磁盘空间。
+
+\textbf{应看到}文件夹
+\texttt{Revision\ 2026-12-22}、\texttt{LD2026}、\texttt{UQ}
+等。脚本从多个文件夹读取输入，因此请保持整个仓库完整。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+输入
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+文件
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AME2026 质量 & \texttt{LD2026/input/mass\_1.mas26} \\
+AME2020 质量 & \texttt{LD2026/input/mass\_1.mas20} \\
+液滴拟合 LD5、LD9、不确定度和滤波量总表 & \texttt{UQ/data/} \\
+WS4、HFB-27、FRDM-2012、BSkG4 质量合并表 &
+\texttt{Revision\ 2026-12-22/inputs/model\_masses.csv} \\
+模型原始质量表 & \texttt{downloads/research/OES\_Models.zip} \\
+\end{longtable}
+
+\hypertarget{ux7b2c-3-ux6b65ux51c6ux5907-python}{%
+\section{第 3 步：准备
+Python}\label{ux7b2c-3-ux6b65ux51c6ux5907-python}}
+
+虚拟环境可使本项目的软件包与其他项目分开。
+
+\textbf{Windows（Git Bash）}
+
+\begin{verbatim}
+python -m venv oes_python
+source oes_python/Scripts/activate
+pip install -r "Revision 2026-12-22/code/requirements.txt"
+\end{verbatim}
+
+\textbf{macOS 和 Linux}
+
+\begin{verbatim}
+python3 -m venv oes_python
+source oes_python/bin/activate
+pip install -r "Revision 2026-12-22/code/requirements.txt"
+\end{verbatim}
+
+然后进入代码文件夹，以下命令都在此处输入。
+
+\begin{verbatim}
+cd "Revision 2026-12-22/code"
+\end{verbatim}
+
+文件名含空格，必须加引号。重新打开终端后，要再次执行 \texttt{source\ …}
+一行。若找不到 \texttt{python}，改用 \texttt{python3}。
+
+\hypertarget{ux7b2c-4-ux6b65ux8ba1ux7b97ux4e00ux4e2aux6ee4ux6ce2ux91cf}{%
+\section{第 4
+步：计算一个滤波量}\label{ux7b2c-4-ux6b65ux8ba1ux7b97ux4e00ux4e2aux6ee4ux6ce2ux91cf}}
+
+\begin{verbatim}
+python "11 calculate one filter.py" K 50 82
+\end{verbatim}
+
+\textbf{应看到}六个质量及其权重，最后一行中 AME2026 为
+\texttt{1719.9}，不确定度 \texttt{3.5}，其后为 AME2020
+和四个模型。计算整条链时给出两个中子数：
+
+\begin{verbatim}
+python "11 calculate one filter.py" gap 20 28 34
+\end{verbatim}
+
+输入 \texttt{python\ "11\ calculate\ one\ filter.py"\ list}
+可列出全部滤波量名称。
+
+\hypertarget{ux7b2c-5-ux6b65ux91cdux65b0ux8ba1ux7b97ux7edfux8ba1ux91cf}{%
+\section{第 5
+步：重新计算统计量}\label{ux7b2c-5-ux6b65ux91cdux65b0ux8ba1ux7b97ux7edfux8ba1ux91cf}}
+
+\begin{verbatim}
+python "1 statistics.py"
+\end{verbatim}
+
+得到闭壳、奇偶对比和液滴各节的数值，写入
+\texttt{results/}。随机数种子固定，每次所得区间相同。
+
+\textbf{滤波量总表的来源。} \texttt{UQ/data/filters.csv}
+含全部滤波值及不确定度。\texttt{10\ build\ book.py} 直接由 AME2026
+质量表重新计算中子滤波量，并与该文件比较。若要连同更早的步骤（液滴拟合和协方差）一起重做，依次运行
+
+\begin{verbatim}
+cd ../../LD2026
+python fit.py
+python profile_fit.py
+cd ../UQ
+python analysis.py
+python paired.py
+cd "../Revision 2026-12-22/code"
+\end{verbatim}
+
+这会覆盖 \texttt{LD2026/results} 和 \texttt{UQ/data}
+中的文件。要恢复原文件，输入
+\texttt{git\ checkout\ -\/-\ ../../LD2026\ ../../UQ}。
+
+\hypertarget{ux7b2c-6-ux6b65ux753bux56fe}{%
+\section{第 6 步：画图}\label{ux7b2c-6-ux6b65ux753bux56fe}}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+图 & 命令 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S1--S14、S21--S24 和图 12 &
+\texttt{python\ "2\ plot\ 3D\ examples.py"} \\
+只画其中一幅，如 S6 &
+\texttt{python\ "2\ plot\ 3D\ examples.py"\ S06} \\
+图 12 & \texttt{python\ "2\ plot\ 3D\ examples.py"\ K90} \\
+图 6、8 和 S15 &
+\texttt{python\ "3\ plot\ figures\ 6\ 8\ and\ S15.py"} \\
+S17--S20、S25、S26 & \texttt{python\ "7\ plot\ published\ cases.py"} \\
+只画 S18 & \texttt{python\ "7\ plot\ published\ cases.py"\ S18} \\
+图 1--5、7、9--11、13 和 S16 &
+\texttt{sh\ "9\ draw\ other\ main\ figures.sh"} \\
+\end{longtable}
+
+脚本 9 需要 Unix 终端：macOS、Linux 或 Windows 中的
+Ubuntu。其余脚本在各系统都能运行。
+
+\textbf{应看到} \texttt{../figures/} 中生成新的 PDF。绘图数值在
+\texttt{../data\ for\ 3D\ figures/}、\texttt{../data\ for\ published\ cases/}
+和 \texttt{../data\ for\ main\ figures/}，每幅图一个
+CSV。\texttt{Figure\ atlas.md} 列出每幅图的图注、脚本和数据文件。
+
+\textbf{用 Excel 或 Origin 画同一幅图}：打开 CSV，以 \texttt{N}
+为横轴、\texttt{AME2026\_keV} 为纵轴，\texttt{sigma\_diag\_keV}
+作误差棒。各列含义见 \texttt{Manual\ ZH.md}。
+
+\hypertarget{ux7b2c-7-ux6b65ux4feeux6539ux56fe}{%
+\section{第 7 步：修改图}\label{ux7b2c-7-ux6b65ux4feeux6539ux56fe}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  用文本编辑器（如 VS Code 或 IDLE）打开脚本。
+\item
+  找到该图。脚本 2 中每幅图是 \texttt{CASES} 的一行；脚本 7
+  中每幅图是一个函数，\texttt{S17()} 至 \texttt{S26()}。
+\item
+  按需修改：
+\end{enumerate}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+修改内容 & 位置 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(Z\)、\(N\) 范围 & 脚本 2 的 \texttt{Z=(a,b)}、\texttt{N=(a,b)} \\
+(e)、(f) 中的两条链 & 脚本 2 的 \texttt{pick} \\
+模型颜色 & 脚本 2 的 \texttt{MODEL} \\
+色图 & 脚本 2 的 \texttt{PAL}、\texttt{DIV}、\texttt{DEP} \\
+坐标轴名称和标题 &
+\texttt{set\_xlabel}、\texttt{set\_ylabel}、\texttt{set\_title} \\
+三维图视角 & \texttt{view\_init(仰角,\ 方位角)} \\
+尺寸 & \texttt{figsize}，单位英寸 \\
+文件格式 & \texttt{savefig} 中文件名的后缀，如 \texttt{.png} 或
+\texttt{.svg} \\
+\end{longtable}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  保存后运行第 6 步的命令。若结果不对，用
+  \texttt{git\ checkout\ -\/-\ "2\ plot\ 3D\ examples.py"} 恢复原脚本。
+\end{enumerate}
+
+\textbf{练习：画一个新区域。} 复制 \texttt{CASES} 中 S06 一行，改名为
+\texttt{S30}，设置自己的范围，然后运行
+\texttt{python\ "2\ plot\ 3D\ examples.py"\ S30}。
+
+\hypertarget{ux7b2c-8-ux6b65ux751fux6210ux8bbaux6587}{%
+\section{第 8
+步：生成论文}\label{ux7b2c-8-ux6b65ux751fux6210ux8bbaux6587}}
+
+\begin{verbatim}
+sh "run all.sh" tex
+\end{verbatim}
+
+该命令把 \texttt{../text/} 中的文字和表格写入 TeX，并编译四个
+PDF：中英文各有 ± 版和括号版。也可在任何系统上手动操作：
+
+\begin{verbatim}
+python "4 build manuscript.py"
+cd ../manuscript/EN
+pdflatex OES_EN
+pdflatex OES_EN
+pdflatex OES_EN
+cd ../ZH
+xelatex OES_ZH
+xelatex OES_ZH
+xelatex OES_ZH
+cd ../../code
+\end{verbatim}
+
+若运行脚本 4 后缺少个别汉字，输入
+\texttt{git\ checkout\ -\/-\ ../manuscript/ZH/fonts} 后重新编译。
+
+\hypertarget{ux7b2c-9-ux6b65ux68c0ux67e5}{%
+\section{第 9 步：检查}\label{ux7b2c-9-ux6b65ux68c0ux67e5}}
+
+\begin{verbatim}
+python "5 check numbers.py"
+\end{verbatim}
+
+\textbf{应看到}已检查的数值个数，以及问题数
+\texttt{0}。该脚本把正文和图注中的数值与计算结果逐一比较。输入
+\texttt{git\ status} 可查看哪些文件与下载时不同。PDF
+含有日期，总会不同；CSV 应当相同，或仅末位不同。
+
+\hypertarget{ux7b2c-10-ux6b65ux4e00ux6b21ux5b8cux6210ux5168ux90e8}{%
+\section{第 10
+步：一次完成全部}\label{ux7b2c-10-ux6b65ux4e00ux6b21ux5b8cux6210ux5168ux90e8}}
+
+\begin{verbatim}
+sh "run all.sh"
+\end{verbatim}
+
+在双核 Linux 电脑上，全部约需 4 分钟。图和论文于 2026 年 12 月 22
+日在空文件夹中重新下载后测试：39 幅图，核对 412 个数值，问题数 0。macOS
+和 Windows 未经测试。
+
+\hypertarget{ux9047ux5230ux95eeux9898ux65f6}{%
+\section{遇到问题时}\label{ux9047ux5230ux95eeux9898ux65f6}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+提示
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+解决办法
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{No\ module\ named\ …} & 虚拟环境未启用，重新执行第 3 步的
+\texttt{source\ …}。 \\
+\texttt{can\textquotesingle{}t\ open\ file} &
+所在文件夹不对，或文件名未加引号。 \\
+\texttt{No\ such\ file\ …\ mass\_1.mas26} &
+仓库不完整，请重新完整克隆。 \\
+Windows 上出现 \texttt{UnicodeDecodeError} 或
+\texttt{UnicodeEncodeError} & 在 Git Bash 中输入
+\texttt{export\ PYTHONUTF8=1}，再重复命令。 \\
+图中汉字显示为方框 & 安装 Noto Sans CJK（第 1 步），再删除 matplotlib
+缓存文件夹，其位置由
+\texttt{python\ -c\ "import\ matplotlib;print(matplotlib.get\_cachedir())"}
+给出。 \\
+\texttt{revtex4-2.cls\ not\ found} & 安装
+\texttt{texlive-publishers}，或在 TeX Live 管理器中安装
+\texttt{revtex}。 \\
+\texttt{sh:\ command\ not\ found} & 使用 Git Bash 或 Ubuntu，不要用
+Windows 命令提示符。 \\
+\end{longtable}
+
+\hypertarget{ux5168ux90e8ux811aux672c}{%
+\section{全部脚本}\label{ux5168ux90e8ux811aux672c}}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+脚本 & 用途 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 statistics.py & 统计量和表格 \\
+2 plot 3D examples.py & 三维图和图 12 \\
+3 plot figures 6 8 and S15.py & 闭壳、奇偶对比、液滴 \\
+4 build manuscript.py & 由文字和表格生成 TeX \\
+5 check numbers.py & 核对正文数值与数据 \\
+6 make model masses.py & 由模型原始文件生成合并表 \\
+7 plot published cases.py & 已发表实例和模型比较 \\
+8 atlas file list and ZIPs.py & 图集、文件清单、投稿包 \\
+9 draw other main figures.sh & 其余正文图 \\
+10 build book.py & 本指南和手册，并检验全部公式 \\
+11 calculate one filter.py & 逐步计算一个滤波量 \\
+run all.sh & 脚本 1--5 和 7--10 \\
+\end{longtable}
+
+\end{document}

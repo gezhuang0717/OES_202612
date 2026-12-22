@@ -1,5 +1,7 @@
 # 本次修订的复现与修改
 
+**初次使用请先看[逐步复现指南](Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf)。** 公式推导见[质量滤波量手册](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf)。
+
 ## 环境
 Python 3.10 或更高版本，含 numpy、pandas、scipy、matplotlib 和 fonttools；TeX Live，含 REVTeX 4.2 和 xeCJK。程序会读取 `LD2026/input` 和 `UQ/data`，请克隆整个仓库。
 
@@ -18,6 +20,8 @@ Python 3.10 或更高版本，含 numpy、pandas、scipy、matplotlib 和 fontto
 | 7 plot published cases.py | 图 S17–S20、S25（四个模型逐链比较）和 S26（模型误差热图） | figures/、data for published cases/ |
 | 8 atlas file list and ZIPs.py | 编译 PDF 后生成图集、文件清单和投稿包 | Figure atlas.md、figure previews/、File list.csv、ZIP |
 | 9 draw other main figures.sh | 图 1–5、7、9–11、13 和 S16：在临时副本中运行原有程序并套用统一样式（需 Unix shell，Windows 用 Git Bash 或 WSL；中文图需 Noto Sans CJK） | figures/、data for main figures/ |
+| 10 build book.py | 检验全部滤波量公式，并由 `text/book_*.md` 和 `text/steps_*.md` 生成手册与逐步指南（需要 pandoc 和 xelatex） | Book of mass filters/ |
+| 11 calculate one filter.py 滤波量 Z N | 列出一个滤波量的每个质量、权重和乘积 | 屏幕 |
 | restyle.py | 图 1–11、13、S15 和 S16 的边框、分图字母和颜色，并输出绘图数据 | 供程序 3、7、9 调用 |
 
 ## 修改方法

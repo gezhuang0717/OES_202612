@@ -1,0 +1,524 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{english}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\usepackage{booktabs,longtable,array,microtype}\usepackage{fancyhdr}\pagestyle{fancy}\fancyhead{}\fancyhead[L]{\nouppercase{\leftmark}}\fancyhead[R]{\thepage}\fancyfoot{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Step by step: reproduce every plot and number},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={NavyBlue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={NavyBlue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Step by step: reproduce every plot and number}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{From the GitHub download to the finished manuscript, on
+Windows, macOS and Linux}
+\author{}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\hypertarget{what-you-will-get}{%
+\section{What you will get}\label{what-you-will-get}}
+
+If you follow all steps, your computer will recompute the filter values
+from the AME2026 mass table, all statistics, all 39 figures of the
+manuscript in English and Chinese, the plotted data as CSV files, the
+book of mass filters, and the manuscript PDFs. Every step says what you
+should see. You can stop after any step.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+I want to \ldots{}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Read
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+look at one filter for one nucleus & Steps 1--3, then 4 \\
+redraw one figure & Steps 1--3, then 6 \\
+change a title, colour or range & Step 7 \\
+redo everything & Steps 1--10 \\
+understand the formulas & the
+\href{Book\%20of\%20mass\%20filters\%20EN.pdf}{Book of mass filters} \\
+\end{longtable}
+
+\hypertarget{step-1-install-the-programs}{%
+\section{Step 1: install the
+programs}\label{step-1-install-the-programs}}
+
+\textbf{Needed for all plots:} Git and Python 3.11 or newer.
+\textbf{Needed for the PDFs only:} TeX Live (or MacTeX), pandoc and
+poppler.
+
+\textbf{Windows}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Install Git from \url{https://git-scm.com} and keep the default
+  answers. This also installs \emph{Git Bash}.
+\item
+  Install Python from \url{https://www.python.org}. On the first page
+  tick \textbf{Add python.exe to PATH}.
+\item
+  For the PDFs, install TeX Live from \url{https://tug.org/texlive/} and
+  pandoc from \url{https://pandoc.org}.
+\item
+  For the scripts that end in \texttt{.sh}, install Ubuntu once: open
+  PowerShell as administrator, type \texttt{wsl\ -\/-install}, and
+  restart. Inside Ubuntu use the Linux commands of this guide.
+\end{enumerate}
+
+\textbf{macOS}
+
+\begin{verbatim}
+brew install git python pandoc poppler
+brew install --cask mactex font-noto-sans-cjk-sc
+\end{verbatim}
+
+\textbf{Linux (Ubuntu, Debian) and Ubuntu inside Windows}
+
+\begin{verbatim}
+sudo apt install git python3 python3-venv unzip
+sudo apt install pandoc poppler-utils fonts-noto-cjk
+sudo apt install texlive-publishers texlive-xetex
+sudo apt install texlive-lang-chinese texlive-latex-extra
+\end{verbatim}
+
+\hypertarget{step-2-download-the-repository}{%
+\section{Step 2: download the
+repository}\label{step-2-download-the-repository}}
+
+Open a terminal (Windows: \emph{Git Bash}) in the folder where you keep
+your work.
+
+\begin{verbatim}
+git clone --depth 1 --branch claude/revision-2026-12-22 \
+  https://github.com/gezhuang0717/OES_202612.git
+cd OES_202612
+\end{verbatim}
+
+The repository is private, so GitHub asks you to sign in. The download
+needs about 1.3 GB of disk space.
+
+\textbf{You should see} the folders \texttt{Revision\ 2026-12-22},
+\texttt{LD2026}, \texttt{UQ} and others. Always keep the whole
+repository together, because the scripts read their input from several
+folders.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AME2026 masses & \texttt{LD2026/input/mass\_1.mas26} \\
+AME2020 masses & \texttt{LD2026/input/mass\_1.mas20} \\
+Liquid-drop fits LD5 and LD9, uncertainties, filter table &
+\texttt{UQ/data/} \\
+WS4, HFB-27, FRDM-2012, BSkG4 masses in one table &
+\texttt{Revision\ 2026-12-22/inputs/model\_masses.csv} \\
+Original model tables & \texttt{downloads/research/OES\_Models.zip} \\
+\end{longtable}
+
+\hypertarget{step-3-prepare-python}{%
+\section{Step 3: prepare Python}\label{step-3-prepare-python}}
+
+A virtual environment keeps the packages of this project apart from
+everything else.
+
+\textbf{Windows (Git Bash)}
+
+\begin{verbatim}
+python -m venv oes_python
+source oes_python/Scripts/activate
+pip install -r "Revision 2026-12-22/code/requirements.txt"
+\end{verbatim}
+
+\textbf{macOS and Linux}
+
+\begin{verbatim}
+python3 -m venv oes_python
+source oes_python/bin/activate
+pip install -r "Revision 2026-12-22/code/requirements.txt"
+\end{verbatim}
+
+Then go to the code folder. All following commands are typed there.
+
+\begin{verbatim}
+cd "Revision 2026-12-22/code"
+\end{verbatim}
+
+File names contain spaces, so always write them in quotation marks. In a
+new terminal, repeat the \texttt{source\ …} line. If \texttt{python} is
+not found, type \texttt{python3}.
+
+\hypertarget{step-4-calculate-one-filter}{%
+\section{Step 4: calculate one
+filter}\label{step-4-calculate-one-filter}}
+
+\begin{verbatim}
+python "11 calculate one filter.py" K 50 82
+\end{verbatim}
+
+\textbf{You should see} six masses with their weights, and in the last
+line \texttt{1719.9} with uncertainty \texttt{3.5} for AME2026, followed
+by AME2020 and the four models. For a whole chain give two neutron
+numbers:
+
+\begin{verbatim}
+python "11 calculate one filter.py" gap 20 28 34
+\end{verbatim}
+
+The names of all filters are shown by
+\texttt{python\ "11\ calculate\ one\ filter.py"\ list}.
+
+\hypertarget{step-5-recompute-the-statistics}{%
+\section{Step 5: recompute the
+statistics}\label{step-5-recompute-the-statistics}}
+
+\begin{verbatim}
+python "1 statistics.py"
+\end{verbatim}
+
+This gives the numbers of the closure, parity and liquid-drop sections.
+They are written to \texttt{results/}. The random numbers start from
+fixed seeds, so the intervals are the same each time.
+
+\textbf{Where the filter table comes from.} \texttt{UQ/data/filters.csv}
+holds all filter values with uncertainties. \texttt{10\ build\ book.py}
+recalculates the neutron filters directly from the AME2026 mass table
+and compares them with this file. To repeat the older steps as well
+(liquid-drop fits and covariances) run, in this order,
+
+\begin{verbatim}
+cd ../../LD2026
+python fit.py
+python profile_fit.py
+cd ../UQ
+python analysis.py
+python paired.py
+cd "../Revision 2026-12-22/code"
+\end{verbatim}
+
+This overwrites files in \texttt{LD2026/results} and \texttt{UQ/data}.
+To get the originals back, type
+\texttt{git\ checkout\ -\/-\ ../../LD2026\ ../../UQ}.
+
+\hypertarget{step-6-draw-the-figures}{%
+\section{Step 6: draw the figures}\label{step-6-draw-the-figures}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Figures
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Command
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S1--S14, S21--S24 and 12 &
+\texttt{python\ "2\ plot\ 3D\ examples.py"} \\
+only one of them, for example S6 &
+\texttt{python\ "2\ plot\ 3D\ examples.py"\ S06} \\
+Fig. 12 & \texttt{python\ "2\ plot\ 3D\ examples.py"\ K90} \\
+6, 8 and S15 & \texttt{python\ "3\ plot\ figures\ 6\ 8\ and\ S15.py"} \\
+S17--S20, S25, S26 & \texttt{python\ "7\ plot\ published\ cases.py"} \\
+only S18 & \texttt{python\ "7\ plot\ published\ cases.py"\ S18} \\
+1--5, 7, 9--11, 13 and S16 &
+\texttt{sh\ "9\ draw\ other\ main\ figures.sh"} \\
+\end{longtable}
+
+Script 9 needs a Unix shell: macOS, Linux, or Ubuntu inside Windows. The
+others run everywhere.
+
+\textbf{You should see} new PDF files in \texttt{../figures/}. The
+plotted numbers are in \texttt{../data\ for\ 3D\ figures/},
+\texttt{../data\ for\ published\ cases/} and
+\texttt{../data\ for\ main\ figures/}, one CSV per figure.
+\texttt{Figure\ atlas.md} shows each figure with its caption, script and
+data file.
+
+\textbf{To draw the same plot in Excel or Origin}, open the CSV file and
+plot \texttt{N} against \texttt{AME2026\_keV}, with
+\texttt{sigma\_diag\_keV} as error bar. The columns are explained in
+\texttt{Manual\ EN.md}.
+
+\hypertarget{step-7-change-a-figure}{%
+\section{Step 7: change a figure}\label{step-7-change-a-figure}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Open the script in a text editor, for example VS Code or IDLE.
+\item
+  Find the figure. In script 2 each figure is one line of
+  \texttt{CASES}. In script 7 each is a function \texttt{S17()} to
+  \texttt{S26()}.
+\item
+  Change what you need:
+\end{enumerate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Where
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+range of \(Z\) and \(N\) & \texttt{Z=(a,b)}, \texttt{N=(a,b)} in script
+2 \\
+the two chains drawn in panels e and f & \texttt{pick} in script 2 \\
+colours of the models & \texttt{MODEL} in script 2 \\
+colour maps & \texttt{PAL}, \texttt{DIV}, \texttt{DEP} in script 2 \\
+axis labels and titles & \texttt{set\_xlabel}, \texttt{set\_ylabel},
+\texttt{set\_title} \\
+viewing angle of a 3D panel & \texttt{view\_init(height,\ rotation)} \\
+size & \texttt{figsize}, in inches \\
+file format & the ending of the name in \texttt{savefig}, for example
+\texttt{.png} or \texttt{.svg} \\
+\end{longtable}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Save and run the command from step 6. If the result is wrong,
+  \texttt{git\ checkout\ -\/-\ "2\ plot\ 3D\ examples.py"} restores the
+  original.
+\end{enumerate}
+
+\textbf{A new region as an exercise.} Copy the line of S06 in
+\texttt{CASES}, give it a new name such as \texttt{S30}, set your own
+ranges, and run \texttt{python\ "2\ plot\ 3D\ examples.py"\ S30}.
+
+\hypertarget{step-8-build-the-manuscripts}{%
+\section{Step 8: build the
+manuscripts}\label{step-8-build-the-manuscripts}}
+
+\begin{verbatim}
+sh "run all.sh" tex
+\end{verbatim}
+
+This puts the text in \texttt{../text/} and the tables into the TeX
+files and compiles four PDFs: English and Chinese, each with ± and with
+uncertainties in parentheses. By hand, on any system:
+
+\begin{verbatim}
+python "4 build manuscript.py"
+cd ../manuscript/EN
+pdflatex OES_EN
+pdflatex OES_EN
+pdflatex OES_EN
+cd ../ZH
+xelatex OES_ZH
+xelatex OES_ZH
+xelatex OES_ZH
+cd ../../code
+\end{verbatim}
+
+If some Chinese characters are missing after script 4, type
+\texttt{git\ checkout\ -\/-\ ../manuscript/ZH/fonts} and compile again.
+
+\hypertarget{step-9-check}{%
+\section{Step 9: check}\label{step-9-check}}
+
+\begin{verbatim}
+python "5 check numbers.py"
+\end{verbatim}
+
+\textbf{You should see} the number of checked values and \texttt{0}
+problems. The script compares numbers quoted in the text and captions
+with the calculated files. To see which files differ from the downloaded
+ones, type \texttt{git\ status}. PDF files always differ, because they
+contain the date. A CSV file should not differ, or only in the last
+digit.
+
+\hypertarget{step-10-everything-at-once}{%
+\section{Step 10: everything at once}\label{step-10-everything-at-once}}
+
+\begin{verbatim}
+sh "run all.sh"
+\end{verbatim}
+
+On a Linux computer with two processor cores this takes about 4 minutes.
+The figures and manuscripts were tested on 22 December 2026 with a fresh
+download in an empty folder: 39 figures, 412 checked numbers, 0
+problems. macOS and Windows were not tested.
+
+\hypertarget{if-something-goes-wrong}{%
+\section{If something goes wrong}\label{if-something-goes-wrong}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Message
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Solution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{No\ module\ named\ …} & The environment is not active. Repeat
+the \texttt{source\ …} line of step 3. \\
+\texttt{can\textquotesingle{}t\ open\ file} & You are in the wrong
+folder, or the quotation marks are missing. \\
+\texttt{No\ such\ file\ …\ mass\_1.mas26} & Part of the repository is
+missing. Clone it again as a whole. \\
+\texttt{UnicodeDecodeError} or \texttt{UnicodeEncodeError} on Windows &
+Type \texttt{export\ PYTHONUTF8=1} in Git Bash, then repeat the
+command. \\
+Empty boxes instead of Chinese in a figure & Install Noto Sans CJK (step
+1), then delete the matplotlib cache folder shown by
+\texttt{python\ -c\ "import\ matplotlib;print(matplotlib.get\_cachedir())"}. \\
+\texttt{revtex4-2.cls\ not\ found} & Install
+\texttt{texlive-publishers}, or the package \texttt{revtex} in the TeX
+Live manager. \\
+\texttt{sh:\ command\ not\ found} & Use Git Bash or Ubuntu, not the
+Windows command prompt. \\
+\end{longtable}
+
+\hypertarget{all-scripts}{%
+\section{All scripts}\label{all-scripts}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 statistics.py & statistics and tables \\
+2 plot 3D examples.py & 3D figures and Fig. 12 \\
+3 plot figures 6 8 and S15.py & closures, parity contrast, liquid
+drop \\
+4 build manuscript.py & TeX files from text and tables \\
+5 check numbers.py & numbers in the text against the data \\
+6 make model masses.py & one table from the original model files \\
+7 plot published cases.py & published cases and model comparison \\
+8 atlas file list and ZIPs.py & figure atlas, file list, submission
+packages \\
+9 draw other main figures.sh & remaining main figures \\
+10 build book.py & this guide and the book, with all checks of the
+formulas \\
+11 calculate one filter.py & one filter, step by step \\
+run all.sh & scripts 1--5 and 7--10 \\
+\end{longtable}
+
+\end{document}

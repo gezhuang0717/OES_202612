@@ -1,0 +1,76 @@
+OK  D4 = half the sum of D3(N) and D3(N-1) [N even, Z even]
+OK  D5 = [D3(N-1)+2D3(N)+D3(N+1)]/4 [N even, Z even]
+OK  Roes = (-1)^N R [N even, Z even]
+OK  K = [gap(N)-gap(N-1)]/2 [N even, Z even]
+OK  K and Abar have orthogonal weights [N even, Z even]
+OK  G = mean step-two second difference of D3 [N even, Z even]
+OK  T(M) = Roes(M)+Roes(M+2) [N even, Z even]
+OK  C = Roes - mean of adjacent chains [N even, Z even]
+OK  CD = -(-1)^N/4 times the product of two second differences [N even, Z even]
+OK  CD(neutron) = (-1)^(N+Z) CD(proton) [N even, Z even]
+OK  Vpn = mean of the four one-step values [N even, Z even]
+OK  sum of four increments = two pairs of D3 [N even, Z even]
+OK  D4 = half the sum of D3(N) and D3(N-1) [N even, Z odd]
+OK  D5 = [D3(N-1)+2D3(N)+D3(N+1)]/4 [N even, Z odd]
+OK  Roes = (-1)^N R [N even, Z odd]
+OK  K = [gap(N)-gap(N-1)]/2 [N even, Z odd]
+OK  K and Abar have orthogonal weights [N even, Z odd]
+OK  G = mean step-two second difference of D3 [N even, Z odd]
+OK  T(M) = Roes(M)+Roes(M+2) [N even, Z odd]
+OK  C = Roes - mean of adjacent chains [N even, Z odd]
+OK  CD = -(-1)^N/4 times the product of two second differences [N even, Z odd]
+OK  CD(neutron) = (-1)^(N+Z) CD(proton) [N even, Z odd]
+OK  Vpn = mean of the four one-step values [N even, Z odd]
+OK  sum of four increments = two pairs of D3 [N even, Z odd]
+OK  D4 = half the sum of D3(N) and D3(N-1) [N odd, Z even]
+OK  D5 = [D3(N-1)+2D3(N)+D3(N+1)]/4 [N odd, Z even]
+OK  Roes = (-1)^N R [N odd, Z even]
+OK  K = [gap(N)-gap(N-1)]/2 [N odd, Z even]
+OK  K and Abar have orthogonal weights [N odd, Z even]
+OK  G = mean step-two second difference of D3 [N odd, Z even]
+OK  T(M) = Roes(M)+Roes(M+2) [N odd, Z even]
+OK  C = Roes - mean of adjacent chains [N odd, Z even]
+OK  CD = -(-1)^N/4 times the product of two second differences [N odd, Z even]
+OK  CD(neutron) = (-1)^(N+Z) CD(proton) [N odd, Z even]
+OK  Vpn = mean of the four one-step values [N odd, Z even]
+OK  sum of four increments = two pairs of D3 [N odd, Z even]
+OK  D4 = half the sum of D3(N) and D3(N-1) [N odd, Z odd]
+OK  D5 = [D3(N-1)+2D3(N)+D3(N+1)]/4 [N odd, Z odd]
+OK  Roes = (-1)^N R [N odd, Z odd]
+OK  K = [gap(N)-gap(N-1)]/2 [N odd, Z odd]
+OK  K and Abar have orthogonal weights [N odd, Z odd]
+OK  G = mean step-two second difference of D3 [N odd, Z odd]
+OK  T(M) = Roes(M)+Roes(M+2) [N odd, Z odd]
+OK  C = Roes - mean of adjacent chains [N odd, Z odd]
+OK  CD = -(-1)^N/4 times the product of two second differences [N odd, Z odd]
+OK  CD(neutron) = (-1)^(N+Z) CD(proton) [N odd, Z odd]
+OK  Vpn = mean of the four one-step values [N odd, Z odd]
+OK  sum of four increments = two pairs of D3 [N odd, Z odd]
+OK  frequency response of S1
+OK  frequency response of S2
+OK  frequency response of D3
+OK  frequency response of D4
+OK  frequency response of D5
+OK  frequency response of R
+OK  frequency response of Roes
+OK  frequency response of gap
+OK  frequency response of K
+OK  frequency response of Abar
+OK  frequency response of G
+OK  frequency response of T
+OK  frequency response of CD
+OK  frequency response of C
+OK  frequency response of Vpn
+OK  frequency response of V1
+OK  D3: polynomials below degree 2 give zero, and degree 2 gives 1/2 times the derivative (even N)
+OK  D4: polynomials below degree 3 give zero, and degree 3 gives 1/4 times the derivative (even N)
+OK  D5: polynomials below degree 4 give zero, and degree 4 gives -1/8 times the derivative (even N)
+OK  R: polynomials below degree 3 give zero, and degree 3 gives 1 times the derivative (even N)
+OK  Roes: polynomials below degree 3 give zero, and degree 3 gives 1 times the derivative (even N)
+OK  gap: polynomials below degree 2 give zero, and degree 2 gives 4 times the derivative (even N)
+OK  K: polynomials below degree 3 give zero, and degree 3 gives 2 times the derivative (even N)
+OK  Abar: polynomials below degree 4 give zero, and degree 4 gives -1/2 times the derivative (even N)
+OK  G: polynomials below degree 5 give zero, and degree 5 gives -1 times the derivative (even N)
+OK  T: polynomials below degree 3 give zero, and degree 3 gives 2 times the derivative (even N)
+OK  levels without pairing: D3(even)=(e[n+1]-e[n])/2, D3(odd)=0, gap(even)=2(e[n+1]-e[n])
+OK  32133 neutron filter values equal the table of the paper (UQ/data/filters.csv)

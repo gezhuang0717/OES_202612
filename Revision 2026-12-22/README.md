@@ -8,6 +8,8 @@
 | Submission ZIP · 投稿包 | [OES_EN_submission.zip](manuscript/OES_EN_submission.zip) | [OES_ZH_submission.zip](manuscript/OES_ZH_submission.zip) |
 | Changes marked · 修改标记 | [Changes since 20 December EN.pdf](manuscript/Changes%20since%2020%20December%20EN.pdf) | — |
 | **All figures with captions, scripts and data · 图集** | [Figure atlas.md](Figure%20atlas.md) | 同左 |
+| **Step-by-step guide: download, run, change · 逐步复现指南** | [PDF](Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) · [DOCX](Book%20of%20mass%20filters/Step%20by%20step%20EN.docx) · [HTML](Book%20of%20mass%20filters/Step%20by%20step%20EN.html) · [MD](Book%20of%20mass%20filters/Step%20by%20step%20EN.md) · [TEX](Book%20of%20mass%20filters/Step%20by%20step%20EN.tex) | [PDF](Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) · [DOCX](Book%20of%20mass%20filters/Step%20by%20step%20ZH.docx) · [HTML](Book%20of%20mass%20filters/Step%20by%20step%20ZH.html) · [MD](Book%20of%20mass%20filters/Step%20by%20step%20ZH.md) · [TEX](Book%20of%20mass%20filters/Step%20by%20step%20ZH.tex) |
+| **Book of mass filters: derivations, meaning, examples · 滤波量手册：推导、含义、算例** | [PDF](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) · [DOCX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.docx) · [HTML](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.html) · [MD](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.md) · [TEX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.tex) | [PDF](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) · [DOCX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.docx) · [HTML](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.html) · [MD](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.md) · [TEX](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.tex) |
 | How to redo and change everything · 复现与修改 | [Manual EN.md](Manual%20EN.md) | [Manual ZH.md](Manual%20ZH.md) |
 | All files · 文件清单 | [File list.csv](File%20list.csv) | 同左 |
 
@@ -25,6 +27,8 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 
 9. **All main figures in the common style · 正文图统一样式.** The plotted values are the same as before. One colour per element, filter or model. Fig. 12 (N = 90) now also shows AME2020 and the four models.
 10. **Two versions of the uncertainties · 两种不确定度写法.** Main version 1093.2 ± 4.1, second version 1093.2(41). Fit results keep ±.
+
+11. **Book and step-by-step guide · 手册与逐步指南.** 16 filters derived one by one, each with a worked AME2026 example, plus 8 exercises. 76 checks of the formulas and values run before the book is built ([list](Book%20of%20mass%20filters/checks.txt)). 逐一推导 16 个滤波量，各附 AME2026 算例，另有 8 道习题；生成前自动完成 76 项检验。
 
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |
@@ -47,5 +51,7 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 | S17–S20, S25, S26 | code/7 plot published cases.py | LD2026/input, inputs/model_masses.csv | `python "7 plot published cases.py" S18` |
 | 1–5, 7, 9–11, 13, S16 | code/9 draw other main figures.sh, code/restyle.py | archives and folders of this repository | `sh "9 draw other main figures.sh"` |
 | 12 | code/2 plot 3D examples.py | LD2026/input, inputs/model_masses.csv | `python "2 plot 3D examples.py" K90` |
+| Book figures · 手册插图 | code/10 build book.py | LD2026/input, inputs/model_masses.csv | `python "10 build book.py"` |
+| One filter, no figure · 单个滤波量 | code/11 calculate one filter.py | same · 同上 | `python "11 calculate one filter.py" K 50 82` |
 
 Every plotted value · 全部绘图数据: `data for 3D figures/`, `data for published cases/`, `data for main figures/`, `results/`. One line per figure with its own script and data file: [Figure atlas.md](Figure%20atlas.md).

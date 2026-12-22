@@ -10,4 +10,4 @@ for v in "" _parentheses; do
 (cd ../manuscript/ZH; for i in 1 2 3; do xelatex -interaction=nonstopmode OES_ZH$v.tex >/dev/null 2>&1 || true; done)
 for L in EN ZH; do echo $L$v; grep -E "^!|Overfull|undefined|LaTeX Warning|Missing char|Output written" ../manuscript/$L/OES_$L$v.log | sort | uniq -c; done
 done
-python3 "5 check numbers.py"; python3 "8 atlas file list and ZIPs.py"
+python3 "5 check numbers.py"; [ "$1" = tex ] || python3 "10 build book.py"; python3 "8 atlas file list and ZIPs.py"

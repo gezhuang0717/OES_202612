@@ -1,5 +1,7 @@
 # How to redo and change the revision
 
+**New to this? Start with the [step-by-step guide](Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf).** The formulas are derived in the [Book of mass filters](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf).
+
 ## Needs
 Python 3.10 or newer with numpy, pandas, scipy, matplotlib and fonttools. TeX Live with REVTeX 4.2 and xeCJK. Clone the whole repository, because the scripts read `LD2026/input` and `UQ/data`.
 
@@ -18,6 +20,8 @@ Python 3.10 or newer with numpy, pandas, scipy, matplotlib and fonttools. TeX Li
 | 7 plot published cases.py | Figs. S17–S20, S25 (four models, chain by chain) and S26 (heat map of model errors) | figures/, data for published cases/ |
 | 8 atlas file list and ZIPs.py | figure atlas, file list and submission ZIPs, after the PDFs are compiled | Figure atlas.md, figure previews/, File list.csv, ZIPs |
 | 9 draw other main figures.sh | Figs. 1–5, 7, 9–11, 13 and S16: runs the original scripts on temporary copies and applies the common style (needs a Unix shell; on Windows use Git Bash or WSL, and Noto Sans CJK for the Chinese figures) | figures/, data for main figures/ |
+| 10 build book.py | checks all filter formulas, then builds the book and the step-by-step guide from `text/book_*.md` and `text/steps_*.md` (needs pandoc and xelatex) | Book of mass filters/ |
+| 11 calculate one filter.py FILTER Z N | one filter with every mass, weight and product | screen |
 | restyle.py | frame, panel letters and colours of Figs. 1–11, 13, S15 and S16; writes their plotted values | used by scripts 3, 7 and 9 |
 
 ## Change something
