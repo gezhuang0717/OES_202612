@@ -5,7 +5,7 @@ Then compile: in ../manuscript/EN run pdflatex OES_EN three times, in ../manuscr
 Every table marked @@...@@ in ../text is filled from the CSV files, so numbers are never typed twice."""
 import json,re,runpy,shutil,zipfile
 from pathlib import Path
-import pandas as pd
+import numpy as np,pandas as pd
 B=Path(__file__).resolve().parents[1];R=B.parent;SRC=R/'downloads/submission/20261220_all_figures';OUT=B/'manuscript';OUT.mkdir(exist_ok=True)
 J=json.load(open(B/'results/numbers.json'));C=lambda n:pd.read_csv(B/'results'/n)
 SUP=runpy.run_path(str(B/'text/supplement.py'));ED=runpy.run_path(str(B/'text/edits.py'));EDIT,NOTE=ED['EDIT'],ED['NOTE']
@@ -35,12 +35,44 @@ def tables(zh):
     T['SENS']=tabular('lrrrrr','$\\rho_1$ & $-$0.3 & 0.0 & 0.3 & 0.5 & 0.7',['$s_q$ (keV) & '+' & '.join(f'{x[0]:.0f}' for x in a.values()),('扣除噪声' if zh else 'noise-corrected')+' & '+' & '.join(f'{x[1]:.0f}' for x in a.values())])
     y=C('80Y contributions.csv');E={38:'Sr',39:'Y',40:'Zr'};g=y.var2020.sum()
     T['Y80']=tabular('lrrrrr',('核素 & 权重 & AME2020 & AME2026 & 对变化的贡献 & 方差占比 (\\%)' if zh else 'Nuclide & Weight & AME2020 & AME2026 & Contribution & Variance (\\%)'),[f"$^{{{r.Z+r.N}}}${E[r.Z]} & ${r.weight:+.2f}$ & ${r.ME2020:.3f}\\pm{r.u2020:.3f}${'$^*$' if r.extrapolated2020 else ''} & ${r.ME2026:.3f}\\pm{r.u2026:.3f}$ & ${r.shift:+.1f}$ & {100*r.var2020/g:.1f}" for r in y.itertuples()]+[f"{'总和' if zh else 'Sum'} & & & & ${y['shift'].sum():+.1f}$ & 100"])
+    q=[('$\\delta_{2n}$, $^{32}$Mg','S17,a,gap,12,20'),('$\\delta_{2n}$, $^{46}$Ar','S17,b,gap,18,28'),('$\\delta_{2n}$, $^{52}$Ca','S17,c,gap,20,32'),('$\\delta_{2n}$, $^{54}$Ca','S17,d,gap,20,34'),('$\\delta_{2n}$, $^{56}$Ti','S17,d,gap,22,34'),('$\\delta_{2n}$, $^{68}$Ni','S17,e,gap,28,40'),('$\\delta_{2n}$, $^{82}$Ge','S17,f,gap,32,50'),('$\\delta_{2n}$, $^{130}$Cd','S17,g,gap,48,82'),('$\\delta_{2n}$, $^{252}$Fm','S17,i,gap,100,152'),('$\\delta_{2n}$, $^{254}$No','S17,i,gap,102,152'),
+     ('$\\delta V_{pn}^{\\rm oo}$, $^{66}$As','S18,a,oo,33,33'),('$\\delta V_{pn}^{\\rm oo}$, $^{74}$Rb','S18,a,oo,37,37'),('$\\delta V_{pn}^{\\rm oo}$, $^{78}$Y','S18,a,oo,39,39'),('$\\delta V_{pn}$, $^{72}$Kr','S18,a,Vpn,36,36'),('$\\Dthree_n$, $^{159}$Sm','S20,b,D3,62,97'),('$\\Dthree_n$, $^{101}$Sn','S20,f,D3,50,51'),('$\\Dthree_n$, $^{183}$Hg','S20,h,D3,80,103')]
+    T['CASES']=tabular('lrrrr',('量与核素' if zh else 'Quantity')+' & AME2020 & AME2026 & WS4 & BSkG4',[' & '.join([n]+[number(k.split(',')+[t],True) for t in ('AME2020','AME2026','WS4','BSkG4')]) for n,k in q])
     return T
 BIB=dict(EN='''\\bibitem{JYUchart} Z.~Ge, \\href{https://users.jyu.fi/~zgexy/CoN_PT/}{Chart of Nuclides and Periodic Table}, University of Jyv\\"askyl\\"a (accessed 22 December 2026).
 \\bibitem{JYUatlas} Z.~Ge, \\href{https://users.jyu.fi/~zgexy/oes/atlas.html}{OES: AME2026, six interactive examples}, University of Jyv\\"askyl\\"a (accessed 22 December 2026).
 ''',ZH='''\\bibitem{JYUchart} 葛壮，\\href{https://users.jyu.fi/~zgexy/CoN_PT/}{核素图与元素周期表}，于韦斯屈莱大学（访问日期：2026 年 12 月 22 日）。
 \\bibitem{JYUatlas} 葛壮，\\href{https://users.jyu.fi/~zgexy/oes/atlas.html?lang=zh}{奇偶交错：AME2026，六个交互实例}，于韦斯屈莱大学（访问日期：2026 年 12 月 22 日）。
 ''')
+CASEBIB='''\\bibitem{Meisel2015} Z.~Meisel \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.114.022501}{Phys.\\ Rev.\\ Lett.~\\textbf{114}, 022501} (2015).
+\\bibitem{Michimasa2018} S.~Michimasa \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.121.022506}{Phys.\\ Rev.\\ Lett.~\\textbf{121}, 022506} (2018).
+\\bibitem{Mougeot2018} M.~Mougeot \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.120.232501}{Phys.\\ Rev.\\ Lett.~\\textbf{120}, 232501} (2018).
+\\bibitem{Welker2017} A.~Welker \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.119.192502}{Phys.\\ Rev.\\ Lett.~\\textbf{119}, 192502} (2017).
+\\bibitem{WangM2023} M.~Wang \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.130.192501}{Phys.\\ Rev.\\ Lett.~\\textbf{130}, 192501} (2023).
+\\bibitem{Chen2009} L.~Chen \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.102.122503}{Phys.\\ Rev.\\ Lett.~\\textbf{102}, 122503} (2009).
+\\bibitem{Chaudhuri2013} A.~Chaudhuri \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevC.88.054317}{Phys.\\ Rev.\\ C~\\textbf{88}, 054317} (2013).
+\\bibitem{Guenaut2007} C.~Gu\\'enaut \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevC.75.044303}{Phys.\\ Rev.\\ C~\\textbf{75}, 044303} (2007).
+\\bibitem{Mougeot2021} M.~Mougeot \\emph{et al.}, \\href{https://doi.org/10.1038/s41567-021-01326-9}{Nat.\\ Phys.~\\textbf{17}, 1099} (2021).
+'''
+BIB={k:v+CASEBIB for k,v in BIB.items()}
+# Values of the appendix text: @{S17,panel,filter,Z,N[,table]} or @{S21,Z,N}, read from the CSV files behind the figures.
+DP={k:pd.read_csv(B/'data for published cases'/f'{k}.csv') for k in ('S17','S18','S19','S20')};D3={p.stem:pd.read_csv(p) for p in (B/'data for 3D figures').glob('S*.csv')}
+def number(m,plain=False):
+    a=m if isinstance(m,list) else m[1].split(',')
+    if a[0] in DP:
+        d=DP[a[0]];t=a[5] if len(a)>5 else 'AME2026';r=d[(d.panel==a[1])&(d['filter']==a[2])&(d.Z==int(a[3]))&(d.N==int(a[4]))&(d.table==t)]
+        if plain and not len(r):return '---'
+        assert len(r)==1,a;v,u=r.value_keV.iloc[0],r.sigma_diag_keV.iloc[0]
+        if t in ('WS4','BSkG4'):return f'${v:.0f}$'
+    else:
+        d=D3[a[0]];r=d[(d.Z==int(a[1]))&(d.N==int(a[2]))];assert len(r)==1,a;v,u=r.plotted_keV.iloc[0],r.sigma_diag_keV.iloc[0]
+    return f'${v:.1f}\\pm{u:.1f}$'
+put=lambda s:re.sub(r'@\{([^}]+)\}',number,s)
+P3=runpy.run_path(str(B/'code/2 plot 3D examples.py'))
+def rms(f):
+    """rms deviation of WS4 and BSkG4 from AME2026 over the two outlined chains"""
+    c=P3['CASES'][f];d=D3[f];d=d[d.y.isin(c['pick'])]
+    return [np.sqrt(np.nanmean([(P3['value'](P3['MOD'][k],c['f'],r.Z,r.N)[0]-r.AME2026_keV)**2 for r in d.itertuples()])) for k in ('WS4','BSkG4')]
 def between(t,a,b):
     i=t.index(a);return i,t.index(b,i)
 def sub(t,*pairs,n=None):
@@ -84,14 +116,21 @@ def build(L):
     t=t.replace('\\appendix\n',X('acknowledgments')+'\n\\appendix\n',1)
     i,j=between(t,'\\section*{数据可用性}' if zh else '\\section*{Data availability}','\\begin{thebibliography}');t=t[:i]+X('data')+'\n'+t[j:]
     i=t.index('\\bibitem{JYUchart}');j=t.index('\\end{thebibliography}');t=t[:i]+BIB[L]+t[j:]
-    figs=[]
-    for k,(f,(et,er,zt,zr)) in enumerate(SUP['S'].items()):
+    def captions(S):
+      figs=[]
+      for k,(f,(et,er,zt,zr)) in enumerate(S.items()):
+        er,zr=put(er),put(zr)
+        if f!='S12':
+            w,b=rms(f);x=SUP['MODEL'].get(f,('',''))
+            er+=f' In (c) and (d), open squares are AME2020~\\cite{{Wang2021}}, and WS4~\\cite{{WS4}} and BSkG4~\\cite{{BSkG4}} deviate from AME2026 by {w:.0f} and {b:.0f}~keV rms.'+x[0]
+            zr+=f'(c) 和 (d) 中空心方块为 AME2020~\\cite{{Wang2021}}，WS4~\\cite{{WS4}} 和 BSkG4~\\cite{{BSkG4}} 与 AME2026 的均方根偏差为 {w:.0f} 和 {b:.0f}~keV。'+x[1].strip()
         c=(zt+'。'+SUP['COMMON'][1]) if zh else (et+'. '+SUP['COMMON'][0])
         if f in SUP['G']:c+=SUP['GUIDE'][zh].replace('@',SUP['G'][f].replace(' and ',' 和 ') if zh else SUP['G'][f])
         if f in SUP['ASINH']:c+=(f"颜色按 $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$ 标度。" if zh else f"Colors scale as $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$, heights are linear. ")
         c+=(zr+'质量取自 AME2026~\\cite{AME2026b}，可在文献~\\cite{JYUchart} 中交互绘制。') if zh else er+' Masses from AME2026~\\cite{AME2026b}. Interactive version in Ref.~\\cite{JYUchart}.'
-        figs.append(('\\begin{figure*}[p]\n\\centering\n' if k%2==0 else '\\vspace{2mm}\n')+f'\\includegraphics[width=.95\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n'+('\\end{figure*}\n' if k%2 else ''))
-    s=fill(X('supplement'));s=s.replace('%%FIGURES%%',''.join(figs)).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))
+        figs.append(('\\begin{figure*}[p]\n\\centering\n' if k%2==0 else '\\vspace{2mm}\n')+f'\\includegraphics[width=.91\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n'+('\\end{figure*}\n' if k%2 else ''))
+      return ''.join(figs)
+    s=fill(X('supplement'))+put(fill(X('cases')));s=s.replace('%%CASEFIGURES%%',captions(SUP['CASE3D'])).replace('%%FIGURES%%',captions(SUP['S'])).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))
     t=t.replace('\\end{thebibliography}','\\end{thebibliography}\n\n'+s)
     # ---- order the bibliography by first citation ----
     i,j=between(t,'\\begin{thebibliography}{99}','\\end{thebibliography}');h='\\begin{thebibliography}{99}\n';items=re.split(r'(?=\\bibitem\{)',t[i+len(h):j].strip()+'\n');D={re.match(r'\\bibitem\{([^}]+)\}',x)[1]:x for x in items if x.strip()}
@@ -110,5 +149,5 @@ def build(L):
                 p=OUT/L/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
     F=OUT/L/'figures'
     for s in ('figD6_closures','figE6_parity'):shutil.copy(B/'figures'/f'{s}_{L}.pdf',F/f'{s}.pdf')
-    for s in [*SUP['S'],'S15']:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
+    for s in [*SUP['S'],'S15',*DP,*SUP['CASE3D']]:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
 for L in ('EN','ZH'):build(L)

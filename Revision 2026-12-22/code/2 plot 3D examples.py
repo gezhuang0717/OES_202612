@@ -1,4 +1,4 @@
-"""Draw the 14 supplemental three-dimensional examples (S1-S14) from AME2026.
+"""Draw the 18 supplemental three-dimensional examples (S1-S14, S21-S24) from AME2026.
 Every value is recomputed here from the mass table and compared with UQ/data/filters.csv.
 Run:  python "2 plot 3D examples.py"          all figures
       python "2 plot 3D examples.py" S06      one figure
@@ -13,7 +13,7 @@ from matplotlib.colors import LinearSegmentedColormap,Normalize,AsinhNorm
 from matplotlib.patches import Rectangle
 H=Path(__file__).resolve().parent;R=H.parents[1];FIG=H.parent/'figures';DAT=H.parent/'data for 3D figures'
 FIG.mkdir(exist_ok=True);DAT.mkdir(exist_ok=True)
-EL='n H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U'.split()
+EL='n H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs'.split()
 def masses(name):
     o={}
     for l in (R/'LD2026/input'/name).read_text(errors='replace').splitlines()[36:]:
@@ -21,6 +21,8 @@ def masses(name):
         except ValueError:pass
     return o
 M26,M20=masses('mass_1.mas26'),masses('mass_1.mas20')
+_mm=pd.read_csv(H.parent/'inputs/model_masses.csv').set_index(['Z','N'])   # made by script 6
+MOD={k:{i:(v,0.,False) for i,v in _mm[k].dropna().items()} for k in _mm}
 # Kernels: {(dZ,dN):weight} acting on the mass excess. s=(-1)^N of the central nucleus.
 def add(*terms):
     o={}
@@ -61,7 +63,11 @@ CASES=dict(
  S11=dict(f='CD',Z=(35,43),N=(34,48),pick=(39,40),guide=[],diag=True,compare=True),
  S12=dict(f='gap',Z=(47,63),N=(74,92),pick=(50,56),guide=[82],minus='LD9'),
  S13=dict(f='RoesP',Z=(74,90),N=(100,126),pick=(106,116),guide=[82],w=100),
- S14=dict(f='G',Z=(50,66),N=(82,94),pick=(56,62),guide=[],w=250))
+ S14=dict(f='G',Z=(50,66),N=(82,94),pick=(56,62),guide=[],w=250),
+ S21=dict(f='gap',Z=(9,20),N=(14,26),pick=(12,16),guide=[20]),
+ S22=dict(f='gap',Z=(92,103),N=(143,158),pick=(98,100),guide=[152]),
+ S23=dict(f='Vpn',Z=(77,91),N=(119,136),pick=(82,84),guide=[126]),
+ S24=dict(f='D3',Z=(56,72),N=(88,110),pick=(62,63),guide=[]))
 INK='#142e43';DIV=LinearSegmentedColormap.from_list('div',['#123b78','#1976b5','#70b8db','#f6f7f5','#f8b37c','#de552e','#981937'])
 SEQ=LinearSegmentedColormap.from_list('seq',['#f1f6f4','#a9d3d6','#4fa3b5','#1d6b8f','#123b6b','#0c1f3f'])
 mpl.rcParams.update({'font.size':7.5,'font.family':'DejaVu Sans','mathtext.fontset':'dejavusans','axes.labelcolor':INK,'text.color':INK,'xtick.color':INK,'ytick.color':INK,'axes.edgecolor':INK,'axes.linewidth':.6,'pdf.fonttype':42,'xtick.major.width':.6,'ytick.major.width':.6,'axes.labelsize':8})
@@ -123,7 +129,13 @@ def draw(name,c,check=None):
         for m in c['guide']:
             if q.index.min()-1<=m<=q.index.max()+1:g.axvline(m,ls='--',lw=.6,c='#65798c')
         if lo<0:g.axhline(0,c='#92a6b0',lw=.5)
-        if c.get('compare'):g.errorbar(q.index+.12,q.AME2020_keV,yerr=q.sigma2020_diag_keV,color='#c2571f',ls=':',marker='s',mfc='white',ms=3.2,lw=.9,capsize=1.5,elinewidth=.7,zorder=2)
+        if not c.get('minus'):
+            keep=q.sigma2020_diag_keV if c.get('compare') else q.sigma2020_diag_keV.where(q.AME2020_extrapolated==False)
+            g.errorbar(q.index,q.AME2020_keV.where(keep.notna()),yerr=keep,color='#c2571f',ls=':' if c.get('compare') else '',marker='s',mfc='none',ms=5,mew=.7,lw=.9,elinewidth=.6,zorder=2)
+            for k,s in (('WS4',dict(color='#2d7fb8',ls='--')),('BSkG4',dict(color='#3f8f5b',ls=':'))):
+                w=[value(MOD[k],f,int(y),int(z))[0] if prot else value(MOD[k],f,z,int(y-half))[0] for y in q.index]
+                g.plot(q.index,np.where(q.plotted_keV.notna(),w,np.nan),lw=.9,zorder=1,label=k,**s)
+            if j==0:fig.legend(*g.get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.5,-.012),ncol=2,frameon=False,fontsize=7)
         if c.get('minus'):g.plot(q.index,q.AME2026_keV,color='#c2571f',ls='--',marker='s',mfc='white',ms=3,lw=.9)
         g.errorbar(q.index,q.plotted_keV,yerr=q.sigma_diag_keV,color=INK,lw=.9,capsize=1.5,elinewidth=.8,zorder=3)
         g.scatter(q.index,q.plotted_keV,c=q.plotted_keV,norm=norm,cmap=cmap,s=15,edgecolors=INK,lw=.5,zorder=4)

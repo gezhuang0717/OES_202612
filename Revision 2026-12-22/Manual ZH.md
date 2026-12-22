@@ -10,21 +10,32 @@ Python 3.10 或更高版本，含 numpy、pandas、scipy、matplotlib 和 fontto
 | 程序 | 作用 | 输出 |
 |---|---|---|
 | 1 statistics.py | 奇偶性对比、壳闭合、T_n、液滴评分、80Y | results/ |
-| 2 plot 3D examples.py | 图 S1–S14，由 AME2026 质量表重算并与 UQ/data/filters.csv 核对 | figures/、data for 3D figures/ |
+| 2 plot 3D examples.py | 图 S1–S14 和 S21–S24，由 AME2026 质量表重算并与 UQ/data/filters.csv 核对 | figures/、data for 3D figures/ |
 | 3 plot figures 6 8 and S15.py | 图 6、8、S15（图 6、8 有中英文版） | figures/ |
 | 4 build manuscript.py | 将 text/ 和表格并入 12 月 20 日的 TeX | manuscript/ |
-| 5 check numbers.py | 核对正文数字与 results/ | 屏幕 |
+| 5 check numbers.py | 核对正文和图注数字与数据文件 | 屏幕 |
+| 6 make model masses.py 文件夹 | 从 downloads/research/OES_Models.zip 的原始表汇总 WS4、HFB-27、FRDM-2012、BSkG4（仅增加模型时需要） | inputs/model_masses.csv |
+| 7 plot published cases.py | 图 S17–S20 | figures/、data for published cases/ |
+| 8 atlas file list and ZIPs.py | 编译 PDF 后生成图集、文件清单和投稿包 | Figure atlas.md、figure previews/、File list.csv、ZIP |
+| 9 redraw unchanged figures.sh | 用原有程序在临时副本中重绘图 1–5、7、9–13 和 S16（需 Unix shell，Windows 用 Git Bash 或 WSL）。第二个参数 `zh` 输出中文图，需 Noto Sans CJK | 指定的文件夹 |
 
 ## 修改方法
 - **正文**：修改 `text/` 中的文件（`_EN`、`_ZH`），再运行程序 4。`edits.py` 为单处替换。程序 4 会覆盖 `manuscript/` 中的 TeX。
 - **三维图的核区、链和参考线**：修改程序 2 中 `CASES` 的对应行。`Z`、`N` 为范围，`pick` 为两条链，`guide` 为虚线，`w` 为 arsinh 色标宽度（keV），省略则为线性色标。
 - **视角、尺寸、颜色**：程序 2 中的 `view_init(29,-59)`、`figsize`、`DIV` 和 `SEQ`。
 - **图 6、8 的标签**：程序 3 中的 `T('...')` 和字典 `ZH`。
-- **S1–S14 图注**：`text/supplement.py`。
+- **S1–S14、S21–S24 图注**：`text/supplement.py`。**附录 S4（S17–S20）正文和图注**：`text/cases_EN.tex`、`cases_ZH.tex`。
+- **附录 S4 的数字**由程序填入。`@{S17,a,gap,12,20}` 表示图 S17、分图 a、滤波量 gap、Z = 12、N = 20、AME2026；末尾加 `,AME2020`、`,WS4` 或 `,BSkG4` 可换表。`@{S21,12,19}` 读取三维数据文件（Z, N）。
+- **图 S17–S20**：程序 7 中的函数 `S17()` 至 `S20()`。S17 的列表 `C` 为（N，起始 Z，终止 Z），S20 为（Z，起始 N，终止 N）；S18 和 S19 修改元素和范围元组。`ST` 为模型及线型，`CH` 为链的颜色和标记，`set_xlabel`、`set_ylabel`、`set_title` 为标签，`figsize` 为尺寸，`fig.savefig` 为格式。
+- **增加模型**：在程序 7 的 `TAB`、`ST` 以及程序 2 `draw()` 中含 `WS4` 的元组里加入模型名。
+- **未改动的图**：修改 `Figure atlas.md` 所列程序，再运行程序 9。
 - **N−Z 条件**：程序 1 中的 `CUT=4`，之后需更新正文。
 
 ## 三维数据文件的列
 `Z, N`；`x, y` 为绘图坐标（K 和奇偶平均量取 x = N+1/2）；`AME2026_keV`、`sigma_diag_keV`；`AME2020_keV`、`sigma2020_diag_keV`、`AME2020_extrapolated`；`LD9_keV`；`plotted_keV`。单位均为 keV，不确定度为对角传播的一倍标准差。
+
+## 已发表实例数据文件的列
+`panel` 分图；`filter`（gap = δ2n，Vpn = 两步 δVpn，oo = 奇奇核一步 δVpn，S2n，D3 = Δ³）；`table` 质量表；`Z`、`N`；`value_keV`；`sigma_diag_keV`（模型为 0）。含外推输入的位置不列入。
 
 ## 在 JYU 网站上绘制同样的图
 打开 https://users.jyu.fi/~zgexy/CoN_PT/ ，在着色菜单（核素图）或物理量菜单（同位素链）中选择滤波器，选择 AME 实验输入，点击 CSV。现成三维视图：https://users.jyu.fi/~zgexy/oes/atlas.html

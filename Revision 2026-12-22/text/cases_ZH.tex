@@ -1,0 +1,62 @@
+
+\clearpage
+\onecolumngrid
+\section{用 AME2026 重新计算已发表的实例}\label{app:cases}
+本节将滤波量用于文献中的实例。所有数值均由 AME2026 质量过剩~\cite{AME2026b} 计算，而非取自原文，含外推输入的位置不列入。空心方块为 AME2020 数值~\cite{Wang2021}，曲线为相同权重下 WS4~\cite{WS4} 和 BSkG4~\cite{BSkG4} 的预言。不确定度取对角近似。表~\ref{tab:cases} 比较部分数值。
+
+\paragraph{中子壳隙，$N=20$ 至 152（图~\ref{fig:S17}）。}
+$^{32}$Mg 处的壳隙为 @{S17,a,gap,12,20}~keV，首次潘宁阱测量的结果为 1.10(3)~MeV~\cite{Chaudhuri2013}。$N=19$ 处更低，$N=20$ 之后回升（图~\ref{fig:S21}），因此 Mg 的最小壳隙并不在传统壳闭合处。$N=28$ 处 Ar 的数值为 @{S17,b,gap,18,28}~keV，与该壳闭合延续至 $Z=18$ 的结论一致~\cite{Meisel2015}。$N=32$ 的壳隙在 Ca 处最大~\cite{Wienholtz2013}。$N=34$ 处 Ca 的数值为 @{S17,d,gap,20,34}~keV，高于 Sc 和 Ti，与文献~\cite{Michimasa2018} 相符，但其不确定度来自 $^{56}$Ca。Ti 的数值由 AME2020 的 @{S17,d,gap,22,34,AME2020}~keV 降至 @{S17,d,gap,22,34}~keV，说明 $N=34$ 的壳隙更集中于 Ca。
+
+$N=40$ 处的极大值位于 Ni，为 @{S17,e,gap,28,40}~keV，不到 Ca 在 $N=32$ 处壳隙的一半，与质量中未见壳闭合信号的结论一致~\cite{Guenaut2007}。Ni 以下的 Fe 为 @{S17,e,gap,26,40}~keV，该区集体性逐渐增强~\cite{Mougeot2018}。$N=50$ 处壳隙在 Ge 处有极小值 @{S17,f,gap,32,50}~keV~\cite{Hakala2008}，到 Zn 又升至 @{S17,f,gap,30,50}~keV，与 $^{78}$Ni 的双幻性相符~\cite{Welker2017}。$N=82$ 处从 Sn 移去两个质子使壳隙由 @{S17,g,gap,50,82} 降至 @{S17,g,gap,48,82}~keV~\cite{Manea2020}。Tb 在 AME2020 中的不规则数值 @{S17,g,gap,65,82,AME2020}~keV 已更新为 @{S17,g,gap,65,82}~keV，与相邻同位素链一致。$N=152$ 的形变壳隙~\cite{Minaya2012} 在 Fm 处最大，为 @{S17,i,gap,100,152}~keV，No 为 @{S17,i,gap,102,152}~keV，Cm 为 @{S17,i,gap,96,152}~keV。两个模型对 Fm 和 No 的预言都偏小（图~\ref{fig:S22}）。
+
+\paragraph{质子--中子双差分（图~\ref{fig:S18}）。}
+对于 $N=Z$ 核，已发表的工作对偶偶核采用两步差分，对奇奇核采用
+\begin{equation}
+\delta V_{pn}^{\rm oo}(Z,N)=B(Z,N)-B(Z,N-1)-B(Z-1,N)+B(Z-1,N-1),
+\label{eq:voo}
+\end{equation}
+并发现两者在 $Z=28$ 以上趋势相反~\cite{WangM2023,Wang2024}。AME2026 在 Rb 之前重现了这一结果。奇奇核的数值由 Cu 的 @{S18,a,oo,29,29}~keV 升至 As 的 @{S18,a,oo,33,33}~keV 和 Rb 的 @{S18,a,oo,37,37}~keV，偶偶核则由 Zn 的 @{S18,a,Vpn,30,30}~keV 降至 Kr 的 @{S18,a,Vpn,36,36}~keV。由 Cu 到 As，WS4 的数值下降，BSkG4 几乎不变。以下两点使这一图像更为明确。第一，$^{78}$Y 的数值仅为 @{S18,a,oo,39,39}~keV，其输入 $^{77}$Y 和 $^{78}$Y 在 AME2020 中为外推值。因此，若表中质量对应基态，则上升趋势并未延续到 $A=78$。$^{70}$Br 的质量在 AME2026 中改为外推值，故不给出其数值。第二，两种定义测量的量不同。式~\eqref{eq:voo} 连接四种奇偶组合的核，保留了未配对质子与中子的附加结合。两步形式连接奇偶性相同的核，用于同样的奇奇核时，Cu 为 @{S18,b,Vpn,29,29}~keV，As 为 @{S18,b,Vpn,33,33}~keV，与偶偶核接近。因此，图 (a) 中两组数值的明显分离主要来自式~\eqref{eq:voo} 的奇偶组成。
+
+在 $^{208}$Pb 附近，两种价核子位于闭壳同侧时相互作用较强~\cite{Cakirli2005,Brenner2006}。Pb 的数值由 $N=126$ 处的 @{S18,d,Vpn,82,126}~keV 降至 $N=128$ 处的 @{S18,d,Vpn,82,128}~keV，这一变化由 $^{208}$Hg 的质量测量确立~\cite{Chen2009}。Po 则由 @{S18,d,Vpn,84,126} 升至 @{S18,d,Vpn,84,128}~keV。$^{132}$Sn 处出现同样的交换，Sn 为 @{S18,c,Vpn,50,82} 和 @{S18,c,Vpn,50,84}~keV，Te 为 @{S18,c,Vpn,52,82} 和 @{S18,c,Vpn,52,84}~keV。可见该规律对两个重双幻核都成立（图~\ref{fig:S23}）。
+
+\paragraph{$N=60$ 和 90 处形变的开始（图~\ref{fig:S19}）。}
+$\delta_{2n}$ 为负表示 $S_{2n}$ 随 $N$ 增大。在 $N=59$ 处，这一现象见于 Rb 至 Nb，在 Zr 附近最强，Zr 为 @{S19,c,gap,40,59}~keV，Sr 为 @{S19,c,gap,38,59}~keV。Kr 的数值仍为正，即 @{S19,c,gap,36,59}~keV，与该链中形变逐渐开始的结论一致~\cite{LunneyKr}，Ru 也为正。在 $N=89$ 处，Sm 的极小值为 @{S19,d,gap,62,89}~keV，Gd 为 @{S19,d,gap,64,89}~keV，Ce 和 Ba 保持为正。因此，Zr 在 $N=60$ 处的转变比 $N=90$ 处图示的任何一条链都更强。奇偶交错在两个核区均有响应，Zr 在 $N=59$ 处达到 @{S19,e,D3,40,59}~keV，Sm 在 $N=89$ 处达到 @{S19,f,D3,62,89}~keV，此时奇 $N$ 处的数值高于两侧的偶 $N$ 核。这种极大值来自结合能的曲率，不能作为配对增强的证据。
+
+\paragraph{$\Dthree_n$ 中的配对与形状效应（图~\ref{fig:S20}）。}
+稀土区奇 $N$ 处的数值在 $N=97$ 降至 Nd 的 @{S20,a,D3,60,97}~keV 和 Sm 的 @{S20,b,D3,62,97}~keV，对 Sm，WS4 给出 @{S20,b,D3,62,97,WS4}~keV，BSkG4 给出 @{S20,b,D3,62,97,BSkG4}~keV。这与文献~\cite{Vilen2018} 得到的弱中子配对一致，图~\ref{fig:S24} 表明该现象遍及丰中子区。在 $^{100}$Sn 附近，In 和 Sn 的奇偶交错曾用于检验从头计算~\cite{Mougeot2021}。新的 $^{101}$Sn 质量使 $N=51$ 处的 $\Dthree_n$ 由 @{S20,f,D3,50,51,AME2020} 变为 @{S20,f,D3,50,51}~keV。$N=53$ 处的数值在 AME2020 中需要外推输入，现为 @{S20,f,D3,50,53}~keV，奇 $N$ 序列因而变得规则。$N=51$ 处剩余的不确定度来自 $^{100}$Sn。
+
+$^{181,183,185}$Hg 的电荷半径大于相邻偶核~\cite{Marsh2018}。质量的奇偶交错主要在 $^{183}$Hg 处有响应，$\Dthree_n$ 为 @{S20,h,D3,80,103}~keV，而 $N=101$ 和 105 处分别为 @{S20,h,D3,80,101} 和 @{S20,h,D3,80,105}~keV。Pb 在 $N=103$ 处为 @{S20,i,D3,82,103}~keV，没有凹陷。可见三个同位素的半径交错在质量中并没有同样规则的信号。在 $N=96$--114 范围内，WS4 和 BSkG4 对 Hg 的 $\Dthree_n$ 平均低估 272 和 253~keV。
+
+\begin{table}[h!]
+\centering\small\setlength{\tabcolsep}{8pt}
+\caption{已发表实例在 AME2020~\cite{Wang2021}、AME2026~\cite{AME2026b}、WS4~\cite{WS4} 和 BSkG4~\cite{BSkG4} 中的数值，单位为 keV。上标 oo 表示式~\eqref{eq:voo}。短横表示输入含外推值。}
+\label{tab:cases}
+@@CASES@@
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S17}
+\caption{沿同中子素链 $N=20$、28、32、34、40、50、82、126 和 152 的双中子壳隙 $\delta_{2n}$。实心圆为 AME2026~\cite{AME2026b}，空心方块为 AME2020~\cite{Wang2021}，误差棒为一倍对角标准不确定度。曲线为 WS4~\cite{WS4}（虚线）和 BSkG4~\cite{BSkG4}（点线），仅在 AME2026 有测量输入处画出。竖直虚线标出质子闭壳。}
+\label{fig:S17}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S18}
+\caption{质子--中子双差分。(a) 采用已发表定义的 $N=Z$ 核，偶偶核用两步形式，奇奇核用式~\eqref{eq:voo}。(b) 两类核均用两步形式的 AME2026 数值。(c) $^{132}$Sn 附近和 (d) $^{208}$Pb 附近的同位素链，两步形式，AME2026。符号同图~\ref{fig:S17}。质量取自文献~\cite{AME2026b,Wang2021}，模型取自文献~\cite{WS4,BSkG4}。}
+\label{fig:S18}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S19}
+\caption{AME2026~\cite{AME2026b} 中 $N=60$（左）和 $N=90$（右）附近形变的开始。(a)、(b) 双中子分离能。(c)、(d) 壳隙 $\delta_{2n}$，$S_{2n}$ 随 $N$ 增大处为负。(e)、(f) 三点奇偶交错。}
+\label{fig:S19}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S20}
+\caption{已发表检验实例中的三点中子奇偶交错 $\Dthree_n$。(a)--(c) $N=90$ 以上的稀土核。(d)--(f) $^{100}$Sn 附近的同位素链。(g)--(i) 缺中子的 Pt、Hg 和 Pb。符号同图~\ref{fig:S17}。质量取自文献~\cite{AME2026b,Wang2021}，模型取自文献~\cite{WS4,BSkG4}。}
+\label{fig:S20}
+\end{figure}
+\clearpage
+%%CASEFIGURES%%

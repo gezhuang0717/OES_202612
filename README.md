@@ -2,7 +2,7 @@
 
 ## Revision for review · 待审修订稿 · 22 December 2026
 
-[Start here · 从这里开始](Revision%202026-12-22/README.md) · [English PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [Changes marked · 修改标记](Revision%202026-12-22/manuscript/Changes%20since%2020%20December%20EN.pdf)
+[Start here · 从这里开始](Revision%202026-12-22/README.md) · [English PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [Changes marked · 修改标记](Revision%202026-12-22/manuscript/Changes%20since%2020%20December%20EN.pdf) · [Figure atlas · 图集](Revision%202026-12-22/Figure%20atlas.md) · [Manual](Revision%202026-12-22/Manual%20EN.md) · [手册](Revision%202026-12-22/Manual%20ZH.md)
 
 ## Current submission manuscripts · 最新投稿稿件 · 20 December 2026
 

@@ -28,7 +28,21 @@ S13=(r"Proton OES increment $\Roes_p$ around $Z=82$",r"Proton number is drawn ho
  r"$Z=82$ 附近的质子奇偶交错增量 $\Roes_p$",r"横轴为质子数，框出的两行为同中子素链。$N=126$ 处 $Z=82$ 和 84 的值为 $+1220.9\pm10.3$ 和 $-1103.8\pm1.3$~keV，而 $N=106$ 处壳闭合信号弱得多，为 $+175.8\pm19.0$ 和 $-92.7\pm18.9$~keV。$Z=77$--80、$N=106$--113 附近的正值使第~\ref{sec:closures}~节中 $Z=82$ 下方窗口的均值为正。"),
 S14=(r"Curvature $\Goes$ of the parity-averaged staggering beyond $N=82$",r"The abscissa is the first position $N_0$ of the eight-mass window $N_0-3$ to $N_0+4$. The alternation at $N_0=82$--84 comes from the closure. In Sm a second minimum of $-333.6\pm1.9$~keV at $N_0=89$ marks the downward curvature of the staggering at the onset of deformation. Ba shows no such minimum.",
  r"$N=82$ 以上奇偶平均交错的曲率 $\Goes$",r"横轴为八质量窗口 $N_0-3$ 至 $N_0+4$ 的起始位置 $N_0$。$N_0=82$--84 处的正负变化来自壳闭合。Sm 在 $N_0=89$ 处另有 $-333.6\pm1.9$~keV 的极小值，对应形变开始时奇偶交错向下弯曲。Ba 没有这样的极小值。"))
+# Three-dimensional companions of Appendix S4. @{figure,Z,N} is replaced by value and uncertainty from the CSV file.
+CASE3D=dict(
+S21=(r"Two-neutron shell gap $\delta_{2n}$ around the island of inversion",r"The $N=20$ gap decreases from Ca to Si and collapses in Mg, where it is @{S21,12,19}, @{S21,12,20} and @{S21,12,21}~keV at $N=19$, 20 and 21. In S it is still @{S21,16,20}~keV at $N=20$. The maximum at $^{28}$Si includes the additional binding at $N=Z$.",
+ r"反转岛附近的双中子壳隙 $\delta_{2n}$",r"$N=20$ 的壳隙由 Ca 到 Si 逐渐减小，在 Mg 处消失。Mg 的壳隙在 $N=19$、20 和 21 处分别为 @{S21,12,19}、@{S21,12,20} 和 @{S21,12,21}~keV。S 在 $N=20$ 处仍为 @{S21,16,20}~keV。$^{28}$Si 处的极大值包含 $N=Z$ 核的附加结合。"),
+S22=(r"Deformed shell gap $\delta_{2n}$ near $N=152$",r"In Fm the gap is @{S22,100,151}, @{S22,100,152} and @{S22,100,153}~keV at $N=151$, 152 and 153, and in Cf it is @{S22,98,152}~keV at $N=152$. The ridge therefore emerges with increasing $Z$. BSkG4 places the maximum of the Fm chain at $N=151$.",
+ r"$N=152$ 附近的形变壳隙 $\delta_{2n}$",r"Fm 的壳隙在 $N=151$、152 和 153 处为 @{S22,100,151}、@{S22,100,152} 和 @{S22,100,153}~keV，Cf 在 $N=152$ 处为 @{S22,98,152}~keV，可见该脊随 $Z$ 增大而形成。BSkG4 中 Fm 链的极大值位于 $N=151$。"),
+S23=(r"Proton--neutron double difference $\delta V_{pn}$ around $^{208}$Pb",r"The four quadrants around $Z=82$ and $N=126$ are visible in (b). Values are large where protons and neutrons are both below or both above the closures and small elsewhere. The Pb and Po chains cross between $N=126$ and 128.",
+ r"$^{208}$Pb 附近的质子--中子双差分 $\delta V_{pn}$",r"图 (b) 显示 $Z=82$ 和 $N=126$ 划分的四个象限。质子和中子同在闭壳以下或同在闭壳以上时数值较大，其余象限较小。Pb 和 Po 两条链在 $N=126$ 与 128 之间相交。"),
+S24=(r"Three-point staggering $\Dthree_n$ in the rare earths",r"The staggering decreases with $N$ in all chains beyond the maximum near $N=90$. In Sm it falls from @{S24,62,89}~keV at $N=89$ to @{S24,62,97}~keV at $N=97$, in Eu from @{S24,63,89} to @{S24,63,97}~keV. The low values at $N=97$ and 99 lie in the region of the JYFLTRAP measurements~\cite{Vilen2018}.",
+ r"稀土区的三点指标 $\Dthree_n$",r"在 $N=90$ 附近的极大值之后，各链的奇偶交错均随 $N$ 减小。Sm 由 $N=89$ 处的 @{S24,62,89}~keV 降至 $N=97$ 处的 @{S24,62,97}~keV，Eu 由 @{S24,63,89} 降至 @{S24,63,97}~keV。$N=97$ 和 99 处的低值位于 JYFLTRAP 的测量区域~\cite{Vilen2018}。"))
+# What the two models add to the chain panels: figure -> (EN, ZH), appended after the rms deviations.
+MODEL=dict(S05=(" BSkG4 has almost no valley in Zr, so it lacks the sudden onset at $N=60$."," BSkG4 在 Zr 中几乎没有谷，未能给出 $N=60$ 处形变的突然开始。"),
+ S07=(" WS4 gives the size of the odd-$Z$ reduction but not its increase beyond $N=82$. BSkG4 gives values near zero below $N=82$."," WS4 给出了奇 $Z$ 抑制的大小，但没有给出 $N=82$ 之后的增强。BSkG4 在 $N=82$ 以下接近零。"),
+ S11=(" Both models predict a weaker contrast than AME2026 in Zr."," 两个模型对 Zr 预言的对比均弱于 AME2026。"))
 COMMON=(r"(a) Column height and color give the value in keV. (b) Projection onto the nuclide chart. The outlined rows are shown in (c) and (d) with one diagonal standard uncertainty. ",r"(a) 柱高和颜色表示以 keV 为单位的数值。(b) 核素图投影，框出的两行见 (c) 和 (d)，误差棒为一倍对角标准不确定度。")
 GUIDE=(r"Dashed lines mark @. ",r"虚线标出 @。")
-G=dict(S01='$N=82$',S02='$N=28$ and 32',S03='$N=50$',S04='$N=126$',S05='$N=60$',S06='$N=90$',S07='$N=82$',S08='$N=126$',S10='$N=28$',S12='$N=82$',S13='$Z=82$')
+G=dict(S01='$N=82$',S02='$N=28$ and 32',S03='$N=50$',S04='$N=126$',S05='$N=60$',S06='$N=90$',S07='$N=82$',S08='$N=126$',S10='$N=28$',S12='$N=82$',S13='$Z=82$',S21='$N=20$',S22='$N=152$',S23='$N=126$')
 ASINH=dict(S03=150,S04=150,S10=200,S13=100,S14=250)
