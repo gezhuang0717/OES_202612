@@ -19,6 +19,7 @@ Run every program in this folder, with quotation marks around the name. Install 
 | [13 check tables and captions.py](13%20check%20tables%20and%20captions.py) | Tables, captions, English against Chinese | 核对表格、图注及中英文一致性 | screen |
 | [14 write READMEs.py](14%20write%20READMEs.py) | These front pages | 生成本页及各文件夹说明 | README files |
 | [restyle.py](restyle.py) | Common look: closed frame, ticks inside | 统一样式：封闭边框、内刻度 | used by 2, 3, 7, 9, 10 |
+| [15 check error bars.py](15%20check%20error%20bars.py) | Measures every error bar in the drawn figures: symmetric, inside the frame, equal to the data | 检查图中每根误差棒：对称、在图框内、与数据一致 | results/error bars.txt |
 | [guides.py](guides.py) | Vertical guide lines of all figures: closed shells, gaps, onset of deformation | 全部图的竖直参考线：闭壳、壳隙、形变开始 | used by 2, 3, 4, 7, 10 and restyle.py |
 | [colors.py](colors.py) | Color maps of all nuclide charts | 全部核素图的色标 | used by 2, 7, 10 and restyle.py |
 | [run all.sh](run%20all.sh) | Everything in the right order, about 4 minutes | 按顺序运行全部，约 4 分钟 | all folders |

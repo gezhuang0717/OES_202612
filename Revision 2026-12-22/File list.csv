@@ -117,6 +117,7 @@ code/11 calculate one filter.py,"Calculates one filter for one nucleus or chain,
 code/12 independent check.py,Recalculates all filter values from the original mass tables,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/12%20independent%20check.py
 code/13 check tables and captions.py,"Checks tables, captions and both languages",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/13%20check%20tables%20and%20captions.py
 code/14 write READMEs.py,Writes the READMEs,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/14%20write%20READMEs.py
+code/15 check error bars.py,"Statistics of the parity contrast, closures and liquid-drop scores",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/15%20check%20error%20bars.py
 code/2 plot 3D examples.py,"Draws Figs. 12, S1-S14 and S21-S24",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/2%20plot%203D%20examples.py
 code/3 plot figures 6 8 and S15.py,"Draws Figs. 6, 8 and S15",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/3%20plot%20figures%206%208%20and%20S15.py
 code/4 build manuscript.py,Builds both TeX manuscripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/4%20build%20manuscript.py
@@ -375,6 +376,7 @@ manuscript/ZH/fonts/OFL.txt,"Manuscript file, figure or font",https://github.com
 results/80Y contributions.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/80Y%20contributions.csv
 results/README.md,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/README.md
 results/cross shell steps.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/cross%20shell%20steps.csv
+results/error bars.txt,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/error%20bars.txt
 results/independent check.txt,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/independent%20check.txt
 results/largest increments.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/largest%20increments.csv
 results/liquid drop scores.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/liquid%20drop%20scores.csv

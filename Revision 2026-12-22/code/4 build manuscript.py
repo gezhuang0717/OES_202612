@@ -152,7 +152,7 @@ def build(L):
         c+=P3['guides'].describe(m,'Z' if pr else 'N',bool(zh),tail)
         if f in SUP['ASINH']:c+=(f"颜色按 $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$ 标度。" if zh else f"Colors scale as $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$, heights are linear. ")
         c+=(zr+'质量取自文献~\\cite{AME2026b,Wang2021}，可在文献~\\cite{JYUchart} 中交互绘制。') if zh else er+' Masses from Refs.~\\cite{AME2026b,Wang2021}. Interactive version in Ref.~\\cite{JYUchart}.'
-        figs.append(f'\\begin{{figure*}}[p]\n\\centering\n\\includegraphics[width=.91\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n\\end{{figure*}}\n')
+        figs.append(f'\\begin{{figure*}}[p]\n\\centering\n\\includegraphics[width=.89\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n\\end{{figure*}}\n')
       return ''.join(figs)
     sg=lambda m:(lambda v:f'${v[0]:.0f}\\pm{max(v[1],1):.0f}$')(P3['value'](P3['M26'],'gap',int(m[1]),int(m[2])))      # @G{Z,N}: two-neutron shell gap from the mass table
     s=re.sub(r'@G\{(\d+),(\d+)\}',sg,fill(X('supplement')))+put(fill(X('cases')));s=s.replace('%%CASEFIGURES%%',captions(SUP['CASE3D'])).replace('%%FIGURES%%',captions(SUP['S'])).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))

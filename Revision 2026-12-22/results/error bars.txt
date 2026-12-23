@@ -1,0 +1,33 @@
+S17                   231 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S18                   165 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S19                   491 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S20                   242 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S25                   351 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S26                     0 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+figD6_closures_EN      52 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+figE6_parity_EN         0 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S15                    13 error bars, 13 asymmetric (bootstrap intervals), 0 cut by the frame, 0 different from the data
+S01                    63 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S02                    54 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S03                    66 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S04                    58 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S05                    53 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S06                    52 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S07                    60 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S08                    58 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S09                    56 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S10                    41 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S11                    32 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S12                    61 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S13                    46 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S14                    46 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S21                    46 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S22                    36 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S23                    50 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+S24                    56 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+K90                    38 error bars, 0 asymmetric, 0 cut by the frame, 0 different from the data
+figC_chains          1747 error bars, 0 not centered on a point
+endpoint              240 error bars, 0 not centered on a point
+figJ7_recent          178 error bars, 0 not centered on a point
+figG6_odd_proton       60 error bars, 0 not centered on a point
+figures with a problem: 0

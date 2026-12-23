@@ -75,7 +75,7 @@ CASES=dict(
  S24=dict(f='D3',Z=(56,72),N=(88,110),pick=(62,63)),
  K90=dict(f='K',Z=(54,66),N=(86,96),pick=(56,62)))      # main-text Fig. 12, English and Chinese
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from restyle import closed
+from restyle import closed,ame
 INK='black';from colors import DIV,PAL,DEP;import guides
 MODEL={'WS4':('#0072B2',(0,(4,1.5)),'^'),'HFB-27':('#D55E00',(0,(1,1.2)),'v'),'FRDM-2012':('#009E73','-.','D'),'BSkG4':('#CC79A7',(0,(6,1.5,1,1.5)),'P')}
 mpl.rcParams.update({'font.size':7.5,'font.family':'DejaVu Sans','mathtext.fontset':'dejavusans','axes.labelcolor':INK,'text.color':INK,'xtick.color':INK,'ytick.color':INK,'axes.edgecolor':INK,'axes.linewidth':.6,'pdf.fonttype':42,'hatch.linewidth':.4,'hatch.color':'#a9afb4','xtick.major.width':.6,'ytick.major.width':.6,'axes.labelsize':8})
@@ -170,14 +170,14 @@ def draw(name,c,check=None,lang='EN'):
         h.axhline(0,c=INK,lw=.8);h.fill_between(q.index,-q.sigma_diag_keV,q.sigma_diag_keV,color='#9aa0a6',alpha=.5,lw=0)
         sub=q.LD9_keV if c.get('minus') else 0
         old=(q.AME2020_keV-sub) if c.get('compare') else (q.AME2020_keV-sub).where(q.AME2020_extrapolated==False)
-        g.errorbar(q.index,old,yerr=q.sigma2020_diag_keV.where(old.notna()),color='#6f757a',ls=':' if c.get('compare') else '',marker='s',mfc='none',ms=5,mew=.7,lw=.9,elinewidth=.6,zorder=2,label='AME2020')
         for k,(col,ls,mk) in MODEL.items():
             w=q[k.replace('-','')+'_keV'];g.plot(q.index,w-sub,lw=.95,color=col,ls=ls,zorder=3,label=k);h.plot(q.index,w-q.AME2026_keV,lw=.8,color=col,ls=ls,marker=mk,ms=2.6,mew=0,zorder=3)
-        g.errorbar(q.index,q.plotted_keV,yerr=q.sigma_diag_keV,color='black',lw=1.2,capsize=1.5,elinewidth=.8,marker='o',ms=3.2,zorder=4,label='AME2026')
+        ame(g,q.index,(q.plotted_keV,q.sigma_diag_keV),(old,q.sigma2020_diag_keV.where(old.notna())),ms=3.2,ms20=5,zorder=4,old_line=':' if c.get('compare') else None)
         n=q.index[q.named_in_map==True];g.plot(n,q.plotted_keV[n],ls='',marker='o',ms=6.5,mfc='none',mec='#00a7b5',mew=1.4,zorder=5)
         g.margins(x=.03,y=.1);h.margins(y=.1);g.xaxis.set_major_locator(I(8));g.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4));h.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4));g.tick_params(labelbottom=False);h.set_xlabel(xl,labelpad=1.5)
         if j==0:g.set_ylabel(lab+(' (keV)' if not c.get('minus') else ''),labelpad=1,fontsize=7.5);h.set_ylabel(TEXT[lang][1],labelpad=1,fontsize=7);H=g.get_legend_handles_labels()
         g.set_title(f'$N={z}$' if prot else f'{EL[z]} ($Z={z}$)',loc='right',fontsize=8,pad=2);g.set_title('('+'ef'[j]+')',loc='left',fontsize=9,pad=4);h.set_title('('+'gh'[j]+')',loc='left',fontsize=9,pad=4)
+    H=([*H[0],mpl.lines.Line2D([],[],color='black',lw=1.2,marker='o',ms=3.2)],['' if k=='AME2026' else k for k in H[1]]+['AME2026'])
     o=[H[1].index(k) for k in ('AME2026','AME2020',*MODEL)];fig.legend([H[0][i] for i in o],[H[1][i] for i in o],loc='lower center',bbox_to_anchor=(.5,-.006),ncol=6,frameon=False,fontsize=7.5)
     for t,x,y in (('a',.012,.975),('b',.515,.975),('c',.012,.668),('d',.512,.668)):fig.text(x,y,f'({t})',size=9)
     guides.labels(fig);fig.savefig(FIG/(name+(f'_{lang}' if name=='K90' else '')+'.pdf'))

@@ -46,6 +46,23 @@ def restyle(fig,name=''):
     for ax in fig.axes:
         if ax.name=='3d' or ax.get_label()=='<colorbar>' or not ax.axison:continue
         if not all(s.get_visible() for s in ax.spines.values()):closed(ax)
+def ame(ax,x,new,old,line26=1.2,ms=2.8,ms20=4.6,zorder=3,old_line=None):
+    """AME2026 (filled) and AME2020 (open) with error bars that stay readable.
+    An AME2020 point stands `SHIFT` to the right where its or the AME2026 error bar is longer than the symbol, otherwise around the AME2026 point.
+    Long AME2026 bars are drawn over the connecting line with a thin white edge, so that both halves are seen."""
+    import numpy as np
+    from matplotlib.patheffects import withStroke
+    x=np.asarray(x,float);v,u=(np.asarray(q,float) for q in new);o,e=(np.asarray(q,float) for q in old)
+    y=np.concatenate([v,o]);y=y[np.isfinite(y)];lim=.035*(np.ptp(y) if len(y)>1 else 1)
+    long=(np.nan_to_num(u)>lim)|(np.nan_to_num(e)>lim);X=x+SHIFT*(long&np.isfinite(v)&np.isfinite(o))
+    if old_line:ax.plot(x,o,color=OLD20,ls=old_line,lw=.9,zorder=zorder-1)
+    ax.errorbar(X,o,e,color=OLD20,ls='',marker='s',mfc='white' if long.any() else 'none',ms=ms20,mew=.7,elinewidth=.8,capsize=1.6,capthick=.7,zorder=zorder-1,label='AME2020')
+    ax.plot(x,v,color='black',lw=line26,zorder=zorder)
+    c=ax.errorbar(x,v,u,color='black',ls='',marker='o',ms=ms,elinewidth=1,capsize=2,capthick=.9,zorder=zorder+1,label='AME2026')
+    big=np.nan_to_num(u)>lim
+    if big.any():ax.vlines(x[big],(v-u)[big],(v+u)[big],color='white',lw=2.6,zorder=zorder+.5)
+    c.ame=True;return c
+SHIFT,OLD20=.22,'#6f757a'
 def paren(v,u):
     """1093.2 and 4.1 -> 1093.2(41); an uncertainty of 10 or more is given in integers, 3824(12). Strings in, string out."""
     from decimal import Decimal as D,ROUND_HALF_UP as H

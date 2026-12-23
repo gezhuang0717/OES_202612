@@ -12,7 +12,7 @@ import numpy as np,pandas as pd,matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
 H=Path(__file__).resolve().parent;sys.path.insert(0,str(H))
-from restyle import paren,closed;import guides
+from restyle import paren,closed,ame;import guides
 P=runpy.run_path(str(H/'2 plot 3D examples.py'))
 M26,M20,EL,INK,value,MOD,MODEL,DEP=(P[k] for k in ('M26','M20','EL','INK','value','MOD','MODEL','DEP'))
 FIG=H.parent/'figures';DAT=H.parent/'data for published cases';DAT.mkdir(exist_ok=True)
@@ -39,8 +39,7 @@ def full(ax,R,p,f,pts,x,models=True):
     if models:
         for k in ST:
             w,_=R.get(p,f,pts,k);w=np.where(ok,w,np.nan);ax.plot(x,w,lw=1,**ST[k],zorder=1)
-    o,e=R.get(p,f,pts,'AME2020');ax.errorbar(x,o,e,color=OLD,ls='',marker='s',mfc='none',ms=4.6,mew=.7,elinewidth=.6,zorder=2)
-    ax.errorbar(x,v,u,color='black',ls='-',lw=1.2,marker='o',ms=2.8,elinewidth=.8,capsize=1.2,zorder=3);return v
+    ame(ax,x,(v,u),R.get(p,f,pts,'AME2020'));return v
 def tidy(ax,n=6):
     closed(ax);ax.xaxis.set_major_locator(mpl.ticker.MaxNLocator(n,integer=True));ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(5));ax.tick_params(labelsize=7);ax.margins(x=.05,y=.09)
 def key(fig,y,extra=()):

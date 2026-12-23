@@ -42,6 +42,8 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 
     N = 100 was proposed from level energies ([Patel 2014](https://doi.org/10.1103/PhysRevLett.113.262502)), but the JYFLTRAP masses do not support it ([Vilén 2018](https://doi.org/10.1103/PhysRevLett.120.262701)). In AME2026 the gap peaks at N = 97–99 instead, near the N = 98 of [Hartley 2018](https://doi.org/10.1103/PhysRevLett.120.182502). Appendix S1 gives the values. Both new references are cited there.
 
+17. **Error bars (23 December) · 误差棒.** Values and lengths did not change. In some panels one half of a bar was hidden by the connecting line or by the AME2020 square, for example Sc at N = 34 in Fig. S17 (d), 1517 ± 186 keV, so it looked one-sided. Bars now have caps and lie over the line, and an AME2020 square stands slightly to the right where a bar is longer than the symbol. [15 check error bars.py](code/15%20check%20error%20bars.py) measures every bar ([report](results/error%20bars.txt)). Bootstrap intervals (Figs. 2, 8 and S15) may be asymmetric, and the captions say so. 数值与长度未变。个别误差棒的一半曾被连线或 AME2020 方块遮挡而显得不对称，现已改为可见。仅自助法区间（图 2、8、S15）可以不对称，图注已注明。
+
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |
 |---|---|---|
