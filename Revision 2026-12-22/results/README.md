@@ -4,7 +4,7 @@ Made by [1 statistics.py](../code/1%20statistics.py), `valley profile.csv` by [3
 
 | Name · 名称 | Contents | 内容 |
 |---|---|---|
-| [whole chart numbers.json](whole%20chart%20numbers.json) | Numbers quoted for Figs. S27–S31, made by script 16 | 图 S27–S31 引用的数值，由脚本 16 生成 |
+| [whole chart numbers.json](whole%20chart%20numbers.json) | Numbers quoted for Figs. S27–S34, made by script 16 | 图 S27–S34 引用的数值，由脚本 16 生成 |
 | [numbers.json](numbers.json) | All statistics used in the text and Figs. 6, 8, S15 | 正文及图 6、8、S15 所用全部统计量 |
 | [matched closures.csv](matched%20closures.csv) | Table V: paired change for the same chains, with t intervals (95%, simultaneous) | 表 V：同一组链的配对变化及 t 区间（95%、联合） |
 | [valley levels.csv](valley%20levels.csv) | Table VI: mean Δ³ at the inner and outer positions | 表 VI：内外位置的平均 Δ³ |

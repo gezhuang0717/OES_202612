@@ -131,4 +131,15 @@ for x in rows(W/'S30.csv'):
     assert k not in A20[2];d=A26[0][k]-A20[0][k];a+=[(d,float(x['change_keV'])),(d/A20[1][k],float(x['change_over_sigma2020'])),(A26[1][k]/A20[1][k],float(x['sigma_ratio']))]
 cmp('S30 changes and ratios',a,2e-3)
 a=[(calc('gap','n',int(x['Z']),int(x['N']),MOD[x['panel']])[0],float(x['model_keV'])) for x in rows(W/'S31.csv')];cmp('S31 model gaps',a,2e-3)
+a,b=[],[]
+for x in rows(W/'S32.csv'):y=calc('D3',{'a':'n','b':'p'}[x['panel']],int(x['Z']),int(x['N']),*A26);a.append((y[0],float(x['value_keV'])));b.append((y[1],float(x['sigma_diag_keV'])));bad+=y[2]
+cmp('S32 values',a,2e-3);cmp('S32 uncertainties',b,2e-3)
+a=[];Q={'gap':('gap','n',((0,-2),(0,0),(0,2))),'gap_p':('gap','p',((-2,0),(0,0),(2,0))),'Vpn':('Vpn','n',((0,0),(-2,0),(0,-2),(-2,-2)))}
+for x in rows(W/'S33.csv'):
+    f,ax,ks=Q[x['quantity']];z,n=int(x['at_Z']),int(x['at_N']);v=[calc(f,ax,z,n,m)[0] for m in MOD.values()];a+=[(v[i],float(x[k])) for i,k in enumerate(MOD)]+[(max(v)-min(v),float(x['plotted_keV']))]
+    bad+=[(z+i,n+j) for i,j in ks if (z+i,n+j) not in A26[0] or (z+i,n+j) in A26[2]]!=[(int(x['Z']),int(x['N']))]      # exactly one mass is missing
+cmp('S33 model values and differences',a,2e-3)
+a=[]
+for x in rows(W/'S34.csv'):z,n=int(x['Z']),int(x['N']);a+=[(calc('Vpn','n',z,n,*A26)[0],float(x['value_keV'])),(sum(calc('Vpn','n',z,n,m)[0] for m in MOD.values())/4,float(x['models_keV']))]
+cmp('S34 values and model means',a,2e-3)
 say('\nPROBLEMS:',bad);(B/'results/independent check.txt').write_text('\n'.join(out)+'\n',encoding='utf8')

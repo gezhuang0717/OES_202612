@@ -18,7 +18,7 @@ Python 3.10 or newer with numpy, pandas, scipy, matplotlib and fonttools. TeX Li
 | 5 check numbers.py | compares numbers quoted in the text and captions with the data files | screen |
 | 6 make model masses.py FOLDER | collects WS4, HFB-27, FRDM-2012 and BSkG4 from the raw tables in downloads/research/OES_Models.zip (needed only to add a model) | inputs/model_masses.csv |
 | 7 plot published cases.py | Figs. S17–S20, S25 (four models, chain by chain) and S26 (heat map of model errors) | figures/, data for published cases/ |
-| 16 plot chart of nuclides.py | Figs. S27–S31: whole chart with magnified regions, 3D landscape, AME2020 to AME2026, model errors. To magnify another region change its line `(title, first N, last N, first Z, last Z)` | figures/, data for the whole chart/ |
+| 16 plot chart of nuclides.py | Figs. S27–S34: whole chart with magnified regions, 3D landscape, AME2020 to AME2026, model errors, pairing gaps, useful unmeasured masses, δVpn minus liquid drop. To magnify another region change its line `(title, first N, last N, first Z, last Z)` | figures/, data for the whole chart/ |
 | 8 atlas file list and ZIPs.py | figure atlas, file list and submission ZIPs, after the PDFs are compiled | Figure atlas.md, figure previews/, File list.csv, ZIPs |
 | 9 draw other main figures.sh | Figs. 1–5, 7, 9–11, 13 and S16: runs the original scripts on temporary copies and applies the common style (needs a Unix shell; on Windows use Git Bash or WSL, and Noto Sans CJK for the Chinese figures) | figures/, data for main figures/ |
 | 10 build book.py | checks all filter formulas, then builds the book and the step-by-step guide from `text/book_*.md` and `text/steps_*.md` (needs pandoc and xelatex) | Book of mass filters/ |

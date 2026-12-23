@@ -48,6 +48,9 @@ Every figure of the 22 December revision with caption, script, data and command.
 | [S29](#figure-s29) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S29.csv](data%20for%20the%20whole%20chart/S29.csv) | `python "16 plot chart of nuclides.py" S29` |
 | [S30](#figure-s30) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S30.csv](data%20for%20the%20whole%20chart/S30.csv) | `python "16 plot chart of nuclides.py" S30` |
 | [S31](#figure-s31) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S31.csv](data%20for%20the%20whole%20chart/S31.csv) | `python "16 plot chart of nuclides.py" S31` |
+| [S32](#figure-s32) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S32.csv](data%20for%20the%20whole%20chart/S32.csv) | `python "16 plot chart of nuclides.py" S32` |
+| [S33](#figure-s33) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S33.csv](data%20for%20the%20whole%20chart/S33.csv) | `python "16 plot chart of nuclides.py" S33` |
+| [S34](#figure-s34) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S34.csv](data%20for%20the%20whole%20chart/S34.csv) | `python "16 plot chart of nuclides.py" S34` |
 
 ## Figure 1
 
@@ -488,3 +491,33 @@ Error of the neutron shell gap on the whole chart, model minus AME2026, for (a) 
 整个核素图上中子壳隙的误差，即模型减 AME2026：(a) WS4，(b) HFB-27，(c) FRDM-2012，(d) BSkG4。红色为高估，蓝色为低估，浅黄色为接近零。颜色按 $\operatorname{arsinh}(x/200\,\mathrm{keV})$ 标度。各图给出 $Z\ge8$ 的均方根偏差。灰色表示 AME2026 所列但该量缺少完整实测输入的核。图外带数字的虚线标出闭壳。质量取自文献。
 
 Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S31.csv](data%20for%20the%20whole%20chart/S31.csv) · PDF: [S31.pdf](manuscript/EN/figures/S31.pdf)
+
+## Figure S32
+
+![Figure S32](figure%20previews/Figure%20S32.png)
+
+Pairing gaps on the whole chart. (a) $\Delta^{(3)}_n$ at odd $N$. (b) $\Delta^{(3)}_p$ at odd $Z$. Color scales are logarithmic. The insets show the gap times $A^{1/3}$ against $(N-Z)/A$ for $Z\ge20$ and $N-Z>2$, without the numbers next to a closure. Circles have an even and triangles an odd number of the other nucleon. Curves are unweighted fits of $a-b\,[(N-Z)/A]^2$, with standard errors in the text from 1000 resamples of whole isotonic (a) or isotopic (b) chains. Gray marks the other nuclei listed in AME2026. Numbered dashed lines outside the chart mark closed shells. Masses.
+
+整个核素图上的配对能隙。(a) 奇数 $N$ 的 $\Delta^{(3)}_n$。(b) 奇数 $Z$ 的 $\Delta^{(3)}_p$。颜色为对数标度。插图给出 $Z\ge20$ 且 $N-Z>2$ 的能隙乘以 $A^{1/3}$ 与 $(N-Z)/A$ 的关系，不含紧邻闭壳的核子数。圆点和三角分别对应另一种核子数为偶数和奇数。曲线为 $a-b\,[(N-Z)/A]^2$ 的等权拟合，正文中的标准误差由整条同中子素链 (a) 或同位素链 (b) 的 1000 次重抽样得到。灰色表示 AME2026 所列的其他核。图外带数字的虚线标出闭壳。质量取自文献。
+
+Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S32.csv](data%20for%20the%20whole%20chart/S32.csv) · PDF: [S32.pdf](manuscript/EN/figures/S32.pdf)
+
+## Figure S33
+
+![Figure S33](figure%20previews/Figure%20S33.png)
+
+Unmeasured masses that would best separate the models. Each colored cell is a nucleus without a measured mass whose measurement alone would complete (a) a shell gap $\delta_{2n}$ or $\delta_{2p}$ or (b) a value of $\delta V_{pn}$. The color gives the largest difference between the predictions of WS4, HFB-27, FRDM-2012 and BSkG4 for that quantity, on a logarithmic scale. Names mark the 14 largest values at $Z\ge28$. Numbered dashed lines outside the chart mark closed shells. Measured masses.
+
+最能区分各模型的未测质量。每个彩色格为一个尚无实测质量的核，仅测量该核即可补全 (a) 一个壳隙 $\delta_{2n}$ 或 $\delta_{2p}$，或 (b) 一个 $\delta V_{pn}$ 值。颜色表示 WS4、HFB-27、FRDM-2012 和 BSkG4 对该量预测值之间的最大差异，对数标度。标出名称的是 $Z\ge28$ 中最大的 14 个。图外带数字的虚线标出闭壳。实测质量取自文献。
+
+Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S33.csv](data%20for%20the%20whole%20chart/S33.csv) · PDF: [S33.pdf](manuscript/EN/figures/S33.pdf)
+
+## Figure S34
+
+![Figure S34](figure%20previews/Figure%20S34.png)
+
+Two-step $\delta V_{pn}$ minus the liquid drop LD9 for $Z\ge16$. (a) AME2026. (b) Mean of WS4, HFB-27, FRDM-2012 and BSkG4 at the same positions. Red marks a stronger interaction than in LD9, blue a weaker one and pale yellow a difference near zero. Colors scale as $\operatorname{arsinh}(x/50\,\mathrm{keV})$. Gray marks the other nuclei listed in AME2026. Numbered dashed lines outside the chart mark closed shells. Teal frames show the regions magnified in the insets, where black lines enclose the numbered columns and rows with the line styles of [app:three].
+
+$Z\ge16$ 的两步形式 $\delta V_{pn}$ 减液滴 LD9。(a) AME2026。(b) WS4、HFB-27、FRDM-2012 和 BSkG4 在相同位置的平均值。红色表示相互作用强于 LD9，蓝色表示较弱，浅黄色表示接近零。颜色按 $\operatorname{arsinh}(x/50\,\mathrm{keV})$ 标度。灰色表示 AME2026 所列的其他核。图外带数字的虚线标出闭壳。青色方框为插图所放大的区域，插图中的黑线框出带数字的列和行，线型规则同附录[app:three]。
+
+Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S34.csv](data%20for%20the%20whole%20chart/S34.csv) · PDF: [S34.pdf](manuscript/EN/figures/S34.pdf)

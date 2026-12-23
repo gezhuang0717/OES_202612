@@ -48,6 +48,9 @@ Names ending in `_EN` and `_ZH` have English and Chinese labels; the others serv
 | S29 | [S29.pdf](S29.pdf) | Whole chart: Δ³ and δVpn | 整个核素图：Δ³ 和 δVpn |
 | S30 | [S30.pdf](S30.pdf) | Whole chart: AME2020 to AME2026 | 整个核素图：AME2020 至 AME2026 |
 | S31 | [S31.pdf](S31.pdf) | Whole chart: errors of the four models | 整个核素图：四个模型的误差 |
+| S32 | [S32.pdf](S32.pdf) | Whole chart: neutron and proton pairing gaps | 整个核素图：中子和质子配对能隙 |
+| S33 | [S33.pdf](S33.pdf) | Whole chart: unmeasured masses that separate the models | 整个核素图：最能区分模型的未测质量 |
+| S34 | [S34.pdf](S34.pdf) | Whole chart: δVpn minus liquid drop, data and models | 整个核素图：δVpn 减液滴，数据与模型 |
 
 
 [Front page](../README.md) · [首页](../README%20ZH.md)

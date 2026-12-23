@@ -18,7 +18,7 @@ Python 3.10 或更高版本，含 numpy、pandas、scipy、matplotlib 和 fontto
 | 5 check numbers.py | 核对正文和图注数字与数据文件 | 屏幕 |
 | 6 make model masses.py 文件夹 | 从 downloads/research/OES_Models.zip 的原始表汇总 WS4、HFB-27、FRDM-2012、BSkG4（仅增加模型时需要） | inputs/model_masses.csv |
 | 7 plot published cases.py | 图 S17–S20、S25（四个模型逐链比较）和 S26（模型误差热图） | figures/、data for published cases/ |
-| 16 plot chart of nuclides.py | 图 S27–S31：整个核素图及放大区域、三维图、AME2020 至 AME2026 的变化、模型误差。改变放大区域时修改 `(标题, 首 N, 末 N, 首 Z, 末 Z)` | figures/、data for the whole chart/ |
+| 16 plot chart of nuclides.py | 图 S27–S34：整个核素图及放大区域、三维图、AME2020 至 AME2026 的变化、模型误差、配对能隙、最有用的未测质量、δVpn 减液滴。改变放大区域时修改 `(标题, 首 N, 末 N, 首 Z, 末 Z)` | figures/、data for the whole chart/ |
 | 8 atlas file list and ZIPs.py | 编译 PDF 后生成图集、文件清单和投稿包 | Figure atlas.md、figure previews/、File list.csv、ZIP |
 | 9 draw other main figures.sh | 图 1–5、7、9–11、13 和 S16：在临时副本中运行原有程序并套用统一样式（需 Unix shell，Windows 用 Git Bash 或 WSL；中文图需 Noto Sans CJK） | figures/、data for main figures/ |
 | 10 build book.py | 检验全部滤波量公式，并由 `text/book_*.md` 和 `text/steps_*.md` 生成手册与逐步指南（需要 pandoc 和 xelatex） | Book of mass filters/ |

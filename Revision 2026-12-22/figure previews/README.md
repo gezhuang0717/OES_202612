@@ -48,6 +48,9 @@ For a quick look and for the [figure atlas](../Figure%20atlas.md). 供快速浏�
 | [Figure S29.png](Figure%20S29.png) | Whole chart: Δ³ and δVpn | 整个核素图：Δ³ 和 δVpn |
 | [Figure S30.png](Figure%20S30.png) | Whole chart: AME2020 to AME2026 | 整个核素图：AME2020 至 AME2026 |
 | [Figure S31.png](Figure%20S31.png) | Whole chart: errors of the four models | 整个核素图：四个模型的误差 |
+| [Figure S32.png](Figure%20S32.png) | Whole chart: neutron and proton pairing gaps | 整个核素图：中子和质子配对能隙 |
+| [Figure S33.png](Figure%20S33.png) | Whole chart: unmeasured masses that separate the models | 整个核素图：最能区分模型的未测质量 |
+| [Figure S34.png](Figure%20S34.png) | Whole chart: δVpn minus liquid drop, data and models | 整个核素图：δVpn 减液滴，数据与模型 |
 
 
 [Front page](../README.md) · [首页](../README%20ZH.md)

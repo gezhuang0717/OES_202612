@@ -140,7 +140,7 @@ cd "../Revision 2026-12-22/code"
 | 图 12 | `python "2 plot 3D examples.py" K90` |
 | 图 6、8 和 S15 | `python "3 plot figures 6 8 and S15.py"` |
 | S17–S20、S25、S26 | `python "7 plot published cases.py"` |
-| S27–S31 | `python "16 plot chart of nuclides.py"` |
+| S27–S34 | `python "16 plot chart of nuclides.py"` |
 | 只画 S18 | `python "7 plot published cases.py" S18` |
 | 图 1–5、7、9–11、13 和 S16 | `sh "9 draw other main figures.sh"` |
 

@@ -71,7 +71,9 @@ def number(m,plain=False):
     return f'${v:.1f}\\pm{u:.1f}$'
 WC=json.loads((B/'results/whole chart numbers.json').read_text(encoding='utf8'))
 def whole(m):
-    """@W{S29/vpb/0}: number of the whole-chart figures S27-S31, written by script 16. A pair is value and uncertainty; /abs drops the sign."""
+    """@W{S29/vpb/0}: number of the whole-chart figures S27-S34, written by script 16. A pair is value and uncertainty; /abs drops the sign."""
+    if '/find/' in m[1]:                               # S33/find/<quantity>/<nuclide>: spread of the models that this mass would decide
+        *_,q,a=m[1].split('/');d=pd.read_csv(B/'data for the whole chart/S33.csv');A=int(re.match(r'\d+',a)[0]);Z=P3['EL'].index(a[len(str(A)):]);r=d[(d.quantity==q)&(d.Z==Z)&(d.N==A-Z)];return f'${r.plotted_keV.max():.0f}$'
     v=WC
     for k in m[1].split('/'):v=abs(v) if k=='abs' else v[int(k)] if isinstance(v,list) else v[k]
     return f'${v[0]}\\pm{v[1]}$' if isinstance(v,list) else f'${v}$'
@@ -162,7 +164,7 @@ def build(L):
       return ''.join(figs)
     sg=lambda m:(lambda v:f'${v[0]:.0f}\\pm{max(v[1],1):.0f}$')(P3['value'](P3['M26'],'gap',int(m[1]),int(m[2])))      # @G{Z,N}: two-neutron shell gap from the mass table
     s=re.sub(r'@G\{(\d+),(\d+)\}',sg,fill(X('supplement')))+put(fill(X('cases')));s=s.replace('%%CASEFIGURES%%',captions(SUP['CASE3D'])).replace('%%FIGURES%%',captions(SUP['S'])).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))
-    s=re.sub(r'@W\{([^}]+)\}',whole,s)
+    s=re.sub(r'@V\{([^}]+)\}',lambda m:whole(m)[1:-1],s);s=re.sub(r'@W\{([^}]+)\}',whole,s)       # @V: the same without $
     t=t.replace('\\end{thebibliography}','\\end{thebibliography}\n\n'+s)
     # ---- order the bibliography by first citation ----
     i,j=between(t,'\\begin{thebibliography}{99}','\\end{thebibliography}');h='\\begin{thebibliography}{99}\n';items=re.split(r'(?=\\bibitem\{)',t[i+len(h):j].strip()+'\n');D={re.match(r'\\bibitem\{([^}]+)\}',x)[1]:x for x in items if x.strip()}
@@ -198,5 +200,5 @@ def build(L):
                 p=OUT/L/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
     F=OUT/L/'figures'
     for s in ('fig1_kernels','figB_comparison','fig2_maps_neutron','figC_chains','figC_models','figD6_closures','endpoint','figE6_parity','figF6_pn','figG6_odd_proton','figJ7_recent','K90','figI6_screen','LD_cov'):shutil.copy(B/'figures'/f'{s}_{L}.pdf',F/f'{s}.pdf')
-    for s in [*SUP['S'],'S15',*DP,'S26_parentheses','S27','S28','S29','S30','S31',*SUP['CASE3D']]:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
+    for s in [*SUP['S'],'S15',*DP,'S26_parentheses','S27','S28','S29','S30','S31','S32','S33','S34',*SUP['CASE3D']]:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
 for L in ('EN','ZH'):build(L)

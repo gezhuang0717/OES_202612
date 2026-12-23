@@ -1,7 +1,8 @@
-"""Whole chart of nuclides with magnified regions: Figs. S27-S31, shared by the English and Chinese paper.
+"""Whole chart of nuclides with magnified regions: Figs. S27-S34, shared by the English and Chinese paper.
 S27 neutron and proton shell gaps minus the liquid drop LD9, S28 the same landscape in 3D together with the p-n interaction,
-S29 pairing staggering and p-n interaction, S30 what AME2026 changed, S31 model errors of the neutron gap.
-Run:  python "16 plot chart of nuclides.py"        all five        python "16 plot chart of nuclides.py" S30    one figure
+S29 pairing staggering and p-n interaction, S30 what AME2026 changed, S31 model errors of the neutron gap,
+S32 neutron and proton pairing gaps with their dependence on neutron excess, S33 unmeasured masses that would separate the models, S34 p-n interaction minus LD9.
+Run:  python "16 plot chart of nuclides.py"        all            python "16 plot chart of nuclides.py" S30    one figure
 Inputs: LD2026/input/mass_1.mas26 and .mas20, ../../UQ/data/filters.csv (LD9 values), ../inputs/model_masses.csv.
 Output: ../figures/S27.pdf ..., ../data for the whole chart/S27.csv ... (every cell), ../results/whole chart numbers.json (numbers quoted in the text).
 To magnify another region edit the lists ZOOM: title, first and last N, first and last Z. Colors are in colors.py, shell lines in guides.py."""
@@ -67,6 +68,14 @@ def chart(fig,rect,g,cm,nm,zoom,letter,title,ticks,ext='both',unit='keV'):
         r=ax.indicate_inset_zoom(q,edgecolor='#00808c',alpha=1,lw=.8)
         for l in getattr(r,'connectors',r[1] if isinstance(r,tuple) else []) or []:l.set(lw=.5,color='#00808c',alpha=.6)
     return ax
+def names(ax,q,step=6.2):
+    """Write the nuclides q (with Z and N) beside the chart, on the nearer side, with thin leaders."""
+    q=list(q);zs=lambda N:[Z for Z,n in M26 if n==N];up=sorted([r for r in q if max(zs(r.N))-r.Z<r.Z-min(zs(r.N))],key=lambda r:(r.Z,r.N));lo=sorted([r for r in q if r not in up],key=lambda r:r.Z)
+    for s,L in((-1,up),(1,lo)):
+        last=-99
+        for r in L:
+            ty=max(r.Z-s*(17 if s>0 else 20),last+step);last=ty
+            ax.annotate(nuc(r.Z,r.N),(r.N,r.Z),(max(r.N+s*17,7),ty),fontsize=6.8,ha='left' if s>0 else 'right',va='center',arrowprops=dict(arrowstyle='-',lw=.6,color='#3b4247',shrinkA=1.5,shrinkB=0,relpos=(0 if s>0 else 1,.5)),zorder=7)
 def done(fig,n,check):
     fig.savefig(FIG/f'{n}.pdf')
     if check:check(fig,n)
@@ -115,12 +124,7 @@ def S30(check):
         ax=chart(fig,[.065,y,.845,.42],grid(both.Z,both.N,g),cm,nm,[],l,t,tk,unit=u)
         ax.pcolormesh(E_,EZ,grid(new.Z,new.N,1.),cmap=K,zorder=3,linewidth=0);ax.legend(handles=[mpl.patches.Patch(fc='black',label='no measured mass in AME2020'),mpl.patches.Patch(fc='#dfe3e6',label='extrapolated or without uncertainty')],loc='upper left',frameon=False,fontsize=7,handlelength=1,handleheight=1)
         if l=='a':
-            zs=lambda N:[Z for Z,n in M26 if n==N];up=sorted([q for q in top.itertuples() if max(zs(q.N))-q.Z<q.Z-min(zs(q.N))],key=lambda q:q.Z);lo=sorted([q for q in top.itertuples() if q not in up],key=lambda q:q.Z)
-            for s,L in((-1,up),(1,lo)):
-                last=-99
-                for q in L:
-                    ty=max(q.Z-s*17,last+6.2);last=ty;tx=q.N+s*17
-                    ax.annotate(nuc(q.Z,q.N),(q.N,q.Z),(tx,ty),fontsize=6.8,ha='left' if s>0 else 'right',va='center',arrowprops=dict(arrowstyle='-',lw=.6,color='#3b4247',shrinkA=1,shrinkB=0),zorder=7)
+            names(ax,top.itertuples())
     save('S30',both=both,new=new);done(fig,'S30',check);p=both.change_over_sigma2020.abs()
     f=lambda q:(nuc(int(q.Z),int(q.N)),round(q.change_keV,1),round(q.sigma2020_keV,1),round(q.change_over_sigma2020,1))
     bl=lambda a,b,c,d:(lambda q:(len(q),int((q.change_keV<0).sum()),round(q.change_keV.median(),1),round(q.change_over_sigma2020.median(),2)))(both[both.Z.between(a,b)&both.N.between(c,d)])
@@ -135,9 +139,50 @@ def S31(check):
         o[k]=dict(n=len(d),rms=s(e),closure=round(e[c].mean()),n_closure=int(c.sum()),closure_rms=s(e[c]),deformation=s(e[w]),n_deformation=int(w.sum()));ax.text(0,1.02,f'({"abcd"[i]})',transform=ax.transAxes,fontsize=9,va='bottom');ax.set_title(k,fontsize=8,pad=4);ax.text(.97,.05,f'rms {o[k]["rms"]} keV',transform=ax.transAxes,ha='right',fontsize=7)
     c=fig.colorbar(mpl.cm.ScalarMappable(norm=nm,cmap=DIV),cax=fig.add_axes([.925,.09,.014,.86]),extend='both');c.set_ticks([-3000,-1000,-300,-100,0,100,300,1000,3000]);c.ax.yaxis.set_major_formatter(mpl.ticker.StrMethodFormatter('{x:g}'));c.ax.minorticks_off();c.ax.tick_params(labelsize=6.5,length=2,pad=1,labelleft=False,labelright=True);c.outline.set_linewidth(.5);c.ax.set_title('keV',fontsize=7,pad=8)
     save('S31',**D);done(fig,'S31',check);return o
+def S32(check):
+    sg=lambda Z:.5 if Z%2==0 else -.5
+    n=table('D3');n=n[(n.N%2==1)&(n.Z>=8)].copy()
+    p=pd.DataFrame([(Z,N,*lin(M26,{(-1,0):sg(Z),(0,0):-2*sg(Z),(1,0):sg(Z)},Z,N)) for Z,N in M26 if Z%2==1 and Z>=8],columns=['Z','N','value_keV','sigma_diag_keV']).dropna().sort_values(['Z','N'],ignore_index=True)
+    fig=plt.figure(figsize=(7.2,8.5));nm=LogNorm(400,3000);o={};rng=np.random.default_rng(20261223);near=[m+k for m in(8,20,28,50,82,126) for k in(-1,1)]
+    for y,d,own,oth,l,t,yl in((.545,n,'N','Z','a',r'neutron pairing gap $\Delta^{(3)}_n$, odd $N$',r'$\Delta^{(3)}_n A^{1/3}$ (MeV)'),(.045,p,'Z','N','b',r'proton pairing gap $\Delta^{(3)}_p$, odd $Z$',r'$\Delta^{(3)}_p A^{1/3}$ (MeV)')):
+        d['plotted_keV']=d.value_keV;A=d.Z+d.N;d['I']=(d.N-d.Z)/A;d['scaled_MeV']=d.value_keV*A**(1/3)/1000;d['in_fit']=(d.Z>=20)&(d.N>d.Z+2)&~d[own].isin(near)
+        ax=chart(fig,[.065,y,.845,.42],grid(d.Z,d.N,d.value_keV),PAL['D3'],nm,[],l,t,[400,600,1000,2000,3000]);q=ax.inset_axes([.655,.12,.32,.40]);closed(q);q.tick_params(labelsize=6.5,length=2,pad=1.5)
+        for r,(c,mk,lb) in enumerate((('#0072B2','o',f'even ${oth}$'),('#D55E00','^',f'odd ${oth}$'))):
+            e=d[d.in_fit&(d[oth]%2==r)];q.plot(e.I,e.scaled_MeV,mk,ms=1.7,color=c,alpha=.45,mew=0,label=lb);fit=lambda e:np.linalg.lstsq(np.c_[np.ones(len(e)),-e.I**2],e.scaled_MeV,rcond=None)[0]
+            f=fit(e);G=[g for _,g in e.groupby(own)];bs=np.array([fit(pd.concat([G[i] for i in rng.integers(0,len(G),len(G))])) for _ in range(1000)]).std(0,ddof=1);x=np.linspace(0,e.I.max(),80);q.plot(x,f[0]-f[1]*x**2,color=c,lw=1.6);k=('n' if own=='N' else 'p')+('even' if r==0 else 'odd')
+            o[k]=dict(n=len(e),a=[round(f[0],2),round(max(bs[0],.01),2)],b=[round(f[1],1),round(bs[1],1)],mean=round(e.value_keV.mean()))
+        q.set(ylim=(0,8.8),xlim=(0,.27));q.set_xlabel('$(N-Z)/A$',fontsize=7,labelpad=1);q.set_ylabel(yl,fontsize=7,labelpad=2);q.legend(frameon=False,fontsize=6.5,loc='upper right',ncol=2,handletextpad=.2,columnspacing=.8,markerscale=2,borderaxespad=.2)
+    save('S32',a=n,b=p);done(fig,'S32',check);return dict(n_n=len(n),n_p=len(p),**o)
+def S33(check):
+    known={k for k,v in M26.items() if not v[2]};K={'gap':{(0,-2):1,(0,0):-2,(0,2):1},'gap_p':GP,'Vpn':{(0,0):-.25,(-2,0):.25,(0,-2):.25,(-2,-2):-.25}};R=[]
+    for Z in range(8,112):
+        for N in range(8,172):
+            for f,k in K.items():
+                miss=[x for x in((Z+a,N+b) for a,b in k) if x not in known]
+                if len(miss)!=1 or miss[0] not in M26:continue
+                v=[lin(m,k,Z,N)[0] for m in MOD.values()]
+                if not np.isnan(v).any():R.append((*miss[0],f,Z,N,*v,max(v)-min(v)))
+    r=pd.DataFrame(R,columns=['Z','N','quantity','at_Z','at_N',*MOD,'plotted_keV']);G=r.sort_values('plotted_keV',ascending=False);fig=plt.figure(figsize=(7.2,8.5));o={};D={}
+    for y,w,l,t,nm,tk in((.545,['gap','gap_p'],'a',r'shell gaps $\delta_{2n}$ and $\delta_{2p}$',LogNorm(300,3000),[300,500,1000,2000,3000]),(.045,['Vpn'],'b',r'proton-neutron interaction $\delta V_{pn}$',LogNorm(50,500),[50,100,200,500])):
+        d=G[G.quantity.isin(w)];D[l]=d.sort_values(['Z','N','quantity']);d=d.drop_duplicates(['Z','N']);ax=chart(fig,[.065,y,.845,.42],grid(d.Z,d.N,d.plotted_keV),PAL['D3'],nm,[],l,'largest difference between the four models: '+t,tk)
+        ax.pcolormesh(E_,EZ,grid(*zip(*known),1.),cmap=mpl.colors.ListedColormap(['#b4bcc2']),zorder=1.5,linewidth=0)
+        ax.legend(handles=[mpl.patches.Patch(fc='#b4bcc2',label='measured mass'),mpl.patches.Patch(fc='#dfe3e6',label='unmeasured, more than one mass missing')],loc='lower right',frameon=False,fontsize=7,handlelength=1,handleheight=1)
+        top=d[d.Z>=28].head(14);names(ax,top.itertuples(),5.6);o[l]=dict(n=len(d),top=[(nuc(q.Z,q.N),q.quantity,nuc(q.at_Z,q.at_N),round(q.plotted_keV)) for q in top.itertuples()])
+    for k,h in(('gap',(82,126)),('gap_p',(82,126))):o[k]=[(nuc(q.Z,q.N),nuc(q.at_Z,q.at_N),round(q.plotted_keV)) for q in G[(G.quantity==k)&(G.Z>=28)].head(10).itertuples()]
+    save('S33',**D);done(fig,'S33',check);return o
+def S34(check):
+    v=table('Vpn');g=pd.read_csv(B.parent/'UQ/data/filters.csv');g=g[g['filter']=='Vpn'].dropna(subset=['LD9']);d=v.merge(g[['Z','N','measured','LD9']],on=['Z','N']);np.testing.assert_allclose(d.value_keV,d.measured,atol=2e-3)
+    d=d[d.Z>=16].drop(columns='measured').rename(columns={'LD9':'LD9_keV'}).copy();d['plotted_keV']=d.value_keV-d.LD9_keV;d['models_keV']=[np.mean([val('Vpn',Z,N,m)[0] for m in MOD.values()]) for Z,N in zip(d.Z,d.N)];d['models_minus_LD9_keV']=d.models_keV-d.LD9_keV
+    fig=plt.figure(figsize=(7.2,8.5));nm=AsinhNorm(50,vmin=-300,vmax=300);Q=[('Ca to Ni',22,44,20,31),('Kr to Tc',50,64,36,45),('Ba to Dy',84,98,56,67),('Pt to Ra',118,134,77,89)]
+    for y,c,l,t in((.545,'plotted_keV','a',r'$\delta V_{pn}$ $-$ LD9, AME2026'),(.045,'models_minus_LD9_keV','b',r'$\delta V_{pn}$ $-$ LD9, mean of the four models')):chart(fig,[.065,y,.845,.42],grid(d.Z,d.N,d[c]),DIV,nm,Q,l,t,[-300,-100,-30,0,30,100,300])
+    save('S34',a=d);done(fig,'S34',check);g=lambda Z,N:(lambda r:dict(exp=round(r.plotted_keV),model=round(r.models_minus_LD9_keV)))(d[(d.Z==Z)&(d.N==N)].iloc[0]);h=d[d.Z>=28]
+    def peak(Z,a,b):
+        q=d[(d.Z==Z)&d.N.between(a,b)];o={'AME2026':q.plotted_keV.to_numpy()}|{k:np.array([val('Vpn',Z,N,m)[0] for N in q.N])-q.LD9_keV.to_numpy() for k,m in MOD.items()}
+        return {k:dict(N=int(q.N.iloc[v.argmax()]),height=round(v.max())) for k,v in o.items()}
+    return dict(peak_Mo=peak(42,54,66),peak_Pr=peak(59,86,96),n=len(d),sd=round(h.plotted_keV.std()),sd_models=round(h.models_minus_LD9_keV.std()),r=round(np.corrcoef(h.plotted_keV,h.models_minus_LD9_keV)[0,1],2),sn132=g(50,82),pb208=g(82,126),mo101=g(42,59),pr150=g(59,91),n59=[(int(q.Z),round(q.plotted_keV),round(q.models_minus_LD9_keV)) for q in d[(d.N==59)&d.Z.between(36,46)].itertuples()],n91=[(int(q.Z),round(q.plotted_keV),round(q.models_minus_LD9_keV)) for q in d[(d.N==91)&d.Z.between(56,67)].itertuples()],n90=[(int(q.Z),round(q.plotted_keV),round(q.models_minus_LD9_keV)) for q in d[(d.N==90)&d.Z.between(56,67)].itertuples()])
 def main(names=(),check=None):
     J=json.loads(JS.read_text(encoding='utf8')) if JS.exists() else {}
-    for n in('S27','S28','S29','S30','S31'):
+    for n in('S27','S28','S29','S30','S31','S32','S33','S34'):
         if not names or n in names:J[n]=globals()[n](check)
     JS.write_text(json.dumps(J,indent=1,ensure_ascii=False,default=int),encoding='utf8')
 if __name__=='__main__':main(sys.argv[1:])
