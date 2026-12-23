@@ -29,8 +29,9 @@ Python 3.10 or newer with numpy, pandas, scipy, matplotlib and fonttools. TeX Li
 
 ## Change something
 - **Text**: edit the files in `text/` (`_EN`, `_ZH`), then run script 4. `edits.py` holds single replacements. Script 4 overwrites the TeX in `manuscript/`, so edit that TeX directly only when you no longer need script 4.
-- **Region, chains, guide lines of a 3D figure**: the line of that figure in `CASES` of script 2. `Z=(a,b)`, `N=(a,b)` set the range, `pick` the two chains, `guide` the dashed lines, `w` the width of the arsinh colour scale in keV (leave it out for a linear scale).
+- **Region, chains, guide lines of a 3D figure**: the line of that figure in `CASES` of script 2. `Z=(a,b)`, `N=(a,b)` set the range, `pick` the two chains, `w` the width of the arsinh colour scale in keV (leave it out for a linear scale).
 - **Styles in a 3D figure**: (a) columns, (b) ridges, (c) map with the critical points framed and named at its right edge, (d) local peak or dip = value(N) − ½[value(N−2) + value(N+2)], (e,f) chains with four models, (g,h) model minus AME2026. All are drawn in `draw()` of script 2, each under a comment with its letter; delete a block to drop a style. `critical(d,c,n=4)` sets how many points are named.
+- **Vertical guide lines**: `guides.py` sets them for every figure. Each entry of the tables `N` and `Z` gives the number, the kind (C closed shell, G gap, D deformation, P proposed, M middle of the shell) and the elements it holds for. Add or remove an entry and run the plotting scripts again. The captions of the 3D figures follow automatically.
 - **View, size, colours**: in script 2 `view_init(29,-59)` for (a) and `view_init(34,-68)` for (b), `figsize`, `PAL` (one palette per quantity: `D3`, `gap`, `Vpn`), `DIV` (signed values), `DEP` (map of local peaks and dips), all three in `colors.py`, `MODEL` (colour, line and marker of the four models, used by script 7 too).
 - **Labels and titles of Figs. 6 and 8**: the `T('...')` strings and the dictionary `ZH` in script 3.
 - **Explanations of lines, bands and symbols in all captions**: `text/lines.py`.

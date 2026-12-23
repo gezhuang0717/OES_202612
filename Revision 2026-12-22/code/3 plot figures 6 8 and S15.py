@@ -12,7 +12,7 @@ from matplotlib.lines import Line2D
 from scipy import stats
 import sys
 H=Path(__file__).resolve().parent;sys.path.insert(0,str(H))
-from restyle import restyle,dump
+from restyle import restyle,dump;import guides
 R=H.parents[1];B=H.parent;FIG=B/'figures';RES=B/'results'
 J=json.load(open(RES/'numbers.json'));MOD=['WS4','HFB-27','FRDM-2012','BSkG4']
 COL={'AME2026':'black','WS4':'#0072B2','HFB-27':'#D55E00','FRDM-2012':'#009E73','BSkG4':'#CC79A7'}
@@ -36,6 +36,7 @@ def fig6(zh,check):
         a.errorbar(x,y,yerr=e/1000,fmt='-'+'osD^'[i],c=CC[M],ms=3.2,lw=1,elinewidth=.7,label=f'$N={M}$')
     pd.DataFrame(out).to_csv(RES/'valley profile.csv',index=False,float_format='%.3f')
     for lo,hi in ((-6.45,-4.55),(-2.45,-.55),(.55,2.45),(4.55,6.45)):a.axvspan(lo,hi,color='#eef2f4',lw=0,zorder=0)
+    guides.line(a,0,'C','$N=M$')
     a.set(ylabel=r'$\Delta^{(3)}_n$ (MeV)',ylim=(.2,None),xticks=range(-6,7,2));a.set_xlabel(T('distance from closure')+' $N-M$');a.legend(ncol=2,loc='upper right',handlelength=1.4,columnspacing=.9);a.set_title('(a) '+T('Mean staggering, matched chains'))
     b=ax[0,1];w=F[(F['filter']=='Roes')&(F.Z>=8)]
     for i,r in enumerate(mt[mt.axis=='n'].itertuples()):
@@ -53,7 +54,7 @@ def fig6(zh,check):
     c.axhline(0,c='black',lw=.6);c.axvline(3.5,c='black',lw=.6,ls='--');c.set(xticks=range(7),xticklabels=[('$N' if x=='n' else '$Z')+f'={M}$' for x,M in K],xlim=(-.55,6.55),ylabel=r'$\langle R^{\mathrm{OES}}\rangle$ (keV)');c.set_title('(c) '+T('Window means'))
     c.legend(handles=[Line2D([],[],ls='',marker='o',mfc='white',mec='black',ms=4,label=T('below')),Line2D([],[],ls='',marker='o',c='black',ms=4,label=T('above'))]+[Line2D([],[],ls='',marker=MK[m],c=COL[m],ms=3,label=m) for m in MOD],ncol=3,loc='upper center',bbox_to_anchor=(.5,-.11),handletextpad=.2,columnspacing=1)
     d=ax[1,1];t=F[(F['filter']=='Roes')&(F.axis=='p')].pivot(index='N',columns='Z',values='measured')[[77,78,79,80]].dropna()
-    d.axvspan(101.5,114.5,color='#f8e6da',lw=0,zorder=0)
+    d.axvspan(101.5,114.5,color='#f8e6da',lw=0,zorder=0);guides.draw(d,'N',95,117,(77,80))
     for z,m,k,n in((77,'o','#E69F00','Ir'),(78,'s','#0072B2','Pt'),(79,'^','#009E73','Au'),(80,'D','#CC79A7','Hg')):d.plot(t.index,t[z],m,c=k,ms=2.8,label=f'{n} ($Z={z}$)')
     d.plot(t.index,t.mean(axis=1),c='black',lw=1.2,label=T('mean'));d.axhline(0,c='black',lw=.6);d.set(xlabel='$N$',ylabel=r'$R^{\mathrm{OES}}_p$ (keV)');d.set_title('(d) '+T('Window below $Z=82$'));d.legend(ncol=3,loc='upper center',bbox_to_anchor=(.5,-.19),handletextpad=.3,columnspacing=1)
     f.tight_layout(w_pad=1.6,h_pad=1.4);done(f,'figD6_closures_'+('ZH' if zh else 'EN'),check)
@@ -89,7 +90,7 @@ def s15(check):
 def done(f,n,check):
     D=B/'data for main figures';D.mkdir(exist_ok=True)
     if not n.endswith('ZH'):dump(f,D/(n.replace('_EN','')+'.csv'))
-    restyle(f,n)
+    restyle(f,n);guides.labels(f)
     f.savefig(FIG/(n+'.pdf'))
     if check:check(f,n)
     plt.close(f)

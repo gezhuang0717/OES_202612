@@ -20,6 +20,23 @@ def closed(ax,lw=.8):
 def restyle(fig,name=''):
     if name.startswith('figJ7_recent'):                 # Fig. 11(b): room for the legend, and the guide line ends above it
         a=fig.axes[1];a.set_ylim(-2050,1100);a.set_yticks([-1000,0,1000]);[l.set_ydata([.36,1]) for l in a.lines if list(l.get_xdata())==[126,126]]
+    # guide lines of the figures drawn by the original programs: replaced by those of guides.py, with numbers
+    import runpy as rp;H=str(Path(__file__).resolve().parent);G=sys.modules.get('guides')
+    if G is None:sys.path.insert(0,H);import guides as G
+    old=lambda ax:[l for l in ax.lines if len(l.get_xdata())==2 and l.get_xdata()[0]==l.get_xdata()[1] and l.get_ydata()[0]!=l.get_ydata()[1] and l.get_transform()!=ax.transData]
+    if name.startswith(('figC_chains','figC_models')):
+        fig.guide_size=5.6
+        for i,ax in enumerate(fig.axes):
+            z=((20,24),(28,30),(40,44),(50,52),(62,66),(82,84)) if 'chains' in name else (20,28,40,50,64,82)
+            [l.remove() for l in old(ax)];G.draw(ax,'N',*ax.get_xlim(),z[i%6],label=i<6 if 'models' in name or i%6!=2 else i//6==1)
+    if name.startswith('endpoint'):
+        for ax,m in zip(fig.axes,(28,50,82,126)):G.draw(ax,'Z',*ax.get_xlim(),m)
+    if name.startswith('figJ7_recent'):
+        for ax in fig.axes:
+            for l in old(ax):k='C' if l.get_xdata()[0]==126 else 'D';l.set(ls=G.STYLE[k],lw=G.WIDTH[k],color='#4d545a');l.is_guide=True;ax.guide_labels=[] if 'HFB' in ax.get_ylabel() else [(l.get_xdata()[0],str(int(l.get_xdata()[0])))]
+    if name.startswith('fig2_maps'):                    # onset of deformation, written below the chart where no cell is covered
+        for ax in [q for q in fig.axes if q.get_label()!='<colorbar>' and q.get_ylim()[1]>50 and q.get_xlim()[1]>100]:
+            for n,z in ((60,30),(90,48)):ax.annotate(str(n),(n,z),(n,z-17),ha='center',va='center',fontsize=6.4,arrowprops=dict(arrowstyle='-|>',lw=.7,color='black',mutation_scale=6,shrinkA=1,shrinkB=0))
     if name.startswith('fig2_maps'):                    # Fig. 3: same limits, arsinh color scale, so that small values are not white
         import runpy as r;DIV=r.run_path(str(Path(__file__).resolve().parent/'colors.py'))['DIV']
         for ax in fig.axes:
@@ -40,7 +57,7 @@ def dump(fig,path):
         w=csv.writer(g);w.writerow(['panel','title','kind','series','label','x','y','x_end','y_end'])
         for k,ax in enumerate(fig.axes):
             t=ax.get_title('left') or ax.get_title() or ax.get_title('right');n=lambda a:'' if str(a.get_label()).startswith('_') else a.get_label()
-            for i,a in enumerate(ax.lines):
+            for i,a in enumerate(l for l in ax.lines if not getattr(l,'is_guide',False)):
                 for x,y in a.get_xydata():w.writerow([k+1,t,'line',i,n(a),x,y])
             for i,a in enumerate(ax.collections):
                 if isinstance(a,LineCollection):
@@ -56,5 +73,6 @@ if __name__=='__main__':
     def patched(self,path,*a,**k):
         n=Path(str(path)).stem
         if not getattr(self,'_restyled',False) and os.environ.get('FIGURE_DATA') and not str(n).endswith('ZH') and '/ZH/' not in str(path) and not str(path).startswith('ZH'):dump(self,Path(os.environ['FIGURE_DATA'])/f'{n}.csv')
-        restyle(self,n);return save(self,path,*a,**k)
+        if not getattr(self,'_restyled',False):restyle(self,n);import guides;guides.labels(self);self._restyled=True
+        return save(self,path,*a,**k)
     Figure.savefig=patched;sys.argv=[os.path.abspath(sys.argv[1]),*sys.argv[2:]];sys.path.insert(0,str(Path(sys.argv[0]).resolve().parent));runpy.run_path(sys.argv[0],run_name='__main__')

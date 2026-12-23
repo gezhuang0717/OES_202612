@@ -53,30 +53,30 @@ def value(m,f,Z,N,extra=False):
     if any(v is None or (v[2] and not extra) for _,v in x):return np.nan,np.nan,False
     return sum(w*v[0] for w,v in x),sum((w*v[1])**2 for w,v in x)**.5,any(v[2] for _,v in x)
 LAB={'D3':r'$\Delta^{(3)}_n$','Roes':r'$R^{\mathrm{OES}}_n$','RoesP':r'$R^{\mathrm{OES}}_p$','K':r'$K_n$','Abar':r'$\bar{A}_n$','G':r'$G_{\mathrm{OES}}$','gap':r'$\delta_{2n}$','CD':r'$C_{\Delta,n}$','Vpn':r'$\delta V_{pn}$'}
-# id: filter, Z range, N range, two highlighted chains (Z, or N for RoesP), guide lines (closed shells), colour width (None = linear), sign
+# id: filter, Z range, N range, two highlighted chains (Z, or N for RoesP), colour width (None = linear), sign
 CASES=dict(
- S01=dict(f='D3',Z=(47,62),N=(74,92),pick=(50,58),guide=[82]),
- S02=dict(f='gap',Z=(16,27),N=(22,37),pick=(20,22),guide=[28,32]),
- S03=dict(f='Roes',Z=(30,43),N=(42,58),pick=(36,40),guide=[50],w=150),
- S04=dict(f='Roes',Z=(75,92),N=(116,136),pick=(80,82),guide=[126],w=150),
- S05=dict(f='K',Z=(35,47),N=(53,67),pick=(40,42),guide=[60]),
- S06=dict(f='Abar',Z=(54,68),N=(85,97),pick=(60,64),guide=[90]),
- S07=dict(f='CD',Z=(46,59),N=(72,90),pick=(51,53),guide=[82]),
- S08=dict(f='CD',Z=(77,91),N=(116,135),pick=(81,83),guide=[126]),
- S09=dict(f='Vpn',Z=(20,42),N=(20,46),pick=(32,33),guide=[],diag=True),
- S10=dict(f='Roes',Z=(20,42),N=(20,46),pick=(33,37),guide=[28],diag=True,w=200),
- S11=dict(f='CD',Z=(35,43),N=(34,48),pick=(39,40),guide=[],diag=True,compare=True),
- S12=dict(f='gap',Z=(47,63),N=(74,92),pick=(50,56),guide=[82],minus='LD9'),
- S13=dict(f='RoesP',Z=(74,90),N=(100,126),pick=(106,116),guide=[82],w=100),
- S14=dict(f='G',Z=(50,66),N=(82,94),pick=(56,62),guide=[],w=250),
- S21=dict(f='gap',Z=(9,20),N=(14,26),pick=(12,16),guide=[20]),
- S22=dict(f='gap',Z=(92,103),N=(143,158),pick=(98,100),guide=[152]),
- S23=dict(f='Vpn',Z=(77,91),N=(119,136),pick=(82,84),guide=[126]),
- S24=dict(f='D3',Z=(56,72),N=(88,110),pick=(62,63),guide=[]),
- K90=dict(f='K',Z=(54,66),N=(86,96),pick=(56,62),guide=[90]))      # main-text Fig. 12, English and Chinese
+ S01=dict(f='D3',Z=(47,62),N=(74,92),pick=(50,58)),
+ S02=dict(f='gap',Z=(16,27),N=(22,37),pick=(20,22)),
+ S03=dict(f='Roes',Z=(30,43),N=(42,58),pick=(36,40),w=150),
+ S04=dict(f='Roes',Z=(75,92),N=(116,136),pick=(80,82),w=150),
+ S05=dict(f='K',Z=(35,47),N=(53,67),pick=(40,42)),
+ S06=dict(f='Abar',Z=(54,68),N=(85,97),pick=(60,64)),
+ S07=dict(f='CD',Z=(46,59),N=(72,90),pick=(51,53)),
+ S08=dict(f='CD',Z=(77,91),N=(116,135),pick=(81,83)),
+ S09=dict(f='Vpn',Z=(20,42),N=(20,46),pick=(32,33),diag=True),
+ S10=dict(f='Roes',Z=(20,42),N=(20,46),pick=(33,37),diag=True,w=200),
+ S11=dict(f='CD',Z=(35,43),N=(34,48),pick=(39,40),diag=True,compare=True),
+ S12=dict(f='gap',Z=(47,63),N=(74,92),pick=(50,56),minus='LD9'),
+ S13=dict(f='RoesP',Z=(74,90),N=(100,126),pick=(106,116),w=100),
+ S14=dict(f='G',Z=(50,66),N=(82,94),pick=(56,62),w=250),
+ S21=dict(f='gap',Z=(9,20),N=(14,26),pick=(12,16)),
+ S22=dict(f='gap',Z=(92,103),N=(143,158),pick=(98,100)),
+ S23=dict(f='Vpn',Z=(77,91),N=(119,136),pick=(82,84)),
+ S24=dict(f='D3',Z=(56,72),N=(88,110),pick=(62,63)),
+ K90=dict(f='K',Z=(54,66),N=(86,96),pick=(56,62)))      # main-text Fig. 12, English and Chinese
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from restyle import closed
-INK='black';from colors import DIV,PAL,DEP
+INK='black';from colors import DIV,PAL,DEP;import guides
 MODEL={'WS4':('#0072B2',(0,(4,1.5)),'^'),'HFB-27':('#D55E00',(0,(1,1.2)),'v'),'FRDM-2012':('#009E73','-.','D'),'BSkG4':('#CC79A7',(0,(6,1.5,1,1.5)),'P')}
 mpl.rcParams.update({'font.size':7.5,'font.family':'DejaVu Sans','mathtext.fontset':'dejavusans','axes.labelcolor':INK,'text.color':INK,'xtick.color':INK,'ytick.color':INK,'axes.edgecolor':INK,'axes.linewidth':.6,'pdf.fonttype':42,'hatch.linewidth':.4,'hatch.color':'#a9afb4','xtick.major.width':.6,'ytick.major.width':.6,'axes.labelsize':8})
 filters=pd.read_csv(R/'UQ/data/filters.csv')
@@ -141,7 +141,7 @@ def draw(name,c,check=None,lang='EN'):
         for e in d.itertuples():
             q=getattr(e,col);b.add_patch(Rectangle((e.x-.5,e.y-.5),1,1,fc=cm(nm(q)),ec='white',lw=.35) if q==q else Rectangle((e.x-.5,e.y-.5),1,1,fc='white',ec='#a9afb4',lw=.35,hatch='//////'))   # hatched: a neighbor is missing
         b.xaxis.set_major_locator(I(7));b.yaxis.set_major_locator(I(7));closed(b)
-        for g in c['guide']:b.axvline(g,color=INK,ls=(0,(3,3)),lw=.7)
+        guides.draw(b,'Z' if prot else 'N',x0,x1,(d.y.min(),d.y.max()),chart=True,between=bool(half))
         if c.get('diag'):
             for s,ls in ((0,'-'),(4,(0,(1,1.5)))):q=np.array([max(x0,y0+s),min(x1,y1+s)]);b.plot(q,q-s,color=INK,lw=.75,ls=ls)
         for z in c['pick']:q=d[d.y==z];b.add_patch(Rectangle((q.x.min()-.5,z-.5),q.x.max()-q.x.min()+1,1,ec=INK,fc='none',lw=.9))
@@ -159,13 +159,12 @@ def draw(name,c,check=None,lang='EN'):
         if isinstance(nm,AsinhNorm):
             m=nm.vmax;q=[x for x in (20,50,100,200,500,1000,2000,5000) if .06*m<x<.97*m][::2][-3:];cb.set_ticks([-x for x in q[::-1]]+[0]+q);cb.ax.yaxis.set_major_formatter(mpl.ticker.StrMethodFormatter('{x:g}'));cb.ax.minorticks_off()
         else:cb.ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(5))
-        cb.outline.set_linewidth(.4);cb.ax.tick_params(labelsize=7,pad=1,length=2);cb.ax.set_title('keV',fontsize=7,pad=6);b.set_title(t.replace(' (keV)',''),loc='left',fontsize=8,pad=5)
+        cb.outline.set_linewidth(.4);cb.ax.tick_params(labelsize=7,pad=1,length=2);cb.ax.set_title('keV',fontsize=7,pad=6);b.set_title(t.replace(' (keV)',''),loc='left',fontsize=8,pad=11)
     for j,z in enumerate(c['pick']):                # (e,f) chains, (g,h) model minus AME2026
         q=d[d.y==z].sort_values('x').set_index('x');q=q.reindex(np.arange(q.index.min(),q.index.max()+.1))
         g=fig.add_axes([.085+.49*j,.223,.415,.137]);h=fig.add_axes([.085+.49*j,.078,.415,.115],sharex=g)
         for u in (g,h):
-            for m in c['guide']:
-                if q.index.min()-1<=m<=q.index.max()+1:u.axvline(m,ls='--',lw=.6,c='#8a8f94')
+            guides.draw(u,'Z' if prot else 'N',q.index.min()-1,q.index.max()+1,z,label=u is h)
             closed(u)
         if lo<0:g.axhline(0,c='#b5babd',lw=.5)
         h.axhline(0,c=INK,lw=.8);h.fill_between(q.index,-q.sigma_diag_keV,q.sigma_diag_keV,color='#9aa0a6',alpha=.5,lw=0)
@@ -181,7 +180,7 @@ def draw(name,c,check=None,lang='EN'):
         g.set_title(f'$N={z}$' if prot else f'{EL[z]} ($Z={z}$)',loc='right',fontsize=8,pad=2);g.set_title('('+'ef'[j]+')',loc='left',fontsize=9,pad=4);h.set_title('('+'gh'[j]+')',loc='left',fontsize=9,pad=4)
     o=[H[1].index(k) for k in ('AME2026','AME2020',*MODEL)];fig.legend([H[0][i] for i in o],[H[1][i] for i in o],loc='lower center',bbox_to_anchor=(.5,-.006),ncol=6,frameon=False,fontsize=7.5)
     for t,x,y in (('a',.012,.975),('b',.515,.975),('c',.012,.668),('d',.512,.668)):fig.text(x,y,f'({t})',size=9)
-    fig.savefig(FIG/(name+(f'_{lang}' if name=='K90' else '')+'.pdf'))
+    guides.labels(fig);fig.savefig(FIG/(name+(f'_{lang}' if name=='K90' else '')+'.pdf'))
     if check:check(fig,name)
     plt.close(fig)
     return dict(figure=name,filter=f,n=len(d),min=v.min(),min_at=tuple(d.iloc[v.argmin()][['Z','N']].astype(int)),max=v.max(),max_at=tuple(d.iloc[v.argmax()][['Z','N']].astype(int)))

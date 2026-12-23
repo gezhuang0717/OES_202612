@@ -11,7 +11,7 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 4. **80Y and 68As.** Table S1 and Fig. S11 trace the change to 80Zr, 79Y and 81Zr. 80Zr uses AME2026 only. H4 rewritten.
 5. **Notation.** Covariance Σ (was C), exponent κ (was p), background b, slope β and noise gain Γ (all were g), change 𝒟 (was D).
 6. **Appendix after the references.** 18 three-dimensional examples, Figs. S15–S20, S25, S26 and Tables S1–S7. Every 3D figure now shows the quantity in several styles (columns, ridges, map with named critical points, local peaks and dips) and compares two chains with all four models: WS4, HFB-27, FRDM-2012 and BSkG4. Data availability and captions cite the JYU chart and atlas.
-7. **References** are numbered in order of first citation (110 entries).
+7. **References** are numbered in order of first citation (112 entries).
 8. **New Appendix S4: published cases recomputed with AME2026 · 新附录 S4.** Shell gaps at N = 20, 28, 32, 34, 40, 50, 82, 126 and 152 (S17), δVpn along N = Z and around ¹³²Sn and ²⁰⁸Pb (S18), onset of deformation at N = 60 and 90 (S19), pairing in the rare earths, near ¹⁰⁰Sn and in light Pt–Hg–Pb (S20), 3D views S21–S24, the four models chain by chain (S25), a heat map of model errors (S26) and Table S7. Nine references added: Chaudhuri 2013, Meisel 2015, Michimasa 2018, Guénaut 2007, Mougeot 2018, Welker 2017, Wang 2023, Chen 2009, Mougeot 2021. They were checked from abstracts and bibliographic records, not the full papers.
 
 9. **Figure style · 图的样式.** Figs. 1–5, 7, 9–11, 13 and S16 have their original look: closed black frame, ticks inside, (a) (b) (c), original colours. The redesigned Figs. 6, 8, 12 and all appendix figures follow the same style. An open-frame style tried on 22 December was dropped. 图 1–5、7、9–11、13 和 S16 恢复原样（封闭黑框、内刻度、原配色）；重新设计的图 6、8、12 及全部附录图采用同一样式。Fig. 12 (N = 90) now also shows AME2020 and the four models.
@@ -30,6 +30,17 @@ Base text: the 20 December submission, with the author block, shorter abstract a
     - Fig. 3: arsinh color scale with the same limits, so that small values are visible. 色标改为反双曲正弦，上下限不变。
     - Fig. S26 (b): purely logarithmic axis. The earlier axis was linear below 10 keV and gave 0–10 keV as much room as a decade. (a) now has a color bar. (b) 改为纯对数坐标，(a) 增加色标。
     - Figs. 8 (a) and 11 (b): the legends no longer cover lines. 图例不再遮挡曲线。
+
+16. **Vertical guide lines (23 December) · 竖直参考线.** All figures with N or Z on the axis now follow one rule file, [code/guides.py](code/guides.py), and every line carries its number. 全部图的竖线由同一文件规定，并标出数字。
+    | Line · 线型 | Meaning · 含义 | Numbers · 数值 |
+    |---|---|---|
+    | dashed · 虚线 | closed shell · 闭壳 | N, Z = 20, 28, 50, 82; N = 126 |
+    | dash-dotted · 点划线 | gap seen only in some elements · 仅见于部分元素的壳隙 | N = 32 (K–Ti), 34 (Ca), 40 (Ni), 56 (Rb–Nb), 98 (Gd–Er), 104 (Yb–Hf), 108 (Hf–Os), 152 (Cm–No); Z = 40 (N = 50), 64 (N = 82), 100 (N = 152) |
+    | dotted · 点线 | onset of deformation · 形变开始 | N = 60 (Kr–Mo), 90 (Ba–Dy) |
+    | dash-double-dotted, "100?" · 双点划线 | proposed gap, not supported by the masses · 已提出但未获质量支持 | N = 100 (Nd–Gd) |
+    | widely dotted · 疏点线 | middle of the shell 82–126 · 壳层中点 | N = 104 (Ir–Pb) |
+
+    N = 100 was proposed from level energies ([Patel 2014](https://doi.org/10.1103/PhysRevLett.113.262502)), but the JYFLTRAP masses do not support it ([Vilén 2018](https://doi.org/10.1103/PhysRevLett.120.262701)). In AME2026 the gap peaks at N = 97–99 instead, near the N = 98 of [Hartley 2018](https://doi.org/10.1103/PhysRevLett.120.182502). Appendix S1 gives the values. Both new references are cited there.
 
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |

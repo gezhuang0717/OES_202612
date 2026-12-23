@@ -12,7 +12,7 @@ A mass filter is a small recipe: take a few neighbouring nuclear masses, multipl
 
 Each filter has the same parts: **definition**, **weights**, **derivation**, **what it responds to**, a **worked example** with the calculation in steps, **several explained cases** in one, two and three dimensions, and **how to read it**. The four-panel figure of each filter shows (a) its weights, (b) its frequency response with $\Delta^{(3)}$ in gray for comparison, (c) its response to simple test surfaces, and (d) real values with the four mass models.
 
-The second figure of each filter shows real data: (a) three chains with their uncertainties, (b) the same region as columns, and (c) the nuclide chart with the value printed in each cell. Values are in keV, except for the separation energies, which are in MeV. Dashed lines mark $N=28$, 50, 82 or 126, dotted lines $N=60$ and 90, and the solid diagonal $N=Z$. Cells are empty where a mass is not measured.
+The second figure of each filter shows real data: (a) three chains with their uncertainties, (b) the same region as columns, and (c) the nuclide chart with the value printed in each cell. Values are in keV, except for the separation energies, which are in MeV. Numbered vertical lines: dashed, closed shells; dash-dotted, gaps seen only in some elements, such as $N=32$, 34, 56 and 98; dotted, the onset of deformation at $N=60$ and 90. In the chart (c) the lines enclose the column and are drawn only for the elements concerned. Black frames mark cells with $N=Z$. Cells are empty where a mass is not measured.
 
 All weights and identities were checked by a program with exact fractions, and all example values were computed from the AME2026 table. The list of checks is in Appendix B.
 
@@ -117,7 +117,7 @@ With $\kappa=500$ keV, $S_{2n}$ drops by 1 MeV between $N_c$ and $N_c+2$.
 
 ## Deformation
 
-When nuclei become deformed, binding is gained rapidly. $S_{2n}$ flattens or even rises with $N$. This happens near $N=60$ and $N=90$. For the filters it is a smooth step in the slope, spread over several neutrons, with the opposite sign to a closure.
+When nuclei become deformed, binding is gained rapidly. $S_{2n}$ flattens or even rises with $N$. This happens near $N=60$ (Kr to Mo) and $N=90$ (Ba to Dy). $\delta_{2n}$ then has a minimum one neutron earlier, {{val:gap,40,59}} keV in Zr at $N=59$ and {{val:gap,62,89}} keV in Sm at $N=89$. $N=100$ is different: a deformed gap was proposed there, but the masses do not show it. $\delta_{2n}$ in Dy peaks at $N=98$ with {{val:gap,66,98}} keV and is only {{val:gap,66,100}} keV at $N=100$. The numbers $N=104$ in Yb, {{val:gap,70,104}} keV, and $N=108$ in W, {{val:gap,74,108}} keV, are deformed gaps too. For the filters it is a smooth step in the slope, spread over several neutrons, with the opposite sign to a closure.
 
 ## $N=Z$ and odd–odd nuclei
 

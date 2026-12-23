@@ -12,7 +12,7 @@ import numpy as np,pandas as pd,matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
 H=Path(__file__).resolve().parent;sys.path.insert(0,str(H))
-from restyle import paren,closed
+from restyle import paren,closed;import guides
 P=runpy.run_path(str(H/'2 plot 3D examples.py'))
 M26,M20,EL,INK,value,MOD,MODEL,DEP=(P[k] for k in ('M26','M20','EL','INK','value','MOD','MODEL','DEP'))
 FIG=H.parent/'figures';DAT=H.parent/'data for published cases';DAT.mkdir(exist_ok=True)
@@ -54,7 +54,7 @@ def chains(ax,R,p,f,Zs,Ns,odd=None,lab=True):
         n=[N for N in Ns if odd is None or N%2==odd];v,u=R.get(p,f,[(Z,N) for N in n],'AME2026')
         ax.errorbar(n,v,u,color=c,marker=k,ms=3,lw=.9,elinewidth=.7,label=EL[Z] if lab else None)
 def done(fig,R,n,check):
-    R.save(n.split('_')[0]);fig.savefig(FIG/f'{n}.pdf')
+    guides.labels(fig);R.save(n.split('_')[0]);fig.savefig(FIG/f'{n}.pdf')
     if check:check(fig,n)
     plt.close(fig)
 def S17(check):
@@ -62,8 +62,7 @@ def S17(check):
     C=[(20,10,24),(28,16,31),(32,18,29),(34,20,29),(40,24,39),(50,30,50),(82,48,71),(126,78,91),(152,94,106)]
     for ax,(N,lo,hi),t in zip(a.flat,C,'abcdefghi'):
         z=np.arange(lo,hi+1);full(ax,R,t,'gap',[(Z,N) for Z in z],z);tidy(ax);ax.set_title(f'$N={N}$',loc='right',pad=2);letter(ax,t)
-        for q in (20,28,50,82):
-            if lo<q<hi:ax.axvline(q,c='#9fb0ba',lw=.6,ls='--',zorder=0)
+        guides.draw(ax,'Z',lo-.4,hi+.4,N)
     for ax in a[2]:ax.set_xlabel('$Z$',labelpad=1)
     for ax in a[:,0]:ax.set_ylabel(r'$\delta_{2n}$ (keV)',labelpad=2)
     key(fig,.995);done(fig,R,'S17',check)
@@ -76,9 +75,9 @@ def S18(check):
     for q,mk,nm in ((0,'o','even–even'),(1,'D','odd–odd')):
         s=z[z%2==q];v,u=R.get('b','Vpn',[(Z,Z) for Z in s],'AME2026');ax.errorbar(2*s,v,u,color=INK if q==0 else '#D55E00',marker=mk,ms=3,lw=.9,elinewidth=.7,label=nm)
     ax.legend(frameon=False,fontsize=7.5)
-    for ax in a[0]:ax.set_xlabel('$A$ at $N=Z$',labelpad=1)
+    for ax in a[0]:ax.set_xlabel('$A$ at $N=Z$',labelpad=1);guides.line(ax,56,'C','N=Z=28')
     for ax,p,Zs,Ns,g in ((a[1,0],'c',(48,49,50,51,52,54),range(76,90),82),(a[1,1],'d',(80,81,82,83,84,86),range(120,134),126)):
-        chains(ax,R,p,'Vpn',Zs,Ns);ax.axvline(g,c='#9fb0ba',lw=.6,ls='--',zorder=0);ax.set_xlabel('$N$',labelpad=1);ax.legend(frameon=False,fontsize=7,ncol=1,loc='upper left',handlelength=1.4,labelspacing=.25)
+        chains(ax,R,p,'Vpn',Zs,Ns);guides.draw(ax,'N',Ns[0],Ns[-1],(Zs[0],Zs[-1]));ax.set_xlabel('$N$',labelpad=1);ax.legend(frameon=False,fontsize=7,ncol=1,loc='upper left',handlelength=1.4,labelspacing=.25)
     a[1,0].set_xlim(72.5,89.8);a[1,1].set_xlim(116.5,133.8)
     for x,t in zip(a.flat,'abcd'):tidy_x=x.get_xlim();tidy(x);letter(x,t);x.set_xlim(tidy_x)
     for x in a[:,0]:x.set_ylabel(r'$\delta V_{pn}$ (keV)',labelpad=2)
@@ -87,7 +86,7 @@ def S19(check):
     R=Rec();fig,a=plt.subplots(3,2,figsize=(7.2,6.4),sharex='col');fig.subplots_adjust(.085,.065,.985,.965,.2,.12)
     for j,(Zs,Ns,g) in enumerate((((36,37,38,40,42,44),range(54,67),60),((54,56,58,60,62,64,66),range(84,99),90))):
         for i,f in enumerate(('S2n','gap','D3')):
-            ax=a[i,j];p='abcdef'[2*i+j];chains(ax,R,p,f,Zs,Ns);ax.axvline(g,c='#9fb0ba',lw=.6,ls='--',zorder=0);tidy(ax,7);letter(ax,p)
+            ax=a[i,j];p='abcdef'[2*i+j];chains(ax,R,p,f,Zs,Ns);guides.draw(ax,'N',Ns[0],Ns[-1],(Zs[0],Zs[-1]));tidy(ax,7);letter(ax,p)
             if f=='gap':ax.axhline(0,c='#9fb0ba',lw=.5,zorder=0)
         a[0,j].legend(frameon=False,fontsize=7,ncol=4,loc='upper right',handlelength=1.4,columnspacing=1,labelspacing=.25);lo,hi=a[0,j].get_ylim();a[0,j].set_ylim(lo,hi+.2*(hi-lo));a[2,j].set_xlabel('$N$',labelpad=1)
     for x,l in zip(a[:,0],(r'$S_{2n}$ (keV)',r'$\delta_{2n}$ (keV)',r'$\Delta^{(3)}_n$ (keV)')):x.set_ylabel(l,labelpad=2)
@@ -96,7 +95,7 @@ def S20(check):
     R=Rec();fig,a=plt.subplots(3,3,figsize=(7.2,6.2));fig.subplots_adjust(.08,.065,.99,.925,.24,.42)
     C=[(60,90,100),(62,90,102),(64,90,104),(47,48,60),(49,48,60),(50,49,60),(78,96,114),(80,96,114),(82,96,114)]
     for ax,(Z,lo,hi),t in zip(a.flat,C,'abcdefghi'):
-        n=np.arange(lo,hi+1);full(ax,R,t,'D3',[(Z,N) for N in n],n);tidy(ax);ax.set_title(f'{EL[Z]} ($Z={Z}$)',loc='right',pad=2);letter(ax,t)
+        n=np.arange(lo,hi+1);full(ax,R,t,'D3',[(Z,N) for N in n],n);guides.draw(ax,'N',lo,hi,Z);tidy(ax);ax.set_title(f'{EL[Z]} ($Z={Z}$)',loc='right',pad=2);letter(ax,t)
     for ax in a[2]:ax.set_xlabel('$N$',labelpad=1)
     for ax in a[:,0]:ax.set_ylabel(r'$\Delta^{(3)}_n$ (keV)',labelpad=2)
     key(fig,.995);done(fig,R,'S20',check)
@@ -104,7 +103,7 @@ def S25(check):
     R=Rec();fig,a=plt.subplots(4,4,figsize=(7.2,7.6));fig.subplots_adjust(.08,.05,.99,.94,.33,.42)
     C=[('gap',Z,54,65,60) for Z in (36,38,40,42)]+[('gap',Z,84,97,90) for Z in (56,60,62,64)]+[('Vpn',Z,76,90,82) for Z in (50,51,52,54)]+[('Vpn',Z,120,133,126) for Z in (81,82,83,84)]
     for ax,(f,Z,lo,hi,g),t in zip(a.flat,C,'abcdefghijklmnop'):
-        n=np.arange(lo,hi+1);full(ax,R,t,f,[(Z,N) for N in n],n);tidy(ax,4);ax.axvline(g,c='#8a8f94',lw=.6,ls='--',zorder=0);ax.set_title(f'{EL[Z]} ($Z={Z}$)',loc='right',pad=2);letter(ax,t)
+        n=np.arange(lo,hi+1);full(ax,R,t,f,[(Z,N) for N in n],n);tidy(ax,4);guides.draw(ax,'N',lo,hi,Z);ax.set_title(f'{EL[Z]} ($Z={Z}$)',loc='right',pad=2);letter(ax,t)
         if f=='gap':ax.axhline(0,c='#b5babd',lw=.5,zorder=0)
     for ax in a[3]:ax.set_xlabel('$N$',labelpad=1)
     for ax,l in zip(a[:,0],(r'$\delta_{2n}$ (keV)',)*2+(r'$\delta V_{pn}$ (keV)',)*2):ax.set_ylabel(l,labelpad=2)

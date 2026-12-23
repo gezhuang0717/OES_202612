@@ -111,6 +111,7 @@ cd "Revision 2026-12-22/code"
 | [13 check tables and captions.py](code/13%20check%20tables%20and%20captions.py) | 核对表格、图注及中英文一致性 | 屏幕 |
 | [14 write READMEs.py](code/14%20write%20READMEs.py) | 生成本页及各文件夹说明 | README files |
 | [restyle.py](code/restyle.py) | 统一样式：封闭边框、内刻度 | used by 2, 3, 7, 9, 10 |
+| [guides.py](code/guides.py) | 全部图的竖直参考线：闭壳、壳隙、形变开始 | used by 2, 3, 4, 7, 10 and restyle.py |
 | [colors.py](code/colors.py) | 全部核素图的色标 | used by 2, 7, 10 and restyle.py |
 | [run all.sh](code/run%20all.sh) | 按顺序运行全部，约 4 分钟 | all folders |
 

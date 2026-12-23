@@ -12,7 +12,7 @@ import numpy as np,pandas as pd,matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
 H=Path(__file__).resolve().parent;B=H.parent;R=B.parent;OUT=B/'Book of mass filters';FIG=OUT/'figures';FIG.mkdir(parents=True,exist_ok=True)
-P=runpy.run_path(str(H/'2 plot 3D examples.py'));M,EL,MOD,MC=P['M26'],P['EL'],P['MOD'],P['MODEL'];INK='black';closed=P['closed'];NEUT=8071.31806
+P=runpy.run_path(str(H/'2 plot 3D examples.py'));M,EL,MOD,MC=P['M26'],P['EL'],P['MOD'],P['MODEL'];INK='black';closed=P['closed'];GL=P['guides'];NEUT=8071.31806
 h,q=Q(1,2),Q(1,4)
 # ---------------------------------------------------------------- filters: weights on ME(Z+a,N+b); s=(-1)^N, p=(-1)^Z
 def lin(*t):
@@ -146,11 +146,14 @@ def figure(f,zh):
     else:
         for su,c,l in ((stag(lambda n:Q(1000)),'#b5babd',t('constant OES','常数奇偶交错')),(stag(lambda n:Q(1000)+60*max(0,min(n,92)-88)),'#f58b3a',t('growing OES','增长的奇偶交错')),(lambda z,n:Q(500*max(0,n-82)),'#1f8f83',t('shell kink at 82','82 处壳折点'))):
             y=[float(ap(f,su,50,int(x))) for x in n];d.plot(n,y,c=c,lw=1.3,marker='o',ms=2.2,label=l)
-    d.axhline(0,c='#b5babd',lw=.5);d.margins(y=.35);d.set_ylim(*((-1,1) if d.dataLim.height<1e-9 else d.get_ylim()));d.set(xlabel='$N$',ylabel='keV');d.legend(frameon=False,fontsize=6.5,loc='upper left');d.set_title('(c) '+t('response to test surfaces','对检验质量面的响应'),loc='left',fontsize=8.5)
+    d.axhline(0,c='#b5babd',lw=.5);d.margins(y=.35);d.set_ylim(*((-1,1) if d.dataLim.height<1e-9 else d.get_ylim()));q=d.get_ylim();d.set_ylim(q[0],q[1]+.45*(q[1]-q[0]));d.set(xlabel='$N$',ylabel='keV');d.legend(frameon=False,fontsize=6.5,loc='upper left');d.set_title('(c) '+t('response to test surfaces','对检验质量面的响应'),loc='left',fontsize=8.5)
     e=ax[3];tabs=[('AME2026',M,dict(color='black',marker='o',ms=3.2,lw=1.2,zorder=5))]+[(m,MOD[m],dict(color=MC[m][0],ls=MC[m][1],lw=.9)) for m in MC]
     if f=='V1':xs=[(z,z) for z in range(21,41,2)];x=[2*z for z,_ in xs];e.set_xlabel(t('$A$, odd–odd $N=Z$','$A$，奇奇 $N=Z$'))
     elif f=='T':xs=[(z,82) for z in range(49,70)];x=[z for z,_ in xs];e.set_xlabel('$Z$, $M=82$')
     else:Z=CH[f][0];lo,hi=RNG.get(f,(72,88));xs=[(Z,n) for n in range(lo,hi+1)];x=[n+(.5 if f in('K','Abar') else 0) for _,n in xs];e.set_xlabel({'K':'$N+1/2$','Abar':'$N+1/2$','G':'$N_0$'}.get(f,'$N$')+f', {EL[Z]}')
+    if f=='V1':GL.line(e,56,'C','N=Z=28')
+    elif f=='T':GL.draw(e,'Z',49,69,82)
+    else:GL.draw(e,'N',lo,hi,Z)
     c0=NEUT*(1 if f=='S1' else 2 if f=='S2' else 0);ok=[]
     for nm,tb,st in tabs:
         y=[];u=[]
@@ -163,7 +166,7 @@ def figure(f,zh):
         if nm=='AME2026':e.errorbar(x,y,u,color='black',ls='',elinewidth=.7,zorder=5)
     if f not in('S1','S2'):e.axhline(0,c='#b5babd',lw=.5)
     e.set_ylabel('$'+TEX[f]+'$ (keV)');e.xaxis.set_major_locator(mpl.ticker.MaxNLocator(6,integer=True));e.legend(frameon=False,fontsize=6,ncol=2,columnspacing=.8,handlelength=1.6);e.margins(y=.2);e.set_title('(d) AME2026 '+t('and models','与模型'),loc='left',fontsize=8.5)
-    [closed(x) for x in ax];g.tight_layout(w_pad=1.5,h_pad=1.2);n=f"{f} {'ZH' if zh else 'EN'}.png";g.savefig(FIG/n,dpi=170);plt.close(g);return f'![{("滤波量" if zh else "Anatomy of")} ${TEX[f]}$](figures/{n.replace(" ","%20")}){{width=100%}}\n'
+    [closed(x) for x in ax];g.tight_layout(w_pad=1.5,h_pad=1.2);GL.labels(g);n=f"{f} {'ZH' if zh else 'EN'}.png";g.savefig(FIG/n,dpi=170);plt.close(g);return f'![{("滤波量" if zh else "Anatomy of")} ${TEX[f]}$](figures/{n.replace(" ","%20")}){{width=100%}}\n'
 def alltable(zh):
     l=['| 滤波量 | 质量数 | 常数 OES | 斜率 | 折点 (keV) | $\\sqrt{\\sum w^2}$ | 光滑主项 |' if zh else '| Filter | Masses | Constant OES | Slope | Kink (keV) | $\\sqrt{\\sum w^2}$ | Leading smooth term |','|---|---|---|---|---|---|---|']
     sm=dict(S1='$-\\partial_NM$',S2='$-2\\partial_NM$',D3='$\\frac s2\\partial_N^2M$',D4='$\\frac s4\\partial_N^3M$',D5='$-\\frac s8\\partial_N^4M$',R='$\\partial_N^3M$',Roes='$s\\,\\partial_N^3M$',gap='$4\\partial_N^2M$',K='$2\\partial_N^3M$',Abar='$-\\frac s2\\partial_N^4M$',G='$-s\\,\\partial_N^5M$',T='$2\\partial_N^3M$',CD='$-\\frac s4\\partial_N^2\\partial_Z^2M$',C='$-\\frac s2\\partial_N^3\\partial_Z^2M$',Vpn='$-\\partial_N\\partial_ZM$',V1='$-\\partial_N\\partial_ZM$')
@@ -215,14 +218,13 @@ def exfigure(f,zh):
     norm,cm=(mpl.colors.Normalize(-q,q),P['DIV']) if signed else (mpl.colors.Normalize(np.percentile(v,2),np.percentile(v,97)),P['PAL'].get(f if f in('D3','gap','Vpn') else 'D3' if f in('D4','D5') else 'gap'))
     xl={'K':'$N+1/2$','Abar':'$N+1/2$','G':'$N_0$','T':'$M$'}.get(f,'$N$');lab='$'+TEX[f]+f'$ ({U})'
     nz=z1-z0+1;g=plt.figure(figsize=(7.2,3.35+.31*nz));H=g.get_figheight();a=g.add_axes([.09,1-2.55/H,.40,2.2/H])
-    def guides(ax,diag=True):
-        for m in(28,50,82,126,60,90):
-            if n0-.5<=m<=n1+.5 and not(f in('V1',) and m in(60,90)):ax.axvline(m,color='black',lw=.7,ls=(0,(4,3)) if m in(28,50,82,126) else ':',zorder=3)
-        if diag and z0<=n1 and n0<=z1:s=np.array([max(n0-.5,z0-.5),min(n1+.5,z1+.5)]);ax.plot(s,s,color='black',lw=.8,zorder=3)
+    def lines(ax,chart=True):
+        GL.draw(ax,'N',n0,n1,(z0,z1) if chart else (min(CASES[f]['chains']),max(CASES[f]['chains'])),chart=chart,between=h>0)
+        if chart and z0<=n1 and n0<=z1:[ax.add_patch(mpl.patches.Rectangle((i-.5,i-.5),1,1,fc='none',ec='black',lw=1.1,zorder=4.5)) for i in range(max(n0,z0),min(n1,z1)+1) if (i,i) in D]
     for Z,c,m in zip(CASES[f]['chains'],('#0072B2','#E69F00','#009E73'),'os^'):
         n=[i for i in range(n0,n1+1) if (Z,i) in D];y=np.array([D[Z,i] for i in n]);full=np.arange(n[0],n[-1]+1);yy=[D[Z,i][0] if (Z,i) in D else np.nan for i in full];ee=[D[Z,i][1] if (Z,i) in D else np.nan for i in full]
         a.errorbar(full+h,yy,ee,color=c,marker=m,ms=3.2,lw=1.1,elinewidth=.8,capsize=1.4,label=EL[Z])
-    guides(a,False);a.set_xlim(n0-.7+h,n1+.7+h)
+    lines(a,False);a.set_xlim(n0-.7+h,n1+.7+h)
     if v.min()<0:a.axhline(0,color='black',lw=.6)
     a.margins(y=.12);a.set(xlabel=xl,ylabel=lab);a.xaxis.set_major_locator(mpl.ticker.MaxNLocator(7,integer=True));a.legend(frameon=False,fontsize=7);closed(a);a.set_title('(a) '+t('three chains','三条链'),loc='left',fontsize=8.5)
     b=g.add_axes([.50,1-2.75/H,.50,2.75/H],projection='3d');b.set_proj_type('ortho');b.view_init(30,-60);b.set_box_aspect((1.3,1,.85),zoom=.9)
@@ -232,8 +234,7 @@ def exfigure(f,zh):
     y0=.42/H;d=g.add_axes([.09,y0,.80,1-3.25/H-y0])
     for (z,n),(w,_) in D.items():
         c=cm(norm(w));d.add_patch(mpl.patches.Rectangle((n+h-.5,z-.5),1,1,fc=c,ec='white',lw=.6));d.text(n+h,z,(f'{w:.2f}' if mev else f'{w:.0f}').replace('-','\u2212'),ha='center',va='center',fontsize=6.3,color='white' if np.dot(c[:3],[.299,.587,.114])<.5 else 'black',zorder=5)
-    guides(d);d.set(xlim=(n0-.5+h,n1+.5+h),ylim=(z0-.5,z1+.5),xlabel=xl);d.set_xticks([i+h for i in range(n0,n1+1)]);d.set_yticks(range(z0,z1+1),[f'{EL[z]} {z}' for z in range(z0,z1+1)]);d.tick_params(labelsize=7);closed(d);d.set_title('(c) '+t(f'nuclide chart, values in {U}',f'核素图，数值单位 {U}'),loc='left',fontsize=8.5)
-    cb=g.colorbar(mpl.cm.ScalarMappable(norm=norm,cmap=cm),cax=g.add_axes([.905,y0,.014,1-3.25/H-y0]),extend='both');cb.ax.tick_params(labelsize=6.5,length=2);n=f"examples {f} {'ZH' if zh else 'EN'}.png";g.savefig(FIG/n,dpi=190);plt.close(g)
+    lines(d);d.set(xlim=(n0-.5+h,n1+.5+h),ylim=(z0-.5,z1+.5),xlabel=xl);d.set_xticks([i+h for i in range(n0,n1+1)]);d.set_yticks(range(z0,z1+1),[f'{EL[z]} {z}' for z in range(z0,z1+1)]);d.tick_params(labelsize=7);closed(d);d.set_title('(c) '+t(f'nuclide chart, values in {U}',f'核素图，数值单位 {U}'),loc='left',fontsize=8.5,pad=12);cb=g.colorbar(mpl.cm.ScalarMappable(norm=norm,cmap=cm),cax=g.add_axes([.905,y0,.014,1-3.25/H-y0]),extend='both');cb.ax.tick_params(labelsize=6.5,length=2);n=f"examples {f} {'ZH' if zh else 'EN'}.png";GL.labels(g);g.savefig(FIG/n,dpi=190);plt.close(g)
     if not zh:pd.DataFrame([dict(Z=z,N=n,element=EL[z],value=w,uncertainty=u,unit=U) for (z,n),(w,u) in D.items()]).to_csv(FIG/f'examples {f}.csv',index=False,float_format='%.4f')
     return f'![{("实例" if zh else "Examples of")} ${TEX[f]}$](figures/{n.replace(" ","%20")}){{width=100%}}\n'
 def chains(zh):

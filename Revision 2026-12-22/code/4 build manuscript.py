@@ -44,7 +44,9 @@ BIB=dict(EN='''\\bibitem{JYUchart} Z.~Ge, \\href{https://users.jyu.fi/~zgexy/CoN
 ''',ZH='''\\bibitem{JYUchart} 葛壮，\\href{https://users.jyu.fi/~zgexy/CoN_PT/}{核素图与元素周期表}，于韦斯屈莱大学（访问日期：2026 年 12 月 22 日）。
 \\bibitem{JYUatlas} 葛壮，\\href{https://users.jyu.fi/~zgexy/oes/atlas.html?lang=zh}{奇偶交错：AME2026，六个交互实例}，于韦斯屈莱大学（访问日期：2026 年 12 月 22 日）。
 ''')
-CASEBIB='''\\bibitem{Meisel2015} Z.~Meisel \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.114.022501}{Phys.\\ Rev.\\ Lett.~\\textbf{114}, 022501} (2015).
+CASEBIB='''\\bibitem{Hartley2018} D.~J. Hartley \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.120.182502}{Phys.\\ Rev.\\ Lett.~\\textbf{120}, 182502} (2018).
+\\bibitem{Patel2014} Z.~Patel \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.113.262502}{Phys.\\ Rev.\\ Lett.~\\textbf{113}, 262502} (2014).
+\\bibitem{Meisel2015} Z.~Meisel \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.114.022501}{Phys.\\ Rev.\\ Lett.~\\textbf{114}, 022501} (2015).
 \\bibitem{Michimasa2018} S.~Michimasa \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.121.022506}{Phys.\\ Rev.\\ Lett.~\\textbf{121}, 022506} (2018).
 \\bibitem{Mougeot2018} M.~Mougeot \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.120.232501}{Phys.\\ Rev.\\ Lett.~\\textbf{120}, 232501} (2018).
 \\bibitem{Welker2017} A.~Welker \\emph{et al.}, \\href{https://doi.org/10.1103/PhysRevLett.119.192502}{Phys.\\ Rev.\\ Lett.~\\textbf{119}, 192502} (2017).
@@ -144,12 +146,16 @@ def build(L):
         zr+=f'两条链中 WS4~\\cite{{WS4}}、HFB-27~\\cite{{HFB27}}、FRDM-2012~\\cite{{FRDM2012}} 和 BSkG4~\\cite{{BSkG4}} 的均方根偏差为 {w:.0f}、{b:.0f}、{fr:.0f} 和 {g:.0f}~keV。'+x[1].strip()
         c=(zt+'。'+SUP['COMMON'][1]) if zh else (et+'. '+SUP['COMMON'][0])
         c+=LIN['COMMON3D'][zh]+(LIN['DIAG'][zh] if f in('S09','S10','S11') else '')
-        if f in SUP['G']:c+=SUP['GUIDE'][zh].replace('@',SUP['G'][f].replace(' and ',' 和 ') if zh else SUP['G'][f])
+        q=pd.read_csv(B/'data for 3D figures'/(f+'.csv'));pr=P3['CASES'][f]['f']=='RoesP';half=P3['CASES'][f]['f'] in('K','Abar')     # guide lines: text/numbers from guides.py
+        m=P3['guides'].marks('Z' if pr else 'N',q.x.min()-.5,q.x.max()+.5,(q.y.min(),q.y.max()))
+        tail=('' if not m else '，在 (c) 和 (d) 中位于两列之间' if zh and half else '，在 (c) 和 (d) 中框出该列，且仅画在相应元素处' if zh else '. In (c) and (d) they run between two columns' if half else '. In (c) and (d) they enclose the column, only for the elements concerned')
+        c+=P3['guides'].describe(m,'Z' if pr else 'N',bool(zh),tail)
         if f in SUP['ASINH']:c+=(f"颜色按 $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$ 标度。" if zh else f"Colors scale as $\\operatorname{{arsinh}}(x/{SUP['ASINH'][f]}\\,\\mathrm{{keV}})$, heights are linear. ")
         c+=(zr+'质量取自文献~\\cite{AME2026b,Wang2021}，可在文献~\\cite{JYUchart} 中交互绘制。') if zh else er+' Masses from Refs.~\\cite{AME2026b,Wang2021}. Interactive version in Ref.~\\cite{JYUchart}.'
-        figs.append(f'\\begin{{figure*}}[p]\n\\centering\n\\includegraphics[width=.93\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n\\end{{figure*}}\n')
+        figs.append(f'\\begin{{figure*}}[p]\n\\centering\n\\includegraphics[width=.91\\textwidth]{{{f}}}\n\\caption{{{c}}}\n\\label{{fig:{f}}}\n\\end{{figure*}}\n')
       return ''.join(figs)
-    s=fill(X('supplement'))+put(fill(X('cases')));s=s.replace('%%CASEFIGURES%%',captions(SUP['CASE3D'])).replace('%%FIGURES%%',captions(SUP['S'])).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))
+    sg=lambda m:(lambda v:f'${v[0]:.0f}\\pm{max(v[1],1):.0f}$')(P3['value'](P3['M26'],'gap',int(m[1]),int(m[2])))      # @G{Z,N}: two-neutron shell gap from the mass table
+    s=re.sub(r'@G\{(\d+),(\d+)\}',sg,fill(X('supplement')))+put(fill(X('cases')));s=s.replace('%%CASEFIGURES%%',captions(SUP['CASE3D'])).replace('%%FIGURES%%',captions(SUP['S'])).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))
     t=t.replace('\\end{thebibliography}','\\end{thebibliography}\n\n'+s)
     # ---- order the bibliography by first citation ----
     i,j=between(t,'\\begin{thebibliography}{99}','\\end{thebibliography}');h='\\begin{thebibliography}{99}\n';items=re.split(r'(?=\\bibitem\{)',t[i+len(h):j].strip()+'\n');D={re.match(r'\\bibitem\{([^}]+)\}',x)[1]:x for x in items if x.strip()}
@@ -170,7 +176,7 @@ def build(L):
             d+=(t[j]=='{')-(t[j]=='}')
             if d==0:break
         t=t[:j].rstrip()+('' if zh else ' ')+x[zh]+t[j:]
-    i=t.index('\\label{fig:K90}');i=t.rindex('$x=90$',0,i);i=max(t.rfind('Dashed lines at',0,i),t.rfind('。',0,i)+1);t=t[:i]+LIN['COMMON3D'][zh]+t[i:]
+    i=t.index('\\label{fig:K90}');i=t.rindex('$x=90$',0,i);i=max(t.rfind('Dotted lines at',0,i),t.rfind('。',0,i)+1);assert i>9000;t=t[:i]+LIN['COMMON3D'][zh]+t[i:]
     if L=='EN':                                     # one spelling (American) throughout; the reference list is not touched
         i,j=t.index('\\begin{thebibliography}'),t.index('\\end{thebibliography}')
         def us(x):
