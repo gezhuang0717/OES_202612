@@ -49,7 +49,7 @@ c.annotate('',(1.5,.795),(1.5,.43),arrowprops=dict(arrowstyle='<->',lw=.8,color=
 c.text(.5,.99,'middle of a shell',ha='center',fontsize=7);c.text(1.5,.99,'next to a closure',ha='center',fontsize=7);c.text(.5,.025,'many open levels:\npairs scatter easily',ha='center',va='bottom',fontsize=6,color=GREEN);c.text(1.5,.025,'open levels far\naway: less scattering',ha='center',va='bottom',fontsize=5.8,color=RED);c.set_title('Sketch: levels near the last pair',fontsize=7.6)
 # (d) deformation
 z,m=chain('d','S2',40,54,64),chain('d','S2',42,54,64);d.axvline(60,ls=(0,(1,1.3)),lw=1.1,color='#4d545a',zorder=.5);line(d,m,1e3,color='#7a858c',marker='s',ms=3.4,mfc='white');line(d,z,1e3,color=BLUE,marker='o',ms=3.8)
-d.set(xlabel='$N$',ylabel='$S_{2n}$ (MeV)',xlim=(53.3,64.7),ylim=(9.6,18.4));d.set_title('Zr, Mo: removing two neutrons',fontsize=7.6);d.text(56.6,15.75,'Mo',fontsize=7.4,color='#5d686f');d.text(54.6,13.75,'Zr',fontsize=7.4,color=BLUE);note(d,'rise: deformation\nadds binding',(60.6,11.55),(62.55,16.9))
+d.set(xlabel='$N$',ylabel='$S_{2n}$ (MeV)',xlim=(53.3,64.7),ylim=(9.6,18.4));d.set_title('Zr, Mo: removing two neutrons',fontsize=7.6);d.text(56.6,15.75,'Mo',fontsize=7.4,color='#5d686f');d.text(54.6,13.75,'Zr',fontsize=7.4,color=BLUE);note(d,'deformation\nadds binding',(60.6,11.55),(62.5,16.9))
 # (e) odd proton
 for Z,co,mk,l,yt in((52,GREEN,'^','Te',.88),(50,BLUE,'o','Sn',.51),(51,RED,'s','Sb',.36)):
     s=chain('e','D3',Z,75,87,2);line(e,s,1e3,color=co,marker=mk,ms=4,mfc='white' if Z==51 else co);e.text(86.2,yt,l,fontsize=7.6,color=co,ha='center')
