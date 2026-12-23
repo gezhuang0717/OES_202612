@@ -118,4 +118,17 @@ for f in ('S17','S18','S19','S20','S25','S26'):
         if y[1] is not None:b.append((y[1],float(x['sigma_diag_keV'])))
     cmp(f'{f} values',a,2e-3);cmp(f'{f} uncertainties',b,2e-3)
     if fl:say('   uses extrapolated input:',fl)
+# 5 whole-chart figures: every cell
+W=B/'data for the whole chart'
+for f,q in (('S27',{'a':('gap','n'),'b':('gap','p')}),('S28',{'a':('gap','n'),'b':('Vpn','n')}),('S29',{'a':('D3','n'),'b':('Vpn','n')})):
+    a,b,fl=[],[],0
+    for x in rows(W/f'{f}.csv'):y=calc(*q[x['panel']],int(x['Z']),int(x['N']),*A26);a.append((y[0],float(x['value_keV'])));b.append((y[1],float(x['sigma_diag_keV'])));fl+=y[2]
+    cmp(f'{f} values',a,2e-3);cmp(f'{f} uncertainties',b,2e-3);bad+=fl
+a=[];n=0
+for x in rows(W/'S30.csv'):
+    k=int(x['Z']),int(x['N']);assert k not in A26[2]
+    if x['panel']=='new':n+=1;bad+=k in A20[0] and k not in A20[2];continue
+    assert k not in A20[2];d=A26[0][k]-A20[0][k];a+=[(d,float(x['change_keV'])),(d/A20[1][k],float(x['change_over_sigma2020'])),(A26[1][k]/A20[1][k],float(x['sigma_ratio']))]
+cmp('S30 changes and ratios',a,2e-3)
+a=[(calc('gap','n',int(x['Z']),int(x['N']),MOD[x['panel']])[0],float(x['model_keV'])) for x in rows(W/'S31.csv')];cmp('S31 model gaps',a,2e-3)
 say('\nPROBLEMS:',bad);(B/'results/independent check.txt').write_text('\n'.join(out)+'\n',encoding='utf8')

@@ -140,6 +140,7 @@ cd "../Revision 2026-12-22/code"
 | 图 12 | `python "2 plot 3D examples.py" K90` |
 | 图 6、8 和 S15 | `python "3 plot figures 6 8 and S15.py"` |
 | S17–S20、S25、S26 | `python "7 plot published cases.py"` |
+| S27–S31 | `python "16 plot chart of nuclides.py"` |
 | 只画 S18 | `python "7 plot published cases.py" S18` |
 | 图 1–5、7、9–11、13 和 S16 | `sh "9 draw other main figures.sh"` |
 
@@ -152,7 +153,7 @@ cd "../Revision 2026-12-22/code"
 # 第 7 步：修改图
 
 1. 用文本编辑器（如 VS Code 或 IDLE）打开脚本。
-2. 找到该图。脚本 2 中每幅图是 `CASES` 的一行；脚本 7 中每幅图是一个函数，`S17()` 至 `S26()`。
+2. 找到该图。脚本 2 中每幅图是 `CASES` 的一行；脚本 7 中每幅图是一个函数，`S17()` 至 `S26()`。脚本 16 中 `chart(` 后的列表设定放大区域：标题、N 的首末值、Z 的首末值。
 3. 按需修改：
 
 | 修改内容 | 位置 |

@@ -140,6 +140,7 @@ This overwrites files in `LD2026/results` and `UQ/data`. To get the originals ba
 | Fig. 12 | `python "2 plot 3D examples.py" K90` |
 | 6, 8 and S15 | `python "3 plot figures 6 8 and S15.py"` |
 | S17–S20, S25, S26 | `python "7 plot published cases.py"` |
+| S27–S31 | `python "16 plot chart of nuclides.py"` |
 | only S18 | `python "7 plot published cases.py" S18` |
 | 1–5, 7, 9–11, 13 and S16 | `sh "9 draw other main figures.sh"` |
 
@@ -152,7 +153,7 @@ Script 9 needs a Unix shell: macOS, Linux, or Ubuntu inside Windows. The others 
 # Step 7: change a figure
 
 1. Open the script in a text editor, for example VS Code or IDLE.
-2. Find the figure. In script 2 each figure is one line of `CASES`. In script 7 each is a function `S17()` to `S26()`.
+2. Find the figure. In script 2 each figure is one line of `CASES`. In script 7 each is a function `S17()` to `S26()`. In script 16 the lists after `chart(` set the magnified regions: title, first and last N, first and last Z.
 3. Change what you need:
 
 | Change | Where |

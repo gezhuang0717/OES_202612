@@ -43,6 +43,11 @@ For a quick look and for the [figure atlas](../Figure%20atlas.md). 供快速浏�
 | [Figure S24.png](Figure%20S24.png) | Δ³ in the rare earths | 稀土区的 Δ³ |
 | [Figure S25.png](Figure%20S25.png) | Four models, chain by chain | 四个模型逐链比较 |
 | [Figure S26.png](Figure%20S26.png) | Model errors as a heat map | 模型误差热图 |
+| [Figure S27.png](Figure%20S27.png) | Whole chart: neutron and proton shell gaps | 整个核素图：中子和质子壳隙 |
+| [Figure S28.png](Figure%20S28.png) | Whole chart in 3D: shell gap and δVpn | 整个核素图的三维图：壳隙和 δVpn |
+| [Figure S29.png](Figure%20S29.png) | Whole chart: Δ³ and δVpn | 整个核素图：Δ³ 和 δVpn |
+| [Figure S30.png](Figure%20S30.png) | Whole chart: AME2020 to AME2026 | 整个核素图：AME2020 至 AME2026 |
+| [Figure S31.png](Figure%20S31.png) | Whole chart: errors of the four models | 整个核素图：四个模型的误差 |
 
 
 [Front page](../README.md) · [首页](../README%20ZH.md)

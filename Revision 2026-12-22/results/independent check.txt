@@ -193,5 +193,13 @@ OK  S25 values: 1231 values, largest difference 5e-05 keV
 OK  S25 uncertainties: 351 values, largest difference 5e-05 keV
 OK  S26 values: 125 values, largest difference 5e-05 keV
 OK  S26 uncertainties: 25 values, largest difference 4.9e-05 keV
+OK  S27 values: 4118 values, largest difference 5e-05 keV
+OK  S27 uncertainties: 4118 values, largest difference 5e-05 keV
+OK  S28 values: 4108 values, largest difference 5e-05 keV
+OK  S28 uncertainties: 4108 values, largest difference 5e-05 keV
+OK  S29 values: 4530 values, largest difference 5e-05 keV
+OK  S29 uncertainties: 4530 values, largest difference 5e-05 keV
+OK  S30 changes and ratios: 7614 values, largest difference 5e-05 keV
+OK  S31 model gaps: 8619 values, largest difference 3.8e-11 keV
 
 PROBLEMS: 0

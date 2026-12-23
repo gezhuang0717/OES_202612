@@ -14,6 +14,7 @@ import matplotlib as mpl
 if __name__=='__main__':mpl.use('Agg')
 from matplotlib.collections import PathCollection,LineCollection
 BLUE,GOLD,GREEN,RED,PINK,SKY='#0072B2','#E69F00','#009E73','#D55E00','#CC79A7','#56B4E9'      # Okabe-Ito, safe for colour-blind readers
+import numpy as np
 def closed(ax,lw=.8):
     ax.spines[:].set_visible(True);ax.spines[:].set_color('black');ax.spines[:].set_linewidth(lw)
     ax.tick_params(which='both',direction='in',top=True,right=True,color='black',width=.7*lw);ax.tick_params(which='major',length=3)
@@ -43,6 +44,11 @@ def restyle(fig,name=''):
             for m in [*ax.collections,*ax.images]:
                 if getattr(m,'colorbar',None) is not None and m.norm.vmin==-m.norm.vmax:
                     v=m.norm.vmax;m.set_cmap(DIV);m.set_norm(mpl.colors.AsinhNorm(100,vmin=-v,vmax=v));t=[100,300,1000] if v>1000 else [100,int(v)];m.colorbar.set_ticks([-x for x in t[::-1]]+[0]+t);m.colorbar.ax.yaxis.set_major_formatter('{x:g}');m.colorbar.ax.minorticks_off()
+    if name.startswith('fig2_maps'):                    # larger panels, less empty space between the rows, unit above each color bar
+        fig.set_size_inches(fig.get_figwidth(),4.62);M=[q for q in fig.axes if q.get_label()!='<colorbar>'];C=[q for q in fig.axes if q.get_label()=='<colorbar>']
+        for i,(q,c) in enumerate(zip(M,C)):
+            x,y,w=.058+.495*(i%2),.575-.502*(i//2),.355;q.set_axes_locator(None);q.set_position([x,y,w,w*fig.get_figwidth()*np.ptp(q.get_ylim())/np.ptp(q.get_xlim())/4.62])
+            b=q.get_position();c.set_axes_locator(None);c.set_aspect('auto');c.set_box_aspect(None);c.set_position([x+w+.028,b.y0,.012,b.height]);q.set_ylabel(q.get_ylabel() if i%2==0 else '');c.set_ylabel('');c.set_title('keV',fontsize=6.5,pad=9)
     for ax in fig.axes:
         if ax.name=='3d' or ax.get_label()=='<colorbar>' or not ax.axison:continue
         if not all(s.get_visible() for s in ax.spines.values()):closed(ax)

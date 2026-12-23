@@ -3,7 +3,7 @@
 # "run all.sh" draws everything; "run all.sh tex" rebuilds only the manuscripts.
 # Each language is built twice: OES_EN.tex with 1093.2 +- 4.1 (main) and OES_EN_parentheses.tex with 1093.2(41).
 cd "$(dirname "$0")" && set -e
-[ "$1" = tex ] || { python3 "1 statistics.py"; python3 "2 plot 3D examples.py"; python3 "3 plot figures 6 8 and S15.py"; python3 "7 plot published cases.py"; sh "9 draw other main figures.sh"; }
+[ "$1" = tex ] || { python3 "1 statistics.py"; python3 "2 plot 3D examples.py"; python3 "3 plot figures 6 8 and S15.py"; python3 "7 plot published cases.py"; python3 "16 plot chart of nuclides.py"; sh "9 draw other main figures.sh"; }
 python3 "4 build manuscript.py"; python3 "make Chinese font subset.py"
 for v in "" _parentheses; do
 (cd ../manuscript/EN; for i in 1 2 3; do pdflatex -interaction=nonstopmode OES_EN$v.tex >/dev/null 2>&1 || true; done)

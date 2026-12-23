@@ -43,6 +43,11 @@ Names ending in `_EN` and `_ZH` have English and Chinese labels; the others serv
 | S24 | [S24.pdf](S24.pdf) | Δ³ in the rare earths | 稀土区的 Δ³ |
 | S25 | [S25.pdf](S25.pdf) | Four models, chain by chain | 四个模型逐链比较 |
 | S26 | [S26.pdf](S26.pdf) | Model errors as a heat map | 模型误差热图 |
+| S27 | [S27.pdf](S27.pdf) | Whole chart: neutron and proton shell gaps | 整个核素图：中子和质子壳隙 |
+| S28 | [S28.pdf](S28.pdf) | Whole chart in 3D: shell gap and δVpn | 整个核素图的三维图：壳隙和 δVpn |
+| S29 | [S29.pdf](S29.pdf) | Whole chart: Δ³ and δVpn | 整个核素图：Δ³ 和 δVpn |
+| S30 | [S30.pdf](S30.pdf) | Whole chart: AME2020 to AME2026 | 整个核素图：AME2020 至 AME2026 |
+| S31 | [S31.pdf](S31.pdf) | Whole chart: errors of the four models | 整个核素图：四个模型的误差 |
 
 
 [Front page](../README.md) · [首页](../README%20ZH.md)

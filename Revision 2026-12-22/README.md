@@ -91,6 +91,11 @@ Run the program in the folder `code`. Add the name in brackets to draw only that
 | S24 | Δ³ in the rare earths [S24] | [PDF](manuscript/EN/figures/S24.pdf) · [PNG](figure%20previews/Figure%20S24.png) | [CSV](data%20for%203D%20figures/S24.csv) | [2](code/2%20plot%203D%20examples.py) |
 | S25 | Four models, chain by chain [S25] | [PDF](manuscript/EN/figures/S25.pdf) · [PNG](figure%20previews/Figure%20S25.png) | [CSV](data%20for%20published%20cases/S25.csv) | [7](code/7%20plot%20published%20cases.py) |
 | S26 | Model errors as a heat map [S26] | [PDF](manuscript/EN/figures/S26.pdf) · [PNG](figure%20previews/Figure%20S26.png) | [CSV](data%20for%20published%20cases/S26.csv) | [7](code/7%20plot%20published%20cases.py) |
+| S27 | Whole chart: neutron and proton shell gaps | [PDF](manuscript/EN/figures/S27.pdf) · [PNG](figure%20previews/Figure%20S27.png) | [CSV](data%20for%20the%20whole%20chart/S27.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
+| S28 | Whole chart in 3D: shell gap and δVpn | [PDF](manuscript/EN/figures/S28.pdf) · [PNG](figure%20previews/Figure%20S28.png) | [CSV](data%20for%20the%20whole%20chart/S28.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
+| S29 | Whole chart: Δ³ and δVpn | [PDF](manuscript/EN/figures/S29.pdf) · [PNG](figure%20previews/Figure%20S29.png) | [CSV](data%20for%20the%20whole%20chart/S29.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
+| S30 | Whole chart: AME2020 to AME2026 | [PDF](manuscript/EN/figures/S30.pdf) · [PNG](figure%20previews/Figure%20S30.png) | [CSV](data%20for%20the%20whole%20chart/S30.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
+| S31 | Whole chart: errors of the four models | [PDF](manuscript/EN/figures/S31.pdf) · [PNG](figure%20previews/Figure%20S31.png) | [CSV](data%20for%20the%20whole%20chart/S31.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
 
 ## Programs
 
@@ -103,11 +108,12 @@ Run the program in the folder `code`. Add the name in brackets to draw only that
 | [5 check numbers.py](code/5%20check%20numbers.py) | 412 numbers in the text against the data | screen |
 | [6 make model masses.py](code/6%20make%20model%20masses.py) | One table with the four models | inputs/model_masses.csv |
 | [7 plot published cases.py](code/7%20plot%20published%20cases.py) | Figs. S17–S20, S25, S26 | figures/, data for published cases/ |
+| [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | Figs. S27–S31, whole chart with magnified regions | figures/, data for the whole chart/ |
 | [8 atlas file list and ZIPs.py](code/8%20atlas%20file%20list%20and%20ZIPs.py) | Figure atlas, file list, submission ZIPs | Figure atlas.md, File list.csv |
 | [9 draw other main figures.sh](code/9%20draw%20other%20main%20figures.sh) | Figs. 1–5, 7, 9–11, 13, S16 | figures/, data for main figures/ |
 | [10 build book.py](code/10%20build%20book.py) | Book of mass filters and step-by-step guide | Book of mass filters/ |
 | [11 calculate one filter.py](code/11%20calculate%20one%20filter.py) | One filter for one nucleus, every step shown | screen |
-| [12 independent check.py](code/12%20independent%20check.py) | Recalculates 185,702 values from the original mass tables with separate code | results/independent check.txt |
+| [12 independent check.py](code/12%20independent%20check.py) | Recalculates 227,447 values from the original mass tables with separate code | results/independent check.txt |
 | [13 check tables and captions.py](code/13%20check%20tables%20and%20captions.py) | Tables, captions, English against Chinese | screen |
 | [14 write READMEs.py](code/14%20write%20READMEs.py) | These front pages | README files |
 | [restyle.py](code/restyle.py) | Common look: closed frame, ticks inside | used by 2, 3, 7, 9, 10 |
@@ -130,13 +136,14 @@ Each folder has its own README that explains its files.
 | [data for main figures](data%20for%20main%20figures/README.md) | Plotted values of Figs. 1–11, 13, S15, S16 |
 | [data for 3D figures](data%20for%203D%20figures/README.md) | Plotted values of Figs. 12, S1–S14, S21–S24 |
 | [data for published cases](data%20for%20published%20cases/README.md) | Plotted values of Figs. S17–S20, S25, S26 |
+| [data for the whole chart](data%20for%20the%20whole%20chart/README.md) | Plotted values of Figs. S27–S31, every nuclide |
 | [inputs](inputs/README.md) | Input tables prepared for the programs |
 | [results](results/README.md) | Results of the statistics and checks |
 | [text](text/README.md) | Text blocks of the papers, book and guide |
 
 ## Checks
 
-- Every filter value, uncertainty and model value in the figures was recalculated from the original mass tables with separate code: 185,702 values, no difference beyond rounding ([report](results/independent%20check.txt)).
+- Every filter value, uncertainty and model value in the figures was recalculated from the original mass tables with separate code: 227,447 values, no difference beyond rounding ([report](results/independent%20check.txt)).
 - 412 numbers in the text and 542 in tables and captions agree with the data. English and Chinese contain the same numbers.
 - The formulas in the book pass 76 checks ([list](Book%20of%20mass%20filters/checks.txt)).
 - ⁸⁰Zr is taken from AME2026 only.

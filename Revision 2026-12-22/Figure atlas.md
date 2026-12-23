@@ -43,6 +43,11 @@ Every figure of the 22 December revision with caption, script, data and command.
 | [S24](#figure-s24) | [2 plot 3D examples.py](code/2%20plot%203D%20examples.py) | [data for 3D figures/S24.csv](data%20for%203D%20figures/S24.csv) | `python "2 plot 3D examples.py" S24` |
 | [S25](#figure-s25) | [7 plot published cases.py](code/7%20plot%20published%20cases.py) | [data for published cases/S25.csv](data%20for%20published%20cases/S25.csv) | `python "7 plot published cases.py" S25` |
 | [S26](#figure-s26) | [7 plot published cases.py](code/7%20plot%20published%20cases.py) | [data for published cases/S26.csv](data%20for%20published%20cases/S26.csv) | `python "7 plot published cases.py" S26` |
+| [S27](#figure-s27) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S27.csv](data%20for%20the%20whole%20chart/S27.csv) | `python "16 plot chart of nuclides.py" S27` |
+| [S28](#figure-s28) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S28.csv](data%20for%20the%20whole%20chart/S28.csv) | `python "16 plot chart of nuclides.py" S28` |
+| [S29](#figure-s29) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S29.csv](data%20for%20the%20whole%20chart/S29.csv) | `python "16 plot chart of nuclides.py" S29` |
+| [S30](#figure-s30) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S30.csv](data%20for%20the%20whole%20chart/S30.csv) | `python "16 plot chart of nuclides.py" S30` |
+| [S31](#figure-s31) | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | [data for the whole chart/S31.csv](data%20for%20the%20whole%20chart/S31.csv) | `python "16 plot chart of nuclides.py" S31` |
 
 ## Figure 1
 
@@ -433,3 +438,53 @@ Model errors for the published cases. (a) AME2026 value and model minus AME2026,
 已发表实例的模型误差。(a) AME2026 数值以及模型减 AME2026，单位为 keV，红色为高估，蓝色为低估，浅黄色为接近零。(b) 同一差值的绝对值，采用对数坐标，虚线标出 100 keV。上标 oo 表示[eq:voo]。质量取自文献，模型取自文献。自上而下以空白分隔的四组依次为壳隙、形变开始处的 $\delta_{2n}$、$\delta V_{pn}$ 和 $\Delta^{(3)}_n$。
 
 Script: [7 plot published cases.py](code/7%20plot%20published%20cases.py) · Data: [data for published cases/S26.csv](data%20for%20published%20cases/S26.csv) · PDF: [S26.pdf](manuscript/EN/figures/S26.pdf)
+
+## Figure S27
+
+![Figure S27](figure%20previews/Figure%20S27.png)
+
+Shell gaps on the whole chart after subtraction of the liquid drop LD9. (a) Neutron gap $\delta_{2n}$. (b) Proton gap $\delta_{2p}$. Red marks a gap larger than LD9, blue a smaller one and pale yellow a difference near zero. Colors scale as $\operatorname{arsinh}(x/300\,\mathrm{keV})$. Gray marks nuclei listed in AME2026 for which the quantity has no fully measured input. Numbered dashed lines outside the chart mark closed shells. Teal frames show the regions magnified in the insets, where black lines enclose the numbered columns and rows with the line styles of [app:three]. Masses.
+
+减去液滴 LD9 后整个核素图上的壳隙。(a) 中子壳隙 $\delta_{2n}$。(b) 质子壳隙 $\delta_{2p}$。红色表示壳隙大于 LD9，蓝色表示小于，浅黄色表示接近零。颜色按 $\operatorname{arsinh}(x/300\,\mathrm{keV})$ 标度。灰色表示 AME2026 所列但该量缺少完整实测输入的核。图外带数字的虚线标出闭壳。青色方框为插图所放大的区域，插图中的黑线框出带数字的列和行，线型规则同附录[app:three]。质量取自文献。
+
+Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S27.csv](data%20for%20the%20whole%20chart/S27.csv) · PDF: [S27.pdf](manuscript/EN/figures/S27.pdf)
+
+## Figure S28
+
+![Figure S28](figure%20previews/Figure%20S28.png)
+
+Landscapes of the whole chart. (a) $\delta_{2n}$ minus LD9 for $Z\ge10$, with the colors of [fig:S27]. Heights are cut at $-1500$ and 5000 keV, which affects $37$ columns. (b) $\delta V_{pn}$ for $Z\ge16$ on a logarithmic color scale, with heights cut at 2000 keV ($3$ columns). Heights are linear. Dashed lines in the base plane mark $N=50$, 82 and 126. Masses.
+
+整个核素图的立体图。(a) $Z\ge10$ 的 $\delta_{2n}$ 减 LD9，颜色同[fig:S27]。高度截断于 $-1500$ 和 5000 keV，涉及 $37$ 个柱。(b) $Z\ge16$ 的 $\delta V_{pn}$，颜色为对数标度，高度截断于 2000 keV（$3$ 个柱）。高度为线性标度。底面上的虚线标出 $N=50$、82 和 126。质量取自文献。
+
+Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S28.csv](data%20for%20the%20whole%20chart/S28.csv) · PDF: [S28.pdf](manuscript/EN/figures/S28.pdf)
+
+## Figure S29
+
+![Figure S29](figure%20previews/Figure%20S29.png)
+
+Pairing and proton–neutron interaction on the whole chart. (a) $\Delta^{(3)}_n$ for $Z\ge2$. (b) $\delta V_{pn}$ in the two-step form. Color scales are logarithmic. Gray marks nuclei listed in AME2026 for which the quantity has no fully measured input. Numbered dashed lines outside the chart mark closed shells. Teal frames show the regions magnified in the insets, where black lines enclose the numbered columns and rows with the line styles of [app:three]. Masses.
+
+整个核素图上的配对和质子–中子相互作用。(a) $Z\ge2$ 的 $\Delta^{(3)}_n$。(b) 两步形式的 $\delta V_{pn}$。颜色为对数标度。灰色表示 AME2026 所列但该量缺少完整实测输入的核。图外带数字的虚线标出闭壳。青色方框为插图所放大的区域，插图中的黑线框出带数字的列和行，线型规则同附录[app:three]。质量取自文献。
+
+Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S29.csv](data%20for%20the%20whole%20chart/S29.csv) · PDF: [S29.pdf](manuscript/EN/figures/S29.pdf)
+
+## Figure S30
+
+![Figure S30](figure%20previews/Figure%20S30.png)
+
+Changes from AME2020 to AME2026. (a) Change of the mass excess divided by the AME2020 uncertainty. Names mark $Z\ge20$ nuclei with a change above six standard deviations. (b) Ratio of the AME2026 to the AME2020 uncertainty on a logarithmic scale. Values above 1 have the color of 1. Black marks nuclei without a measured mass in AME2020. Gray marks extrapolated masses and masses without a stated uncertainty. Numbered dashed lines outside the chart mark closed shells. Masses.
+
+AME2020 至 AME2026 的变化。(a) 质量过剩的变化除以 AME2020 不确定度。标出名称的是 $Z\ge20$ 且变化超过六倍标准差的核。(b) AME2026 与 AME2020 不确定度之比，对数标度，大于 1 的值与 1 同色。黑色表示在 AME2020 中没有实测质量的核。灰色表示外推质量和未给出不确定度的质量。图外带数字的虚线标出闭壳。质量取自文献。
+
+Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S30.csv](data%20for%20the%20whole%20chart/S30.csv) · PDF: [S30.pdf](manuscript/EN/figures/S30.pdf)
+
+## Figure S31
+
+![Figure S31](figure%20previews/Figure%20S31.png)
+
+Error of the neutron shell gap on the whole chart, model minus AME2026, for (a) WS4, (b) HFB-27, (c) FRDM-2012 and (d) BSkG4. Red marks an overestimate, blue an underestimate and pale yellow a difference near zero. Colors scale as $\operatorname{arsinh}(x/200\,\mathrm{keV})$. Each panel gives the rms deviation for $Z\ge8$. Gray marks nuclei listed in AME2026 for which the quantity has no fully measured input. Numbered dashed lines outside the chart mark closed shells. Masses.
+
+整个核素图上中子壳隙的误差，即模型减 AME2026：(a) WS4，(b) HFB-27，(c) FRDM-2012，(d) BSkG4。红色为高估，蓝色为低估，浅黄色为接近零。颜色按 $\operatorname{arsinh}(x/200\,\mathrm{keV})$ 标度。各图给出 $Z\ge8$ 的均方根偏差。灰色表示 AME2026 所列但该量缺少完整实测输入的核。图外带数字的虚线标出闭壳。质量取自文献。
+
+Script: [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) · Data: [data for the whole chart/S31.csv](data%20for%20the%20whole%20chart/S31.csv) · PDF: [S31.pdf](manuscript/EN/figures/S31.pdf)

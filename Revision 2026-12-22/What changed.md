@@ -20,7 +20,7 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 11. **Book and step-by-step guide · 手册与逐步指南.** 16 filters derived one by one, each with a worked AME2026 example, plus 8 exercises. 76 checks of the formulas and values run before the book is built ([list](Book%20of%20mass%20filters/checks.txt)). 逐一推导 16 个滤波量，各附 AME2026 算例，另有 8 道习题；生成前自动完成 76 项检验。
 
 12. **Captions (23 December) · 图注.** Every line, band, frame and symbol is now explained, with the neutron or proton number of each dashed line. Corrected: the caption of Fig. 9 gave the meaning of the colours in (a) for (b) as well. American spelling throughout. 逐一说明图中的线条、阴影带、方框和符号，并给出各虚线对应的中子数或质子数。更正：图 9 图注原把 (a) 的颜色含义也用于 (b)。
-13. **Independent check (23 December) · 独立核对.** 185,702 plotted and tabulated values recalculated from the original mass tables with separate code. One correction: in Fig. S12 (d) the local peak or dip was formed before subtracting LD9, now after (change below 0.9 keV). The data files of Figs. 6 and 8 were missing and are added. 用独立代码由原始质量表重算 185702 个值。一处更正：图 S12 (d) 的局部峰谷现于扣除 LD9 后计算（变化小于 0.9 keV）。补上图 6、图 8 的数据文件。
+13. **Independent check (23 December) · 独立核对.** 227,447 plotted and tabulated values recalculated from the original mass tables with separate code. One correction: in Fig. S12 (d) the local peak or dip was formed before subtracting LD9, now after (change below 0.9 keV). The data files of Figs. 6 and 8 were missing and are added. 用独立代码由原始质量表重算 227447 个值。一处更正：图 S12 (d) 的局部峰谷现于扣除 LD9 后计算（变化小于 0.9 keV）。补上图 6、图 8 的数据文件。
 
 14. **Book extended (23 December) · 手册扩充.** For each of the 16 filters: a figure with three chains (1D), columns (3D) and a nuclide chart with printed values (2D), the calculation in steps, and three to six explained cases with values. New chapters: five complete chains (Ca, Zr, Sn, Sm, Pb), typical sizes of the effects, required mass precision. 每个滤波量新增三条链（一维）、柱状图（三维）和标有数值的核素图（二维）、分步计算及三至六个带数值的实例说明。新增章节：五条完整的链（Ca、Zr、Sn、Sm、Pb）、效应的典型大小、所需质量精度。
 
@@ -43,6 +43,13 @@ Base text: the 20 December submission, with the author block, shorter abstract a
     N = 100 was proposed from level energies ([Patel 2014](https://doi.org/10.1103/PhysRevLett.113.262502)), but the JYFLTRAP masses do not support it ([Vilén 2018](https://doi.org/10.1103/PhysRevLett.120.262701)). In AME2026 the gap peaks at N = 97–99 instead, near the N = 98 of [Hartley 2018](https://doi.org/10.1103/PhysRevLett.120.182502). Appendix S1 gives the values. Both new references are cited there.
 
 17. **Error bars (23 December) · 误差棒.** Values and lengths did not change. In some panels one half of a bar was hidden by the connecting line or by the AME2020 square, for example Sc at N = 34 in Fig. S17 (d), 1517 ± 186 keV, so it looked one-sided. Bars now have caps and lie over the line, and an AME2020 square stands slightly to the right where a bar is longer than the symbol. [15 check error bars.py](code/15%20check%20error%20bars.py) measures every bar ([report](results/error%20bars.txt)). Bootstrap intervals (Figs. 2, 8 and S15) may be asymmetric, and the captions say so. 数值与长度未变。个别误差棒的一半曾被连线或 AME2020 方块遮挡而显得不对称，现已改为可见。仅自助法区间（图 2、8、S15）可以不对称，图注已注明。
+18. **Whole chart of nuclides · 整个核素图.** Five new figures with the text in Appendix S4, drawn by script 16. 新增五幅图，由脚本 16 绘制。
+    - S27: neutron and proton shell gaps minus the liquid drop, with eight magnified regions. 中子和质子壳隙减液滴，含八个放大区域。
+    - S28: the same landscape in 3D, with δVpn. 三维图及 δVpn。
+    - S29: Δ³ and δVpn, with eight magnified regions. Δ³ 和 δVpn，含八个放大区域。
+    - S30: what AME2026 changed: shifts, uncertainties and new masses. AME2026 的变化：质量移动、不确定度和新质量。
+    - S31: errors of the four models in δ2n. 四个模型的 δ2n 误差。
+    - Fig. 3: larger panels and less empty space, same data and limits. 图 3 各分图放大，数据和范围不变。
 
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |
