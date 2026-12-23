@@ -22,6 +22,7 @@ S26=(r"White gaps separate, from top to bottom, shell gaps, $\delta_{2n}$ at the
 SWAP=dict(EN=[
 ("Dashed lines mark the neutron numbers discussed in the text.","Dashed vertical lines mark, from the left column to the right, $N=28$, 32, 34; 40, 50; 50, 56, 60; 82; 82, 90; and 126. Of these, 28, 50, 82 and 126 are shell closures, 32, 34, 40 and 56 are subshell gaps seen in particular chains, and 60 and 90 mark the onset of deformation."),
 ("Vertical dashed lines at magic neutron numbers run between columns in (b,c).","Dashed lines mark the magic numbers 8, 20, 28, 50, 82 and 126 of neutrons (vertical) and of protons up to 82 (horizontal). The vertical ones run between columns in (b,c)."),
+("Red denotes positive values and blue negative values. Only the colors saturate,","Red denotes positive and blue negative values, pale yellow values near zero. The color scale is an inverse hyperbolic sine, nearly linear below 100~keV and logarithmic above, so that small values stay visible. Only the colors saturate,"),
 ("Blue and orange denote even and odd $Z$, circles and squares even and odd $N$. Points show central values.","In (a) blue and orange denote even and odd $Z$, circles and squares even and odd $N$, and points show central values. In (b) black bars give the fraction, blue bars the correlation and orange bars the partial correlation. The dotted line marks the fraction 0.5 expected without a preferred sign. Solid lines mark zero."),
 ("Guides mark 126 in (b) and 90 in (c)--(f)","Dashed lines mark $N=126$ in (b) and $N=90$ in (c)--(f)"),
 ("The $\\pm2$ guides apply only to $z_{\\rm sys}$.","The dotted lines at $\\pm2$ are the screening threshold and apply only to $z_{\\rm sys}$."),
@@ -29,6 +30,7 @@ SWAP=dict(EN=[
 ],ZH=[
 ("虚线标示正文中讨论的中子数。","竖直虚线从左列到右列依次位于 $N=28$、32、34；40、50；50、56、60；82；82、90；126。其中 28、50、82 和 126 为壳闭合，32、34、40 和 56 为仅见于个别链的次壳隙，60 和 90 为形变开始处。"),
 ("中子幻数处的竖虚线在（b、c）中位于两列之间。","虚线标出中子幻数（竖直）8、20、28、50、82、126 和至 82 为止的质子幻数（水平），其中竖直虚线在（b、c）中位于两列之间。"),
+("红、蓝分别表示正、负值。","红、蓝分别表示正、负值，浅黄色表示接近零。色标为反双曲正弦，100~keV 以下近似线性，以上近似对数，使小数值也清晰可见。"),
 ("蓝、橙分别表示偶、奇 $Z$，圆和方形分别表示偶、奇 $N$。点为中心值。","（a）中蓝、橙分别表示偶、奇 $Z$，圆和方形分别表示偶、奇 $N$，点为中心值。（b）中黑色柱为所占比例，蓝色柱为相关系数，橙色柱为偏相关系数，点线为符号无偏向时的预期比例 0.5。实线为零线。"),
 ("竖线在（b）中位于 126，在（c）至（f）中位于 90","竖直虚线在（b）中位于 $N=126$，在（c）至（f）中位于 $N=90$"),
 ("$\\pm2$ 阈值线仅适用于 $z_{\\rm sys}$。","$\\pm2$ 处的点线为筛选阈值，仅适用于 $z_{\\rm sys}$。"),

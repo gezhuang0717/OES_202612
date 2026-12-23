@@ -160,7 +160,7 @@ cd "../Revision 2026-12-22/code"
 | $Z$、$N$ 范围 | 脚本 2 的 `Z=(a,b)`、`N=(a,b)` |
 | (e)、(f) 中的两条链 | 脚本 2 的 `pick` |
 | 模型颜色 | 脚本 2 的 `MODEL` |
-| 色图 | 脚本 2 的 `PAL`、`DIV`、`DEP` |
+| 色图 | `colors.py` 中的 `PAL`、`DIV`、`DEP`，用于全部核素图 |
 | 坐标轴名称和标题 | `set_xlabel`、`set_ylabel`、`set_title` |
 | 三维图视角 | `view_init(仰角, 方位角)` |
 | 尺寸 | `figsize`，单位英寸 |

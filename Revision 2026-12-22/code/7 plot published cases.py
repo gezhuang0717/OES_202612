@@ -117,7 +117,7 @@ def S26(check,style='pm'):
     R=Rec();nm={'gap':r'$\delta_{2n}$','oo':r'$\delta V_{pn}^{\rm oo}$','Vpn':r'$\delta V_{pn}$','D3':r'$\Delta^{(3)}_n$'};K=list(MODEL)
     E=np.array([R.get('a',f,[(Z,N)],'AME2026') for f,Z,N in C])[:,:,0]   # value and uncertainty
     M=np.array([[R.get('a',f,[(Z,N)],k)[0][0] for k in K] for f,Z,N in C])-E[:,:1]
-    fig=plt.figure(figsize=(7.2,6.4));ax=fig.add_axes([.34,.06,.40,.885]);n=mpl.colors.AsinhNorm(200,vmin=-2000,vmax=2000);cm=P['DIV'];ax.imshow(M,cmap=cm,norm=n,aspect='auto')
+    fig=plt.figure(figsize=(7.2,6.8));ax=fig.add_axes([.34,.105,.40,.84]);n=mpl.colors.AsinhNorm(200,vmin=-2000,vmax=2000);cm=P['DIV'];ax.imshow(M,cmap=cm,norm=n,aspect='auto')
     for i in range(len(C)):
         for j in range(4):
             c=cm(n(M[i,j]));ax.text(j,i,f'{M[i,j]:+.0f}'.replace('-','\u2212'),ha='center',va='center',fontsize=7.5,color='white' if np.dot(c[:3],[.299,.587,.114])<.5 else 'black')
@@ -125,10 +125,13 @@ def S26(check,style='pm'):
     ax.text(-.6,-.75,'AME2026',ha='right',va='bottom',fontsize=7.5);ax.set_xticks(range(4),K);ax.xaxis.tick_top();ax.set_yticks([]);ax.tick_params(length=0);ax.spines[:].set_visible(False)
     for i in (10.5,13.5,20.5):ax.axhline(i,color='white',lw=4)
     ax.set_xticks(np.arange(-.5,4),minor=True);ax.set_yticks(np.arange(-.5,len(C)),minor=True);ax.grid(which='minor',color='white',lw=1);ax.tick_params(which='minor',length=0)
-    b=fig.add_axes([.81,.06,.17,.885],sharey=ax);rm=np.abs(M);y=np.arange(len(C))                     # size of the errors relative to the measured value
-    for j,k in enumerate(K):b.plot(rm[:,j],y,ls='',marker=MODEL[k][2],color=MODEL[k][0],ms=3.6,mew=0,label=k)
-    b.set_xscale('symlog',linthresh=10);b.set_xlim(0,4000);b.set_xticks([0,10,100,1000],['0','10','100','1000']);b.axvspan(0,100,color='#e9ecee',zorder=0);b.set_ylim(len(C)-.5,-.5);b.tick_params(left=False,labelleft=False);closed(b);b.tick_params(left=False,right=False);b.set_xlabel('|model $-$ exp.| (keV)',labelpad=1);b.legend(loc='lower center',bbox_to_anchor=(.45,1.0),ncol=2,fontsize=7,frameon=False,handletextpad=.1,columnspacing=.6)
-    fig.text(.08,.962,'(a)',size=9);fig.text(.765,.93,'(b)',size=9);done(fig,R,'S26' if style=='pm' else 'S26_parentheses',check)
+    b=fig.add_axes([.785,.105,.20,.84],sharey=ax);rm=np.abs(M);y=np.arange(len(C))                     # size of the errors relative to the measured value
+    for j,k in enumerate(K):b.plot(rm[:,j],y,ls='',marker=MODEL[k][2],color=MODEL[k][0],ms=4.4,mew=0,label=k,zorder=3,clip_on=False)
+    b.set_xscale('log');b.set_xlim(.4,6000);b.set_xticks([1,10,100,1000],['1','10','100','1000']);b.xaxis.set_minor_locator(mpl.ticker.LogLocator(subs=range(2,10)));b.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
+    assert rm.min()>.5 and rm.max()<6000
+    for i in y:b.axhline(i,color='#d5dadd',lw=.5,zorder=0)
+    b.axvline(100,color='#6f757a',lw=.8,ls='--',zorder=1);b.set_ylim(len(C)-.5,-.5);b.tick_params(left=False,labelleft=False);closed(b);b.tick_params(which='both',left=False,right=False);b.set_xlabel('|model $-$ exp.| (keV)',labelpad=1);b.legend(loc='lower center',bbox_to_anchor=(.45,1.0),ncol=2,fontsize=7,frameon=False,handletextpad=.1,columnspacing=.6)
+    fig.text(.08,.962,'(a)',size=9);fig.text(.745,.962,'(b)',size=9);cb=fig.colorbar(mpl.cm.ScalarMappable(norm=n,cmap=cm),cax=fig.add_axes([.34,.062,.40,.012]),orientation='horizontal',extend='both');cb.set_ticks([-2000,-500,-100,0,100,500,2000]);cb.ax.xaxis.set_major_formatter(mpl.ticker.StrMethodFormatter('{x:g}'));cb.ax.minorticks_off();cb.ax.tick_params(labelsize=7,length=2,pad=1.5);cb.outline.set_linewidth(.5);cb.set_label('model $-$ exp. (keV)',labelpad=1);done(fig,R,'S26' if style=='pm' else 'S26_parentheses',check)
     if style=='pm':S26(check,'paren')
 def main(names=(),check=None):
     for n,f in (('S17',S17),('S18',S18),('S19',S19),('S20',S20),('S25',S25),('S26',S26)):

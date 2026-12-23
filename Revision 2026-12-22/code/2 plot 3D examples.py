@@ -4,7 +4,7 @@ Run:  python "2 plot 3D examples.py"          all figures
       python "2 plot 3D examples.py" S06      one figure
 Output: ../figures/S01.pdf ... and ../data for 3D figures/S01.csv ...
 Every figure shows the same quantity in several styles: (a) columns, (b) one ridge per chain, (c) map with the
-critical points named, (d) local peak or dip: value minus the mean of the two same-parity neighbours, (e,f) two chains with the four mass
+critical points framed and named beside the map, (d) local peak or dip: value minus the mean of the two same-parity neighbours, (e,f) two chains with the four mass
 models, (g,h) model minus AME2026.
 How to change a figure: edit its line in CASES below (region, highlighted chains, colour width w, ticks).
 Colours: PAL (one palette per quantity), DIV (signed values), DEP (departure map), MODEL (the four models)."""
@@ -76,12 +76,9 @@ CASES=dict(
  K90=dict(f='K',Z=(54,66),N=(86,96),pick=(56,62),guide=[90]))      # main-text Fig. 12, English and Chinese
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from restyle import closed
-INK='black';DIV=LinearSegmentedColormap.from_list('div',['#123b78','#1976b5','#70b8db','#f6f7f5','#f8b37c','#de552e','#981937'])
-PAL={'D3':['#fff4d6','#fdcf6f','#f58b3a','#d13b55','#7b2382','#2c1258'],'gap':['#fbf7cf','#cfe07a','#6dbb6c','#1f8f83','#1d5a7a','#2b2355'],'Vpn':['#fdf0e8','#fbc0a4','#f0707f','#b9328d','#5c1b7c','#280f45']}
-PAL={k:LinearSegmentedColormap.from_list(k,v) for k,v in PAL.items()}
-DEP=LinearSegmentedColormap.from_list('dep',['#4a1470','#9a5bb0','#d9c1e0','#f7f7f5','#bfe0b8','#4da35a','#0d4f25'])
+INK='black';from colors import DIV,PAL,DEP
 MODEL={'WS4':('#0072B2',(0,(4,1.5)),'^'),'HFB-27':('#D55E00',(0,(1,1.2)),'v'),'FRDM-2012':('#009E73','-.','D'),'BSkG4':('#CC79A7',(0,(6,1.5,1,1.5)),'P')}
-mpl.rcParams.update({'font.size':7.5,'font.family':'DejaVu Sans','mathtext.fontset':'dejavusans','axes.labelcolor':INK,'text.color':INK,'xtick.color':INK,'ytick.color':INK,'axes.edgecolor':INK,'axes.linewidth':.6,'pdf.fonttype':42,'xtick.major.width':.6,'ytick.major.width':.6,'axes.labelsize':8})
+mpl.rcParams.update({'font.size':7.5,'font.family':'DejaVu Sans','mathtext.fontset':'dejavusans','axes.labelcolor':INK,'text.color':INK,'xtick.color':INK,'ytick.color':INK,'axes.edgecolor':INK,'axes.linewidth':.6,'pdf.fonttype':42,'hatch.linewidth':.4,'hatch.color':'#a9afb4','xtick.major.width':.6,'ytick.major.width':.6,'axes.labelsize':8})
 filters=pd.read_csv(R/'UQ/data/filters.csv')
 def table(c):
     f=c['f'];rows=[]
@@ -133,34 +130,39 @@ def draw(name,c,check=None,lang='EN'):
                 for _,g in q.groupby((q.x.diff()!=1).cumsum()):
                     if len(g)<2:continue
                     P=[(g.x.iloc[0],z,0),*zip(g.x,g.y,g.plotted_keV),(g.x.iloc[-1],z,0)]
-                    a.add_collection3d(Poly3DCollection([P],fc='#ffd98f' if main else '#fbfbfa',ec='none',alpha=.92 if main else .8,zorder=10+2*o))
+                    a.add_collection3d(Poly3DCollection([P],fc='#ffc966' if main else '#eef0f1',ec='none',alpha=.55 if main else .30,zorder=10+2*o))
                     S=np.array(list(zip(g.x,g.y,g.plotted_keV)));seg=np.stack([S[:-1],S[1:]],1)
                     a.add_collection3d(Line3DCollection(seg,colors=cmap(norm((S[:-1,2]+S[1:,2])/2)) if not main else [INK]*len(seg),lw=1.5 if main else 1.1,zorder=11+2*o))
         a.set(xlim=(x0,x1),ylim=(y0,y1),zlim=(lo-(pad if lo<0 else 0),hi+pad),zticks=ticks(lo,hi))
-        a.xaxis.set_major_locator(I(5));a.yaxis.set_major_locator(I(5));a.tick_params(pad=-1.5,labelsize=7);a.set_xlabel(xl,labelpad=-3);a.set_ylabel(yl,labelpad=-3);a.set_zlabel(lab+' (keV)',labelpad=1)
+        a.xaxis.set_major_locator(I(5));a.yaxis.set_major_locator(I(5));a.tick_params(pad=-1.5,labelsize=7);a.tick_params(axis='z',pad=1.5);a.set_xlabel(xl,labelpad=-3);a.set_ylabel(yl,labelpad=-3);a.set_zlabel(lab+' (keV)',labelpad=2.5)
     w=d.departure_keV.abs().max();dn=AsinhNorm(.1*w,vmin=-w,vmax=w)
     for k,(left,col,nm,cm,t) in enumerate(((.075,'plotted_keV',norm,cmap,lab+' (keV)'),(.565,'departure_keV',dn,DEP,TEXT[lang][0]))):   # (c) values, (d) departures
-        b=fig.add_axes([left,.415,.355,.25]);b.set(xlim=(x0,x1),ylim=(y0,y1),ylabel=yl);b.set_xlabel(xl,labelpad=1)
+        b=fig.add_axes([left,.415,.290,.25]);b.set(xlim=(x0,x1),ylim=(y0,y1),ylabel=yl);b.set_xlabel(xl,labelpad=1)
         for e in d.itertuples():
-            q=getattr(e,col);b.add_patch(Rectangle((e.x-.5,e.y-.5),1,1,fc=cm(nm(q)) if q==q else '#e3e5e7',ec='white',lw=.35))
+            q=getattr(e,col);b.add_patch(Rectangle((e.x-.5,e.y-.5),1,1,fc=cm(nm(q)),ec='white',lw=.35) if q==q else Rectangle((e.x-.5,e.y-.5),1,1,fc='white',ec='#a9afb4',lw=.35,hatch='//////'))   # hatched: a neighbor is missing
         b.xaxis.set_major_locator(I(7));b.yaxis.set_major_locator(I(7));closed(b)
         for g in c['guide']:b.axvline(g,color=INK,ls=(0,(3,3)),lw=.7)
         if c.get('diag'):
             for s,ls in ((0,'-'),(4,(0,(1,1.5)))):q=np.array([max(x0,y0+s),min(x1,y1+s)]);b.plot(q,q-s,color=INK,lw=.75,ls=ls)
         for z in c['pick']:q=d[d.y==z];b.add_patch(Rectangle((q.x.min()-.5,z-.5),q.x.max()-q.x.min()+1,1,ec=INK,fc='none',lw=.9))
         for i in crit:b.add_patch(Rectangle((d.x[i]-.5,d.y[i]-.5),1,1,ec='#00c2d1',fc='none',lw=1.5,zorder=5))
-        if k==0:                                    # names in the empty corners: left column of text outside the data
-            for r,i in enumerate(sorted(crit,key=lambda i:-d.y[i])):
-                nuc=f"$^{{{int(d.Z[i]+d.N[i])}}}${EL[int(d.Z[i])]}" if not (half or f=='G') else f"{EL[int(d.Z[i])]}, {d.x[i]:g}"
-                b.annotate(nuc,(d.x[i],d.y[i]),xytext=(9 if d.x[i]<x0+2 else -7 if d.x[i]>x1-2 else 0,8 if d.y[i]<y1-2 else -8),textcoords='offset points',ha='center',va='center',fontsize=7,zorder=7,bbox=dict(boxstyle='round,pad=.12',fc='white',ec='#00c2d1',lw=.6,alpha=.93))
-        cb=fig.colorbar(mpl.cm.ScalarMappable(norm=nm,cmap=cm),cax=fig.add_axes([left+.365,.415,.011,.25]),extend='both' if k==0 and not signed else 'neither')
+        # names stand outside the map, level with their cells, so that they cover nothing
+        o=sorted(crit,key=lambda i:(d.y[i],-d.x[i]));fr=[(d.y[i]-y0)/(y1-y0) for i in o];at=list(fr);gap=.075
+        for _ in range(200):
+            for r in range(len(at)-1):
+                if at[r+1]-at[r]<gap-1e-6:e=(gap-at[r+1]+at[r])/2;at[r]-=e;at[r+1]+=e
+            at=[min(.97,max(.03,q)) for q in at]
+        for i,q,u in zip(o,fr,at):
+            nuc=f"$^{{{int(d.Z[i]+d.N[i])}}}${EL[int(d.Z[i])]}" if not (half or f=='G') else f"{EL[int(d.Z[i])]}, {d.x[i]:g}"
+            b.plot([1.004,1.034],[q,u],transform=b.transAxes,color='#00a7b5',lw=1,clip_on=False);b.text(1.05,u,nuc,transform=b.transAxes,ha='left',va='center',fontsize=6.6)
+        cb=fig.colorbar(mpl.cm.ScalarMappable(norm=nm,cmap=cm),cax=fig.add_axes([left+.372,.415,.011,.25]),extend='both' if k==0 and not signed else 'neither')
         if isinstance(nm,AsinhNorm):
             m=nm.vmax;q=[x for x in (20,50,100,200,500,1000,2000,5000) if .06*m<x<.97*m][::2][-3:];cb.set_ticks([-x for x in q[::-1]]+[0]+q);cb.ax.yaxis.set_major_formatter(mpl.ticker.StrMethodFormatter('{x:g}'));cb.ax.minorticks_off()
         else:cb.ax.yaxis.set_major_locator(mpl.ticker.MaxNLocator(5))
-        cb.outline.set_linewidth(.4);cb.ax.tick_params(labelsize=7,pad=1,length=2);cb.ax.set_title('keV',fontsize=7,pad=3);b.set_title(t.replace(' (keV)',''),loc='left',fontsize=8,pad=3)
+        cb.outline.set_linewidth(.4);cb.ax.tick_params(labelsize=7,pad=1,length=2);cb.ax.set_title('keV',fontsize=7,pad=6);b.set_title(t.replace(' (keV)',''),loc='left',fontsize=8,pad=5)
     for j,z in enumerate(c['pick']):                # (e,f) chains, (g,h) model minus AME2026
         q=d[d.y==z].sort_values('x').set_index('x');q=q.reindex(np.arange(q.index.min(),q.index.max()+.1))
-        g=fig.add_axes([.085+.49*j,.212,.415,.145]);h=fig.add_axes([.085+.49*j,.078,.415,.115],sharex=g)
+        g=fig.add_axes([.085+.49*j,.223,.415,.137]);h=fig.add_axes([.085+.49*j,.078,.415,.115],sharex=g)
         for u in (g,h):
             for m in c['guide']:
                 if q.index.min()-1<=m<=q.index.max()+1:u.axvline(m,ls='--',lw=.6,c='#8a8f94')
@@ -176,9 +178,9 @@ def draw(name,c,check=None,lang='EN'):
         n=q.index[q.named_in_map==True];g.plot(n,q.plotted_keV[n],ls='',marker='o',ms=6.5,mfc='none',mec='#00a7b5',mew=1.4,zorder=5)
         g.margins(x=.03,y=.1);h.margins(y=.1);g.xaxis.set_major_locator(I(8));g.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4));h.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4));g.tick_params(labelbottom=False);h.set_xlabel(xl,labelpad=1.5)
         if j==0:g.set_ylabel(lab+(' (keV)' if not c.get('minus') else ''),labelpad=1,fontsize=7.5);h.set_ylabel(TEXT[lang][1],labelpad=1,fontsize=7);H=g.get_legend_handles_labels()
-        g.set_title(f'$N={z}$' if prot else f'{EL[z]} ($Z={z}$)',loc='right',fontsize=8,pad=2)
+        g.set_title(f'$N={z}$' if prot else f'{EL[z]} ($Z={z}$)',loc='right',fontsize=8,pad=2);g.set_title('('+'ef'[j]+')',loc='left',fontsize=9,pad=4);h.set_title('('+'gh'[j]+')',loc='left',fontsize=9,pad=4)
     o=[H[1].index(k) for k in ('AME2026','AME2020',*MODEL)];fig.legend([H[0][i] for i in o],[H[1][i] for i in o],loc='lower center',bbox_to_anchor=(.5,-.006),ncol=6,frameon=False,fontsize=7.5)
-    for t,x,y in (('a',.012,.975),('b',.515,.975),('c',.012,.668),('d',.512,.668),('e',.03,.361),('f',.527,.361),('g',.03,.196),('h',.527,.196)):fig.text(x,y,f'({t})',size=9)
+    for t,x,y in (('a',.012,.975),('b',.515,.975),('c',.012,.668),('d',.512,.668)):fig.text(x,y,f'({t})',size=9)
     fig.savefig(FIG/(name+(f'_{lang}' if name=='K90' else '')+'.pdf'))
     if check:check(fig,name)
     plt.close(fig)

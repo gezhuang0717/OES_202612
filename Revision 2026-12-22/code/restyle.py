@@ -18,6 +18,14 @@ def closed(ax,lw=.8):
     ax.spines[:].set_visible(True);ax.spines[:].set_color('black');ax.spines[:].set_linewidth(lw)
     ax.tick_params(which='both',direction='in',top=True,right=True,color='black',width=.7*lw);ax.tick_params(which='major',length=3)
 def restyle(fig,name=''):
+    if name.startswith('figJ7_recent'):                 # Fig. 11(b): room for the legend, and the guide line ends above it
+        a=fig.axes[1];a.set_ylim(-2050,1100);a.set_yticks([-1000,0,1000]);[l.set_ydata([.36,1]) for l in a.lines if list(l.get_xdata())==[126,126]]
+    if name.startswith('fig2_maps'):                    # Fig. 3: same limits, arsinh color scale, so that small values are not white
+        import runpy as r;DIV=r.run_path(str(Path(__file__).resolve().parent/'colors.py'))['DIV']
+        for ax in fig.axes:
+            for m in [*ax.collections,*ax.images]:
+                if getattr(m,'colorbar',None) is not None and m.norm.vmin==-m.norm.vmax:
+                    v=m.norm.vmax;m.set_cmap(DIV);m.set_norm(mpl.colors.AsinhNorm(100,vmin=-v,vmax=v));t=[100,300,1000] if v>1000 else [100,int(v)];m.colorbar.set_ticks([-x for x in t[::-1]]+[0]+t);m.colorbar.ax.yaxis.set_major_formatter('{x:g}');m.colorbar.ax.minorticks_off()
     for ax in fig.axes:
         if ax.name=='3d' or ax.get_label()=='<colorbar>' or not ax.axison:continue
         if not all(s.get_visible() for s in ax.spines.values()):closed(ax)

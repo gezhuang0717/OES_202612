@@ -19,6 +19,7 @@ Run every program in this folder, with quotation marks around the name. Install 
 | [13 check tables and captions.py](13%20check%20tables%20and%20captions.py) | Tables, captions, English against Chinese | 核对表格、图注及中英文一致性 | screen |
 | [14 write READMEs.py](14%20write%20READMEs.py) | These front pages | 生成本页及各文件夹说明 | README files |
 | [restyle.py](restyle.py) | Common look: closed frame, ticks inside | 统一样式：封闭边框、内刻度 | used by 2, 3, 7, 9, 10 |
+| [colors.py](colors.py) | Color maps of all nuclide charts | 全部核素图的色标 | used by 2, 7, 10 and restyle.py |
 | [run all.sh](run%20all.sh) | Everything in the right order, about 4 minutes | 按顺序运行全部，约 4 分钟 | all folders |
 | [make Chinese font subset.py](make%20Chinese%20font%20subset.py) | Small Chinese fonts for the TeX files | 供 TeX 使用的中文字体子集 | manuscript/ZH/fonts |
 | [requirements.txt](requirements.txt) | Python packages | Python 软件包 |  |

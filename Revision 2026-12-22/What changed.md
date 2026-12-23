@@ -24,6 +24,13 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 
 14. **Book extended (23 December) · 手册扩充.** For each of the 16 filters: a figure with three chains (1D), columns (3D) and a nuclide chart with printed values (2D), the calculation in steps, and three to six explained cases with values. New chapters: five complete chains (Ca, Zr, Sn, Sm, Pb), typical sizes of the effects, required mass precision. 每个滤波量新增三条链（一维）、柱状图（三维）和标有数值的核素图（二维）、分步计算及三至六个带数值的实例说明。新增章节：五条完整的链（Ca、Zr、Sn、Sm、Pb）、效应的典型大小、所需质量精度。
 
+15. **Maps and labels (23 December) · 核素图与标注.** No values changed. 数值未变。
+    - All 3D figures and Fig. 12: names of the marked nuclei stand at the right edge of the map and no longer cover cells. 核素名称移到图右侧，不再遮挡格点。
+    - All nuclide charts (Figs. 3, 12, S1–S14, S21–S24, S26 and the book): values near zero are pale yellow, no longer white. White means no value, hatching a missing neighbor. 接近零的值为浅黄色，不再为白色；白色表示无数值，斜线表示缺少近邻。
+    - Fig. 3: arsinh color scale with the same limits, so that small values are visible. 色标改为反双曲正弦，上下限不变。
+    - Fig. S26 (b): purely logarithmic axis. The earlier axis was linear below 10 keV and gave 0–10 keV as much room as a decade. (a) now has a color bar. (b) 改为纯对数坐标，(a) 增加色标。
+    - Figs. 8 (a) and 11 (b): the legends no longer cover lines. 图例不再遮挡曲线。
+
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |
 |---|---|---|

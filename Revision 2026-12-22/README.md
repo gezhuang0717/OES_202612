@@ -111,6 +111,7 @@ Run the program in the folder `code`. Add the name in brackets to draw only that
 | [13 check tables and captions.py](code/13%20check%20tables%20and%20captions.py) | Tables, captions, English against Chinese | screen |
 | [14 write READMEs.py](code/14%20write%20READMEs.py) | These front pages | README files |
 | [restyle.py](code/restyle.py) | Common look: closed frame, ticks inside | used by 2, 3, 7, 9, 10 |
+| [colors.py](code/colors.py) | Color maps of all nuclide charts | used by 2, 7, 10 and restyle.py |
 | [run all.sh](code/run%20all.sh) | Everything in the right order, about 4 minutes | all folders |
 
 ## Folders

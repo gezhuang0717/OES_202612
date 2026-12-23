@@ -160,7 +160,7 @@ Script 9 needs a Unix shell: macOS, Linux, or Ubuntu inside Windows. The others 
 | range of $Z$ and $N$ | `Z=(a,b)`, `N=(a,b)` in script 2 |
 | the two chains drawn in panels e and f | `pick` in script 2 |
 | colours of the models | `MODEL` in script 2 |
-| colour maps | `PAL`, `DIV`, `DEP` in script 2 |
+| colour maps | `PAL`, `DIV`, `DEP` in `colors.py`, used by every nuclide chart |
 | axis labels and titles | `set_xlabel`, `set_ylabel`, `set_title` |
 | viewing angle of a 3D panel | `view_init(height, rotation)` |
 | size | `figsize`, in inches |

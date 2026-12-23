@@ -126,6 +126,7 @@ code/7 plot published cases.py,"Draws Figs. S17-S20, S25 and S26",https://github
 code/8 atlas file list and ZIPs.py,"Makes the atlas, this list and the ZIPs",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/8%20atlas%20file%20list%20and%20ZIPs.py
 code/9 draw other main figures.sh,"Draws Figs. 1-5, 7, 9-11, 13 and S16 in the common style",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/9%20draw%20other%20main%20figures.sh
 code/README.md,Guide or note,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/README.md
+code/colors.py,Guide or note,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/colors.py
 code/make Chinese font subset.py,Chinese font subset,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/make%20Chinese%20font%20subset.py
 code/requirements.txt,Python packages needed,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/requirements.txt
 code/restyle.py,Common look and colours of the figures; writes the plotted values,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/restyle.py

@@ -65,7 +65,7 @@ def fig7(zh,check):
     for m in L:
         t=q['tables'][m];a.plot(t['sE'],t['sO'],MK[m],c=COL[m],ms=6 if m=='AME2026' else 5,label=m)
         u=J['all']['tables'][m];a.plot(u['sE'],u['sO'],MK[m],mfc='none',mec=COL[m],ms=4,mew=.8);a.plot([t['sE'],u['sE']],[t['sO'],u['sO']],c=COL[m],lw=.5)
-    a.set(xlabel=T('even $N$, $\\sigma_E$ (keV)'),ylabel=T('odd $N$, $\\sigma_O$ (keV)'),xlim=(60,245),ylim=(60,300));a.legend(loc='upper left',handletextpad=.3);a.set_title('(a) '+T('Spread by parity'))
+    a.set(xlabel=T('even $N$, $\\sigma_E$ (keV)'),ylabel=T('odd $N$, $\\sigma_O$ (keV)'),xlim=(60,245),ylim=(60,360));a.legend(loc='upper left',handletextpad=.3,ncol=3,columnspacing=.9);a.set_title('(a) '+T('Spread by parity'))
     b=ax[0,1]
     for i,m in enumerate(L):t=q['tables'][m];b.plot([i,i],t['Q_ci'],c=COL[m],lw=1.6);b.plot(i,t['Q'],MK[m],c=COL[m],ms=5)
     b.axhspan(*q['tables']['AME2026']['Q_ci'],color='#eef2f4',lw=0,zorder=0);b.axhline(0,c='black',lw=.6);b.set(xticks=range(5),xticklabels=L,ylabel=r'$Q_{\mathrm{OES}}$ (keV)',xlim=(-.5,4.5));b.set_title('(b) '+T('Signed contrast'))
