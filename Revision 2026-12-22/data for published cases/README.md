@@ -12,6 +12,7 @@ Made by [7 plot published cases.py](../code/7%20plot%20published%20cases.py). Po
 | [S20.csv](S20.csv) | Fig. S20: Δ³ in published cases | 图 S20：已发表实例中的 Δ³ |
 | [S25.csv](S25.csv) | Fig. S25: Four models, chain by chain | 图 S25：四个模型逐链比较 |
 | [S26.csv](S26.csv) | Fig. S26: Model errors as a heat map | 图 S26：模型误差热图 |
+| [S35.csv](S35.csv) | Fig. S35: Start here: the four effects behind the filters | 图 S35：从这里开始：滤波器背后的四种效应 |
 
 | Column · 列 | Meaning | 含义 |
 |---|---|---|

@@ -51,6 +51,7 @@ For a quick look and for the [figure atlas](../Figure%20atlas.md). 供快速浏�
 | [Figure S32.png](Figure%20S32.png) | Whole chart: neutron and proton pairing gaps | 整个核素图：中子和质子配对能隙 |
 | [Figure S33.png](Figure%20S33.png) | Whole chart: unmeasured masses that separate the models | 整个核素图：最能区分模型的未测质量 |
 | [Figure S34.png](Figure%20S34.png) | Whole chart: δVpn minus liquid drop, data and models | 整个核素图：δVpn 减液滴，数据与模型 |
+| [Figure S35.png](Figure%20S35.png) | Start here: the four effects behind the filters | 从这里开始：滤波器背后的四种效应 |
 
 
 [Front page](../README.md) · [首页](../README%20ZH.md)

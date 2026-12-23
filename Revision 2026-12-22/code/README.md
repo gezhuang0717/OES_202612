@@ -12,11 +12,12 @@ Run every program in this folder, with quotation marks around the name. Install 
 | [6 make model masses.py](6%20make%20model%20masses.py) | One table with the four models | 四个模型的合并质量表 | inputs/model_masses.csv |
 | [7 plot published cases.py](7%20plot%20published%20cases.py) | Figs. S17–S20, S25, S26 | 图 S17–S20、S25、S26 | figures/, data for published cases/ |
 | [16 plot chart of nuclides.py](16%20plot%20chart%20of%20nuclides.py) | Figs. S27–S34, whole chart with magnified regions | 图 S27–S34，整个核素图及放大区域 | figures/, data for the whole chart/ |
+| [17 plot reading guide.py](17%20plot%20reading%20guide.py) | Fig. S35, the physics behind the filters | 图 S35，滤波器背后的物理 | figures/, data for published cases/ |
 | [8 atlas file list and ZIPs.py](8%20atlas%20file%20list%20and%20ZIPs.py) | Figure atlas, file list, submission ZIPs | 图集、文件清单、投稿包 | Figure atlas.md, File list.csv |
 | [9 draw other main figures.sh](9%20draw%20other%20main%20figures.sh) | Figs. 1–5, 7, 9–11, 13, S16 | 图 1–5、7、9–11、13、S16 | figures/, data for main figures/ |
 | [10 build book.py](10%20build%20book.py) | Book of mass filters and step-by-step guide | 滤波量手册和逐步指南 | Book of mass filters/ |
 | [11 calculate one filter.py](11%20calculate%20one%20filter.py) | One filter for one nucleus, every step shown | 逐步计算一个核的一个滤波量 | screen |
-| [12 independent check.py](12%20independent%20check.py) | Recalculates 242,647 values from the original mass tables with separate code | 用独立代码由原始质量表重算 242647 个值 | results/independent check.txt |
+| [12 independent check.py](12%20independent%20check.py) | Recalculates 242,785 values from the original mass tables with separate code | 用独立代码由原始质量表重算 242785 个值 | results/independent check.txt |
 | [13 check tables and captions.py](13%20check%20tables%20and%20captions.py) | Tables, captions, English against Chinese | 核对表格、图注及中英文一致性 | screen |
 | [14 write READMEs.py](14%20write%20READMEs.py) | These front pages | 生成本页及各文件夹说明 | README files |
 | [restyle.py](restyle.py) | Common look: closed frame, ticks inside | 统一样式：封闭边框、内刻度 | used by 2, 3, 7, 9, 10 |

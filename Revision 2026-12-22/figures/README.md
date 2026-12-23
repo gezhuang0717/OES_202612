@@ -51,6 +51,7 @@ Names ending in `_EN` and `_ZH` have English and Chinese labels; the others serv
 | S32 | [S32.pdf](S32.pdf) | Whole chart: neutron and proton pairing gaps | 整个核素图：中子和质子配对能隙 |
 | S33 | [S33.pdf](S33.pdf) | Whole chart: unmeasured masses that separate the models | 整个核素图：最能区分模型的未测质量 |
 | S34 | [S34.pdf](S34.pdf) | Whole chart: δVpn minus liquid drop, data and models | 整个核素图：δVpn 减液滴，数据与模型 |
+| S35 | [S35.pdf](S35.pdf) | Start here: the four effects behind the filters | 从这里开始：滤波器背后的四种效应 |
 
 
 [Front page](../README.md) · [首页](../README%20ZH.md)

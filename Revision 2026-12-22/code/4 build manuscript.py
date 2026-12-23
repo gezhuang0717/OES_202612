@@ -79,6 +79,28 @@ def whole(m):
     return f'${v[0]}\\pm{v[1]}$' if isinstance(v,list) else f'${v}$'
 put=lambda s:re.sub(r'@\{([^}]+)\}',number,s)
 P3=runpy.run_path(str(B/'code/2 plot 3D examples.py'))
+PH=runpy.run_path(str(B/'text/physics.py'))                                  # plain physics explanations, see that file
+_F=pd.read_csv(B.parent/'UQ/data/filters.csv');FV={(a,b,int(z),int(n)):(v,u) for a,b,z,n,v,u in zip(_F['filter'],_F.axis,_F.Z,_F.N,_F.measured,_F['diag'])}
+def removed(Z,N):
+    a,b=FV.get(('D3','n',Z-1,N)),FV.get(('D3','n',Z+1,N));return None if a is None or b is None else -100*FV['CD','n',Z,N][0]/((a[0]+b[0])/2)
+_R=[removed(Z,N) for (f,x,Z,N) in FV if f=='CD' and x=='n' and Z%2==1 and N%2==1 and N-Z>=4 and Z>=20];MEDIAN=float(np.median([x for x in _R if x is not None]))
+def plain_values(s):
+    def g(m):
+        a=m[2].split(',');v,u=FV[a[0],a[3] if len(a)>3 else 'n',int(a[1]),int(a[2])]
+        return f'${v:+.0f}$'.replace('+','') if m[1]=='N' else ('' if m[1]=='V' else '$')+f'{v:.1f}\\pm{max(u,.1):.1f}'+('' if m[1]=='V' else '$')
+    s=re.sub(r'@([FNV])\{([A-Za-z0-9]+,\d+,\d+(?:,p)?)\}',g,s);s=re.sub(r'@P\{(\d+),(\d+)\}',lambda m:f'{removed(int(m[1]),int(m[2])):.0f}',s);return s.replace('@M\\%',f'{MEDIAN:.0f}\\%')
+def guide(L):
+    """Last appendix: figure S35, table of the filters and one explanation per figure."""
+    z=L=='ZH';G=PH['GUIDE'];ref=lambda k:('图' if z else 'Fig.')+f'~\\ref{{{G[k][0]}}}';row=lambda k:f'\\noindent\\textbf{{{ref(k)}{"。" if z else "."}}} {G[k][1+z]}\\par\\smallskip\n'
+    main=[k for k in G if not re.fullmatch(r'S\d\d|LD_cov',k)];sup=[k for k in G if k not in main and k!='S35']
+    o=('\\clearpage\n\\section{滤波器与图的阅读指南}\\label{app:guide}\n本附录面向初次接触质量滤波器的读者，不含新结果，用通俗的语言说明各量的含义以及在每幅图中应注意什么。图~\\ref{fig:S35} 给出其背后的四种效应，表~\\ref{tab:guide} 列出每个滤波器所回答的问题。结论的数值与限定条件以正文为准。\n\n' if z else
+     '\\clearpage\n\\section{Reading guide to the filters and figures}\\label{app:guide}\nThis appendix is written for readers who are new to mass filters. It contains no new results. It says in plain terms what each quantity means and what to look for in each figure. Figure~\\ref{fig:S35} shows the effects behind the filters, and Table~\\ref{tab:guide} lists the question that each filter answers. For the exact numbers and their limits the main text applies.\n\n')
+    o+=f'\\begin{{figure}}[h!]\n\\centering\n\\includegraphics[width=.93\\textwidth]{{S35}}\n\\caption{{{PH["S35CAP"][z]}}}\n\\label{{fig:S35}}\n\\end{{figure}}\n'
+    H=('滤波器','所回答的问题','正值','负值','实例（keV）') if z else ('Filter','Question','Positive','Negative','Example (keV)')
+    o+='\\begin{table}[h!]\n\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}\n\\caption{'+('各滤波器所回答的问题、符号的含义以及 AME2026~\\cite{AME2026b} 中的实例（取整）。“锯齿”指 $S_n$ 的奇偶交错。带不确定度的数值见正文和图中。' if z else 'What each filter asks, what its sign means, and an example from AME2026~\\cite{AME2026b}, rounded to 1~keV. ``Zigzag\'\' stands for the odd--even staggering of $S_n$. Values with uncertainties are given in the text and figures.')+'}\n\\label{tab:guide}\n'
+    w=(.105,.235,.17,.17,.24);o+='\\begin{tabular}{'+''.join(f'>{{\\raggedright\\arraybackslash}}p{{{x}\\textwidth}}' for x in w)+'}\n\\toprule\n'+' & '.join(H)+'\\\\\n\\midrule\n'
+    o+='\\\\[2pt]\n'.join(' & '.join((r[0].replace('odd','奇').replace('even','偶') if z else r[0],*(r[5:9] if z else r[1:5]))) for r in PH['TABLE'])+'\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n'
+    o+=('\\subsection{正文各图}\n' if z else '\\subsection{Figures of the main text}\n')+''.join(map(row,main))+('\\subsection{附录各图}\n' if z else '\\subsection{Figures of the appendices}\n')+''.join(map(row,sup));return plain_values(o)
 def rms(f):
     """rms deviation of the four models from AME2026 over the two outlined chains"""
     c=P3['CASES'][f];d=D3[f];d=d[d.y.isin(c['pick'])]
@@ -164,7 +186,7 @@ def build(L):
       return ''.join(figs)
     sg=lambda m:(lambda v:f'${v[0]:.0f}\\pm{max(v[1],1):.0f}$')(P3['value'](P3['M26'],'gap',int(m[1]),int(m[2])))      # @G{Z,N}: two-neutron shell gap from the mass table
     s=re.sub(r'@G\{(\d+),(\d+)\}',sg,fill(X('supplement')))+put(fill(X('cases')));s=s.replace('%%CASEFIGURES%%',captions(SUP['CASE3D'])).replace('%%FIGURES%%',captions(SUP['S'])).replace('%%LIQUIDDROP%%',ld.replace(head,'\\section{'+('光滑结合能参考与协方差' if zh else 'Smooth binding references and covariance')+'}\\label{ldsec}'))
-    s=re.sub(r'@V\{([^}]+)\}',lambda m:whole(m)[1:-1],s);s=re.sub(r'@W\{([^}]+)\}',whole,s)       # @V: the same without $
+    s+=guide(L);s=re.sub(r'@V\{([^}]+)\}',lambda m:whole(m)[1:-1],s);s=re.sub(r'@W\{([^}]+)\}',whole,s)       # @V: the same without $
     t=t.replace('\\end{thebibliography}','\\end{thebibliography}\n\n'+s)
     # ---- order the bibliography by first citation ----
     i,j=between(t,'\\begin{thebibliography}{99}','\\end{thebibliography}');h='\\begin{thebibliography}{99}\n';items=re.split(r'(?=\\bibitem\{)',t[i+len(h):j].strip()+'\n');D={re.match(r'\\bibitem\{([^}]+)\}',x)[1]:x for x in items if x.strip()}
@@ -177,6 +199,7 @@ def build(L):
     assert '@@' not in t and '%%' not in t
     lab=re.findall(r'\\label\{([^}]+)\}',t);ref=set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}',t));assert len(lab)==len(set(lab)),[x for x in lab if lab.count(x)>1];assert not ref-set(lab),ref-set(lab)
     # ---- explain every line, band and marker (text/lines.py) ----
+    t=sub(t,('\\usepackage{booktabs}\n','\\usepackage{booktabs}\n\\usepackage{array}\n'),n=1)
     t=sub(t,*LIN['SWAP'][L],n=1)
     t=re.sub(r'\\includegraphics\[[^\]]*\]\{figC_chains\}',lambda m:'\\includegraphics[width=.93\\textwidth]{figC_chains}',t)      # leaves room for the longer caption
     for f,x in LIN['ADD'].items():
@@ -186,6 +209,13 @@ def build(L):
             if d==0:break
         t=t[:j].rstrip()+('' if zh else ' ')+x[zh]+t[j:]
     i=t.index('\\label{fig:K90}');i=t.rindex('$x=90$',0,i);i=max(t.rfind('Dotted lines at',0,i),t.rfind('。',0,i)+1);assert i>9000;t=t[:i]+LIN['COMMON3D'][zh]+t[i:]
+    # ---- plain physics explanations in the main text (text/physics.py) ----
+    for where,a,b,en,ch in PH['INSERT']:
+        a,x=(b,ch) if zh else (a,en);k=t.count(a);assert k==1,(k,a);i=t.index(a)
+        if where=='after':i+=len(a)
+        if where=='end':i=len(t[:i].rstrip())
+        t=t[:i]+plain_values(x)+t[i:]
+    t=sub(t,*[(a,plain_values(b)) for a,b in PH['FIX'][L]],n=1);assert not re.search(r'@[FNVPM]\{',t)
     if L=='EN':                                     # one spelling (American) throughout; the reference list is not touched
         i,j=t.index('\\begin{thebibliography}'),t.index('\\end{thebibliography}')
         def us(x):
@@ -200,5 +230,6 @@ def build(L):
                 p=OUT/L/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
     F=OUT/L/'figures'
     for s in ('fig1_kernels','figB_comparison','fig2_maps_neutron','figC_chains','figC_models','figD6_closures','endpoint','figE6_parity','figF6_pn','figG6_odd_proton','figJ7_recent','K90','figI6_screen','LD_cov'):shutil.copy(B/'figures'/f'{s}_{L}.pdf',F/f'{s}.pdf')
-    for s in [*SUP['S'],'S15',*DP,'S26_parentheses','S27','S28','S29','S30','S31','S32','S33','S34',*SUP['CASE3D']]:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
+    for s in [*SUP['S'],'S15',*DP,'S26_parentheses','S27','S28','S29','S30','S31','S32','S33','S34','S35',*SUP['CASE3D']]:shutil.copy(B/'figures'/f'{s}.pdf',F/f'{s}.pdf')
 for L in ('EN','ZH'):build(L)
+(B/'results/figure explanations.json').write_text(json.dumps({k:[plain_values(v[1]),plain_values(v[2])] for k,v in PH['GUIDE'].items()},ensure_ascii=False,indent=1),encoding='utf8')

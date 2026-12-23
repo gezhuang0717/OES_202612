@@ -111,7 +111,7 @@ for f,(q,) in info.items():
     if fl:say('BAD',f,'flags wrong or departure without neighbours',fl);bad+=1
 # 4 published cases
 T={'AME2026':A26,'AME2020':A20,**{k:(v,) for k,v in MOD.items()}};nm={'S2n':'S2','oo':'V1'}
-for f in ('S17','S18','S19','S20','S25','S26'):
+for f in ('S17','S18','S19','S20','S25','S26','S35'):
     d=rows(B/f'data for published cases/{f}.csv');a,b,fl=[],[],0
     for x in d:
         y=calc(nm.get(x['filter'],x['filter']),'n',int(x['Z']),int(x['N']),*T[x['table']]);a.append((y[0],float(x['value_keV'])));fl+=y[2]

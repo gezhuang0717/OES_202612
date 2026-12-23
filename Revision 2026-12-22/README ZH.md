@@ -99,6 +99,7 @@ cd "Revision 2026-12-22/code"
 | S32 | 整个核素图：中子和质子配对能隙 | [PDF](manuscript/ZH/figures/S32.pdf) · [PNG](figure%20previews/Figure%20S32.png) | [CSV](data%20for%20the%20whole%20chart/S32.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
 | S33 | 整个核素图：最能区分模型的未测质量 | [PDF](manuscript/ZH/figures/S33.pdf) · [PNG](figure%20previews/Figure%20S33.png) | [CSV](data%20for%20the%20whole%20chart/S33.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
 | S34 | 整个核素图：δVpn 减液滴，数据与模型 | [PDF](manuscript/ZH/figures/S34.pdf) · [PNG](figure%20previews/Figure%20S34.png) | [CSV](data%20for%20the%20whole%20chart/S34.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
+| S35 | 从这里开始：滤波器背后的四种效应 | [PDF](manuscript/ZH/figures/S35.pdf) · [PNG](figure%20previews/Figure%20S35.png) | [CSV](data%20for%20published%20cases/S35.csv) | [17](code/17%20plot%20reading%20guide.py) |
 
 ## 程序
 
@@ -112,11 +113,12 @@ cd "Revision 2026-12-22/code"
 | [6 make model masses.py](code/6%20make%20model%20masses.py) | 四个模型的合并质量表 | inputs/model_masses.csv |
 | [7 plot published cases.py](code/7%20plot%20published%20cases.py) | 图 S17–S20、S25、S26 | figures/, data for published cases/ |
 | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | 图 S27–S34，整个核素图及放大区域 | figures/, data for the whole chart/ |
+| [17 plot reading guide.py](code/17%20plot%20reading%20guide.py) | 图 S35，滤波器背后的物理 | figures/, data for published cases/ |
 | [8 atlas file list and ZIPs.py](code/8%20atlas%20file%20list%20and%20ZIPs.py) | 图集、文件清单、投稿包 | Figure atlas.md, File list.csv |
 | [9 draw other main figures.sh](code/9%20draw%20other%20main%20figures.sh) | 图 1–5、7、9–11、13、S16 | figures/, data for main figures/ |
 | [10 build book.py](code/10%20build%20book.py) | 滤波量手册和逐步指南 | Book of mass filters/ |
 | [11 calculate one filter.py](code/11%20calculate%20one%20filter.py) | 逐步计算一个核的一个滤波量 | 屏幕 |
-| [12 independent check.py](code/12%20independent%20check.py) | 用独立代码由原始质量表重算 242647 个值 | results/independent check.txt |
+| [12 independent check.py](code/12%20independent%20check.py) | 用独立代码由原始质量表重算 242785 个值 | results/independent check.txt |
 | [13 check tables and captions.py](code/13%20check%20tables%20and%20captions.py) | 核对表格、图注及中英文一致性 | 屏幕 |
 | [14 write READMEs.py](code/14%20write%20READMEs.py) | 生成本页及各文件夹说明 | README files |
 | [restyle.py](code/restyle.py) | 统一样式：封闭边框、内刻度 | used by 2, 3, 7, 9, 10 |
@@ -138,7 +140,7 @@ cd "Revision 2026-12-22/code"
 | [figure previews](figure%20previews/README.md) | 同一批图的 PNG |
 | [data for main figures](data%20for%20main%20figures/README.md) | 图 1–11、13、S15、S16 的绘图数据 |
 | [data for 3D figures](data%20for%203D%20figures/README.md) | 图 12、S1–S14、S21–S24 的绘图数据 |
-| [data for published cases](data%20for%20published%20cases/README.md) | 图 S17–S20、S25、S26 的绘图数据 |
+| [data for published cases](data%20for%20published%20cases/README.md) | 图 S17–S20、S25、S26、S35 的绘图数据 |
 | [data for the whole chart](data%20for%20the%20whole%20chart/README.md) | 图 S27–S34 的绘图数据，含每个核素 |
 | [inputs](inputs/README.md) | 程序所用输入表 |
 | [results](results/README.md) | 统计和检验结果 |
@@ -146,7 +148,7 @@ cd "Revision 2026-12-22/code"
 
 ## 检验
 
-- 图中全部滤波值、不确定度和模型值均用独立代码由原始质量表重算：242647 个值，除舍入外无差异（[报告](results/independent%20check.txt)）。
+- 图中全部滤波值、不确定度和模型值均用独立代码由原始质量表重算：242785 个值，除舍入外无差异（[报告](results/independent%20check.txt)）。
 - 正文 412 个、表格和图注 542 个数值与数据一致；中英文数值相同。
 - 手册中的公式通过 76 项检验（[清单](Book%20of%20mass%20filters/checks.txt)）。
 - ⁸⁰Zr 仅采用 AME2026。

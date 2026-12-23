@@ -23,6 +23,7 @@ for L in ('EN','ZH'):
     i=t.index('\\label{app:cases}');P=json.loads((B/'results/whole chart numbers.json').read_text(encoding='utf8'))['S32'];A={'1.10(3)'}|{f'{v[k][0]}\\pm{v[k][1]}' for v in P.values() if isinstance(v,dict) for k in ('a','b')}
     for f in [*(B/'data for published cases').glob('*.csv'),*(B/'data for 3D figures').glob('S*.csv')]:
         d=pd.read_csv(f);k=('value_keV','sigma_diag_keV') if 'value_keV' in d else ('plotted_keV','sigma_diag_keV');A|={f'{x:.1f}\\pm{u:.1f}' for x,u in zip(d[k[0]],d[k[1]])}
+    q=pd.read_csv(B.parent/'UQ/data/filters.csv');A|={f'{x:.1f}\\pm{max(u,.1):.1f}' for x,u in zip(q.measured,q['diag'])}      # reading guide, text/physics.py
     for x in re.findall(r'-?\d+\.\d\\pm\d+\.\d',t[i:]):
         n+=1
         if x not in A:bad+=1;print(L,'published cases, not in data:',x)

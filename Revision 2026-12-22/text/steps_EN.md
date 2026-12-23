@@ -141,6 +141,7 @@ This overwrites files in `LD2026/results` and `UQ/data`. To get the originals ba
 | 6, 8 and S15 | `python "3 plot figures 6 8 and S15.py"` |
 | S17–S20, S25, S26 | `python "7 plot published cases.py"` |
 | S27–S34 | `python "16 plot chart of nuclides.py"` |
+| S35 | `python "17 plot reading guide.py"` |
 | only S18 | `python "7 plot published cases.py" S18` |
 | 1–5, 7, 9–11, 13 and S16 | `sh "9 draw other main figures.sh"` |
 

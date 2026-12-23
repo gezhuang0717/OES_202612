@@ -119,6 +119,7 @@ code/13 check tables and captions.py,"Checks tables, captions and both languages
 code/14 write READMEs.py,Writes the READMEs,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/14%20write%20READMEs.py
 code/15 check error bars.py,"Statistics of the parity contrast, closures and liquid-drop scores",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/15%20check%20error%20bars.py
 code/16 plot chart of nuclides.py,Draws the whole-chart maps S27-S34,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/16%20plot%20chart%20of%20nuclides.py
+code/17 plot reading guide.py,Draws the teaching figure S35 of the reading guide,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/17%20plot%20reading%20guide.py
 code/2 plot 3D examples.py,"Draws Figs. 12, S1-S14 and S21-S24",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/2%20plot%203D%20examples.py
 code/3 plot figures 6 8 and S15.py,"Draws Figs. 6, 8 and S15",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/3%20plot%20figures%206%208%20and%20S15.py
 code/4 build manuscript.py,Builds both TeX manuscripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/4%20build%20manuscript.py
@@ -177,6 +178,7 @@ data for published cases/S19.csv,Plotted values of a published-case figure,https
 data for published cases/S20.csv,Plotted values of a published-case figure,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/data%20for%20published%20cases/S20.csv
 data for published cases/S25.csv,Plotted values of a published-case figure,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/data%20for%20published%20cases/S25.csv
 data for published cases/S26.csv,Plotted values of a published-case figure,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/data%20for%20published%20cases/S26.csv
+data for published cases/S35.csv,Plotted values of a published-case figure,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/data%20for%20published%20cases/S35.csv
 data for the whole chart/README.md,"Plotted values of one whole-chart figure, every nuclide",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/data%20for%20the%20whole%20chart/README.md
 data for the whole chart/S27.csv,"Plotted values of one whole-chart figure, every nuclide",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/data%20for%20the%20whole%20chart/S27.csv
 data for the whole chart/S28.csv,"Plotted values of one whole-chart figure, every nuclide",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/data%20for%20the%20whole%20chart/S28.csv
@@ -227,6 +229,7 @@ figure previews/Figure S31.png,PNG preview used by the atlas,https://github.com/
 figure previews/Figure S32.png,PNG preview used by the atlas,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figure%20previews/Figure%20S32.png
 figure previews/Figure S33.png,PNG preview used by the atlas,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figure%20previews/Figure%20S33.png
 figure previews/Figure S34.png,PNG preview used by the atlas,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figure%20previews/Figure%20S34.png
+figure previews/Figure S35.png,PNG preview used by the atlas,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figure%20previews/Figure%20S35.png
 figure previews/Figure S4.png,PNG preview used by the atlas,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figure%20previews/Figure%20S4.png
 figure previews/Figure S5.png,PNG preview used by the atlas,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figure%20previews/Figure%20S5.png
 figure previews/Figure S6.png,PNG preview used by the atlas,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figure%20previews/Figure%20S6.png
@@ -273,6 +276,7 @@ figures/S31.pdf,Vector figure made by the scripts,https://github.com/gezhuang071
 figures/S32.pdf,Vector figure made by the scripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figures/S32.pdf
 figures/S33.pdf,Vector figure made by the scripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figures/S33.pdf
 figures/S34.pdf,Vector figure made by the scripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figures/S34.pdf
+figures/S35.pdf,Vector figure made by the scripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figures/S35.pdf
 figures/endpoint_EN.pdf,Vector figure made by the scripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figures/endpoint_EN.pdf
 figures/endpoint_ZH.pdf,Vector figure made by the scripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figures/endpoint_ZH.pdf
 figures/fig1_kernels_EN.pdf,Vector figure made by the scripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/figures/fig1_kernels_EN.pdf
@@ -343,6 +347,7 @@ manuscript/EN/figures/S31.pdf,"Manuscript file, figure or font",https://github.c
 manuscript/EN/figures/S32.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/figures/S32.pdf
 manuscript/EN/figures/S33.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/figures/S33.pdf
 manuscript/EN/figures/S34.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/figures/S34.pdf
+manuscript/EN/figures/S35.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/figures/S35.pdf
 manuscript/EN/figures/endpoint.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/figures/endpoint.pdf
 manuscript/EN/figures/fig1_kernels.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/figures/fig1_kernels.pdf
 manuscript/EN/figures/fig2_maps_neutron.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/figures/fig2_maps_neutron.pdf
@@ -400,6 +405,7 @@ manuscript/ZH/figures/S31.pdf,"Manuscript file, figure or font",https://github.c
 manuscript/ZH/figures/S32.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/figures/S32.pdf
 manuscript/ZH/figures/S33.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/figures/S33.pdf
 manuscript/ZH/figures/S34.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/figures/S34.pdf
+manuscript/ZH/figures/S35.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/figures/S35.pdf
 manuscript/ZH/figures/endpoint.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/figures/endpoint.pdf
 manuscript/ZH/figures/fig1_kernels.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/figures/fig1_kernels.pdf
 manuscript/ZH/figures/fig2_maps_neutron.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/figures/fig2_maps_neutron.pdf
@@ -419,6 +425,7 @@ results/80Y contributions.csv,Result table of script 1,https://github.com/gezhua
 results/README.md,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/README.md
 results/cross shell steps.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/cross%20shell%20steps.csv
 results/error bars.txt,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/error%20bars.txt
+results/figure explanations.json,Explanation of every figure as shown in the paper and the atlas,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/figure%20explanations.json
 results/independent check.txt,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/independent%20check.txt
 results/largest increments.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/largest%20increments.csv
 results/liquid drop scores.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/liquid%20drop%20scores.csv
@@ -448,6 +455,7 @@ text/parity1_EN.tex,"Text block, caption or replacement used by script 4",https:
 text/parity1_ZH.tex,"Text block, caption or replacement used by script 4",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/text/parity1_ZH.tex
 text/parity2_EN.tex,"Text block, caption or replacement used by script 4",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/text/parity2_EN.tex
 text/parity2_ZH.tex,"Text block, caption or replacement used by script 4",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/text/parity2_ZH.tex
+text/physics.py,Plain physics explanations of the paper and of every figure,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/text/physics.py
 text/smooth_EN.tex,"Text block, caption or replacement used by script 4",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/text/smooth_EN.tex
 text/smooth_ZH.tex,"Text block, caption or replacement used by script 4",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/text/smooth_ZH.tex
 text/steps_EN.md,Text of the step-by-step guide,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/text/steps_EN.md

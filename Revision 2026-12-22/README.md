@@ -99,6 +99,7 @@ Run the program in the folder `code`. Add the name in brackets to draw only that
 | S32 | Whole chart: neutron and proton pairing gaps | [PDF](manuscript/EN/figures/S32.pdf) · [PNG](figure%20previews/Figure%20S32.png) | [CSV](data%20for%20the%20whole%20chart/S32.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
 | S33 | Whole chart: unmeasured masses that separate the models | [PDF](manuscript/EN/figures/S33.pdf) · [PNG](figure%20previews/Figure%20S33.png) | [CSV](data%20for%20the%20whole%20chart/S33.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
 | S34 | Whole chart: δVpn minus liquid drop, data and models | [PDF](manuscript/EN/figures/S34.pdf) · [PNG](figure%20previews/Figure%20S34.png) | [CSV](data%20for%20the%20whole%20chart/S34.csv) | [16](code/16%20plot%20chart%20of%20nuclides.py) |
+| S35 | Start here: the four effects behind the filters | [PDF](manuscript/EN/figures/S35.pdf) · [PNG](figure%20previews/Figure%20S35.png) | [CSV](data%20for%20published%20cases/S35.csv) | [17](code/17%20plot%20reading%20guide.py) |
 
 ## Programs
 
@@ -112,11 +113,12 @@ Run the program in the folder `code`. Add the name in brackets to draw only that
 | [6 make model masses.py](code/6%20make%20model%20masses.py) | One table with the four models | inputs/model_masses.csv |
 | [7 plot published cases.py](code/7%20plot%20published%20cases.py) | Figs. S17–S20, S25, S26 | figures/, data for published cases/ |
 | [16 plot chart of nuclides.py](code/16%20plot%20chart%20of%20nuclides.py) | Figs. S27–S34, whole chart with magnified regions | figures/, data for the whole chart/ |
+| [17 plot reading guide.py](code/17%20plot%20reading%20guide.py) | Fig. S35, the physics behind the filters | figures/, data for published cases/ |
 | [8 atlas file list and ZIPs.py](code/8%20atlas%20file%20list%20and%20ZIPs.py) | Figure atlas, file list, submission ZIPs | Figure atlas.md, File list.csv |
 | [9 draw other main figures.sh](code/9%20draw%20other%20main%20figures.sh) | Figs. 1–5, 7, 9–11, 13, S16 | figures/, data for main figures/ |
 | [10 build book.py](code/10%20build%20book.py) | Book of mass filters and step-by-step guide | Book of mass filters/ |
 | [11 calculate one filter.py](code/11%20calculate%20one%20filter.py) | One filter for one nucleus, every step shown | screen |
-| [12 independent check.py](code/12%20independent%20check.py) | Recalculates 242,647 values from the original mass tables with separate code | results/independent check.txt |
+| [12 independent check.py](code/12%20independent%20check.py) | Recalculates 242,785 values from the original mass tables with separate code | results/independent check.txt |
 | [13 check tables and captions.py](code/13%20check%20tables%20and%20captions.py) | Tables, captions, English against Chinese | screen |
 | [14 write READMEs.py](code/14%20write%20READMEs.py) | These front pages | README files |
 | [restyle.py](code/restyle.py) | Common look: closed frame, ticks inside | used by 2, 3, 7, 9, 10 |
@@ -138,7 +140,7 @@ Each folder has its own README that explains its files.
 | [figure previews](figure%20previews/README.md) | The same figures as PNG |
 | [data for main figures](data%20for%20main%20figures/README.md) | Plotted values of Figs. 1–11, 13, S15, S16 |
 | [data for 3D figures](data%20for%203D%20figures/README.md) | Plotted values of Figs. 12, S1–S14, S21–S24 |
-| [data for published cases](data%20for%20published%20cases/README.md) | Plotted values of Figs. S17–S20, S25, S26 |
+| [data for published cases](data%20for%20published%20cases/README.md) | Plotted values of Figs. S17–S20, S25, S26, S35 |
 | [data for the whole chart](data%20for%20the%20whole%20chart/README.md) | Plotted values of Figs. S27–S34, every nuclide |
 | [inputs](inputs/README.md) | Input tables prepared for the programs |
 | [results](results/README.md) | Results of the statistics and checks |
@@ -146,7 +148,7 @@ Each folder has its own README that explains its files.
 
 ## Checks
 
-- Every filter value, uncertainty and model value in the figures was recalculated from the original mass tables with separate code: 242,647 values, no difference beyond rounding ([report](results/independent%20check.txt)).
+- Every filter value, uncertainty and model value in the figures was recalculated from the original mass tables with separate code: 242,785 values, no difference beyond rounding ([report](results/independent%20check.txt)).
 - 412 numbers in the text and 542 in tables and captions agree with the data. English and Chinese contain the same numbers.
 - The formulas in the book pass 76 checks ([list](Book%20of%20mass%20filters/checks.txt)).
 - ⁸⁰Zr is taken from AME2026 only.

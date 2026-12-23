@@ -20,7 +20,7 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 11. **Book and step-by-step guide · 手册与逐步指南.** 16 filters derived one by one, each with a worked AME2026 example, plus 8 exercises. 76 checks of the formulas and values run before the book is built ([list](Book%20of%20mass%20filters/checks.txt)). 逐一推导 16 个滤波量，各附 AME2026 算例，另有 8 道习题；生成前自动完成 76 项检验。
 
 12. **Captions (23 December) · 图注.** Every line, band, frame and symbol is now explained, with the neutron or proton number of each dashed line. Corrected: the caption of Fig. 9 gave the meaning of the colours in (a) for (b) as well. American spelling throughout. 逐一说明图中的线条、阴影带、方框和符号，并给出各虚线对应的中子数或质子数。更正：图 9 图注原把 (a) 的颜色含义也用于 (b)。
-13. **Independent check (23 December) · 独立核对.** 242,647 plotted and tabulated values recalculated from the original mass tables with separate code. One correction: in Fig. S12 (d) the local peak or dip was formed before subtracting LD9, now after (change below 0.9 keV). The data files of Figs. 6 and 8 were missing and are added. 用独立代码由原始质量表重算 242647 个值。一处更正：图 S12 (d) 的局部峰谷现于扣除 LD9 后计算（变化小于 0.9 keV）。补上图 6、图 8 的数据文件。
+13. **Independent check (23 December) · 独立核对.** 242,785 plotted and tabulated values recalculated from the original mass tables with separate code. One correction: in Fig. S12 (d) the local peak or dip was formed before subtracting LD9, now after (change below 0.9 keV). The data files of Figs. 6 and 8 were missing and are added. 用独立代码由原始质量表重算 242785 个值。一处更正：图 S12 (d) 的局部峰谷现于扣除 LD9 后计算（变化小于 0.9 keV）。补上图 6、图 8 的数据文件。
 
 14. **Book extended (23 December) · 手册扩充.** For each of the 16 filters: a figure with three chains (1D), columns (3D) and a nuclide chart with printed values (2D), the calculation in steps, and three to six explained cases with values. New chapters: five complete chains (Ca, Zr, Sn, Sm, Pb), typical sizes of the effects, required mass precision. 每个滤波量新增三条链（一维）、柱状图（三维）和标有数值的核素图（二维）、分步计算及三至六个带数值的实例说明。新增章节：五条完整的链（Ca、Zr、Sn、Sm、Pb）、效应的典型大小、所需质量精度。
 
@@ -53,6 +53,13 @@ Base text: the 20 December submission, with the author block, shorter abstract a
     - S33: which unmeasured mass would best separate the four models. 哪一个未测质量最能区分四个模型。
     - S34: δVpn minus the liquid drop, AME2026 against the models. δVpn 减液滴，AME2026 与模型比较。
     - Fig. 3: larger panels and less empty space, same data and limits. 图 3 各分图放大，数据和范围不变。
+19. **Clearer physics · 更易懂的物理解释.** All new text is in `text/physics.py`. 新增文字均在 `text/physics.py`。
+    - Introduction: the four effects seen in masses (pairing, shell gap, deformation, odd proton) in plain words. 引言：用通俗语言说明质量中的四种效应。
+    - Theory: every filter is explained with a measured example. 理论：每个滤波器均以实测数值举例说明。
+    - Results: each section opens with its physical question, and Secs. VI–X close with a summary. 结果：每节以物理问题开头，第 VI–X 节以小结收尾。
+    - Discussion and Conclusions open with the physical picture. 讨论和结论以物理图像开头。
+    - New Appendix S5, reading guide: Fig. S35, a table of what each filter asks, and an explanation of all 48 figures. 新附录 S5“阅读指南”：图 S35、滤波器一览表以及全部 48 幅图的解释。
+    - Corrected: the odd-proton suppression is largest next to doubly magic cores only in relative terms (61% in Bi, 59% in Tl, 58% in Sb). In keV it is largest in light nuclei near N = Z. 更正：奇质子抑制仅就相对大小而言在双幻核附近最强；以 keV 计，在 N = Z 附近的轻核中最大。
 
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |
