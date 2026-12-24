@@ -19,7 +19,7 @@ cd "N equals Z paper/code"
 pip install -r requirements.txt
 ```
 
-脚本需要相邻的文件夹 `LD2026` 和 `Revision 2026-12-22`，因此要克隆整个仓库。脚本在 Linux 上运行过。在 Windows 上请逐条运行下面七条命令，不用 `run all.sh`。程序 3 按 Linux 路径查找中文字体；在其他系统上可直接编译已生成的 `NZ_ZH.tex`，字体就在 `fonts` 文件夹里。
+脚本需要相邻的文件夹 `LD2026` 和 `Revision 2026-12-22`，因此要克隆整个仓库。脚本在 Linux 上运行过。在 Windows 上请逐条运行下面八条命令，不用 `run all.sh`。程序 3 按 Linux 路径查找中文字体；在其他系统上可直接编译已生成的 `NZ_ZH.tex`，字体就在 `fonts` 文件夹里。
 
 ## 2. 运行
 
@@ -27,6 +27,7 @@ pip install -r requirements.txt
 |---|---|---|
 | `python "1 analysis.py"` | AME2026、NUBASE2026、四种质量模型 | `data` 中的全部表格，`results/numbers.json` |
 | `python "1b beta decay.py"` | AME2026、NUBASE2026、程序 1 的结果 | `data` 中的九个表格，`results/numbers beta.json` |
+| `python "1c decay data in AME2026.py"` | `inputs/decay energies in AME2026.csv`、程序 1 和 1b 的结果 | `data` 中的四个表格，`results/numbers decay.json` |
 | `python "2 draw figures.py"` | `data`、`results` | `figures/Fig 1.pdf` 至 `Fig S6.pdf` 及 PNG |
 | `python "3 build manuscript.py"` | `text`、`results`、`figures` | `manuscript` 中的四份论文 |
 | `python "4 check numbers.py"` | 原始 AME2026 表 | `results/check.txt` |
@@ -73,6 +74,21 @@ S=2*FT/(rate(Q,32,62)*0.0735)          # 2.40；Fermi 强度为 2
 
 `value(滤波器, MODEL['WS4'])` 给出模型中的同一个量，模型名为 WS4、HFB-27、FRDM-2012 和 BSkG4。
 
+### AME2026 采用了哪些衰变能？
+
+`inputs/decay energies in AME2026.csv` 收录 AME2026 第一部分表 I 中 38 ≤ A ≤ 106、−4 ≤ N − Z ≤ 4 的 184 个 β⁺ 衰变能和电子俘获能。`label` 一列的含义与原表相同：
+
+| 标记 | 含义 |
+|---|---|
+| 1、2、3 … | 参与平差 |
+| U | 权重过小，未采用 |
+| o | 已被同一研究组的新结果取代 |
+| B、C | 舍弃，与其他数据冲突 |
+| D | 舍弃，质量改用由相邻核走势得到的估计值 |
+| F | 舍弃，精度可疑 |
+
+`data/decay energies against masses.csv` 把每个数值与采用质量之差作比较。若要从已发表的 PDF 重新读取该表（需要程序 `pdftotext`）：`python "1c decay data in AME2026.py" <Chin. Phys. C 50, 120002 的 PDF>`。若想查看改用另一个 ¹⁰⁰Sn 质量后的变化，修改程序 1c 中的 `T[50,50]=...` 一行，结果写入 `data/what depends on 100Sn.csv`。
+
 ## 4. 增加一个滤波器
 
 滤波器是一个字典，每个核对应一个权重。在 `masses.py` 中加一行：
@@ -85,7 +101,7 @@ def my_filter(z,n):return {(z+2,n):1,(z,n):-2,(z-2,n):1}
 
 ## 5. 修改图
 
-每幅图是 `2 draw figures.py` 中的一个函数：`f1` 至 `f10` 和 `s1` 至 `s6`。`python "2 draw figures.py" 5 S2` 只重画图 5 和图 S2。
+每幅图是 `2 draw figures.py` 中的一个函数：`f1` 至 `f11` 和 `s1` 至 `s6`。`python "2 draw figures.py" 5 S2` 只重画图 5 和图 S2。
 
 | 要修改 | 位置 |
 |---|---|
@@ -99,7 +115,7 @@ def my_filter(z,n):return {(z+2,n):1,(z,n):-2,(z-2,n):1}
 
 ## 6. 修改文字
 
-修改 `text` 中的文件。数值写成 `[[da56:2]]`（保留 2 位小数）或 `[[da100:uda100:1]]`（数值和不确定度），名称见 `results/numbers.json` 和 `results/numbers beta.json`。程序 3 填入数值，因此文字与数据不会不一致。参考文献按引用顺序排列。
+修改 `text` 中的文件。数值写成 `[[da56:2]]`（保留 2 位小数）或 `[[da100:uda100:1]]`（数值和不确定度），名称见 `results/numbers.json`、`results/numbers beta.json` 和 `results/numbers decay.json`。程序 3 填入数值，因此文字与数据不会不一致。参考文献按引用顺序排列。
 
 ## 7. 使用其他质量
 

@@ -1,6 +1,6 @@
 """All figures. Run: python "2 draw figures.py"         every figure
               python "2 draw figures.py" 3 S2     only these
-Reads the tables in ../data (made by scripts 1 and 1b) and writes ../figures/Fig 1.pdf ... Fig S5.pdf with a PNG preview of each.
+Reads the tables in ../data (made by scripts 1, 1b and 1c) and writes ../figures/Fig 1.pdf ... Fig S6.pdf with a PNG preview of each.
 Rule for all figures: a filled symbol is a measured value; an open symbol contains a predicted, extrapolated or mirror-derived mass or is a model.
 Colors, markers and sizes are set in the block STYLE. Titles, labels and ranges stand in the function of each figure."""
 import json,sys
@@ -16,9 +16,9 @@ MOD={'WS4':('#0072B2',(0,(4,1.5)),'^'),'HFB-27':('#D55E00',(0,(1,1.2)),'v'),'FRD
 DIV=LinearSegmentedColormap.from_list('div',list(zip((0,.17,.35,.475,.5,.525,.65,.83,1),['#123b78','#1976b5','#70b8db','#b4d9ea','#f7eba8','#fbcf9d','#f29a5c','#d8492a','#8c1535'])))
 mpl.rcParams.update({'font.size':7.5,'font.family':'DejaVu Sans','mathtext.fontset':'dejavusans','axes.labelcolor':INK,'text.color':INK,'xtick.color':INK,'ytick.color':INK,'axes.edgecolor':INK,'axes.linewidth':.7,
  'axes.labelsize':8,'axes.titlesize':8,'axes.titlelocation':'left','legend.fontsize':6.8,'legend.frameon':True,'legend.facecolor':'white','legend.edgecolor':'none','legend.framealpha':1,'legend.borderpad':.25,'legend.borderaxespad':.35,'xtick.direction':'in','ytick.direction':'in','xtick.top':True,'ytick.right':True,'xtick.labelsize':7,'ytick.labelsize':7,'pdf.fonttype':42,'errorbar.capsize':1.6,'lines.linewidth':1.0,'lines.markersize':4})
-F=P/'figures';rd=lambda n:pd.read_csv(P/'data'/n,encoding='utf-8-sig');K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')))
+F=P/'figures';rd=lambda n:pd.read_csv(P/'data'/n,encoding='utf-8-sig');K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers decay.json').read_text(encoding='utf8')))
 def save(fig,n):
-    fig.savefig(F/f'Fig {n}.pdf',bbox_inches='tight',pad_inches=.03);fig.savefig(F/f'Fig {n}.png',dpi=190,bbox_inches='tight',pad_inches=.03);plt.close(fig);print('Fig',n)
+    fig.savefig(F/f'Fig {n}.pdf',bbox_inches='tight',pad_inches=.03,metadata={'CreationDate':None});fig.savefig(F/f'Fig {n}.png',dpi=190,bbox_inches='tight',pad_inches=.03);plt.close(fig);print('Fig',n)
 def sup(z,a):return rf'$^{{{a}}}${EL[z]}'
 def shell(ax,xs,color='#4d545a'):
     for x in xs:ax.axvline(x,ls=(0,(4,2.2)),lw=.7,color=color,zorder=.4)
@@ -162,6 +162,21 @@ def f10():
     d=ax[2];h=rd('hindrance at N=50.csv');q=h[h.Z<50];ame(d,q.Z,q.hindrance,q.hindrance*q.u/q['B(GT)'],INK,'o','measured',ms=4.6)
     r=t.iloc[4];ame(d,[50.12],[r.hindrance],[[r.hindrance-160/9/(r['B(GT)']+r['u+'])],[160/9/(r['B(GT)']-r['u-'])-r.hindrance]],VIO,'D','this work',True,ms=5);r=t.iloc[0];ame(d,[49.88],[r.hindrance],[[r.hindrance-160/9/(r['B(GT)']+r['u+'])],[160/9/(r['B(GT)']-r['u-'])-r.hindrance]],GRY,'s','AME2026',ms=4.4)
     d.set_xticks([44,46,48,50],[sup(44,94),sup(46,96),sup(48,98),sup(50,100)],fontsize=6.6);d.set(xlim=(43,51),ylim=(1,8.4),ylabel=r'Hindrance $B_{\rm sp}/B$(GT)');d.legend(loc='upper right',fontsize=6.4,handletextpad=.3);d.set_title('(c) $N=50$');return fig
+def f11():
+    t=rd('decay energies against masses.csv');t['A']=t.Z+t.N;s=t[(t.comparison=='measured mass')&(t['isomer decays']==False)&(t.parent!='100Sn')&(t.label!='o')&(np.hypot(t.u,t['u from masses'])<700)];fig,ax=plt.subplots(2,2,figsize=(7.2,5.3),gridspec_kw=dict(wspace=.27,hspace=.36,width_ratios=[1.08,1]));a=ax[0,0]
+    a.axvspan(75.5,90.5,color='#eef0f1',lw=0,zorder=0);a.axhline(0,color=GRY,lw=.7)
+    for l,m,c,mk,ms in (('not used, too little weight',s.label=='U',TEA,'o',3),('rejected (B, C, D, F)',s.label.isin(list('BCDF')),RED,'s',3.2),('used for the mass',~s.label.isin(list('UBCDF')),INK,'D',3)):q=s[m];ame(a,q.A,q['difference (keV)']/1e3,np.hypot(q.u,q['u from masses'])/1e3,c,mk,l,ms=ms)
+    for n,x,dx,dy in (('80Y',-2.21,-13,0),('84Nb',-3.03,3,15),('88Tc',-3.22,14,-3)):note(a,int(n[:2]),x,sup(EL.index(n[2:]),int(n[:2])),dx,dy,RED)
+    a.set(xlim=(37,107),ylim=(-3.95,1.75),xlabel='Mass number $A$ of the parent',ylabel='Decay energy: measured\nminus from masses (MeV)');a.legend(loc='lower left',fontsize=6,handletextpad=.2);a.set_title('(a) Test against measured masses')
+    b=ax[0,1];r=t[t['AME reference']=='19Pa16'].reset_index(drop=True);m=r[r.comparison=='measured mass'];q=r[r.comparison=='predicted mass'];X=np.arange(len(m));Y=np.arange(len(q))+len(m)+.5;b.axhline(0,color=GRY,lw=.7);b.axhspan((K['rmean']-K['urmean'])/1e3,(K['rmean']+K['urmean'])/1e3,xmax=(len(m)-.2)/(len(m)+len(q)+2.2),color='#d9ece8',lw=0,zorder=.2);b.axvline(len(m)-.25,color=GRY,lw=.6);b.axvline(len(m)+len(q)+.25,color=GRY,lw=.6)
+    ame(b,X,m['difference (keV)']/1e3,np.hypot(m.u,m['u from masses'])/1e3,TEA,'o','measured mass',ms=4.4);ame(b,Y-.13,q['difference (keV)']/1e3,np.hypot(q.u,q['u from masses'])/1e3,RED,'D','mass predicted in this work',True,ms=4.4);v=[(A26[i.Z,i.N][0]-M26[i.Z-1,i.N+1][0]-i['energy from masses (keV)'])/1e3 for _,i in q.iterrows()];ame(b,Y+.2,v,[A26[i.Z,i.N][1]/1e3 for _,i in q.iterrows()],ORA,'s','value adopted in AME2026',True,ms=4.2)
+    z=len(m)+len(q)+1;ame(b,[z-.13],[7.690-K['QSnF']],[math.hypot(.160,K['uQSnF'])],RED,'D',None,True,ms=4.4);ame(b,[z+.2],[7.030-K['QSnF']],[math.hypot(.240,K['uQSnF'])],ORA,'s',None,True,ms=4.2);n_=[sup(i.Z,i.Z+i.N) for i in (*m.itertuples(),*q.itertuples())]+[sup(50,100)];b.set_xticks([*X,*Y,z],n_,rotation=90,fontsize=6.6);b.tick_params(axis='x',length=0);b.set(xlim=(-.6,z+.7),ylim=(-1.65,4.1),ylabel='Decay energy minus energy\nfrom masses (MeV)');b.legend(loc='upper left',fontsize=6.3,handletextpad=.3);b.set_title('(b) Experiments at RIKEN, 2019')
+    d=ax[1,0];R=rd('trend values against pairs.csv');n2='mean of the odd-odd nuclei with N=Z+2';d.plot(R.A,R[n2]/1e3,color=BLU,lw=.9,marker='s',ms=3.8,label='odd–odd, $N=Z+2$');x=np.linspace(57,99,60);d.plot(x,LAW[0]/x/1e3,color=INK,lw=.9,ls=(0,(4,2)),zorder=2);q=R[R.type=='measured'];ame(d,q.A,q.iloc[:,1]/1e3,q.u/1e3,INK,'o','measured, $N=Z$');q=R[R['T=1 state, this work'].notna()];ame(d,q.A-.35,q['T=1 state, this work']/1e3,q['u_this work']/1e3,RED,'D','this work, $N=Z$',True,ms=4.4);q=R[R.type!='measured'];ame(d,q.A+.35,q.iloc[:,1]/1e3,q.u/1e3,ORA,'s','AME2026, estimated',True,ms=4.4)
+    d.set(xlim=(56,101),ylim=(1.35,4.35),xlabel='Mass number $A$',ylabel='Energy above the mean of the\neven–even neighbors (MeV)');d.legend(loc='upper left',ncol=2,fontsize=6.2,handletextpad=.3,columnspacing=.9);d.set_title('(c) Why the replaced masses are too large')
+    e=ax[1,1];L=[('Penning trap 2009, rejected',K['leb70'],K['uleb70'],INK,'o',False),('AME2026, from Coulomb energies',K['ced70'],K['uced70'],ORA,'s',True),('this work, from the analog nucleus',K['an70'],K['uan70'],TEA,'^',True),(r'this work, from $\Lambda_1=152/A$',K['la70'],K['ula70'],VIO,'v',True)]
+    e.axvspan(K['lim70']/1e3,-51,color='#eef0f1',lw=0,zorder=0);e.axvline(K['lim70']/1e3,color=INK,lw=.9,ls=(0,(4,2)))
+    for i,(l,v,u,c,mk,o) in enumerate(L):e.errorbar(v/1e3,-i,xerr=u/1e3,fmt=mk,color=c,mfc='white' if o else c,ms=5,elinewidth=1);e.text(-52.13,-i+.27,l,fontsize=6.7,color=c,va='center',bbox=dict(fc='white',ec='none',pad=.6),zorder=6)
+    note(e,K['leb70']/1e3,0,f"$S={K['Sleb']:.2f}$",0,11,INK);note(e,K['ced70']/1e3,-1,f"$S={K['Sced']:.2f}$",25,0,'#a65b05');e.text(-51.5,-2.5,'half-life too long\nfor these masses',fontsize=6.6,color='#50575c',ha='center',va='center');e.set_yticks([]);e.set(xlim=(-52.15,-51.3),ylim=(-3.5,.6),xlabel='Mass excess of $^{70}$Br (MeV)');e.set_title('(d) $^{70}$Br');return fig
 def wall(ax,data,C,lo,hi,ylab,title,xl=(22,54)):
     for i,(k,x,y) in enumerate(data):
         yy=np.clip(y,lo,hi);V=[(x[0],k,lo),*zip(x,[k]*len(x),yy),(x[-1],k,lo)];ax.add_collection3d(Poly3DCollection([V],fc=C[i],alpha=.45,ec='none'));ax.plot(x,[k]*len(x),yy,color=C[i],lw=1.2)
@@ -212,6 +227,6 @@ def s6():
     for i in (2,6,9):note(b,m.A[i],m['smallest B(GT)'][i],sup(m.A[i]//2,m.A[i]),-2 if i<9 else -15,23 if i==6 else (9 if i<9 else 0),TEA)
     b.set(xlim=(61,103),ylim=(0,.85),xlabel='Mass number $A$ ($N=Z$, even–even)',ylabel=r'Smallest possible $B$(GT)');b.set_title('(b) Lower limit')
     d=ax[2];q=g[g.Z<50];d.plot(q.Z,q.iloc[:,2],color=BLU,lw=.8);ame(d,q.Z,q.iloc[:,2],None,BLU,'o','measured');x=np.array([42,50]);d.plot(x,np.polyval(np.polyfit(q.Z,q.iloc[:,2],1),x),color=BLU,lw=.8,ls=(0,(4,2)));ame(d,[49.85],[K['gapA']],[K['uSnAME']],INK,'s','AME2026 mass',ms=4.4);ame(d,[50.15],[K['gapC']],[K['umcomb']],VIO,'D','mass of this work',True,ms=4.8);d.set_xticks([42,44,46,48,50],['Mo','Ru','Pd','Cd','Sn']);d.set(xlim=(41.3,50.9),ylim=(.4,2.2),ylabel='Shifted gap at $N=50$ (MeV)');d.legend(loc='upper left',fontsize=6.3);d.set_title('(c) Trend of the $N=50$ gap');return fig
-ALL={'1':f1,'2':f2,'3':f3,'4':f4,'5':f5,'6':f6,'7':f7,'8':f8,'9':f9,'10':f10,'S1':s1,'S2':s2,'S3':s3,'S4':s4,'S5':s5,'S6':s6}
+ALL={'1':f1,'2':f2,'3':f3,'4':f4,'5':f5,'6':f6,'7':f7,'8':f8,'9':f9,'10':f10,'11':f11,'S1':s1,'S2':s2,'S3':s3,'S4':s4,'S5':s5,'S6':s6}
 if __name__=='__main__':
     for n in (sys.argv[1:] or ALL):save(ALL[n](),n)

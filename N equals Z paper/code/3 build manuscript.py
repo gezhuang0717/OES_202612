@@ -1,17 +1,19 @@
 """Fill the numbers into the texts and make the papers. Run: python "3 build manuscript.py"
-Text: ../text/paper_EN.tex, paper_ZH.tex, supplement_*.tex, references.tex. Numbers: ../results/numbers.json (script 1) and numbers beta.json (script 1b).
+Text: ../text/paper_EN.tex, paper_ZH.tex, supplement_*.tex, references.tex. Numbers: ../results/numbers.json (script 1), numbers beta.json (script 1b) and numbers decay.json (script 1c).
 Placeholders in the text: [[name:2]] a number with 2 decimals, [[name:uncertainty:2]] value and uncertainty, [[Wmod.WS4:0]] an entry of a list.
 Result: ../manuscript/EN/NZ_EN.tex and .pdf, ../manuscript/ZH/NZ_ZH.tex and .pdf (1.2 +- 0.3), and the same with _parentheses (1.2(3)).
 Needs TeX Live with REVTeX 4.2 and xeCJK, fonttools, and the font Noto Serif CJK for the Chinese version."""
 import json,re,shutil,subprocess,sys
 from decimal import Decimal as Dc,ROUND_HALF_UP
 from masses import *
-K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')))
+K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers decay.json').read_text(encoding='utf8')))
 K['SnAMEk'],K['uSnAMEk'],K['uQa104k']=K['SnAME']*1e3,K['uSnAME']*1e3,K['uQa104']*1e3
 K['SnD']=(K['Sn']-K['SnAME'])/math.hypot(K['uSn'],K['uSnAME']);K['FT']=FT
 for i in (86,98):K[f'Dmb{i}']=(K[f'ad{i}']-K[f'mb{i}'])/1e3
 K['sig98'],K['sig98c']=((K[a]-K['mb98'])/math.hypot(K['u'+a],K['umb98']) for a in ('an98','ad98'));K['ad98m'],K['mb98m']=K['ad98']/1e3,K['mb98']/1e3
 K['sigGT']=(K['G74Sr']-K['G62Ge'])/math.hypot(K['uG74Sr'],K['uG62Ge']);K['drop70']=100*(1-K['G70b']/K['G70old']);K['gtrmsk'],K['btrmsk']=K['gtrms']*1e3,K['btrms']*1e3
+for k,q in (('b','A<76'),('m','76<=A<=90'),('a','A>90')):K['n'+k],K['low'+k],K['high'+k],K['med'+k]=(K[q][i] for i in ('n','low','high','median'))
+K['nall'],K['medm'],K['worst']=K['nb']+K['nm']+K['na'],K['medm']/1e3,-K['worst']/1e3;K['QP98'],K['uQP98']=K['ad98']/1e3-M26[48,50][0]/1e3,K['uad98']/1e3;K['QA98']=(A26[49,49][0]-M26[48,50][0])/1e3
 def rnd(x,d):return str(Dc(repr(float(x))).quantize(Dc(1).scaleb(-d),ROUND_HALF_UP))
 def pair(v,u,d,par):
     a,b=rnd(v,d),rnd(u,d)
@@ -23,10 +25,16 @@ def table(zh,par):
     for n in ('78Zr','82Mo','86Ru','90Pd','94Cd','98Sn'):r=y.loc[n];R.append(f"$^{{{n[:2]}}}${n[2:]} & ${pair(r['mirror value'],r.u,0,par)}$ & --- & $\\mathbf{{{pair(r['mirror value'],r.u,0,par)}}}$ & ${pair(r.AME2026,r.u_AME2026,0,par)}$")
     h=('Nuclide','analog','rung','adopted','AME2026') if not zh else ('核素','相似核','阶梯','采用值','AME2026')
     return '\\begin{tabular}{lcccc}\\toprule\n'+' & '.join(h)+'\\\\\\midrule\n'+'\\\\\n'.join(R).replace('\\midrule\\\\\n','\\midrule\n')+'\\\\\\bottomrule\n\\end{tabular}'
+def table2(zh,par):
+    t=pd.read_csv(P/'data/decay energies not used by AME2026.csv',encoding='utf-8-sig');R=[]
+    for r in t.itertuples():d=1 if r.u>1000 else 2;a=r.Z+r.N;R.append(f"$^{{{a}}}${EL[r.Z]} & {r.label} & ${pair(r._4/1e3,r.u/1e3,d,par)}$ & ${pair(r._7/1e3,r.u_AME2026/1e3,2,par)}$ & ${pair(r._9/1e3,r._10/1e3,2,par)}$")
+    h=('Nuclide','label','measured','AME2026','this work') if not zh else ('核素','标记','实测','AME2026','本文')
+    return '\\begin{tabular}{lcccc}\\toprule\n'+' & '.join(h)+'\\\\\\midrule\n'+'\\\\\n'.join(R)+'\\\\\\bottomrule\n\\end{tabular}'
 def fill(t,zh,par):
     def f(m):
         q=m[1].split(':')
         if q==['TABLE1']:return table(zh,par)
+        if q==['TABLE2']:return table2(zh,par)
         g=lambda k:K[k] if '.' not in k else K[k.split('.')[0]][k.split('.',1)[1]]
         return rnd(g(q[0]),int(q[1])) if len(q)==2 else pair(g(q[0]),g(q[1]),int(q[2]),par)
     t=re.sub(r'\[\[(.+?)\]\]',f,t)

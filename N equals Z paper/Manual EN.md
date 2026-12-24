@@ -19,7 +19,7 @@ cd "N equals Z paper/code"
 pip install -r requirements.txt
 ```
 
-The scripts need the neighboring folders `LD2026` and `Revision 2026-12-22`, so clone the whole repository. The scripts were run on Linux. On Windows run the seven commands below one by one instead of `run all.sh`. Script 3 looks for the CJK font at a Linux path; on other systems compile the finished `NZ_ZH.tex` directly, its font is in the folder `fonts`.
+The scripts need the neighboring folders `LD2026` and `Revision 2026-12-22`, so clone the whole repository. The scripts were run on Linux. On Windows run the eight commands below one by one instead of `run all.sh`. Script 3 looks for the CJK font at a Linux path; on other systems compile the finished `NZ_ZH.tex` directly, its font is in the folder `fonts`.
 
 ## 2. Run
 
@@ -27,6 +27,7 @@ The scripts need the neighboring folders `LD2026` and `Revision 2026-12-22`, so 
 |---|---|---|
 | `python "1 analysis.py"` | AME2026, NUBASE2026, four mass models | all tables in `data`, `results/numbers.json` |
 | `python "1b beta decay.py"` | AME2026, NUBASE2026, results of script 1 | nine tables in `data`, `results/numbers beta.json` |
+| `python "1c decay data in AME2026.py"` | `inputs/decay energies in AME2026.csv`, results of scripts 1 and 1b | four tables in `data`, `results/numbers decay.json` |
 | `python "2 draw figures.py"` | `data`, `results` | `figures/Fig 1.pdf` to `Fig S6.pdf` and PNG |
 | `python "3 build manuscript.py"` | `text`, `results`, `figures` | the four papers in `manuscript` |
 | `python "4 check numbers.py"` | the raw AME2026 table | `results/check.txt` |
@@ -73,6 +74,21 @@ A result below 2 (below 1 for mirror nuclei) means that the mass or the half-lif
 
 `value(filter, MODEL['WS4'])` gives the same quantity in a model. The names are WS4, HFB-27, FRDM-2012 and BSkG4.
 
+### Which decay energies does AME2026 use?
+
+`inputs/decay energies in AME2026.csv` holds the 184 β⁺ and electron-capture energies with 38 ≤ A ≤ 106 and −4 ≤ N − Z ≤ 4 from Table I of AME2026 Part I. The column `label` has the meaning given there:
+
+| Label | Meaning |
+|---|---|
+| 1, 2, 3 … | used in the adjustment |
+| U | not used, too little weight |
+| o | replaced by a newer result of the same group |
+| B, C | rejected, conflicts with other data |
+| D | rejected, the mass is replaced by an estimate from the trend of the neighbors |
+| F | rejected, precision in doubt |
+
+`data/decay energies against masses.csv` compares each value with the difference of the adopted masses. To read the table again from the published PDF (program `pdftotext` needed): `python "1c decay data in AME2026.py" <PDF of Chin. Phys. C 50, 120002>`. To see what changes with another mass of ¹⁰⁰Sn, change the line `T[50,50]=...` in script 1c; the result is `data/what depends on 100Sn.csv`.
+
 ## 4. Add a filter
 
 A filter is a dictionary with one weight per nucleus. Add one line to `masses.py`:
@@ -85,7 +101,7 @@ Test its response to the Wigner cusp before you use it: `value(my_filter(40,40),
 
 ## 5. Change a figure
 
-Every figure is one function in `2 draw figures.py`: `f1` to `f10` and `s1` to `s6`. `python "2 draw figures.py" 5 S2` redraws only Figs. 5 and S2.
+Every figure is one function in `2 draw figures.py`: `f1` to `f11` and `s1` to `s6`. `python "2 draw figures.py" 5 S2` redraws only Figs. 5 and S2.
 
 | To change | Where |
 |---|---|
@@ -99,7 +115,7 @@ Every figure is one function in `2 draw figures.py`: `f1` to `f10` and `s1` to `
 
 ## 6. Change the text
 
-Edit the files in `text`. Numbers stand as `[[da56:2]]` (value with 2 decimals) or `[[da100:uda100:1]]` (value and uncertainty). The names are in `results/numbers.json` and `results/numbers beta.json`. Script 3 fills them in, so text and data cannot disagree. References are sorted in the order of citation.
+Edit the files in `text`. Numbers stand as `[[da56:2]]` (value with 2 decimals) or `[[da100:uda100:1]]` (value and uncertainty). The names are in `results/numbers.json`, `results/numbers beta.json` and `results/numbers decay.json`. Script 3 fills them in, so text and data cannot disagree. References are sorted in the order of citation.
 
 ## 7. Use other masses
 

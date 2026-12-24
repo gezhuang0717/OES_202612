@@ -94,5 +94,42 @@ ok  error of S from the 78Y mass (%): 0.1579 against 0.2000
 ok  74Sr over 62Ge: 4.1492 against 4.0000
 ok  missing Fermi strength, 98In: 0.2338 against 0.2500
 ok  nuclei below the limit: 0.0000 against 0.0000
-numbers in the English text 987, in the Chinese text 990, different: {'100': 2, '22': 1}
+ok  median deviation of decay energies A<76: -0.9560 against -0.9560
+ok  too low by 2 sigma A<76: 10.0000 against 10.0000
+ok  too high by 2 sigma A<76: 11.0000 against 11.0000
+ok  median deviation of decay energies 76<=A<=90: -383.7070 against -383.7070
+ok  too low by 2 sigma 76<=A<=90: 18.0000 against 18.0000
+ok  too high by 2 sigma 76<=A<=90: 0.0000 against 0.0000
+ok  largest deviation (keV): -3216.2520 against -3216.2520
+ok  its mass number: 88.0000 against 88.0000
+ok  RIKEN decay energies, weighted mean (keV): -68.9430 against -68.9430
+ok  its uncertainty: 181.4620 against 181.4620
+ok  rejected energy A=90: standard deviations: 0.9151 against 0.9151
+ok  rejected energy A=94: standard deviations: 1.2064 against 1.2064
+ok  rejected energy A=98: standard deviations: -0.3301 against -0.3300
+ok  98In: 0.3 standard deviations: 0.3300 against 0.3000
+ok  decay energy required by the half-life of 98In: 12.4081 against 12.4081
+ok  replaced masses against N=Z+2, lowest (MeV): -0.1253 against -0.1253
+ok  replaced masses against N=Z+2, highest (MeV): 0.4382 against 0.4382
+ok  predictions below N=Z+2, lowest (MeV): 0.3053 against 0.3053
+ok  predictions below N=Z+2, highest (MeV): 0.9119 against 0.9119
+ok  70Br from its even-even neighbors (keV): -51892.6751 against -51892.6750
+ok  70Br: trap value, standard deviations: 5.0036 against 5.0036
+ok  strength of 70Br with the trap mass: 1.5335 against 1.5335
+ok  strength of 70Br with the adopted mass: 1.9924 against 1.9924
+ok  Q of 70Br from the trap mass in the table (keV): 10503.0000 against 10503.2520
+ok  alpha gap 96Cd with the mass of this work: 0.1757 against 0.1757
+ok  alpha gap 100Sn with the mass of this work: 8.4847 against 8.4847
+ok  A*W 100Sn with the mass of this work: 41.4976 against 41.4976
+ok  Xi 100Sn with the mass of this work: 0.2074 against 0.2074
+ok  100Sn: weighted decay energy (MeV): 7.4869 against 7.4869
+ok  100Sn: enlarged uncertainty (MeV): 0.3046 against 0.3046
+ok  curvature of the A=70 triplet with the trap mass (keV): -199.3650 against -199.3650
+ok  and with the adopted mass (keV): 309.0350 against 309.0350
+ok  rejected data: 1026.0000 against 1026.0000
+ok  data of AME2026: 15384.0000 against 15384.0000
+ok  labels B and C: 778.0000 against 778.0000
+ok  96Cd, two measurements (keV): 132.2722 against 132.2722
+ok  influence of the 74Rb decay energy on the ft value (%): 0.0200 against 0.0000
+numbers in the English text 1147, in the Chinese text 1150, different: {'100': 2, '22': 1}
 PROBLEMS: 0

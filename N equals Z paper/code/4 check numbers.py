@@ -3,7 +3,7 @@ decay energies instead of weights). It also checks the numbers written by hand i
 Run: python "4 check numbers.py"      Result: ../results/check.txt"""
 import json,re
 from pathlib import Path
-P=Path(__file__).resolve().parents[1];R=P.parent;K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')));L=[];bad=0
+P=Path(__file__).resolve().parents[1];R=P.parent;K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers decay.json').read_text(encoding='utf8')));L=[];bad=0
 def chk(name,a,b,tol):
     global bad
     ok=abs(a-b)<=tol;bad+=not ok;L.append(f"{'ok ' if ok else 'BAD'} {name}: {a:.4f} against {b:.4f}")
@@ -54,6 +54,36 @@ g=[(int(r['Z']),int(r['N']),float(r['E_X (MeV)'])) for r in csv.DictReader(open(
 chk('GT energy of 100Sn',e0,-K['egt'],2e-3);chk('100Sn mass from GT energies',m[49,51]/1e3+2.76-e0,K['mgt'],2e-3);bg=lambda M:6144.5/1.2754**2/(ratef(M*1e3-m[49,51]-2760,50,100)*1.17);chk('B(GT) of 100Sn, this work',bg(K['mcomb']),K['BC'],.06);chk('B(GT) of 100Sn, AME2026',bg(m[50,50]/1e3),K['BA'],.15)
 gg=lambda z:(m[z,50]-2*m[z,52]+m[z,54])/1e3;chk('N=50 gap at Cd',gg(48),K['gapCd'],2e-3);chk('N=50 gap at Sn with AME2026',gg(50),K['gapA'],2e-3)
 for n,a,v,q in (('GT energy from the endpoint of 2019',-(3.91+1.022),-4.93,.006),('GT energy from the endpoint of 2012',-(3.29+1.022),-4.31,.006),('single-particle strength',160/9,17.8,.03),('uncertainty of the 74Sr half-life (%)',100*2.6/27.6,9,.5),('uncertainty of the 78Y half-life (%)',100*5/54,10,1),('error of S from the 78Y mass (%)',100*K['utb78']/K['tb78'],.2,.05),('74Sr over 62Ge',K['G74Sr']/K['G62Ge'],4,.3),('missing Fermi strength, 98In',1-K['SW98']/2,.25,.05),('nuclei below the limit',K['Sbelow'],0,.1)):chk(n,a,v,q)
+# decay energies in AME2026: read the table again, take only ground-state decays between nuclei with measured masses
+sym=[l.split() for l in ['n H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe']][0]
+I=list(csv.DictReader(open(P/'inputs/decay energies in AME2026.csv',encoding='utf-8-sig')));E={}
+for r in I:E.setdefault((r['parent'],r['AME reference']),(float(r['decay energy (keV)']),float(r['u'])))
+dq={}
+for r in I:
+    z,n=int(r['Z']),int(r['N'])
+    if r['isomer decays']=='True' or r['daughter']!=f'{z+n}{sym[z-1]}' or r['label'] in list('12345Ro–') or r['parent']=='100Sn' or (z,n) not in m or (z-1,n+1) not in m:continue
+    x=float(r['decay energy (keV)'])-(m[z,n]-m[z-1,n+1]);dq.setdefault('b' if z+n<76 else 'm' if z+n<91 else 'a',[]).append((x,x/math.sqrt(float(r['u'])**2+u[z,n]**2+u[z-1,n+1]**2),z+n))
+for k,q in (('b','A<76'),('m','76<=A<=90')):chk('median deviation of decay energies '+q,float(np.median([x[0] for x in dq[k]])),K[q]['median'],25 if k=='m' else 2);chk('too low by 2 sigma '+q,sum(x[1]<-2 for x in dq[k]),K[q]['low'],1.1);chk('too high by 2 sigma '+q,sum(x[1]>2 for x in dq[k]),K[q]['high'],1.1)
+chk('largest deviation (keV)',min(dq['m'])[0],-K['worst'],.1);chk('its mass number',min(dq['m'])[2],88,0)
+s=[];w=[]
+for a_,z,n in (('92Pd',46,46),('93Pd',46,47),('95Ag',47,48),('96Cd',48,48),('97Cd',48,49)):
+    e,ue=E[a_,'19Pa16'];ex=0 if a_!='96Cd' else next(float(l[42:54].replace('#','')) for l in (R/'LD2026/input/nubase_1.mas26').read_text(errors='replace').splitlines() if l.startswith('096 0471'));s.append(e+ex-(m[z,n]-m[z-1,n+1]) if a_!='96Cd' else e-(m[z,n]-m[z-1,n+1]-ex));w.append(1/(ue**2+u[z,n]**2+u[z-1,n+1]**2))
+chk('RIKEN decay energies, weighted mean (keV)',sum(x*y for x,y in zip(s,w))/sum(w),K['rmean'],1);chk('its uncertainty',sum(w)**-.5,K['urmean'],1)
+for a in (90,94,98):z=a//2;chk(f'rejected energy A={a}: standard deviations',(E[f'{a}{sym[z]}','19Pa16'][0]-K[f'ad{a}']+m[z-1,z+1])/math.hypot(E[f'{a}{sym[z]}','19Pa16'][1],K[f'uad{a}']),K[f'pl{a}'],.02)
+chk('98In: 0.3 standard deviations',abs(K['pl98']),.3,.05);chk('decay energy required by the half-life of 98In',(K['mb98']-m[48,50])/1e3,K['Qh98'],1e-3)
+def raw26(z,n):
+    for l in (R/'LD2026/input/mass_1.mas26').read_text(errors='replace').splitlines():
+        q=re.match(r'^.{4}\s*(\d+)\s+(\d+)\s+(\d+)\s+([A-Za-z]+)',l)
+        if q and (int(q[1]),int(q[2]))==(n,z):return float(l[28:42].replace('#',' '))
+nb=lambda z:(m[z-1,z-1]+m[z+1,z+1])/2;pp=lambda z:m[z,z+2]-(m[z-1,z+1]+m[z+1,z+3])/2
+v=[(raw26(z,z)-nb(z)-(pp(z-2)+pp(z))/2)/1e3 for z in (43,45,47,49)];chk('replaced masses against N=Z+2, lowest (MeV)',min(v),K['trdlo'],2e-3);chk('replaced masses against N=Z+2, highest (MeV)',max(v),K['trdhi'],2e-3)
+v=[((pp(z-2)+pp(z))/2-(K[f'ad{2*z}']-nb(z)))/1e3 for z in (43,45,47,49)];chk('predictions below N=Z+2, lowest (MeV)',min(v),K['prlo'],2e-3);chk('predictions below N=Z+2, highest (MeV)',max(v),K['prhi'],2e-3)
+chk('70Br from its even-even neighbors (keV)',nb(35)+K['law']/70*1e3,K['la70'],3);chk('70Br: trap value, standard deviations',(-51425.6-K['ad70'])/math.hypot(14.9,K['uad70']),K['Dleb'],.01)
+hb=[2*FT/(ratef(x-m[34,36],35,70)*.0789) for x in (-51425.6,raw26(35,35))];chk('strength of 70Br with the trap mass',hb[0],K['Sleb'],.01);chk('strength of 70Br with the adopted mass',hb[1],K['Sced'],.01);chk('Q of 70Br from the trap mass in the table (keV)',E.get(('70Br','x'),(10503,))[0],-51425.6-m[34,36],2)
+chk('alpha gap 96Cd with the mass of this work',(m[46,46]+K['mcomb']*1e3-2*m[48,48])/1e3,K['da96F'],2e-3);dm=K['mcomb']*1e3-m[50,50];chk('alpha gap 100Sn with the mass of this work',D(50,50)/1e3-dm/1e3,K['da100F'],2e-3);chk('A*W 100Sn with the mass of this work',K['W100A']-37.5*dm/1e3,K['W100F'],2e-2);chk('Xi 100Sn with the mass of this work',(D(50,50)-D(50,52)-D(48,50)-dm)/1e3,K['xi100F'],2e-3)
+q1,q2=E['100Sn','12Hi07'],E['100Sn','19Lu08'];qm=(q1[0]/q1[1]**2+q2[0]/q2[1]**2)/(q1[1]**-2+q2[1]**-2);chk('100Sn: weighted decay energy (MeV)',qm/1e3,K['qSn'],1e-3);chk('100Sn: enlarged uncertainty (MeV)',abs(q1[0]-q2[0])/math.hypot(q1[1],q2[1])*(q1[1]**-2+q2[1]**-2)**-.5/1e3,K['uqSn'],1e-3)
+chk('curvature of the A=70 triplet with the trap mass (keV)',(m[34,36]+m[36,34])/2+51425.6,K['c70t'],.1);chk('and with the adopted mass (keV)',(m[34,36]+m[36,34])/2-raw26(35,35),K['c70a'],.1)
+for n,a,v,q in (('rejected data',620+158+188+60,1026,0),('data of AME2026',6410+6780+1168+1026,15384,0),('labels B and C',620+158,778,0),('96Cd, two measurements (keV)',(22162-22020)*.9314941,K['sh96'],.1),('influence of the 74Rb decay energy on the ft value (%)',500*.17/.83*2.03/10416,.0,.1)):chk(n,a,v,q)
 N=lambda f:[x for x in re.findall(r'(?<![\w.])-?\d+(?:\.\d+)?',re.sub(r'(?s)\\begin\{thebibliography\}.*?\\end\{thebibliography\}|\\(?:includegraphics|date|documentclass|set\w+|renewcommand|cite|ref|eqref|label)(?:\[[^]]*\])?\{[^}]*\}(?:\{[^}]*\})?','',f[f.index('\\begin{abstract}'):].replace('\\leq','<').replace('\\geq','>')))]
 from collections import Counter
 en,zh=((P/f'manuscript/{l}/NZ_{l}.tex').read_text(encoding='utf8') for l in ('EN','ZH'));a,b_=Counter(N(en)),Counter(N(zh));d=(a-b_)+(b_-a)

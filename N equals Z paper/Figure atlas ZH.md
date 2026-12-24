@@ -84,6 +84,14 @@ $^{100}$Sn 附近的 Gamow–Teller 衰变。(a) 从 Ru 到 Sn 的 21 个核按�
 
 数据：[Gamow-Teller energies.csv](data/Gamow-Teller%20energies.csv), [tin-100.csv](data/tin-100.csv), [hindrance at N=50.csv](data/hindrance%20at%20N%3D50.csv) · [PDF](figures/Fig%2010.pdf) · 函数 `f10()`
 
+## 图 11: AME2026 中的衰变能：采用与舍弃
+
+![图 11](figures/Fig%2011.png)
+
+AME2026 中的衰变能。(a) $|N-Z|\leq4$ 的核：实测 $\beta^+$ 衰变能和电子俘获能减去由采用质量得到的能量。标记 B、C、D、F 的含义见正文。灰色区内实测能量系统性偏低。已被同一研究组取代的数值和不确定度大于 0.7 MeV 的数值未画出。(b) 文献 \[Park2019\] 和 \[Lubos2019\] 的衰变能（圆点和菱形）与 AME2026 的采用值（方块），均相对于由实测质量（左）或由本文预言质量（中、右）得到的能量。色带为左侧五个核的加权平均。(c) 奇–奇核相对于具有相同 $N-Z$ 的偶–偶近邻平均值的能量。圆点为 $N=Z$ 处实测的 $T=1$ 态；由线段连接的方块为 $N=Z+2$ 处的基态，取 $A\pm2$ 的平均；虚线为 $152/A$ MeV。(d) $^{70}$Br 的质量。虚线为半衰期允许的最大质量，此处式 (12) 的强度 $S$ 等于 2。空心符号含有估计或预言的质量。
+
+数据：[decay energies against masses.csv](data/decay%20energies%20against%20masses.csv), [decay energies not used by AME2026.csv](data/decay%20energies%20not%20used%20by%20AME2026.csv), [trend values against pairs.csv](data/trend%20values%20against%20pairs.csv), [what depends on 100Sn.csv](data/what%20depends%20on%20100Sn.csv) · [PDF](figures/Fig%2011.pdf) · 函数 `f11()`
+
 ## 图 S1: 含尖点与不含尖点时的同一批核
 
 ![图 S1](figures/Fig%20S1.png)

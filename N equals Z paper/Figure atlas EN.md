@@ -84,6 +84,14 @@ Gamow–Teller decay near $^{100}$Sn. (a) Energy of Eq. (14) for 21 nuclei from
 
 Data: [Gamow-Teller energies.csv](data/Gamow-Teller%20energies.csv), [tin-100.csv](data/tin-100.csv), [hindrance at N=50.csv](data/hindrance%20at%20N%3D50.csv) · [PDF](figures/Fig%2010.pdf) · function `f10()`
 
+## Fig. 11: Decay energies in AME2026: used and rejected
+
+![Figure 11](figures/Fig%2011.png)
+
+Decay energies in AME2026. (a) Measured $\beta^+$ and electron-capture energies minus the energies from adopted masses, for nuclei with $|N-Z|\leq4$. The labels B, C, D and F are explained in the text. In the gray range the measured energies are systematically too low. Values replaced by the same group and values with uncertainties above 0.7 MeV are omitted. (b) Decay energies of Park2019 and \[Lubos2019\] (circles and diamonds) and the values adopted in AME2026 (squares), relative to the energies from measured masses (left) or from the masses predicted here (middle and right). The band is the weighted mean of the five nuclei on the left. (c) Energy of odd–odd nuclei above the mean of their even–even neighbors with the same $N-Z$. Circles are measured $T=1$ states at $N=Z$. Squares joined by lines are ground states at $N=Z+2$, averaged over $A\pm2$. The dashed curve is $152/A$ MeV. (d) Mass of $^{70}$Br. The dashed line is the largest mass allowed by the half-life, where the strength $S$ of Eq. (12) equals 2. Open symbols contain an estimated or predicted mass.
+
+Data: [decay energies against masses.csv](data/decay%20energies%20against%20masses.csv), [decay energies not used by AME2026.csv](data/decay%20energies%20not%20used%20by%20AME2026.csv), [trend values against pairs.csv](data/trend%20values%20against%20pairs.csv), [what depends on 100Sn.csv](data/what%20depends%20on%20100Sn.csv) · [PDF](figures/Fig%2011.pdf) · function `f11()`
+
 ## Fig. S1: The same nuclei seen with and without the cusp
 
 ![Figure S1](figures/Fig%20S1.png)

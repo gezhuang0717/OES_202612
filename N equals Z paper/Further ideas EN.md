@@ -13,6 +13,7 @@ Sixteen ideas that go beyond the paper or follow from it. "Known now" gives only
 | **3. Capture rates in x-ray bursts.** | 24 masses from ⁶⁸Br to ⁹⁸Sn predicted from mirror nuclei. S2p(⁸⁰Zr) = 0.6 ± 0.2 MeV | Run a reaction network with the predicted masses and with the AME2026 extrapolations |
 | **4. Coulomb energy and charge radii.** | The Coulomb slope jumps at A = 40 and 56 (Fig. S2) | Compare the jumps with measured charge radii |
 | **5. Shape and symmetry energy.** | The strength of T(T+1) stays constant from A = 60 to 96 although the shapes change | Compare with 2⁺ energies and B(E2) values |
+| **17. Trends that know the T = 1 pair.** Now in the paper (Sec. IX). | Estimates from the trend put ⁸⁶Tc, ⁹⁰Rh, ⁹⁴Ag and ⁹⁸In −0.1 to 0.4 MeV above the odd–odd nuclei with N = Z + 2; measured T = 1 states lie 0.2–0.5 MeV below them. [Table](data/trend%20values%20against%20pairs.csv) | Propose to the evaluators a separate trend line for odd–odd N = Z nuclei |
 
 ## Needs a measurement
 
@@ -23,7 +24,7 @@ Sixteen ideas that go beyond the paper or follow from it. "Known now" gives only
 | **8. Superallowed decays above A = 80.** Now in the paper (Sec. VII). | ⁸⁶Tc and ⁹⁸In live longer (55 and 30 ms) than calculated (37 and 23 ms). The masses of ⁷⁸Y and ⁸²Nb allow 0.2% precision, their half-lives only 10% | Mass of ⁹⁸In: −54.6 MeV from isospin symmetry or −55.3 MeV from the half-life. Half-life of ⁸⁶Tc to 5%, of ⁷⁸Y and ⁸²Nb below 1% |
 | **9. Aligned T = 0 pairs in the g9/2 shell.** | ⁹⁴Ag: d/W = 0.61 ± 0.09 from the measured 7⁺ mass | Energies of the T = 0 states in ⁸⁶Tc, ⁹⁰Rh and ⁹⁸In, resolved with phase imaging |
 | **10. α decay toward ¹⁰⁰Sn.** | Qα(¹⁰⁴Te) = 5.20 ± 0.08 MeV gives the α gap of ¹⁰⁰Sn | A more precise α energy of ¹⁰⁴Te and a direct mass of ¹⁰⁰Sn |
-| **12. Gamow–Teller strength toward Z = 38.** | Effective B(GT) for T_z = −1: ⁶²Ge 0.25 ± 0.03, ⁶⁶Se 0.49 ± 0.15, ⁷⁰Kr 0.36 ± 0.11, ⁷⁴Sr 1.03 ± 0.24 | Decay branches and half-life of ⁷⁴Sr to 3%; mass of ⁷⁰Br |
+| **12. Gamow–Teller strength toward Z = 38.** | Effective B(GT) for T_z = −1: ⁶²Ge 0.25 ± 0.03, ⁶⁶Se 0.49 ± 0.15, ⁷⁰Kr 0.36 ± 0.11, ⁷⁴Sr 1.03 ± 0.24 | Decay branches and half-life of ⁷⁴Sr to 3%; new mass of ⁷⁰Br, whose Penning-trap value AME2026 rejects |
 | **13. Strength of ¹⁰⁰Sn.** | B(GT) = 4.6 ± 0.6 with the mass from filters, 9.3 (+3.5 −2.5) with AME2026 | Direct mass of ¹⁰⁰Sn to 100 keV fixes B(GT) to about 14% |
 
 ## Needs theory
