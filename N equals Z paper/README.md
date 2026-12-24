@@ -14,6 +14,7 @@ A separate paper on nuclei with N ≈ Z. It asks how much of the extra binding c
 | How to repeat and change everything | [Manual](Manual%20EN.md) | [手册](Manual%20ZH.md) |
 | Which papers were searched and read | [Literature](Literature%20EN.md) | [文献](Literature%20ZH.md) |
 | More physics near N = Z | [Further ideas](Further%20ideas%20EN.md) | [更多想法](Further%20ideas%20ZH.md) |
+| Status, next steps, rules for people and AI who continue | [Handoff](../HANDOFF.md) · [Agent rules](../AGENTS.md) | [交接说明](../HANDOFF%20ZH.md) |
 | Every file with a description and link | [File list](File%20list.csv) | same file |
 
 ## Main results

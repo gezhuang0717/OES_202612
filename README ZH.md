@@ -14,6 +14,8 @@
 | [逐步复现指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) | 从下载到每幅图 |
 | [质量滤波量手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) | 每个滤波量的推导、含义和算例 |
 | **[新论文：沿 N = Z 的原子核质量](N%20equals%20Z%20paper/README%20ZH.md)** | Wigner 能、质子–中子对、双幻性、预言质量、β 衰变、Gamow–Teller 强度与 ¹⁰⁰Sn 质量 |
+| **[交接说明](HANDOFF%20ZH.md)** · [English](HANDOFF.md) | 目前进展、待决定事项、下一步和工作记录 |
+| [给 AI 助手的规则](AGENTS.md) | 规则、命令、检查和已知陷阱 |
 | [修改清单](Revision%202026-12-22/What%20changed.md) | 自 12 月 20 日以来的修改 |
 | [早期版本](Older%20versions.md) | 早期论文、报告、100 篇文献的核查 |
 

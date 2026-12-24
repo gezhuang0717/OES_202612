@@ -14,6 +14,7 @@
 | 如何重复和修改全部内容 | [手册](Manual%20ZH.md) | [Manual](Manual%20EN.md) |
 | 检索和阅读了哪些论文 | [文献](Literature%20ZH.md) | [Literature](Literature%20EN.md) |
 | N = Z 附近的更多物理 | [更多想法](Further%20ideas%20ZH.md) | [Further ideas](Further%20ideas%20EN.md) |
+| 状态、下一步、供继续工作的人和 AI 使用的规则 | [交接说明](../HANDOFF%20ZH.md) · [AI 规则](../AGENTS.md) | [Handoff](../HANDOFF.md) |
 | 每个文件的说明与链接 | [文件清单](File%20list.csv) | 同一文件 |
 
 ## 主要结果
