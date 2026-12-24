@@ -1,0 +1,194 @@
+{
+ "fig1_kernels": [
+  "In (b) slow trends of the masses lie on the left and the alternation between even and odd $N$ at the right edge. A filter responds where its curve is high. $\\Dthree$ is highest at the right edge, so it measures the zigzag itself. All others fall to zero there, so they show only changes of the zigzag. A steeper rise on the left means that more of the smooth background is removed.",
+  "(b) 中质量的缓慢趋势位于左侧，奇偶 $N$ 的交替位于右边缘，曲线高处即滤波器的响应所在。$\\Dthree$ 在右边缘最高，因此度量锯齿本身；其余滤波器在该处为零，因此只显示锯齿的变化。左侧上升越陡，去除的光滑背景越多。"
+ ],
+ "figB_comparison": [
+  "Panel (b) is a test with a known answer. $\\delta_{2n}$ sees the closure at $N=82$ on top of a constant offset, $K$ turns it into a positive and a negative spike, and $\\Ab$ shows the slow growth of the pairing gap as a plateau. No filter shows only one effect. Panel (c) rates the models: 1 is perfect, 0 is no better than the average value, and below 0 is worse. The established indicators score higher because a large part of them is smooth and easy to predict.",
+  "(b) 是已知答案的检验：$\\delta_{2n}$ 在恒定偏移之上显示 $N=82$ 的闭壳，$K$ 将其变为一正一负两个尖峰，$\\Ab$ 则以平台显示对能隙的缓慢增大。没有哪个滤波器只显示一种效应。(c) 为模型评分：1 为完全准确，0 不优于平均值，低于 0 则更差。常用指标的评分较高，因为它们有很大一部分是光滑且易于预言的。"
+ ],
+ "fig2_maps_neutron": [
+  "Straight vertical stripes are closed neutron shells, at the same $N$ in many elements. The short patches near the arrows at $N=60$ and 90 are the onset of deformation, which appears only in some elements. In (b) a closure is red and then blue, whereas the onset of deformation is blue and then red. Large pale areas are regions where the binding changes smoothly.",
+  "笔直的竖条为中子闭壳，在许多元素中位于同一 $N$。$N=60$ 和 90 箭头附近的短斑块为形变开始，仅见于部分元素。(b) 中闭壳先红后蓝，形变开始则先蓝后红。大片浅色区域的结合能变化平滑。"
+ ],
+ "figC_chains": [
+  "Read each column from top to bottom. $S_{2n}$ falls steadily, drops at a closure and rises at the onset of deformation. $\\delta_{2n}$ turns the drop into a peak and the rise into a dip. $\\Dthree$ gives the size of the zigzag, and its peak at a closed shell contains half of the gap. The last two rows show changes only. They are the same data, once with and once without the alternating sign.",
+  "每列自上而下阅读。$S_{2n}$ 平稳下降，在闭壳处骤降，在形变开始处上升。$\\delta_{2n}$ 将骤降变为峰，将上升变为谷。$\\Dthree$ 给出锯齿的大小，其在闭壳处的峰包含壳隙的一半。最后两行只显示变化，两者为同一数据，区别仅在于是否带交替符号。"
+ ],
+ "figC_models": [
+  "The curves follow the points where a large gap dominates and leave them where the signal comes from the odd neutron. Two places are clear: Ca beyond $N=28$, where the models give too large a zigzag at odd $N$, and Gd at $N=89$, where the measured increment of $277.6\\pm4.3$~keV lies above all four curves. The strong oscillation of HFB-27 is a property of that model and has no counterpart in the data.",
+  "在大壳隙主导之处曲线与数据点一致，在信号来自奇中子之处则偏离。有两处最为明显：Ca 在 $N=28$ 之后，模型给出的奇 $N$ 锯齿过大；Gd 在 $N=89$ 处，实测增量 $277.6\\pm4.3$~keV 高于全部四条曲线。HFB-27 的强烈振荡是该模型自身的性质，数据中没有对应。"
+ ],
+ "figD6_closures": [
+  "Panel (a) shows the valley: the points sink towards the closure from the left and stay low just to the right of it. In (b) each open symbol is one element. A symbol above zero means that its zigzag is smaller near the closure than farther away. At $N=50$, 82 and 126 all symbols lie above zero. Panel (c) treats the two sides separately, and (d) shows that the unusual result below $Z=82$ comes from nuclei near the middle of the neutron shell.",
+  "(a) 显示低谷：数据点自左向闭壳下沉，在其右侧仍保持较低。(b) 中每个空心符号为一种元素，位于零线以上表示闭壳附近的锯齿小于远离闭壳处；$N=50$、82 和 126 处全部符号均在零线以上。(c) 分别处理两侧。(d) 表明 $Z=82$ 下方的反常结果来自中子壳层中部附近的核。"
+ ],
+ "endpoint": [
+  "Each symbol compares the zigzag two neutrons above the closure with that two neutrons below. Below the zero line the staggering is weaker above the closure. This holds for most elements at $N=50$ and 82 and most strongly near $Z=50$. At $N=126$ the symbols scatter around zero. $^{208}$Pb and $^{132}$Sn thus behave differently, with $4.5\\pm0.8$ and $-513.3\\pm4.1$~keV.",
+  "每个符号比较闭壳上方与下方各两个中子处的锯齿。位于零线以下表示闭壳上方的交错较弱，$N=50$ 和 82 处的多数元素如此，在 $Z=50$ 附近最强。$N=126$ 处的符号分布在零线两侧。$^{208}$Pb 与 $^{132}$Sn 的表现因此不同，分别为 $4.5\\pm0.8$ 和 $-513.3\\pm4.1$~keV。"
+ ],
+ "figE6_parity": [
+  "In (a) the distance above the solid line shows how much more irregular the odd-$N$ nuclei are. AME2026, HFB-27 and BSkG4 lie above the line and WS4 below. In (c) a value of $-\\tfrac12$ would mean that the energy of the odd neutron jumps at random from one odd nucleus to the next. The data lie close to zero, so this energy drifts slowly. Panel (d) shows that the result is not caused by poorly known masses, because it remains when only precise masses are used.",
+  "(a) 中数据点高出实线的距离表示奇 $N$ 核更不规则的程度，AME2026、HFB-27 和 BSkG4 在线上方，WS4 在下方。(c) 中若为 $-\\tfrac12$，则表示奇中子的能量在相邻奇核之间随机跳变；数据接近零，说明该能量缓慢漂移。(d) 表明结果并非由不精确的质量引起，因为仅用精确质量时它依然存在。"
+ ],
+ "figF6_pn": [
+  "In (a) almost all odd-$Z$ points lie below zero: an odd proton reduces the neutron zigzag. The even-$Z$ points lie above zero because these chains are compared with odd-$Z$ neighbors. Panel (b) repeats the test on artificial masses. Among the single terms, only an extra binding of odd--odd nuclei gives the observed sign everywhere. The bars also show that smooth artificial masses produce a high correlation, so the correlation alone is no evidence for a common local cause.",
+  "(a) 中几乎所有奇 $Z$ 点均在零线以下，即奇质子减小中子锯齿。偶 $Z$ 点在零线以上，因为它们是与奇 $Z$ 邻链比较的。(b) 在人造质量上重复同一检验：各单项中，只有奇奇核的附加结合能处处给出观测到的符号。图中还表明，光滑的人造质量也会产生很高的相关，因此仅凭相关不能证明存在共同的局域成因。"
+ ],
+ "figG6_odd_proton": [
+  "Follow the filled circles, the element with one proton more than the core. In Sb and Bi they fall to a sharp minimum one neutron beyond the core and then climb back. The open squares, with one proton fewer, behave in the opposite way: in Tl the reduction weakens from $-246.3\\pm2.7$~keV at $N=125$ to $-61.4\\pm5.8$~keV at $N=127$. A proton and a neutron in the same region of their shells attract strongly, a missing proton and an added neutron do not. The middle row shows that no model follows both the minimum and the recovery.",
+  "先看实心圆，即比核芯多一个质子的元素：在 Sb 和 Bi 中，它们在核芯外多一个中子处降至尖锐的极小值，随后回升。空心方块（少一个质子）的行为相反：Tl 中的减小量由 $N=125$ 处的 $-246.3\\pm2.7$~keV 减弱至 $N=127$ 处的 $-61.4\\pm5.8$~keV。处于各自壳层相同区域的质子与中子强烈吸引，缺少的质子与新增的中子则不然。中间一行表明，没有模型能同时给出极小值和恢复过程。"
+ ],
+ "figJ7_recent": [
+  "The figure asks how much the conclusions depend on single campaigns. In (a) a point far from zero is a mass that would change AME2026. In the other panels the distance between the orange and the black or gray symbols is the effect on a filter. In Ba the changes are tens of keV and leave the signs of the structures near $N=90$ unchanged. The largest mass differences, above 100~keV, occur for three of the five Pt and Au nuclei.",
+  "本图检验结论在多大程度上依赖单次测量。(a) 中远离零的点表示该质量会改变 AME2026。其余各图中，橙色符号与黑色或灰色符号之间的距离即对滤波量的影响。Ba 中的变化为数十 keV，不改变 $N=90$ 附近结构的符号。最大的质量差超过 100~keV，出现在五个 Pt、Au 核中的三个。"
+ ],
+ "K90": [
+  "In (c) the elements from Nd to Dy are blue on the left of the dotted line and red on the right. Their gap falls to a minimum at $N=89$ and recovers, the mark of a sudden change of shape. From Xe to Pr the red column is missing, so the change is weaker or more gradual there. Panels (e) and (f) show the two cases side by side, Ba without and Sm with the minimum. No model gives both the full dip and the full recovery in Sm.",
+  "(c) 中从 Nd 到 Dy，点线左侧为蓝色，右侧为红色：其壳隙在 $N=89$ 处降至极小值后回升，这是形状突变的标志。从 Xe 到 Pr 没有红色一列，说明变化较弱或较平缓。(e)、(f) 并列给出两种情形：Ba 没有极小值，Sm 有。没有模型能同时给出 Sm 中完整的下降与回升。"
+ ],
+ "figI6_screen": [
+  "The histogram in (a) shows how far filter values moved when extrapolated masses were replaced by measured ones. It is narrower than the normal curve, which suggests that the AME2020 extrapolations were more accurate than their stated uncertainties. The few large changes in (b) come from a handful of masses, each of which enters several filters. Panel (c) shows the two nuclei that deserve a closer look. Their values moved by more than two standard deviations, and all four models lie on the same side of the new value.",
+  "(a) 的直方图显示外推质量被实测质量取代后滤波值移动了多少。其分布窄于正态曲线，提示 AME2020 的外推比所给不确定度更准确。(b) 中少数较大的变化来自几个质量，每个质量进入多个滤波量。(c) 给出值得进一步研究的两个核：其数值移动超过两倍标准差，且四个模型均位于新值的同一侧。"
+ ],
+ "S01": [
+  "The high ridge at $N=82$ is the shell gap. For pairing, compare the odd positions on its two sides. In Sn they fall from $1059.7\\pm2.2$ to $616.3\\pm2.7$~keV, in Ce they stay the same, $862.5\\pm2.2$ and $872.9\\pm1.9$~keV. The drop of the staggering is therefore strongest near $Z=50$.",
+  "$N=82$ 处的高脊为壳隙。考察对关联应比较其两侧的奇数位置：Sn 中由 $1059.7\\pm2.2$ 降至 $616.3\\pm2.7$~keV，Ce 中保持不变，为 $862.5\\pm2.2$ 和 $872.9\\pm1.9$~keV。交错的下降因此在 $Z=50$ 附近最强。"
+ ],
+ "S02": [
+  "The ridge at $N=28$ runs through many elements, the one at $N=32$ only through a few around Ca. In Ca the two gaps are $5722.7\\pm1.6$ and $3824.0\\pm12.3$~keV with only $687.3\\pm3.2$~keV between them. In Cr nothing remains at $N=32$. The high value in Fe at $N=26$ has a different origin, the additional binding at $N=Z$.",
+  "$N=28$ 的脊贯穿多种元素，$N=32$ 的脊仅限于 Ca 附近。Ca 的两个壳隙为 $5722.7\\pm1.6$ 和 $3824.0\\pm12.3$~keV，其间仅为 $687.3\\pm3.2$~keV。Cr 在 $N=32$ 处已无信号。Fe 在 $N=26$ 处的高值来源不同，来自 $N=Z$ 的附加结合。"
+ ],
+ "S03": [
+  "The gap at $N=50$ produces a positive stripe at $N=50$ and a negative one at $N=52$. The quieter column between them carries the pairing information: at $N=51$ the increment is $-603.2\\pm2.4$ in Kr and $-602.9\\pm3.9$~keV in Zr. The staggering is weaker just above the closure than just below it.",
+  "$N=50$ 的壳隙在 $N=50$ 处产生正条纹，在 $N=52$ 处产生负条纹。两者之间的一列反映对关联：$N=51$ 处 Kr 为 $-603.2\\pm2.4$，Zr 为 $-602.9\\pm3.9$~keV，说明紧邻闭壳上方的交错弱于下方。"
+ ],
+ "S04": [
+  "The stripes at $N=126$ and 128 come from the gap. At $N=127$ the increment is positive in Pb, $316.5\\pm0.5$~keV, and in Po, $383.5\\pm1.6$~keV, in contrast to $N=51$ and 83. The odd nucleus just below $N=126$ has an unusually small staggering, so the step across the closure goes upwards. In Bi it is only $-21.4\\pm2.4$~keV, because the odd proton begins to act at the same place.",
+  "$N=126$ 和 128 处的条纹来自壳隙。$N=127$ 处的增量在 Pb 中为 $316.5\\pm0.5$~keV，在 Po 中为 $383.5\\pm1.6$~keV，均为正，与 $N=51$ 和 83 相反。紧邻 $N=126$ 下方的奇核交错异常小，因此跨越闭壳时上升。Bi 中仅为 $-21.4\\pm2.4$~keV，因为奇质子在同一处开始起作用。"
+ ],
+ "S05": [
+  "In Zr the gap first rises towards the subshell at $N=56$, $532.7\\pm4.3$~keV at $x=56.5$, then collapses, $-922.4\\pm10.8$~keV at 58.5, and recovers, $507.0\\pm14.9$~keV at 61.5. Among the elements of even $Z$ this is the strongest onset of deformation in the chart. Two protons more, in Mo, the same sequence is much flatter, which shows how strongly the change of shape depends on the proton number.",
+  "Zr 的壳隙先向 $N=56$ 子壳上升，$x=56.5$ 处为 $532.7\\pm4.3$~keV，随后骤降，58.5 处为 $-922.4\\pm10.8$~keV，再回升，61.5 处为 $507.0\\pm14.9$~keV。在偶 $Z$ 元素中，这是核素图上最强的形变开始。多两个质子的 Mo 中，同一序列平缓得多，说明形状变化强烈依赖质子数。"
+ ],
+ "S06": [
+  "Positive values left of $N=90$ and negative values right of it mean that the staggering grows up to the change of shape and shrinks afterwards. In Sm the values are $135.8\\pm1.2$ and $-141.0\\pm1.1$~keV at $x=89.5$ and 90.5. In Ba all values stay small, so there is no such maximum.",
+  "$N=90$ 左侧为正、右侧为负，表示交错在形状变化之前增大，之后减小。Sm 在 $x=89.5$ 和 90.5 处为 $135.8\\pm1.2$ 和 $-141.0\\pm1.1$~keV。Ba 的数值始终较小，没有这样的极大值。"
+ ],
+ "S07": [
+  "Rows of even and odd $Z$ alternate in sign because each chain is compared with its two neighbors. Only the odd rows show the effect of the odd proton. It is largest where proton and neutron lie on the same side of the closed shells: in Sb above $N=82$, $-396.8\\pm3.8$~keV, and in In below it, $-534.7\\pm6.9$~keV. Across $N=82$ the value in In weakens to $-146.7\\pm42.6$~keV.",
+  "偶 $Z$ 与奇 $Z$ 各行符号交替，因为每条链均与两条邻链比较，只有奇 $Z$ 行显示奇质子的影响。质子与中子位于闭壳同一侧时影响最大：$N=82$ 上方的 Sb 为 $-396.8\\pm3.8$~keV，下方的 In 为 $-534.7\\pm6.9$~keV。跨越 $N=82$ 后，In 减弱至 $-146.7\\pm42.6$~keV。"
+ ],
+ "S08": [
+  "The same rule holds at $^{208}$Pb. In Bi, one proton above the core, the value jumps from $-43.7\\pm2.4$ to $-415.1\\pm1.0$~keV across $N=126$. In Tl, one proton below, it weakens from $-246.3\\pm2.7$ to $-61.4\\pm5.8$~keV.",
+  "$^{208}$Pb 处规律相同。核芯之上多一个质子的 Bi，跨越 $N=126$ 时由 $-43.7\\pm2.4$ 跃变至 $-415.1\\pm1.0$~keV；少一个质子的 Tl 则由 $-246.3\\pm2.7$ 减弱至 $-61.4\\pm5.8$~keV。"
+ ],
+ "S09": [
+  "The ridge follows $N=Z$. There protons and neutrons fill the same orbitals and interact most strongly. In Ge the value is $1258.2\\pm9.3$~keV at $N=Z$ and $613.8\\pm1.1$~keV two neutrons further, a factor of two. This is the Wigner energy seen locally.",
+  "脊沿 $N=Z$ 延伸，该处质子与中子填充相同的轨道，相互作用最强。Ge 在 $N=Z$ 处为 $1258.2\\pm9.3$~keV，多两个中子处为 $613.8\\pm1.1$~keV，相差一倍。这就是 Wigner 能的局域表现。"
+ ],
+ "S10": [
+  "The large values next to the diagonal come from the cusp at $N=Z$ and not from pairing. The filter spans four neutron numbers and mixes nuclei on both sides of the cusp. The extreme case is $^{68}$As with $1283.2\\pm19.8$~keV. The main analysis therefore uses $N-Z\\geq4$ where the cusp matters.",
+  "对角线附近的大数值来自 $N=Z$ 处的尖点，而非对关联。该滤波器跨越四个中子数，混合了尖点两侧的核。极端情形为 $^{68}$As，达 $1283.2\\pm19.8$~keV。因此在尖点有影响的分析中，正文要求 $N-Z\\geq4$。"
+ ],
+ "S11": [
+  "This figure shows what one new mass can do. With the extrapolated $^{80}$Zr mass of AME2020 the reduction in Y seemed to grow towards $N=Z$ and reached $-853\\pm97$~keV in $^{80}$Y. With the measured mass the trend is reversed. The values are $-731.5\\pm5.9$, $-642.2\\pm8.4$ and $-606.5\\pm5.7$~keV at $N=42$, 41 and 40.",
+  "本图说明一个新质量的作用。采用 AME2020 外推的 $^{80}$Zr 质量时，Y 中的减小量似乎向 $N=Z$ 增大，在 $^{80}$Y 处达到 $-853\\pm97$~keV；采用实测质量后趋势反转，$N=42$、41 和 40 处分别为 $-731.5\\pm5.9$、$-642.2\\pm8.4$ 和 $-606.5\\pm5.7$~keV。"
+ ],
+ "S12": [
+  "After subtraction of a liquid drop, the slowly varying part disappears and the closure stands on a flat base. The gap appears at $N=81$, 82 and 83, because every pair of neutrons that straddles the closure feels it. The remaining height falls from Sn towards heavier elements: the gap is largest where the protons are closed as well.",
+  "减去液滴之后，缓变部分消失，闭壳立于平坦的基底之上。壳隙出现在 $N=81$、82 和 83，因为凡跨越闭壳的中子对都会感受到它。剩余高度由 Sn 向较重元素降低，即质子也闭壳时壳隙最大。"
+ ],
+ "S13": [
+  "This is the proton counterpart. The stripes at $Z=82$ and 84 come from the proton gap. The interesting area is the block of positive values below $Z=82$ near the middle of the neutron shell, for example $306.5\\pm25.1$~keV in Au at $N=106$. There spherical and deformed shapes lie close in energy, which may affect the proton staggering.",
+  "这是质子对应的情形。$Z=82$ 和 84 处的条纹来自质子壳隙。值得注意的是 $Z=82$ 下方、中子壳层中部附近的一片正值，例如 $N=106$ 处的 Au 为 $306.5\\pm25.1$~keV。该处球形与形变形状能量接近，可能影响质子交错。"
+ ],
+ "S14": [
+  "A deep negative value marks a sharp maximum of the staggering. In Sm it is $-333.6\\pm1.9$~keV at $N_0=89$, in Ba the value is positive, $143.3\\pm10.3$~keV. The sharp maximum thus belongs to the elements in which the change of shape is sudden.",
+  "很深的负值表示交错有尖锐的极大值。Sm 在 $N_0=89$ 处为 $-333.6\\pm1.9$~keV，Ba 则为正值 $143.3\\pm10.3$~keV。尖锐的极大值因此只属于形状突变的元素。"
+ ],
+ "S15": [
+  "The points in (a) are nearly level. The larger irregularity at odd $N$ therefore does not depend on how far from $N=Z$ the nuclei are chosen. Panel (b) shows why the paper quotes a contrast and not an energy of the odd neutron: that energy depends on an assumption about neighboring nuclei which the data do not fix.",
+  "(a) 中各点几乎水平，说明奇 $N$ 处较大的不规则性与所选核距 $N=Z$ 的远近无关。(b) 说明本文为何给出对比量而非奇中子的能量：后者依赖于对相邻核相关性的假设，而数据不能确定这一假设。"
+ ],
+ "LD_cov": [
+  "Points near 1 in (a) mean that ignoring correlations between masses changes the uncertainty of a typical filter value by only a few percent. The long bars are a warning that single nuclei can deviate strongly. Panels (b) and (c) show that a better liquid drop improves separation energies, shell gaps and $\\Dthree$, which keep a smooth part, and hardly changes the increments, which do not.",
+  "(a) 中接近 1 的点表示，忽略质量之间的相关仅使典型滤波值的不确定度改变百分之几；较长的横条则提醒个别核可能有很大偏差。(b)、(c) 表明，改进液滴公式可改善分离能、壳隙和 $\\Dthree$ 等保留光滑部分的量，而几乎不影响不含光滑部分的增量。"
+ ],
+ "S17": [
+  "Each panel follows one neutron number through the elements. A closed shell gives high values everywhere, with a peak where the protons are closed too. At $N=20$ the gap collapses from $4535.4\\pm7.2$~keV in S to $1093.2\\pm4.1$~keV in Mg, so $N=20$ is no longer magic there. At $N=32$ and 34 only the elements around Ca show a gap. At $N=152$ the maximum lies at Fm, a gap of deformed nuclei.",
+  "每个分图沿元素追踪一个中子数。闭壳处数值普遍较高，质子也闭壳时出现峰。$N=20$ 的壳隙由 S 的 $4535.4\\pm7.2$~keV 骤降至 Mg 的 $1093.2\\pm4.1$~keV，说明 $N=20$ 在该处不再是幻数。$N=32$ 和 34 处仅 Ca 附近的元素有壳隙。$N=152$ 处的极大值位于 Fm，为形变核的壳隙。"
+ ],
+ "S18": [
+  "Panels (a) and (b) contain the same nuclei. The two curves of (a) separate mainly because odd--odd and even--even nuclei are treated with different formulas. With one formula for both, in (b), they come together. Panels (c) and (d) show an exchange of roles across $N=82$ and 126: one element falls while its neighbor rises, because the added neutrons change from the same side as the protons to the other side, or the reverse.",
+  "(a) 与 (b) 为相同的核。(a) 中两条曲线分开，主要是因为奇奇核与偶偶核采用了不同的公式；(b) 中采用同一公式，两者重合。(c)、(d) 显示跨越 $N=82$ 和 126 时的角色互换：一种元素下降而邻近元素上升，因为新加入的中子由与质子同侧变为异侧，或反之。"
+ ],
+ "S19": [
+  "In (a) and (b) look for the places where the curves stop falling. There each neutron pair gains extra energy because the nucleus becomes deformed. In (c) and (d) this appears as a dip below zero, deepest in Zr at $N=59$ and in Sm at $N=89$. In (e) and (f) the staggering has a maximum at the same place. This maximum reflects the change of shape and is no sign of stronger pairing.",
+  "在 (a)、(b) 中寻找曲线停止下降之处：原子核发生形变，每对中子获得额外能量。这在 (c)、(d) 中表现为零线以下的谷，Zr 在 $N=59$、Sm 在 $N=89$ 处最深。(e)、(f) 中交错在同一位置有极大值，它反映形状变化，并不表示配对更强。"
+ ],
+ "S20": [
+  "The top row shows that the odd-$N$ staggering in the rare earths falls to about 0.5~MeV near $N=97$, lower than the models predict. Few levels are open next to the deformed gap at $N=98$, which is one possible reason. The middle row shows the region close to $^{100}$Sn. In the bottom row the dip at $^{183}$Hg accompanies the known alternation of its shape, while Pb shows no dip.",
+  "上排表明，稀土核的奇 $N$ 交错在 $N=97$ 附近降至约 0.5~MeV，低于模型预言。$N=98$ 形变壳隙附近可用能级较少，这是可能的原因之一。中排给出 $^{100}$Sn 附近的核区。下排中 $^{183}$Hg 处的谷与已知的形状交替同时出现，而 Pb 没有谷。"
+ ],
+ "S21": [
+  "In Si and S the gap stays high up to $N=20$ and then drops, as it should at a closed shell. In Mg it is already small at $N=20$, and its minimum of $599.1\\pm5.3$~keV lies at $N=19$. In these nuclei a deformed state with neutrons lifted across the gap lies below the closed-shell state. This region is called the island of inversion~\\cite{Sorlin2008,Otsuka2020}.",
+  "Si 和 S 的壳隙直到 $N=20$ 均较高，随后下降，符合闭壳的特征。Mg 在 $N=20$ 处已很小，极小值 $599.1\\pm5.3$~keV 位于 $N=19$。在这些核中，中子跨越壳隙激发的形变态低于闭壳态，该区域称为反转岛~\\cite{Sorlin2008,Otsuka2020}。"
+ ],
+ "S22": [
+  "The peak at $N=152$ in Fm, $1348.1\\pm11.6$~keV against $555.1\\pm14.2$~keV at $N=150$, is about five times smaller than the gap in $^{132}$Sn. It is still important, because in such heavy nuclei the liquid drop alone provides little stability. The gap exists only for the deformed shape.",
+  "Fm 在 $N=152$ 处的峰为 $1348.1\\pm11.6$~keV，$N=150$ 处为 $555.1\\pm14.2$~keV，约为 $^{132}$Sn 壳隙的五分之一。它仍然重要，因为在如此重的核中，仅靠液滴几乎不能提供稳定性。该壳隙只存在于形变形状中。"
+ ],
+ "S23": [
+  "The map splits into four quarters around $^{208}$Pb. When protons and neutrons are both below or both above the closed shells the interaction is strong, $429.8\\pm1.9$ and $359.2\\pm0.2$~keV. In the mixed quarters it is weak, $159.7\\pm4.5$ and $130.1\\pm0.3$~keV. Orbitals in the same part of a shell resemble each other and overlap well.",
+  "图在 $^{208}$Pb 周围分为四个象限。质子与中子同在闭壳以下或同在以上时相互作用较强，为 $429.8\\pm1.9$ 和 $359.2\\pm0.2$~keV；在混合象限中较弱，为 $159.7\\pm4.5$ 和 $130.1\\pm0.3$~keV。处于壳层相同部分的轨道彼此相似，重叠良好。"
+ ],
+ "S24": [
+  "Stripes at even $N$ stand above those at odd $N$, because even $N$ includes half of the level spacing. Along the odd positions the staggering in Sm falls from $1330.2\\pm1.0$~keV at $N=89$ to $534.8\\pm6.5$~keV at $N=97$. In Er it falls less, to $912.0\\pm1.0$~keV. The weakest staggering thus lies in the neutron-rich lighter rare earths.",
+  "偶 $N$ 条纹高于奇 $N$ 条纹，因为偶 $N$ 包含能级间距的一半。沿奇数位置，Sm 的交错由 $N=89$ 的 $1330.2\\pm1.0$~keV 降至 $N=97$ 的 $534.8\\pm6.5$~keV；Er 下降较少，为 $912.0\\pm1.0$~keV。交错最弱的区域因此是较轻的丰中子稀土核。"
+ ],
+ "S25": [
+  "Each row tests one structure in four elements. In Zr, Sm and Gd the measured dip at the onset of deformation is deeper than in any model. Across $N=126$ all models have the right direction of the change in Pb and Po but underestimate its size. In Sn at $N=82$ FRDM-2012 even has the wrong direction.",
+  "每行在四种元素中检验一种结构。Zr、Sm 和 Gd 中，实测的形变开始处的谷比任何模型都深。跨越 $N=126$ 时，所有模型在 Pb 和 Po 中给出的变化方向正确，但低估了其大小。在 $N=82$ 的 Sn 中，FRDM-2012 甚至方向相反。"
+ ],
+ "S26": [
+  "Read (a) by color along a row: a row of one color means that all models err in the same direction, which points to physics missing in all of them. Rows of mixed color show differences between the models. Panel (b) gives the size of the errors. Most lie above 100~keV, far more than the experimental uncertainties.",
+  "(a) 沿行看颜色：整行同色表示所有模型偏向同一方向，提示它们共同缺少某种物理；颜色混杂的行反映模型之间的差别。(b) 给出误差大小，多数超过 100~keV，远大于实验不确定度。"
+ ],
+ "S27": [
+  "With the liquid drop removed, only shell effects remain. In (a) the red vertical stripes are the neutron closures and in (b) the red horizontal stripes the proton closures. The dark blue spots in (a) at $N=59$ and 89 mark the onset of deformation. The faint red areas between the closures are gaps of deformed nuclei.",
+  "去除液滴后只剩壳效应。(a) 中的红色竖条为中子闭壳，(b) 中的红色横条为质子闭壳。(a) 中 $N=59$ 和 89 处的深蓝色斑点为形变开始。闭壳之间的淡红色区域为形变核的壳隙。"
+ ],
+ "S28": [
+  "The same information as a landscape. The closures at $N=50$, 82 and 126 stand like walls on an almost flat plain. In (b) the proton--neutron interaction falls slowly from light to heavy nuclei, because in a larger nucleus two given nucleons overlap less. The high edge at the left is the $N=Z$ line.",
+  "以地形图表示同样的信息。$N=50$、82 和 126 的闭壳如墙一般立于近乎平坦的平原上。(b) 中质子--中子相互作用由轻核到重核缓慢减小，因为核越大，两个给定核子的重叠越小。左侧的高边缘为 $N=Z$ 线。"
+ ],
+ "S29": [
+  "In (a) the checkered pattern is the difference between even and odd positions, and the dark columns are the closures. The overall fading to the right shows that pairing weakens in heavier nuclei. In (b) the dark band at light nuclei follows $N=Z$, and the inset around $^{208}$Pb shows the four quarters of Fig.~\\ref{fig:S23}.",
+  "(a) 中的棋盘图样为偶数与奇数位置之差，深色列为闭壳；整体向右变淡，说明较重核的配对较弱。(b) 中轻核处的深色带沿 $N=Z$ 延伸，$^{208}$Pb 附近的插图显示图~\\ref{fig:S23} 的四个象限。"
+ ],
+ "S30": [
+  "Panel (a) shows where the masses moved. Whole groups of neighbors share one color, as expected when their masses are linked by common measurements. Such common shifts cancel in the filters. Single dark cells do not cancel and change the local structure. Panel (b) shows where new precise measurements were made.",
+  "(a) 显示质量在何处移动。成片的相邻核颜色相同，这在其质量通过共同测量相互关联时是预期的。这种共同移动在滤波量中相消；孤立的深色单元则不相消，会改变局域结构。(b) 显示何处进行了新的精密测量。"
+ ],
+ "S31": [
+  "A perfect model would be pale yellow everywhere. Vertical bands of red and blue next to the closures mean that a model places the gap correctly but gives it the wrong height or width. WS4 is palest overall and yet blue at the closures: it underestimates the gaps.",
+  "完美的模型应处处呈浅黄色。闭壳旁的红蓝竖带表示模型给出的壳隙位置正确，但高度或宽度不符。WS4 总体颜色最浅，但在闭壳处为蓝色，即低估了壳隙。"
+ ],
+ "S32": [
+  "These are the cleanest pairing maps that masses allow, because only odd positions are used. In the insets both gaps fall with growing neutron excess. A neutron-rich nucleus thus pairs less than a nucleus of the same mass near $N=Z$. The lower curve belongs to nuclei with an odd number of the other nucleon, where the proton--neutron attraction reduces the zigzag.",
+  "由于只采用奇数位置，这是质量所能给出的最纯净的对关联图。插图中两种能隙均随中子过剩增大而减小，即丰中子核的配对弱于相同质量数、接近 $N=Z$ 的核。较低的曲线对应另一种核子数为奇数的核，其质子--中子吸引使锯齿减小。"
+ ],
+ "S33": [
+  "A dark cell is a nucleus whose mass would decide between the models. The four predictions differ there by up to several MeV, while a measurement to 0.1~MeV would be enough to choose. Many dark cells lie near $N=Z$ and next to closed shells far from stability. The figure ranks the interest of a mass, not the difficulty of measuring it.",
+  "深色格表示其质量可用于判别模型的核。四个预言在该处相差可达数 MeV，而测量精度达到 0.1~MeV 即足以区分。许多深色格位于 $N=Z$ 附近以及远离稳定线的闭壳附近。本图排列的是质量的重要性，而非测量的难度。"
+ ],
+ "S34": [
+  "Red blocks are regions where protons and neutrons occupy corresponding parts of their shells, blue blocks regions where they do not. Data and models agree on this large pattern. The sharp red spots in (a), at $^{132}$Sn, $^{208}$Pb and at the onset of deformation near $^{101}$Mo and $^{150}$Pr, are paler in (b).",
+  "红色区域中质子与中子占据各自壳层的相应部分，蓝色区域则不然，数据与模型在这一大尺度图样上一致。(a) 中位于 $^{132}$Sn、$^{208}$Pb 以及 $^{101}$Mo 和 $^{150}$Pr 附近形变开始处的鲜明红点，在 (b) 中较淡。"
+ ],
+ "S35": [
+  "The upper row explains pairing and the shell gap with Sn, the lower row deformation with Zr and the odd proton with Sb. The sketches (c) and (f) are simplified. They show the idea behind the measured curves beside them and contain no data.",
+  "上排以 Sn 说明对关联和壳隙，下排以 Zr 说明形变，以 Sb 说明奇质子的作用。(c)、(f) 为简化示意图，表示相邻实测曲线背后的概念，不含数据。"
+ ]
+}

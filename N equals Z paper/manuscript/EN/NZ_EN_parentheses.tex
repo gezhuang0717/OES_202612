@@ -1,0 +1,466 @@
+\documentclass[prc,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Nuclear masses along N=Z: Wigner energy, proton-neutron pairing and double magicity separated by mass filters},pdfauthor={Zhuang Ge}}
+\graphicspath{{figures/}}
+\newcommand{\ME}{\mathrm{ME}}
+\setlist{leftmargin=1.5em,itemsep=1pt,topsep=2pt}
+\setcounter{topnumber}{4}\setcounter{dbltopnumber}{4}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{.95}\renewcommand{\dbltopfraction}{.95}\renewcommand{\bottomfraction}{.6}\renewcommand{\textfraction}{.04}\renewcommand{\floatpagefraction}{.8}\renewcommand{\dblfloatpagefraction}{.8}
+\begin{document}
+\title{Nuclear masses along $N=Z$:\\Wigner energy, proton--neutron pairing and double magicity separated by mass filters}
+\author{Zhuang~Ge}
+\email{zhuang.z.ge@jyu.fi}
+\affiliation{Department of Physics, University of Jyv\"askyl\"a, P.O.\ Box 35, FI-40014 Jyv\"askyl\"a, Finland}
+\date{24 December 2026}
+\begin{abstract}
+Nuclei with equal numbers of protons and neutrons carry extra binding, the Wigner energy, which appears as a cusp at $N=Z$. The cusp adds four times the Wigner coefficient to each two-nucleon gap, so that every $N=Z$ nucleus looks partly magic. Mass filters that move at constant $N-Z$ do not see the cusp. The difference of two successive $\alpha$-decay energies, here called the $\alpha$ gap $\delta_\alpha$, measures the sum of the neutron and proton gaps from $N=Z$ nuclei alone. With AME2026 masses it can be followed to $^{100}$Sn. It is 5.31~MeV at $^{56}$Ni and $9.1(3)$~MeV at $^{100}$Sn, but only $0.32(2)$~MeV at $^{80}$Zr. In $^{16}$O, $^{28}$Si, $^{48}$Ca, $^{56}$Ni and $^{208}$Pb the $\alpha$ gap equals the sum of its proton and neutron parts within 0.35~MeV; $^{40}$Ca is an exception. The Wigner coefficient follows $47/A$~MeV up to $^{96}$Cd. The energies of the $T=0$, 1 and 2 states at $N=Z$ follow $T(T+1)$ for $60\leq A\leq96$. The mass models HFB-27 and BSkG4 give less than half of the Wigner coefficient in this range. Isospin symmetry and the binding of the even--even neighbors predict the masses of $^{86}$Tc, $^{90}$Rh, $^{94}$Ag and $^{98}$In. The predicted nuclei are 0.6--1.4~MeV more bound than the extrapolated values of AME2026, whose decay energies would make $^{90}$Rh, $^{94}$Ag and $^{98}$In decay faster than observed. The measured decay energies of these three nuclei, rejected in AME2026, agree with the predictions. A mass combined with a half-life measures a transition strength. This strength is that of a superallowed decay for $^{90}$Rh and $^{94}$Ag, but too small for $^{86}$Tc and $^{98}$In. The low-lying Gamow--Teller strength of the $T_z=-1$ nuclei increases fourfold from $^{62}$Ge to $^{74}$Sr. The energies of Gamow--Teller states in 21 nuclei predict a mass excess of $-56.55(13)$~MeV for $^{100}$Sn, in agreement with the sum of its closures. The corresponding Gamow--Teller strength is $4.6(6)$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Protons and neutrons in $N=Z$ nuclei fill the same orbitals. Their wave functions overlap strongly, and the residual interaction between them is larger than anywhere else on the nuclear chart. Three effects meet there. The first is the Wigner energy, an additional binding that decreases linearly with $|N-Z|$ and produces a cusp in the mass surface~\cite{Wigner1937,VanIsacker1995,Satula1997}. The second is proton--neutron pairing, which can act in pairs with isospin $T=1$, as between like nucleons, or in pairs with $T=0$~\cite{Frauendorf2014}. The third is double magicity at equal proton and neutron numbers, in $^{40}$Ca, $^{56}$Ni and $^{100}$Sn. All three raise the binding of $N=Z$ nuclei, and a single mass difference rarely tells them apart.
+
+The two-neutron and two-proton gaps illustrate the difficulty. Both peak at closed shells, and both also contain the Wigner cusp. That pairing and the Wigner energy enlarge the gaps deduced at $N=Z$ was pointed out for the lighter nuclei~\cite{Chasman2007,Kaneko2008}. For $^{80}$Zr, a deformed double shell closure and a locally increased Wigner energy were inferred from an earlier mass value~\cite{Hamaker2021}; the separation of the two contributions depended on the parametrization of the Wigner term.
+
+The experimental situation has changed. AME2026~\cite{AME2026a,AME2026b} contains measured masses of all even--even $N=Z$ nuclei up to $^{104}$Te. In AME2020 the values of $^{80}$Zr, $^{84}$Mo, $^{88}$Ru and $^{96}$Cd were extrapolations. Direct measurements near $^{84}$Mo contributed to this progress~\cite{Kimura2025}. The odd--odd nuclei $^{78}$Y and $^{82}$Nb are now measured as well. For $^{80}$Zr the adopted value of AME2026, $-54355.9(15)$~keV, is used throughout. On the proton-rich side the measured masses end near $A=79$, so that the usual two-nucleon gaps cannot be formed at $N=Z$ beyond $A=76$.
+
+This paper separates the three effects with mass filters. A filter is a linear combination of masses whose weights remove chosen terms exactly~\cite{Ge2026}. Section~\ref{sec:filters} introduces filters that do not respond to the cusp. Sections~\ref{sec:magic}--\ref{sec:pairs} apply them to double magicity, the Wigner energy and proton--neutron pairing. Section~\ref{sec:isospin} tests isospin symmetry and predicts masses that have not been measured. Section~\ref{sec:beta} combines masses with $\beta$-decay half-lives. Section~\ref{sec:sn} turns to $^{100}$Sn. Section~\ref{sec:eval} examines the decay energies that AME2026 uses or rejects, and Sec.~\ref{sec:outlook} discusses nucleosynthesis and open questions.
+
+\section{Filters for nuclei near $N=Z$}\label{sec:filters}
+\subsection{Data}
+All values are formed from measured AME2026 mass excesses $\ME(Z,N)$~\cite{AME2026b}. Extrapolated values are not used as data and appear only where the text tests them. Some of them replace measured decay energies that AME2026 rejects (Sec.~\ref{sec:eval}). In all figures a filled symbol is a measured value. An open symbol contains a predicted, extrapolated or mirror-derived mass, or shows a model. Uncertainties are combined in quadrature. Two nuclei need more care: $^{104}$Te and $^{108}$Xe are known only through the $\alpha$-decay chain that ends in $^{100}$Sn~\cite{Auranen2018}, and their masses share its uncertainty. This correlation is included. Excitation energies of the $T=0$ and $T=1$ states of odd--odd $N=Z$ nuclei are taken from NUBASE2026~\cite{NUBASE2026}. The results are compared with the mass models WS4~\cite{WS4}, HFB-27~\cite{HFB27}, FRDM-2012~\cite{FRDM2012} and BSkG4~\cite{BSkG4}. Measured masses near $N=Z$ can be inspected interactively in Ref.~\cite{JYUchart}.
+
+\subsection{The cusp in the usual gaps}
+The Wigner energy adds~\cite{Satula1997}
+\begin{equation}
+E_W=W(A)\,|N-Z|+d(A)\,\delta_{NZ}\,\pi_{pn}
+\label{eq:wigner}
+\end{equation}
+to the mass, where $\pi_{pn}=1$ for odd--odd nuclei and zero otherwise. The two-neutron gap is
+\begin{align}
+\delta_{2n}(Z,N)&=\ME(Z,N+2)+\ME(Z,N-2)\nonumber\\
+&\quad-2\,\ME(Z,N),
+\end{align}
+and $\delta_{2p}$ follows by exchanging the roles of protons and neutrons. At $N=Z$ both neighbors lie two units away from the line, and each gap gains $4W$. With $W=47/A$~MeV~\cite{Satula1997} this is 3.4~MeV in $^{56}$Ni and 2.4~MeV in $^{80}$Zr, as large as many shell gaps.
+
+\subsection{The $\alpha$ gap}
+A step of two protons and two neutrons keeps $N-Z$ fixed. The second difference along this step,
+\begin{align}
+\delta_\alpha(Z,N)&=\ME(Z+2,N+2)+\ME(Z-2,N-2)\nonumber\\
+&\quad-2\,\ME(Z,N)\nonumber\\
+&=Q_\alpha(Z+2,N+2)-Q_\alpha(Z,N),
+\label{eq:da}
+\end{align}
+therefore contains no $|N-Z|$ term. The mass of the $\alpha$ particle cancels, and $\delta_\alpha$ is the change of the $\alpha$-decay energy from one nucleus to the next in an $\alpha$-decay chain. The kink of $Q_\alpha$ at closed shells is well known, and binding energies along chains of constant $N-Z$ were recently used to study $\alpha$ correlations~\cite{Qi2026}. The point here is that at $N=Z$ this quantity separates shell closures from the Wigner energy. A neutron gap and a proton gap of size $g_n$ and $g_p$ each contribute with full weight, $\delta_\alpha=g_n+g_p$. The three gaps are connected by the identity
+\begin{align}
+\delta_\alpha(Z,N)&=\delta_{2n}+\delta_{2p}\nonumber\\
+&\quad-4[\delta V_{pn}(Z,N)+\delta V_{pn}(Z+2,N+2)],
+\label{eq:identity}
+\end{align}
+where $\delta V_{pn}(Z,N)=\frac14[\ME(Z,N-2)+\ME(Z-2,N)-\ME(Z,N)-\ME(Z-2,N-2)]$ is the double difference that measures the interaction between the last two protons and the last two neutrons~\cite{Zhang1989,Brenner1990}. In the $\alpha$ gap this interaction is subtracted from the two gaps.
+
+\begin{figure*}
+\includegraphics[width=.86\textwidth]{Fig_1}
+\caption{Filters used in this work. (a)--(h) Weights of the masses, with the central nucleus at $(N_0,Z_0)$. The dashed line is $N=Z$. Red and blue squares carry positive and negative weights. (i) Response of each filter to one unit of the term named on the left, for a filter placed at $N=Z$. A zero in the first row means that the Wigner cusp cancels exactly. The last row gives the smooth part of a liquid drop at $A=80$ in MeV, calculated with the parameters of Ref.~\cite{Ge2026} without symmetry, pairing and Wigner terms.}
+\label{fig:filters}
+\end{figure*}
+
+\subsection{Is a double closure the sum of two?}
+A closed proton shell forms a ridge of $\delta_\alpha$ at fixed $Z$, a closed neutron shell a ridge at fixed $N$. Where they cross, the combination
+\begin{align}
+\Xi(Z_0,N_0)&=\delta_\alpha(Z_0,N_0)-\delta_\alpha(Z_0,N_0+2)\nonumber\\
+&\quad-\delta_\alpha(Z_0-2,N_0)
+\label{eq:xi}
+\end{align}
+subtracts the two ridges next to the crossing. It vanishes if the double closure is the sum of its parts and is positive if the closures support each other, an effect known as mutually enhanced magicity~\cite{Gap2023}. Each of the three terms is formed at constant $N-Z$, so $\Xi$ is free of the cusp.
+
+\subsection{Wigner coefficient and odd--odd nuclei}
+The Wigner coefficient of even--even nuclei is~\cite{Satula1997}
+\begin{align}
+W(A)&=\delta V_{pn}(\tfrac A2,\tfrac A2)-\tfrac12\big[\delta V_{pn}(\tfrac A2-2,\tfrac A2)\nonumber\\
+&\quad+\delta V_{pn}(\tfrac A2,\tfrac A2+2)\big],
+\label{eq:W}
+\end{align}
+with the arguments in the order $(Z,N)$. Only one of its eight masses, that of $(Z,N)=(\frac A2,\frac A2-2)$, lies on the proton-rich side, and it enters with weight $\frac14$. For $A\geq80$ this mass is obtained from its mirror nucleus (Sec.~\ref{sec:isospin}). An error of 100~keV in it changes $W$ by only 25~keV.
+
+For an odd--odd nucleus the cost of the unpaired proton and neutron is measured against the two even--even neighbors with the same $N-Z$,
+\begin{align}
+P_{k}(A)&=\ME(Z,N)-\tfrac12[\ME(Z-1,N-1)\nonumber\\
+&\quad+\ME(Z+1,N+1)],\quad k=N-Z.
+\label{eq:P}
+\end{align}
+At $N=Z$ the lowest states with $T=0$ and $T=1$ are treated separately, $\Lambda_T=P_0+E_x(T)$. The combination
+\begin{equation}
+d(A)=\Lambda_0(A)-\tfrac12[P_2(A-2)+P_2(A+2)]
+\label{eq:d}
+\end{equation}
+isolates the second term of Eq.~(\ref{eq:wigner}). All its masses have $N\geq Z$. Figure~\ref{fig:filters} shows the weights of the filters and their response to each term.
+
+\section{Double magicity without the Wigner energy}\label{sec:magic}
+\begin{figure*}
+\includegraphics[width=.95\textwidth]{Fig_2}
+\caption{(a) Two-neutron gap (circles), two-proton gap (squares) and $\alpha$ gap (diamonds) of even--even $N=Z$ nuclei from AME2026. The dashed curve is the contribution $4W$ of the Wigner energy to $\delta_{2n}$ and $\delta_{2p}$ for $W=47/A$~MeV. Vertical dashed lines mark $A=28$, 40, 56 and 100. In the gray range at least one of the two usual gaps needs a proton-rich mass that has not been measured. (b) Left bars: sum of the two usual gaps. Right bars: the proton--neutron interaction of Eq.~(\ref{eq:identity}). Their difference, printed above, is the $\alpha$ gap in MeV. Most uncertainties are smaller than the symbols.}
+\label{fig:gaps}
+\end{figure*}
+
+\subsection{From $^{16}$O to $^{100}$Sn}
+Figure~\ref{fig:gaps}(a) compares the three gaps at $N=Z$. The usual gaps never fall below 4.2~MeV. Even $^{60}$Zn, two protons and two neutrons beyond $^{56}$Ni, has $\delta_{2n}=4.92(3)$~MeV and $\delta_{2p}=5.83(4)$~MeV. The $\alpha$ gap of the same nucleus is 0.13~MeV. In $^{60}$Zn the proton--neutron interaction of Eq.~(\ref{eq:identity}) amounts to 10.6~MeV and accounts for the whole sum of the usual gaps [Fig.~\ref{fig:gaps}(b)]. In $^{56}$Ni it amounts to 12.3~MeV, and 5.3~MeV remain.
+
+The $\alpha$ gap has clear maxima only at $^{28}$Si (3.0~MeV), $^{40}$Ca (1.9~MeV), $^{56}$Ni (5.3~MeV) and $^{100}$Sn [$9.1(3)$~MeV]. For $^{100}$Sn, $\delta_\alpha=Q_\alpha(^{104}\mathrm{Te})-Q_\alpha(^{100}\mathrm{Sn})$ with $Q_\alpha(^{104}\mathrm{Te})=5.20(8)$~MeV. The largest part of its uncertainty comes from the mass of $^{100}$Sn itself. Between $^{60}$Zn and $^{96}$Cd all values lie between $-0.64$ and 0.32~MeV. A smooth liquid drop gives 0.55~MeV at $A=80$ [dotted line in Fig.~\ref{fig:map}(c)].
+
+\begin{figure*}
+\includegraphics[width=.93\textwidth]{Fig_3}
+\caption{The $\alpha$ gap of even--even nuclei. (a) Map. The diagonal dashed line is $N=Z$. Horizontal and vertical dashed lines follow $Z$ or $N=8$, 14, 20, 28 and 50. Black frames mark the crossings discussed in the text, and the violet frame marks $^{80}$Zr. The color scale is linear near zero and logarithmic beyond. (b) The same values as walls at constant $N-Z$. (c) Chains of constant $N-Z$. Vertical dashed lines mark $Z=28$ and 50. The dotted line is the smooth liquid drop at $N=Z$. (d) Enlarged part between the closures. The shaded band contains $^{76}$Sr and $^{80}$Zr. Peaks that leave the panel belong to $N=50$. Error bars smaller than the symbols are not visible.}
+\label{fig:map}
+\end{figure*}
+
+\subsection{$^{80}$Zr}
+At $^{80}$Zr the $\alpha$ gap is $0.32(2)$~MeV, seventeen times smaller than at $^{56}$Ni. The value at $^{76}$Sr is similar, $0.22(2)$~MeV. Both lie above their outer neighbors $^{72}$Kr ($-0.56(2)$~MeV) and $^{84}$Mo ($-0.33(5)$~MeV), and the mean of the pair exceeds the mean of the neighbors by 0.7~MeV. The same weak maximum appears at $Z=38$ along $N-Z=2$ and 4 [Fig.~\ref{fig:map}(d)]. The masses thus show a shallow, broad structure at $Z=38$--40, where the nuclei are strongly deformed, and not a gap comparable with $^{56}$Ni or $^{100}$Sn. The usual gaps cannot yet be formed at $^{80}$Zr, because the masses of $^{78}$Zr and, for $\delta_{2p}$, $^{82}$Mo are missing. The $\alpha$ gap does not need them. The absence of a mass signature does not exclude a gap in the single-particle spectrum of the deformed nucleus. It shows that no large gain in binding accompanies it.
+
+\subsection{Sum of proton and neutron parts}
+\begin{figure*}
+\includegraphics[width=.92\textwidth]{Fig_4}
+\caption{(a) $\alpha$ gap of doubly magic nuclei against the sum of the proton and neutron ridges next to them. The dashed line marks equality and the band $\pm0.35$~MeV. (b) Remainder $\Xi$ of Eq.~(\ref{eq:xi}) in AME2026 (filled circles) and in four mass models (open symbols). The dashed line and the band have the same meaning as in (a). $^{80}$Zr is shown for comparison. Where no error bar is visible it is smaller than the symbol.}
+\label{fig:additivity}
+\end{figure*}
+Figure~\ref{fig:additivity} tests whether a double closure is the sum of a proton and a neutron closure. For $^{16}$O, $^{28}$Si, $^{48}$Ca, $^{56}$Ni and $^{208}$Pb the remainder $\Xi$ is 0.09, 0.35, 0.32, 0.25 and $-0.06$~MeV. The mean is 0.19~MeV with a standard deviation of 0.17~MeV, although the $\alpha$ gaps themselves range from 2.4 to 8.4~MeV. In $^{56}$Ni the ridges next to the crossing add up to 5.05~MeV, compared with 5.31~MeV at the crossing. Once the cusp is removed, $N=Z$ closures behave like those of $^{48}$Ca and $^{208}$Pb and need no additional enhancement. The proton and neutron numbers 8, 14, 20, 28, 50, 82 and 126 form nine crossings with all masses measured. The other four are $^{40}$Ca and $^{34}$Si, discussed next, $^{100}$Sn (Sec.~\ref{sec:sn}) and $^{22}$O, where the test does not apply because the neighbor $^{24}$O is itself doubly magic~\cite{Kanungo2009}. For $^{132}$Sn a single mass is missing, that of $^{126}$Pd.
+
+$^{40}$Ca is different. Its remainder is 2.71~MeV, because the proton ridge at $Z=20$ is missing next to it: $\delta_\alpha$ is $-1.75$~MeV at $^{42}$Ca. $^{34}$Si behaves in a similar way, with $\Xi=2.51(15)$~MeV. In both cases the full closure appears only when both numbers are magic. The mass models deviate from the data by 1~MeV or more in several nuclei and differ in sign. None of them reproduces the additivity for all nuclei.
+
+\section{Wigner energy up to $^{96}$Cd}\label{sec:wigner}
+\begin{figure*}
+\includegraphics[width=.95\textwidth]{Fig_5}
+\caption{(a) Wigner coefficient of Eq.~(\ref{eq:W}) multiplied by $A$. Circles use measured masses only. Open diamonds use one mass derived from a mirror nucleus. Open symbols connected by lines are mass models. The orange line is $47$~MeV~\cite{Satula1997}, and the band shows the mean and standard deviation of the measured values for $20\leq A\leq76$. (b) Proton--neutron double difference of even--even (circles) and odd--odd (squares) $N=Z$ nuclei. Open symbols contain a predicted mass. The dotted curve $\kappa/A$ follows from $T(T+1)$ with $\kappa=76$~MeV. Vertical dashed lines mark $A=28$, 40, 56 and 100.}
+\label{fig:wigner}
+\end{figure*}
+The measured masses give $A\,W=46.6$~MeV on average for $20\leq A\leq76$, with a standard deviation of 7.2~MeV caused by shell structure [Fig.~\ref{fig:wigner}(a)]. The five nuclei from $^{80}$Zr to $^{96}$Cd extend the range. Their mean is 47.6~MeV with a scatter of only 1.6~MeV. If the Coulomb energies of all five mirror nuclei were wrong in the same direction, the mean would change by 4.3~MeV. A fit of $W\propto A^{-\alpha}$ to all nuclei below $^{100}$Sn gives $\alpha=1.00$ [95\% interval 0.86--1.10]. The $1/A$ law of Ref.~\cite{Satula1997}, established for lighter nuclei, therefore holds to $A=96$.
+
+At $^{80}$Zr, $A\,W=49(4)$~MeV. With the adopted mass the local increase found earlier~\cite{Hamaker2021} is not present. At $^{92}$Pd the value is $46(5)$~MeV. Spin-aligned proton--neutron pairs were proposed for this nucleus from its level scheme~\cite{Cederwall2011}; within 10\% they leave no additional trace in the Wigner energy. The value at $^{100}$Sn, $64(11)$~MeV, contains the double closure, as does that of $^{56}$Ni.
+
+The models differ strongly. For $60\leq A\leq96$ the mean $A\,W$ is 46~MeV in the data, 51~MeV in WS4, 33~MeV in FRDM-2012, 17~MeV in BSkG4 and 11~MeV in HFB-27. The last two miss more than half of its strength. This matters for extrapolations, because the nuclei between $^{80}$Zr and $^{100}$Sn lie exactly in this range.
+
+Figure~\ref{fig:wigner}(b) shows the double difference $\delta V_{pn}$ itself. For even--even nuclei it decreases smoothly. For odd--odd nuclei it was found to increase with $A$ beyond $Z=28$, which was attributed to three-nucleon forces and to the dominance of $T=1$ pairing~\cite{Wang2023}. The increase continues to $^{74}$Rb, where $\delta V_{pn}=3.29(4)$~MeV. At $^{78}$Y it drops to $1.88(1)$~MeV. All four masses of this value are measured. At $^{82}$Nb it returns to $3.1(1)$~MeV with one mirror-derived mass. The trend is thus interrupted where the deformation is largest.
+
+\section{Proton--neutron pairs and isospin}\label{sec:pairs}
+\begin{figure*}
+\includegraphics[width=\textwidth]{Fig_6}
+\caption{(a) Energy of odd--odd nuclei above the mean of their even--even neighbors with the same $N-Z$: $T=1$ states (circles) and $T=0$ states (diamonds) at $N=Z$, and ground states at $N=Z+2$ (squares). The curve and the band show $152/A$~MeV and the scatter of the data for $46\leq A\leq82$. (b) The $T=0$ term $d$ of Eq.~(\ref{eq:d}) in units of $W$. The dashed line is the SU(4) value 1 and the dotted line the earlier estimate 0.56 quoted in Ref.~\cite{Satula1997}. Red bars are new. The value of $^{94}$Ag uses the $7^+$ state~\cite{Virtanen2026}; its error bar is shown. (c) Ratio of the excitation energies of the $T=2$ and $T=1$ states at $N=Z$. Horizontal lines are the ratios for $T^2$, $T(T+1)$ and $T(T+4)$. Filled circles use measured $T=1$ states on both sides, open circles use the curve in (a). Vertical dashed lines in (a) and (c) mark $A=28$, 40 and 56.}
+\label{fig:pairs}
+\end{figure*}
+\subsection{$T=1$ pairs}
+In an odd--odd nucleus away from $N=Z$ the last proton and the last neutron are unpaired. At $N=Z+2$ this costs 2--3~MeV [squares in Fig.~\ref{fig:pairs}(a)]. The $T=1$ states at $N=Z$ behave differently. Their energy follows
+\begin{equation}
+\Lambda_1(A)=\frac{152(9)\ \mathrm{MeV}}{A}\qquad(46\leq A\leq82),
+\label{eq:law}
+\end{equation}
+where the uncertainty is the scatter of the nine nuclei. The new values at $^{78}$Y and $^{82}$Nb, $A\Lambda_1=154$ and 158~MeV, continue the trend of the lighter nuclei. From $A=62$ to 82 the $T=1$ states cost 0.2--0.5~MeV less than an ordinary odd--odd nucleus. Their energy varies as $1/A$, like a symmetry energy, and not as a pairing gap. This is the behavior expected if the proton and the neutron form a $T=1$ pair of the same strength as a pair of like nucleons~\cite{Macchiavelli2000}. No pair is broken, and only the change of isospin from 0 to 1 has to be paid.
+
+\subsection{$T=0$ pairs}
+If pairs with $T=0$ gained a comparable condensation energy, the $T=0$ states would lie below the blocked odd--odd nuclei at $N=Z+2$, and $d$ would be negative. All eleven values between $A=26$ and 82 are positive. The ratio $d/W$ has a mean of 0.69 and varies between 0.1 and 1.1 [Fig.~\ref{fig:pairs}(b)]. Exact spin--isospin symmetry SU(4) requires $d/W=1$~\cite{VanIsacker1995}. The two smallest values belong to $^{58}$Cu ($1^+$ state) and $^{78}$Y ($5^+$ state), where the $T=0$ state is almost as favorable as the reference. In $^{82}$Nb $d/W$ returns to 1.1. For $^{78}$Y and $^{82}$Nb the $T=0$ assignment of the $5^+$ states rests on their spin. The aligned $7^+$ state of $^{94}$Ag, whose mass excess was measured directly as $-52496(28)(30)$~keV~\cite{Virtanen2026}, extends the test into the $g_{9/2}$ shell. If this state is the lowest one with $T=0$, then $d=306(46)$~keV and $d/W=0.61(9)$, close to the mean of the lighter nuclei. Alignment of the proton and the neutron thus does not provide the additional binding of a condensate. The masses give no sign of a $T=0$ condensate up to $A=94$, in line with recent ab initio calculations for lighter $N=Z$ nuclei~\cite{Sahoo2026}, but they show that $T=0$ correlations change strongly from one configuration to the next.
+
+\subsection{The isospin ladder}
+The $T=2$ states of even--even $N=Z$ nuclei are the analogs of nuclei with $N-Z=4$. After the Coulomb energy is removed (Sec.~\ref{sec:isospin}), they add a second rung to the ladder. A symmetry energy
+\begin{equation}
+E(T)=\frac{\kappa}{A}\,T(T+x)
+\label{eq:ladder}
+\end{equation}
+gives $E_2/E_1=(4+2x)/(1+x)$. The ratio is 4 without a Wigner term ($x=0$), 3 for $T(T+1)$ and 2.4 for the SU(4) form $T(T+4)$. The data settle close to 3 from $A=60$ on [Fig.~\ref{fig:pairs}(c)], which corresponds to $x$ between 0.9 and 1.4 with a median of 1.07. Earlier mass tables gave an apparent rise of $x$ to about 4 above $A=80$, part of which had already disappeared with improved masses~\cite{Bentley2013}. The new masses remove it completely. The strengths of the two rungs agree, $\kappa=76$~MeV from $T=1$ and 75~MeV from $T=2$.
+
+Equation~(\ref{eq:ladder}) also connects this result with the Wigner coefficient. Inserted in Eq.~(\ref{eq:W}) it gives $W=x\kappa/(2A)$ (Appendix~\ref{app:der}). Isospin symmetry with $x=1$ and $\kappa=76$~MeV thus provides $38/A$~MeV, four fifths of the observed $47/A$~MeV. Most of the Wigner energy follows from the $T(T+1)$ dependence of the symmetry energy, which appears once isospin is restored as a good quantum number~\cite{SatulaWyss2001,Neergard2009,Bentley2013}.
+
+\section{Isospin symmetry and predicted masses}\label{sec:isospin}
+\begin{figure*}
+\includegraphics[width=\textwidth]{Fig_7}
+\caption{(a) Curvature $c$ of the $T=1$ triplets. Circles are measured, open squares contain at least one extrapolated AME2026 value. The dashed line is a linear fit to the measured triplets with $A\geq26$. (b) Masses of odd--odd $N=Z$ nuclei relative to the prediction adopted here. Open triangles show the two methods separately, open squares the extrapolated AME2026 values. In the shaded range no mass is measured. (c) Half-lives of superallowed Fermi decays: measured (circles), calculated with the predicted masses (open diamonds) and with the extrapolated AME2026 masses (open squares). A symbol without error bar in (c) is a calculated value or has an uncertainty smaller than the symbol.}
+\label{fig:isospin}
+\end{figure*}
+\subsection{Triplets}
+Three nuclei with $T=1$ and $T_z=(N-Z)/2=-1$, 0, 1 have the same structure and differ mainly in Coulomb energy. Their masses follow $\ME=a+b\,T_z+c\,T_z^2$. The curvature
+\begin{equation}
+c=\tfrac12[\ME(T_z=1)+\ME(T_z=-1)]-\ME(T_z=0)
+\end{equation}
+is positive, because the Coulomb energy grows with the square of the charge. It lies between 218 and 362~keV in all 16 measured triplets and decreases slowly with $A$ [Fig.~\ref{fig:isospin}(a)]. Triplets in the upper $fp$ shell were studied in detail in Ref.~\cite{Li2024}.
+
+With the extrapolated values of AME2026 the curvature becomes negative from $A=86$ on: $-935(361)$, $-1422(283)$, $-1000(472)$ and $-399(392)$~keV for $A=86$, 90, 94 and 98. Such values would require the protons to attract each other. The extrapolated masses are therefore not consistent with isospin symmetry. Their error bars are large, and only the deviations at $A=86$ and 90 exceed three standard deviations, but all four point in the same direction.
+
+\subsection{Two independent predictions}
+The $T=1$ states of the odd--odd $N=Z$ nuclei can be obtained in two ways. The first starts from the analog nucleus with $N-Z=2$, whose mass is measured, and subtracts the Coulomb slope $b(A)$ and the curvature $c(A)$. The slope is fitted to mirror pairs with $T=\frac12$ and $T=1$ up to $A=79$ (Fig.~\ref{fig:S2}), with a scatter of 88~keV. The second starts from the two even--even $N=Z$ neighbors and adds $\Lambda_1$ from Eq.~(\ref{eq:law}). The two methods start from different nuclei.
+
+If only data up to $A=67$ are used, the two methods miss the measured masses of $^{74}$Rb, $^{78}$Y and $^{82}$Nb by up to 239~keV, with opposite signs, and their mean misses them by at most 90~keV. This value is taken as the uncertainty of the weighted mean. Next to the closed shell Eq.~(\ref{eq:law}) is not reliable, as $^{54}$Co shows, and $^{98}$In is predicted from its analog nucleus alone. Table~\ref{tab:masses} lists the results.
+
+The four odd--odd nuclei are predicted 0.6--1.4~MeV more bound than the extrapolated values [Fig.~\ref{fig:isospin}(b)]. The even--even nuclei with $N=Z-2$ from $^{78}$Zr to $^{90}$Pd come out 0.6--0.9~MeV less bound. For $^{95}$Cd, $^{97}$In and $^{99}$Sn the mirror nuclei give $-46762(104)$, $-47326(106)$ and $-48033(108)$~keV. These values agree within 11~keV with an independent estimate from Coulomb displacement energies~\cite{Lange2026}.
+
+\begin{table}
+\caption{Predicted mass excesses of nuclei without a measured mass, compared with the extrapolated values of AME2026 (keV). For $^{90}$Rh, $^{94}$Ag and $^{98}$In the latter replace the measured decay energies of Table~\ref{tab:rejected}. For odd--odd nuclei the value belongs to the $T=1$, $0^+$ state. The columns ``analog'' and ``rung'' give the two methods of Sec.~\ref{sec:isospin}. The adopted value is their weighted mean, except for $^{98}$In.}
+\label{tab:masses}
+\scriptsize\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{lcccc}\toprule
+Nuclide & analog & rung & adopted & AME2026\\\midrule
+$^{86}$Tc & $-52286(98)$ & $-52425(107)$ & $\mathbf{-52350(90)}$ & $-51570(300)$\\
+$^{90}$Rh & $-52636(101)$ & $-52758(103)$ & $\mathbf{-52696(90)}$ & $-51346(200)$\\
+$^{94}$Ag & $-53428(105)$ & $-53545(99)$ & $\mathbf{-53490(90)}$ & $-52399(400)$\\
+$^{98}$In & $-54577(109)$ & [$-54863(153)$] & $\mathbf{-54577(239)}$ & $-53931(300)$\\
+\midrule
+$^{78}$Zr & $-40808(183)$ & --- & $\mathbf{-40808(183)}$ & $-41410(400)$\\
+$^{82}$Mo & $-40383(187)$ & --- & $\mathbf{-40383(187)}$ & $-41040(300)$\\
+$^{86}$Ru & $-40024(193)$ & --- & $\mathbf{-40024(193)}$ & $-40900(400)$\\
+$^{90}$Pd & $-39958(199)$ & --- & $\mathbf{-39958(199)}$ & $-40650(400)$\\
+$^{94}$Cd & $-40341(206)$ & --- & $\mathbf{-40341(206)}$ & $-40700(500)$\\
+$^{98}$Sn & $-41086(214)$ & --- & $\mathbf{-41086(214)}$ & $-41000(503)$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Test with superallowed decays}
+These nuclei decay to their analog states by superallowed Fermi transitions with a common strength~\cite{Hardy2020}. The half-life then follows from the decay energy alone, and other branches can only shorten it. A calculated half-life that is shorter than the measured one excludes the assumed mass. With the rate normalized to $^{62}$Ga and $^{74}$Rb, the extrapolated masses give 18, 18 and 18~ms for $^{90}$Rh, $^{94}$Ag and $^{98}$In. The measured half-lives are $29(3)$, $26.2(9)$ and $30.2(9)$~ms~\cite{NUBASE2026,Park2019}. The predictions of this work give 32, 27 and 23~ms [Fig.~\ref{fig:isospin}(c)]. The half-lives thus support the larger binding independently of the masses. For $^{98}$In and $^{86}$Tc the calculated values, 23 and 37~ms, still lie below the measured ones. The next section returns to these two nuclei.
+
+\section{Masses and half-lives together}\label{sec:beta}
+\begin{figure*}
+\includegraphics[width=.95\textwidth]{Fig_8}
+\caption{Transition strength obtained from a mass and a half-life, Eq.~(\ref{eq:S}). (a) Odd--odd $N=Z$ nuclei with a $0^+$, $T=1$ parent state. The dashed line is the Fermi strength 2. In the gray range the measured half-life is longer than the assumed mass allows. At $A\geq86$ the symbols of each nucleus are shifted sideways for clarity. (b) Strength in excess of the Fermi strength $S_{\rm F}$, divided by $g_A^2$. Open symbols contain an extrapolated mass ($^{70}$Kr, because of its daughter $^{70}$Br) or a mass predicted here from the mirror nucleus ($A\geq91$). Nuclei with uncertainties above 0.5 are omitted. Vertical dashed lines mark $A=40$ and 56.}
+\label{fig:beta}
+\end{figure*}
+\subsection{The strength seen in a half-life}
+A half-life and a decay energy determine a strength without knowledge of the decay branches. Let $f$ be the statistical rate function for the decay energy to the isobaric analog state. The quantity
+\begin{equation}
+S=\frac{2\mathcal F}{f(Q)\,T_{1/2}},\qquad \mathcal F=3073~\mathrm s,
+\label{eq:S}
+\end{equation}
+equals the Fermi strength $S_{\rm F}$ if only the analog state is fed. $\mathcal F$ is the mean $ft$ value of $^{62}$Ga and $^{74}$Rb. $S_{\rm F}$ is 2 for decays between $T=1$ states and 1 for mirror nuclei with $T=\frac12$. Every other branch shortens the half-life and increases $S$. A value below $S_{\rm F}$ therefore reveals an error in the mass or in the half-life. None of the 37 nuclei with $T_z=-1$, $-\frac12$ and 0 and measured masses between $A=38$ and 82 lies below the limit by more than two standard deviations.
+
+\subsection{Superallowed decays up to $^{98}$In}
+The masses of $^{78}$Y and $^{82}$Nb are now measured, and their strengths follow without extrapolation: $S=2.02(20)$ and $1.75(20)$ [Fig.~\ref{fig:beta}(a)]. Their masses would allow a precision of 0.2\%. The half-lives, known to 10\%, set the limit.
+
+For the four heavier nuclei the extrapolated masses of AME2026 give strengths between 1.0 and 1.3, all below 2. With the masses predicted here $^{90}$Rh and $^{94}$Ag have $S=2.18(29)$ and $2.07(12)$, as expected. $^{86}$Tc and $^{98}$In remain low, with $1.34(20)$ and $1.53(17)$. Expressed as masses, their half-lives require $-53200(230)$ and $-55253(76)$~keV, which is 0.85 and 0.68~MeV below the predictions. For $^{98}$In this is 5 times the combined uncertainty if only the prediction from the analog nucleus is used, and 2.7 times with the larger uncertainty of Table~\ref{tab:masses}.
+
+An error of the predicted decay energies is unlikely to explain the difference. The measured energies between $A=58$ and 82 follow a smooth curve, whose continuation gives 13.12~MeV at $^{98}$In, close to the 13.08~MeV used here. In an earlier extrapolation of Coulomb energies, with an uncertainty of about 2\%, the same two nuclei deviate most from the calculated half-lives~\cite{Faestermann2024}. The measured decay energies of $^{78}$Y and $^{82}$Nb agree with that extrapolation within 0.15~MeV and shorten the remaining distance to $^{98}$In. Additional branches would increase the discrepancy. A loss of one quarter of the Fermi strength through isospin mixing would exceed the corrections of all measured superallowed decays, which stay below 2\%~\cite{Hardy2020}, by an order of magnitude. A new half-life of $^{86}$Tc and a mass of $^{98}$In would clarify the origin. Isospin symmetry predicts $-54.6$~MeV for $^{98}$In, the half-life $-55.3$~MeV.
+
+\subsection{Gamow--Teller strength along $T_z=-1$}
+The excess $S-S_{\rm F}$ comes from Gamow--Teller transitions. Divided by $g_A^2=1.2754^2$ it is an effective $B$(GT), in which each state is weighted with its rate function relative to the analog state. It gives the low-lying strength of a nucleus from only two numbers and can be compared along a chain [Fig.~\ref{fig:beta}(b)]. For $T_z=-1$ this has become possible beyond $A=58$ only now, because the masses of $^{62}$Ge, $^{66}$Se, $^{70}$Kr and $^{74}$Sr were extrapolations in AME2020 and are measured in AME2026.
+
+For $T_z=-1$ the maximum is 1.31 at $^{42}$Ti, where a single low-lying $1^+$ state in $^{42}$Sc collects most of the strength~\cite{Fujita2014}. The value falls to 0.35 at $^{46}$Cr and reaches a minimum of $0.25(3)$ at $^{62}$Ge. It then rises to $0.49(15)$ at $^{66}$Se and $1.03(24)$ at $^{74}$Sr. The last value exceeds that of $^{62}$Ge by a factor of four, or 3.2 standard deviations. The mirror nuclei with $T_z=-\frac12$ show no such increase and stay between 0.09 and 0.20 for $67\leq A\leq75$.
+
+An increase of the low-lying strength from $^{62}$Ge to $^{70}$Kr was observed in decay spectroscopy and interpreted as approximate pseudo-SU(4) symmetry~\cite{Vitez2022,VanIsacker2023}. The published strengths rest on extrapolated masses of the parents. The decay energy of $^{70}$Kr rises from 10.33 to $10.61(14)$~MeV, but now the mass of the daughter $^{70}$Br is an estimate in AME2026, because the measured value is rejected (Sec.~\ref{sec:eval}). The Fermi strength of its analog transition becomes $1.88(15)$, and the Gamow--Teller strengths decrease by about 14\%. For $^{62}$Ge an extrapolated mass gave a Fermi strength of only $1.5(1)$, and the value 2 had to be imposed~\cite{Orrigo2021}. The mass now measured gives $2.05(5)$ (Fig.~\ref{fig:S6}). In the effective strength of $^{70}$Kr, $0.36(11)$, an increase over $^{62}$Ge is not yet significant. The rise along the chain rests mainly on $^{74}$Sr, whose half-life has an uncertainty of 9\%. The $T=0$ term of the masses becomes small in the same region, at $^{78}$Y (Sec.~\ref{sec:pairs}). Both observations would follow from stronger $T=0$ correlations near $Z=38$. A measurement of the decay branches of $^{74}$Sr would test this.
+
+\section{Mass and decay of $^{100}$Sn}\label{sec:sn}
+\begin{figure*}
+\includegraphics[width=.95\textwidth]{Fig_9}
+\caption{(a) Mass excess of $^{100}$Sn. The value of AME2026 corresponds to the $\beta$-decay energy of Ref.~\cite{Hinke2012}. The second point follows from the decay energy of Ref.~\cite{Lubos2019} and the $^{100}$In mass of Ref.~\cite{Mougeot2021}. Open diamonds are the estimates of this work from additivity, from Gamow--Teller energies and their mean (band). The lower four open symbols are mass models. (b) Nuclei near $N=Z$. The green scale gives the uncertainty of measured AME2026 masses. Orange cells are predicted here from isospin symmetry, and the red frames mark the odd--odd $N=Z$ nuclei of Table~\ref{tab:masses}.}
+\label{fig:sn}
+\end{figure*}
+\subsection{Two decay energies and an estimate from additivity}
+Two $\beta$-decay experiments give different masses for $^{100}$Sn~\cite{Hinke2012,Lubos2019}. With the precise mass of $^{100}$In the two decay energies lead to values that differ by about 650~keV~\cite{Mougeot2021}. AME2026 uses the earlier decay energy, rejects the more recent one and adopts $-57148(240)$~keV. The more recent decay energy gives $-56488(160)$~keV~\cite{Lubos2019,Mougeot2021}.
+
+Additivity provides an estimate that does not use the decay of $^{100}$Sn. From Eqs.~(\ref{eq:da}) and (\ref{eq:xi}),
+\begin{align}
+\ME(^{100}\mathrm{Sn})&=Q_\alpha(^{104}\mathrm{Te})+\ME(^4\mathrm{He})+\ME(^{96}\mathrm{Cd})\nonumber\\
+&\quad-\delta_\alpha(^{102}\mathrm{Sn})-\delta_\alpha(^{98}\mathrm{Cd})-\Xi .
+\label{eq:sn}
+\end{align}
+All quantities except $\Xi$ are measured. With the mean remainder of the five nuclei of Fig.~\ref{fig:additivity}, $\Xi=0.19(17)$~MeV, the result is $-56.52(21)$~MeV. It agrees with the more recent decay energy and lies 1.9 combined standard deviations above the adopted value [Fig.~\ref{fig:sn}(a)]. This is an indication and not a proof. The estimate assumes that $^{100}$Sn behaves like $^{56}$Ni and $^{208}$Pb and not like $^{40}$Ca. With the adopted mass the remainder is $\Xi=0.81(26)$~MeV, larger than in any of the five nuclei, but not excluded.
+
+\subsection{Energies of Gamow--Teller states}
+\begin{figure*}
+\includegraphics[width=\textwidth]{Fig_10}
+\caption{Gamow--Teller decay near $^{100}$Sn. (a) Energy of Eq.~(\ref{eq:egt}) for 21 nuclei from Ru to Sn, after the Coulomb and odd-particle parts of the fit are removed. The dashed line is the fit. Crosses are predictions of a fit without these five nuclei. The open diamond is the prediction for $^{100}$Sn. Gray symbols, shifted sideways, are the values from the measured endpoints of Refs.~\cite{Hinke2012} (2012) and \cite{Lubos2019} (2019). (b) $B$(GT) of $^{100}$Sn as a function of its mass for $T_{1/2}=1.17$~s (curve). Horizontal error bars are the uncertainties of the masses, vertical ones follow from them. The band is the ab initio range of Ref.~\cite{Gysbers2019}. (c) Ratio of the single-particle strength to $B$(GT) for the even--even $N=50$ nuclei.}
+\label{fig:gt}
+\end{figure*}
+In $^{100}$Sn and all its neighbors the decay converts a $g_{9/2}$ proton into a $g_{7/2}$ neutron. The energy of the final states relative to the parent,
+\begin{equation}
+E_{\rm GT}=\bar E_x(\mathrm{GT})-Q_{\rm EC},
+\label{eq:egt}
+\end{equation}
+is a mass filter that includes the centroid $\bar E_x$ of the observed strength in the daughter. In each decay with $N\geq Z$ the difference $N-Z$ grows by two units, so the Wigner energy contributes $2W$ to all of them and produces no step at $N=Z$. The 21 centroids compiled by Batist \emph{et al.}~\cite{Batist2010}, combined with AME2026 masses, follow a linear function of $(N-Z)/A$ and of the Coulomb energy with an rms deviation of only 87~keV [Fig.~\ref{fig:gt}(a), Appendix~\ref{app:der}]. A fit to the 16 nuclei with $(N-Z)/A\geq0.035$ predicts $^{103}$Sn, $^{102}$Sn, $^{100}$In, $^{98}$Cd and $^{97}$Ag with an rms error of 96~keV.
+
+For $^{100}$Sn the fit gives $E_{\rm GT}=-4.87(12)$~MeV. The endpoint measured in 2019 corresponds to $-4.93(15)$~MeV, that of 2012 to $-4.31(20)$~MeV. With the $1^+$ state of $^{100}$In at 2.76~MeV~\cite{Lubos2019} and the measured mass of $^{100}$In the result is $\ME(^{100}\mathrm{Sn})=-56.55(13)$~MeV. This agrees with the value from additivity, although the two estimates use different observables. Their weighted mean, $-56.54(11)$~MeV, lies 2.3 combined standard deviations above AME2026.
+
+\subsection{Gamow--Teller strength of $^{100}$Sn}
+The mass fixes the strength, because $B$(GT) varies as the inverse of the rate function [Fig.~\ref{fig:gt}(b)]. With the AME2026 mass one obtains $B(\mathrm{GT})=9.3^{+3.5}_{-2.5}$. The mean of the two mass estimates gives $4.6^{+0.6}_{-0.6}$. This is 3.9 times smaller than the value $160/9=17.8$ of a closed $g_{9/2}$ proton shell without correlations. In $^{94}$Ru, $^{96}$Pd and $^{98}$Cd the same ratio is 6.8, 5.0 and 4.9. The smaller strength continues this sequence smoothly, whereas the AME2026 mass requires a sudden drop to 1.9 [Fig.~\ref{fig:gt}(c)]. Ab initio calculations give 5.2--7.0~\cite{Gysbers2019}, above the present value but within its uncertainty at the lower end.
+
+One observation points the other way. The gap between $N=50$ and the next neutrons, $\ME(Z,50)-2\ME(Z,52)+\ME(Z,54)$, decreases from Ru to Cd. The AME2026 mass continues the decrease, while the less bound mass requires a jump of 0.4~MeV (Fig.~\ref{fig:S6}). This argument was used in favor of the larger binding~\cite{Mougeot2021,Mollaebrahimi2023}. The unshifted gap $\ME(Z,48)-2\ME(Z,50)+\ME(Z,52)$, now measured at Cd~\cite{Lange2026}, behaves differently and rises from Ru to Cd. It cannot be formed at $^{100}$Sn without the mass of $^{98}$Sn. Additivity, Gamow--Teller energies and hindrance factors thus favor the less bound $^{100}$Sn, the neutron gap the more bound one. A direct mass measurement with an uncertainty of 100~keV would decide.
+
+\section{Decay energies in the mass evaluation}\label{sec:eval}
+\begin{figure*}
+\includegraphics[width=.9\textwidth]{Fig_11}
+\caption{Decay energies in AME2026. (a) Measured $\beta^+$ and electron-capture energies minus the energies from adopted masses, for nuclei with $|N-Z|\leq4$. The labels B, C, D and F are explained in the text. In the gray range the measured energies are systematically too low. Values replaced by the same group and values with uncertainties above 0.7~MeV are omitted. (b) Decay energies of Refs.~\cite{Park2019} and \cite{Lubos2019} (circles and diamonds) and the values adopted in AME2026 (squares), relative to the energies from measured masses (left) or from the masses predicted here (middle and right). The band is the weighted mean of the five nuclei on the left. (c) Energy of odd--odd nuclei above the mean of their even--even neighbors with the same $N-Z$. Circles are measured $T=1$ states at $N=Z$. Squares joined by lines are ground states at $N=Z+2$, averaged over $A\pm2$. The dashed curve is $152/A$~MeV. (d) Mass of $^{70}$Br. The dashed line is the largest mass allowed by the half-life, where the strength $S$ of Eq.~(\ref{eq:S}) equals 2. Open symbols contain an estimated or predicted mass.}
+\label{fig:eval}
+\end{figure*}
+\subsection{Data that are not used}
+AME2026 adjusts the masses to 15384 experimental values. Of these, 6410 enter the adjustment. Most of the others carry too little weight or were superseded by the same group. A further 1026 are rejected~\cite{AME2026a}. They conflict with other data (labels B and C, 778 values), their precision is in doubt (F, 188 values), or they give a mass that departs from the trend of its neighbors (D, 60 values). In the last case the mass is replaced by an estimate from the trend and marked as extrapolated. Near $N=Z$ this concerns $\beta$-decay energies, and Table~\ref{tab:rejected} lists the cases that matter here. For $^{86}$Tc no decay energy is available. The earlier mass of $^{80}$Zr~\cite{Hamaker2021} is not used either (label F), because it conflicts with a new measurement by the same group.
+
+\begin{table}
+\caption{Measured decay energies $Q_{\rm EC}$ (MeV) near $N=Z$ that AME2026 rejects, with their labels, the values adopted instead and those from the masses of this work. The value of $^{70}$Br follows from a Penning-trap mass~\cite{Savory2009}. The others are $\beta$-decay energies from Refs.~\cite{Park2018} ($^{91}$Pd, $^{95}$Cd, $^{99}$Sn), \cite{Park2019} ($^{90}$Rh, $^{94}$Ag, $^{98}$In) and \cite{Lubos2019} ($^{100}$Sn).}
+\label{tab:rejected}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}\toprule
+Nuclide & label & measured & AME2026 & this work\\\midrule
+$^{70}$Br & B & $10.50(1)$ & $9.99(2)$ & $10.05(9)$\\
+$^{90}$Rh & D & $13.4(13)$ & $13.54(20)$ & $12.19(9)$\\
+$^{91}$Pd & D & $11.8(22)$ & $12.24(30)$ & $12.57(10)$\\
+$^{94}$Ag & D & $13.40(65)$ & $13.70(40)$ & $12.61(9)$\\
+$^{95}$Cd & D & $10.2(17)$ & $12.85(40)$ & $12.98(10)$\\
+$^{98}$In & D & $12.93(40)$ & $13.73(30)$ & $13.08(24)$\\
+$^{99}$Sn & D & $14.7(36)$ & $13.40(50)$ & $13.39(11)$\\
+$^{100}$Sn & B & $7.69(16)$ & $7.03(24)$ & $7.64(11)$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How reliable are $\beta$-decay energies?}
+A decay energy can be tested where both masses are known from other data. For $38\leq A\leq106$ and $|N-Z|\leq4$ the input of AME2026 contains 158 such values. Below $A=76$ their median deviation is $-1$~keV, and large deviations occur equally often in both directions [Fig.~\ref{fig:eval}(a)]. Between $A=76$ and 90 the median is $-0.38$~MeV. Of the 38 values in this range, 18 are too low by more than two standard deviations and none is too high. The largest deviation is $-3.2$~MeV at $^{88}$Tc. This is the pattern expected if weak $\gamma$ rays from high-lying states remain undetected~\cite{Hardy1977}. The endpoint is then assigned to a level that lies too low. AME2026 uses none of these 38 values. Above $A=90$ no systematic deviation is found.
+
+\subsection{$^{90}$Rh, $^{94}$Ag and $^{98}$In}
+The decay energies of these three nuclei were measured in one experiment~\cite{Park2019}. The same experiment contains five nuclei whose masses are now known, $^{92,93}$Pd, $^{95}$Ag and $^{96,97}$Cd. The measured energies differ from those of the masses by $-69(181)$~keV on average, with $\chi^2=1.8$ for five values [Fig.~\ref{fig:eval}(b)]. The method is therefore free of bias within 0.2~MeV. The three rejected energies agree with the masses predicted in Table~\ref{tab:masses} within 0.9, 1.2 and 0.3 standard deviations. For $^{98}$In the measured value is $12.93(40)$~MeV, the prediction $13.08(24)$~MeV and the replaced value 13.73~MeV. The energy required by the half-life, $12.41(8)$~MeV, lies 1.3 standard deviations below the measured one and is not excluded by it.
+
+Figure~\ref{fig:eval}(c) suggests why the replaced masses are too large. From $A=86$ on they place the odd--odd $N=Z$ nuclei between $-0.1$ and 0.4~MeV above the odd--odd nuclei with $N=Z+2$. This is the energy of ordinary odd--odd nuclei with an unpaired proton and an unpaired neutron. The measured $T=1$ states between $A=62$ and 82 lie 0.2--0.5~MeV below them. A trend continued from nuclei with $N>Z$ does not contain the $T=1$ pair. The predictions of Table~\ref{tab:masses} do, and lie 0.3--0.9~MeV below the nuclei with $N=Z+2$.
+
+\subsection{$^{70}$Br}
+In $^{70}$Br it is a direct measurement that is rejected. A Penning trap measured the long-lived $9^+$ isomer. With its excitation energy of 2.29~MeV the mass excess of the ground state is $-51425(15)$~keV~\cite{Savory2009}. This value leads to a negative curvature of the $A=70$ triplet~\cite{Huang2023}, $c=-199(71)$~keV with AME2026 masses, and to an $ft$ value far from those of the other superallowed decays. AME2026 therefore adopts $-51934(16)$~keV from Coulomb energies~\cite{Huang2023}, which gives $c=309(72)$~keV. The two relations of Sec.~\ref{sec:isospin}, which do not contain $^{70}$Br, support this choice. The analog nucleus gives $-51878(91)$~keV and Eq.~(\ref{eq:law}) gives $-51893(130)$~keV. The second value uses only $N=Z$ masses and no Coulomb energy. The trap value lies 5.0 combined standard deviations above their mean [Fig.~\ref{fig:eval}(d)]. Its strength in Eq.~(\ref{eq:S}) is $S=1.53$, below the limit of 2, whereas the adopted mass gives 1.99. A new direct measurement is still needed. The connection between mass and half-life also works in the evaluation itself: the decay energy of $^{74}$Rb used there is deduced from its half-life and branching ratio~\cite{Piechaczek2003}. Its influence on $\mathcal F$ is below 0.1\%.
+
+\subsection{Results without decay energies}
+$^{100}$Sn is the only even--even $N=Z$ nucleus whose adopted mass rests on a $\beta$-decay energy. The rejected value of 2019~\cite{Lubos2019} was measured with the same detector system as the decays of Ref.~\cite{Park2019}, for which the test above shows no bias. If neither experiment is preferred, the weighted mean with an uncertainty enlarged for their disagreement is $Q_{\rm EC}=7.49(30)$~MeV. It corresponds to a mass excess of $-56.69(30)$~MeV and agrees with the $-56.54(11)$~MeV of Sec.~\ref{sec:sn}, which contains no decay energy of $^{100}$Sn.
+
+If the latter value replaces the adopted mass, four results of this work change. The $\alpha$ gap of $^{96}$Cd becomes 0.18 instead of $-0.43$~MeV, and that of $^{100}$Sn 8.5 instead of 9.1~MeV. The Wigner coefficient $A\,W$ at $^{100}$Sn decreases from 64 to 41~MeV. The remainder $\Xi$ decreases from 0.81 to 0.21~MeV, as it must, because additivity enters this mass. Apart from the comparisons made for $^{100}$Sn itself, all other results are independent of its decay energy.
+
+A second conflict concerns two mass measurements of $^{96}$Cd. AME2026 adopts the value of ISOLTRAP~\cite{Lange2026}. The value from RIKEN~\cite{Hou2026}, labeled B, is 132~keV less bound. With it the estimate of $^{100}$Sn from additivity becomes $-56.39$ instead of $-56.52$~MeV, $d(^{94}\mathrm{Ag})$ becomes 240 instead of 306~keV, and $A\,W$ at $^{96}$Cd changes by $-4.8$~MeV. None of the conclusions depends on this choice.
+
+\section{Consequences and open questions}\label{sec:outlook}
+\subsection{Proton capture in x-ray bursts}
+The even--even $N=Z$ nuclei from $^{64}$Ge on are waiting points of the rapid proton-capture process, because the next proton is unbound or barely bound. Whether two protons can be captured in sequence depends on $S_{2p}$ of the nucleus with two more protons. The measured masses and the mirror-derived ones give $S_{2p}=2.24(6)$~MeV for $^{64}$Ge, $1.7(1)$~MeV for $^{68}$Se and $1.61(3)$~MeV for $^{72}$Kr. It falls to $0.6(2)$~MeV for $^{80}$Zr and vanishes near $^{96}$Cd (Fig.~\ref{fig:S3}). The $\alpha$ separation energy of $^{84}$Mo, $2.21(2)$~MeV, limits a possible Zr--Nb cycle, as discussed in Ref.~\cite{Kimura2025}.
+
+\subsection{Measurements that would test these results}
+\emph{Odd--odd $N=Z$ nuclei.} Masses of $^{86}$Tc, $^{90}$Rh, $^{94}$Ag and $^{98}$In with 100~keV uncertainty would distinguish the predictions of Table~\ref{tab:masses} from the extrapolated values and extend the $T=1$ law of Eq.~(\ref{eq:law}) to $^{100}$Sn. Together with the half-lives they would allow a test of superallowed decays in the heaviest accessible nuclei. The masses of $^{78}$Y and $^{82}$Nb are already precise enough. There the half-lives have to be improved from 10\% to below 1\%.
+
+\emph{Isomers.} The energies of the $T=0$ states in $^{86}$Tc, $^{90}$Rh and $^{98}$In would complete $d/W$ in the $g_{9/2}$ shell, where so far only $^{94}$Ag is known. This requires resolving states that differ by a few hundred keV.
+
+\emph{$^{74}$Sr and $^{70}$Br.} The decay branches and a half-life of $^{74}$Sr with 3\% uncertainty would show whether the Gamow--Teller strength really increases toward $Z=38$. The mass of $^{70}$Br enters the strengths of $^{70}$Kr directly, and its only direct measurement is in doubt.
+
+\emph{Proton-rich nuclei.} The mass of $^{78}$Zr with 100~keV uncertainty would replace the mirror value and reduce the uncertainty of $A\,W$ at $^{80}$Zr from 3.7 to 2.0~MeV.
+
+\emph{Region of $^{100}$Sn.} A direct mass of $^{100}$Sn tests the additivity of its closures and fixes its Gamow--Teller strength. The mass of $^{101}$Sn also needs confirmation, because neighboring data suggest a revision~\cite{Ireland2024}.
+
+\emph{$^{126}$Pd.} This nucleus is far from $N=Z$, but its mass decides whether closures at $Z=50$ add up. It is the only missing mass in $\Xi(^{132}\mathrm{Sn})$. Additivity requires a mass excess of $-50614(190)$~keV. The extrapolated value of AME2026, $-51500(400)$~keV, corresponds to $\Xi=1.07(40)$~MeV. A remainder near 1~MeV at $^{132}$Sn would favor the adopted mass of $^{100}$Sn, a remainder near 0.2~MeV the less bound one.
+
+\subsection{Questions for theory}
+Three observations call for an explanation. Closures add up in $^{16}$O, $^{28}$Si, $^{48}$Ca, $^{56}$Ni and $^{208}$Pb but not in $^{40}$Ca and $^{34}$Si. The coefficient of $T(T+1)$ is constant within 2\% between the first and second rung, although shapes change from spherical to strongly deformed between $A=60$ and 96. The $T=0$ term nearly vanishes at $^{58}$Cu and $^{78}$Y and is large in the neighboring nuclei. Shell-model and density-functional calculations with proton--neutron pairing can be compared with these filters directly, because each filter needs only total binding energies.
+
+\section{Conclusions}
+Mass filters at constant $N-Z$ separate shell closures from the Wigner energy without a model. Applied to AME2026 they give the following results.
+\begin{enumerate}
+\item The $\alpha$ gap at $N=Z$ is large at $^{56}$Ni and $^{100}$Sn and nearly absent at $^{80}$Zr.
+\item In five doubly magic nuclei the gap is the sum of the proton and neutron parts within 0.35~MeV. $^{40}$Ca and $^{34}$Si deviate by more than 2~MeV.
+\item The Wigner coefficient follows $47/A$~MeV up to $^{96}$Cd. HFB-27 and BSkG4 give less than half of it above $A=60$.
+\item The $T=0$, 1 and 2 states follow $T(T+1)$ for $60\leq A\leq96$. The $T=1$ states show the energy expected for unbroken proton--neutron pairs. No sign of a $T=0$ condensate is found up to $A=94$.
+\item The extrapolated masses of $^{86}$Tc, $^{90}$Rh, $^{94}$Ag and $^{98}$In break isospin symmetry and are too large. The mass relations tested here and the half-lives support a larger binding.
+\item A mass and a half-life together have a lower limit of strength that exposes wrong input. $^{90}$Rh and $^{94}$Ag decay as superallowed Fermi transitions. The half-lives of $^{86}$Tc and $^{98}$In are too long for the predicted masses.
+\item The low-lying Gamow--Teller strength for $T_z=-1$ has a minimum at $^{62}$Ge and rises fourfold to $^{74}$Sr.
+\item Additivity and Gamow--Teller energies independently give a mass excess of $^{100}$Sn near $-56.5$~MeV and $B(\mathrm{GT})=4.6(6)$. The trend of the $N=50$ gap favors the more bound value of AME2026.
+\item The $\beta$-decay energies that AME2026 rejects for $^{90}$Rh, $^{94}$Ag and $^{98}$In agree with isospin symmetry. The values that replace them treat these nuclei like ordinary odd--odd nuclei. For $^{70}$Br the present relations support the rejection of the trap mass. Only the results at $^{96}$Cd and $^{100}$Sn that contain the mass of $^{100}$Sn depend on a decay energy.
+\end{enumerate}
+
+\begin{acknowledgments}
+We thank the support by the Academy of Finland with projects No.\ 354589, 345869 and 354968. This project has received funding from the European Union's Horizon Europe Research and Innovation programme under Grant Agreement No.\ 101057511 (EURO-LABS).
+\end{acknowledgments}
+
+\section*{Data availability}
+The masses are those of AME2026~\cite{AME2026b} and NUBASE2026~\cite{NUBASE2026}. All values shown in the figures are given in tables that accompany this paper, together with the programs that produce them.
+
+\appendix
+\section{Derivations}\label{app:der}
+\subsection{Response to the cusp}
+A term $f(N-Z)$ in the mass has the same value in all three nuclei of Eq.~(\ref{eq:da}), and the weights $1,1,-2$ add to zero. If $W$ depends on $A$, $\delta_\alpha$ contains $|N-Z|\,[W(A+4)+W(A-4)-2W(A)]$. This vanishes at $N=Z$ for any $W(A)$. For $\delta_{2n}$ at $N=Z$ the two outer nuclei contribute $2W(A+2)+2W(A-2)\simeq4W(A)$.
+
+\subsection{Identity between the gaps}
+Writing $m_{ij}=\ME(Z+2i,N+2j)$, one has $-4\,\delta V_{pn}(Z,N)=m_{00}-m_{0,-1}-m_{-1,0}+m_{-1,-1}$ and $-4\,\delta V_{pn}(Z+2,N+2)=m_{11}-m_{10}-m_{01}+m_{00}$. Adding $\delta_{2n}+\delta_{2p}=m_{01}+m_{0,-1}+m_{10}+m_{-1,0}-4m_{00}$ leaves $m_{11}+m_{-1,-1}-2m_{00}=\delta_\alpha$, which is Eq.~(\ref{eq:identity}).
+
+\subsection{Wigner coefficient of the isospin ladder}
+Let the mass contain $E(T)=\kappa T(T+x)/A$ with $T=|N-Z|/2$ and slowly varying $\kappa/A$. At $N=Z$ the four nuclei of $\delta V_{pn}$ have $T=0$, 1, 1, 0, which gives $\delta V_{pn}=\frac12E(1)=\kappa(1+x)/(2A)$. For the two neighboring double differences the isospins are 1, 0, 2, 1, which gives $\frac14[E(2)-2E(1)]=\kappa/(2A)$. Equation~(\ref{eq:W}) then yields $W=x\kappa/(2A)$. For $x=1$ the double difference at $N=Z$ is $\kappa/A$, the dotted curve of Fig.~\ref{fig:wigner}(b).
+
+\subsection{Coulomb slope and analog masses}
+For a mirror pair, $b(A)=[\ME(T_z=T)-\ME(T_z=-T)]/(2T)$. The slope is described by seven fits that differ in the lower limit of $A$ (20 to 66) and in the variable, $A^{2/3}$ or $(A-1)/A^{1/3}$. Their mean is used. The uncertainty combines their spread and the scatter of the data. A proton-rich nucleus has $\ME(-T)=\ME(T)-2T\,b(A)$, and the $T_z=0$ member of a triplet has $\ME(0)=\ME(1)-b(A)-c(A)$ with $c(A)$ from a linear fit to the measured triplets with $A\geq26$. For the $T=2$ states of the ladder, $E(2)=\ME(T_z=2)-2b-4c-\ME(T_z=0)$. For $A\geq68$, where one of the neighboring $T=1$ states is not measured, $E(1)$ is taken from Eq.~(\ref{eq:law}); $A=76$ and 80 use measured states.
+
+\subsection{Rate function and strength}
+For a transition with atomic decay energy $E$ the rate function is
+\begin{align}
+f&=\int_1^{W_0}\!F\,L_0\,p\,w\,(W_0-w)^2dw+f_{\rm EC},\nonumber\\
+W_0&=E/m_ec^2-1 .
+\end{align}
+$w$ and $p$ are the total energy and the momentum of the positron in units of the electron mass, and $F$ is the Fermi function of a point charge at the nuclear radius. $L_0$ corrects for the finite size of the nucleus. Screening is included by a shift of the positron energy, and $f_{\rm EC}$ describes electron capture. The result agrees within 0.2\% with the rate functions of Ref.~\cite{Hardy2015} for six superallowed decays from $^{26m}$Al to $^{74}$Rb. The strengths are $B(\mathrm F)=6144.5~\mathrm s/ft$ and $B(\mathrm{GT})=6144.5~\mathrm s/(g_A^2ft)$ with the partial half-life $t$. The uncertainty of $S$ contains the errors of both masses and of the half-life and 1\% for the variation of $\mathcal F$, which includes the radiative corrections. For $^{58}$Zn the decay energy refers to the analog state of $^{58}$Cu at 203~keV.
+
+\subsection{Fit of the Gamow--Teller energies}
+The function is $E_{\rm GT}=a_0+a_1(N-Z)/A+a_C[(Z-1)/A^{1/3}-49/100^{1/3}]+a_p\,\pi_Z+a_n\,\pi_N$, where $\pi_Z$ and $\pi_N$ are 1 for odd $Z$ and odd $N$ and zero otherwise. The uncertainty at $^{100}$Sn combines the prediction error of the fit with the scatter of four further fits to parts of the data, which give values between $-5.03$ and $-4.87$~MeV. The compiled centroids describe the strength within the decay window. In $^{100}$Sn a single $1^+$ state is assumed to carry it.
+
+\subsection{Estimate for $^{100}$Sn}
+The uncertainty of Eq.~(\ref{eq:sn}) contains the standard deviation of $\Xi$ enlarged by $\sqrt{1+1/5}$ for the mean of five values, the uncertainty 83~keV of $Q_\alpha(^{104}\mathrm{Te})$ and those of $^{96}$Cd and the two ridges. For $^{104}$Te and $^{100}$Sn only the uncertainty of the $\alpha$ energy is independent.
+
+\begin{thebibliography}{99}
+\bibitem{Wigner1937} E.~Wigner, \href{https://doi.org/10.1103/PhysRev.51.106}{Phys.\ Rev.~\textbf{51}, 106} (1937).
+\bibitem{VanIsacker1995} P.~Van Isacker, D.~D.~Warner, and D.~S.~Brenner, \href{https://doi.org/10.1103/PhysRevLett.74.4607}{Phys.\ Rev.\ Lett.~\textbf{74}, 4607} (1995).
+\bibitem{Satula1997} W.~Satu{\l}a \emph{et al.}, \href{https://doi.org/10.1016/S0370-2693(97)00711-9}{Phys.\ Lett.\ B~\textbf{407}, 103} (1997).
+\bibitem{Frauendorf2014} S.~Frauendorf and A.~O.~Macchiavelli, \href{https://doi.org/10.1016/j.ppnp.2014.07.001}{Prog.\ Part.\ Nucl.\ Phys.~\textbf{78}, 24} (2014).
+\bibitem{Chasman2007} R.~R.~Chasman, \href{https://doi.org/10.1103/PhysRevLett.99.082501}{Phys.\ Rev.\ Lett.~\textbf{99}, 082501} (2007).
+\bibitem{Kaneko2008} K.~Kaneko, J.-Y.~Zhang, and Y.~Sun, \href{https://arxiv.org/abs/0811.4093}{arXiv:0811.4093} (2008).
+\bibitem{Hamaker2021} A.~Hamaker \emph{et al.}, \href{https://doi.org/10.1038/s41567-021-01395-w}{Nat.\ Phys.~\textbf{17}, 1408} (2021).
+\bibitem{AME2026a} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebcec}{Chin.\ Phys.\ C~\textbf{50}, 120002} (2026).
+\bibitem{AME2026b} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebceb}{Chin.\ Phys.\ C~\textbf{50}, 120003} (2026).
+\bibitem{Kimura2025} S.~Kimura \emph{et al.}, \href{https://doi.org/10.1103/2dyn-q7wp}{Phys.\ Rev.\ Lett.~\textbf{135}, 152701} (2025).
+\bibitem{Ge2026} Z.~Ge, \href{https://arxiv.org/abs/2612.31895}{arXiv:2612.31895} (2026).
+\bibitem{Auranen2018} K.~Auranen \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.121.182501}{Phys.\ Rev.\ Lett.~\textbf{121}, 182501} (2018).
+\bibitem{NUBASE2026} F.~G.~Kondev \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebced}{Chin.\ Phys.\ C~\textbf{50}, 120001} (2026).
+\bibitem{WS4} N.~Wang, M.~Liu, X.~Wu, and J.~Meng, \href{https://doi.org/10.1016/j.physletb.2014.05.049}{Phys.\ Lett.\ B~\textbf{734}, 215} (2014).
+\bibitem{HFB27} S.~Goriely, N.~Chamel, and J.~M.~Pearson, \href{https://doi.org/10.1103/PhysRevC.88.061302}{Phys.\ Rev.\ C~\textbf{88}, 061302(R)} (2013).
+\bibitem{FRDM2012} P.~M{\"o}ller, A.~J.~Sierk, T.~Ichikawa, and H.~Sagawa, \href{https://doi.org/10.1016/j.adt.2015.10.002}{At.\ Data Nucl.\ Data Tables~\textbf{109--110}, 1} (2016).
+\bibitem{BSkG4} G.~Grams \emph{et al.}, \href{https://doi.org/10.1140/epja/s10050-025-01503-x}{Eur.\ Phys.\ J.\ A~\textbf{61}, 35} (2025).
+\bibitem{JYUchart} Z.~Ge, \href{https://users.jyu.fi/~zgexy/CoN_PT/}{Chart of Nuclides and Periodic Table}, University of Jyv\"askyl\"a (accessed 24 December 2026).
+\bibitem{Qi2026} C.~Qi, R.~J.~Liotta, and R.~Wyss, \href{https://arxiv.org/abs/2602.11299}{arXiv:2602.11299} (2026).
+\bibitem{Zhang1989} J.-Y.~Zhang, R.~F.~Casten, and D.~S.~Brenner, \href{https://doi.org/10.1016/0370-2693(89)91273-2}{Phys.\ Lett.\ B~\textbf{227}, 1} (1989).
+\bibitem{Brenner1990} D.~S.~Brenner \emph{et al.}, \href{https://doi.org/10.1016/0370-2693(90)90945-3}{Phys.\ Lett.\ B~\textbf{243}, 1} (1990).
+\bibitem{Gap2023} V.~Manea, M.~Mougeot, and D.~Lunney, \href{https://doi.org/10.1140/epja/s10050-023-00929-5}{Eur.\ Phys.\ J.\ A~\textbf{59}, 22} (2023).
+\bibitem{Kanungo2009} R.~Kanungo \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.102.152501}{Phys.\ Rev.\ Lett.~\textbf{102}, 152501} (2009).
+\bibitem{Cederwall2011} B.~Cederwall \emph{et al.}, \href{https://doi.org/10.1038/nature09644}{Nature~\textbf{469}, 68} (2011).
+\bibitem{Wang2023} M.~Wang \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.130.192501}{Phys.\ Rev.\ Lett.~\textbf{130}, 192501} (2023).
+\bibitem{Virtanen2026} V.~Virtanen \emph{et al.}, \href{https://arxiv.org/abs/2611.34355}{arXiv:2611.34355} (2026).
+\bibitem{Macchiavelli2000} A.~O.~Macchiavelli \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.61.041303}{Phys.\ Rev.\ C~\textbf{61}, 041303(R)} (2000).
+\bibitem{Sahoo2026} S.~Sahoo and P.~C.~Srivastava, \href{https://doi.org/10.1103/5ykl-ddjx}{Phys.\ Rev.\ C~\textbf{114}, 014304} (2026).
+\bibitem{Bentley2013} I.~Bentley and S.~Frauendorf, \href{https://doi.org/10.1103/PhysRevC.88.014322}{Phys.\ Rev.\ C~\textbf{88}, 014322} (2013).
+\bibitem{SatulaWyss2001} W.~Satu{\l}a and R.~Wyss, \href{https://doi.org/10.1103/PhysRevLett.86.4488}{Phys.\ Rev.\ Lett.~\textbf{86}, 4488} (2001).
+\bibitem{Neergard2009} K.~Neerg{\aa}rd, \href{https://doi.org/10.1103/PhysRevC.80.044313}{Phys.\ Rev.\ C~\textbf{80}, 044313} (2009).
+\bibitem{Li2024} H.~F.~Li \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.110.L021301}{Phys.\ Rev.\ C~\textbf{110}, L021301} (2024).
+\bibitem{Lange2026} D.~Lange \emph{et al.}, \href{https://arxiv.org/abs/2604.18287}{arXiv:2604.18287} (2026).
+\bibitem{Hardy2020} J.~C.~Hardy and I.~S.~Towner, \href{https://doi.org/10.1103/PhysRevC.102.045501}{Phys.\ Rev.\ C~\textbf{102}, 045501} (2020).
+\bibitem{Park2019} J.~Park \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.99.034313}{Phys.\ Rev.\ C~\textbf{99}, 034313} (2019).
+\bibitem{Faestermann2024} T.~Faestermann, \href{https://doi.org/10.1140/epja/s10050-024-01263-0}{Eur.\ Phys.\ J.\ A~\textbf{60}, 41} (2024).
+\bibitem{Fujita2014} Y.~Fujita \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.112.112502}{Phys.\ Rev.\ Lett.~\textbf{112}, 112502} (2014).
+\bibitem{Vitez2022} A.~Vit{\'e}z-Sveiczer \emph{et al.}, \href{https://doi.org/10.1016/j.physletb.2022.137123}{Phys.\ Lett.\ B~\textbf{830}, 137123} (2022).
+\bibitem{VanIsacker2023} P.~Van~Isacker \emph{et al.}, \href{https://doi.org/10.3390/sym15112001}{Symmetry~\textbf{15}, 2001} (2023).
+\bibitem{Orrigo2021} S.~E.~A.~Orrigo \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.103.014324}{Phys.\ Rev.\ C~\textbf{103}, 014324} (2021).
+\bibitem{Hinke2012} C.~B.~Hinke \emph{et al.}, \href{https://doi.org/10.1038/nature11116}{Nature~\textbf{486}, 341} (2012).
+\bibitem{Lubos2019} D.~Lubos \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.122.222502}{Phys.\ Rev.\ Lett.~\textbf{122}, 222502} (2019).
+\bibitem{Mougeot2021} M.~Mougeot \emph{et al.}, \href{https://doi.org/10.1038/s41567-021-01326-9}{Nat.\ Phys.~\textbf{17}, 1099} (2021).
+\bibitem{Gysbers2019} P.~Gysbers \emph{et al.}, \href{https://doi.org/10.1038/s41567-019-0450-7}{Nat.\ Phys.~\textbf{15}, 428} (2019).
+\bibitem{Batist2010} L.~Batist \emph{et al.}, \href{https://doi.org/10.1140/epja/i2010-11025-x}{Eur.\ Phys.\ J.\ A~\textbf{46}, 45} (2010).
+\bibitem{Mollaebrahimi2023} A.~Mollaebrahimi \emph{et al.}, \href{https://doi.org/10.1016/j.physletb.2023.137833}{Phys.\ Lett.\ B~\textbf{839}, 137833} (2023).
+\bibitem{Savory2009} J.~Savory \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.102.132501}{Phys.\ Rev.\ Lett.~\textbf{102}, 132501} (2009).
+\bibitem{Park2018} J.~Park \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.97.051301}{Phys.\ Rev.\ C~\textbf{97}, 051301} (2018).
+\bibitem{Hardy1977} J.~C.~Hardy, L.~C.~Carraz, B.~Jonson, and P.~G.~Hansen, \href{https://doi.org/10.1016/0370-2693(77)90223-4}{Phys.\ Lett.\ B~\textbf{71}, 307} (1977).
+\bibitem{Huang2023} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.108.034301}{Phys.\ Rev.\ C~\textbf{108}, 034301} (2023).
+\bibitem{Piechaczek2003} A.~Piechaczek \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.67.051305}{Phys.\ Rev.\ C~\textbf{67}, 051305} (2003).
+\bibitem{Hou2026} D.~S.~Hou \emph{et al.}, \href{https://arxiv.org/abs/2602.23776}{arXiv:2602.23776} (2026).
+\bibitem{Ireland2024} C.~M.~Ireland \emph{et al.}, \href{https://arxiv.org/abs/2410.17995}{arXiv:2410.17995} (2024).
+\bibitem{Hardy2015} J.~C.~Hardy and I.~S.~Towner, \href{https://doi.org/10.1103/PhysRevC.91.025501}{Phys.\ Rev.\ C~\textbf{91}, 025501} (2015).
+\end{thebibliography}
+\clearpage\onecolumngrid
+\setcounter{figure}{0}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\theHfigure}{S\arabic{figure}}
+\section*{Supplemental figures}
+\begin{figure*}[h!]\includegraphics[width=.9\textwidth]{Fig_S1}\caption{The same nuclei seen by two filters. Each wall is a chain of even--even nuclei with constant $N-Z$. (a) The double difference $\delta V_{pn}$ is almost twice as large at $N=Z$ (red) as at $N-Z=2$. This step is the Wigner cusp. (b) In the $\alpha$ gap the chain with $N=Z$ joins the others without a step, and only the closures at $Z$ or $N=28$ and 50 stand out. For $^{80}$Zr to $^{100}$Sn, (a) uses one mirror-derived mass per nucleus at $N=Z$.}\label{fig:S1}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.92\textwidth]{Fig_S2}\caption{(a) Coulomb slope $b(A)$ of measured mirror pairs minus the smooth fit. The band is the scatter of the data. Vertical dashed lines mark $A=40$ and 56, where the slope jumps because the last proton enters a new shell. (b) AME2026 mass excess of nuclei with $N<Z$ minus the value obtained from the mirror nucleus. The error bars combine both uncertainties. Measured nuclei (filled) scatter around zero. Most extrapolated nuclei (open) between $A=78$ and 92 lie below zero and are thus more bound in AME2026 than isospin symmetry suggests.}\label{fig:S2}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.92\textwidth]{Fig_S3}\caption{(a) Separation energies that control proton capture at the $N=Z$ waiting points: $S_p$ of the nucleus with one more proton (circles) and $S_{2p}$ of the nucleus with two more protons (diamonds). Open symbols contain a mirror-derived mass. Below the horizontal line the captured protons are unbound. (b) $\alpha$ separation energy of the $N=Z$ nuclei. A small value, as at $^{72}$Kr and $^{84}$Mo, favors $(p,\alpha)$ and $(\gamma,\alpha)$ reactions. Uncertainties not visible are smaller than the symbols.}\label{fig:S3}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.9\textwidth]{Fig_S4}\caption{Deviation of the $\alpha$ gap in four mass models from AME2026, in MeV, for chains with $N-Z=0$ (red) to 8 (violet). Gray lines mark zero. Values beyond $\pm3$~MeV are drawn at the limit. The rms value of each panel refers to all nuclei shown.}\label{fig:S4}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.95\textwidth]{Fig_S5}\caption{(a) Energy $P$ of odd--odd ground states above their even--even neighbors, Eq.~(\ref{eq:P}), for $N-Z=0$ (front) to 6 (back). At $N=Z$ the bars fall below those of the neighboring chain from $A=62$ on, because the proton and the neutron form a $T=1$ pair. (b) $\alpha$ gap at $N=Z$ in AME2026 and in the four mass models. Vertical dashed lines mark $A=28$, 40, 56 and 100.}\label{fig:S5}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.95\textwidth]{Fig_S6}\caption{(a) Fermi strength of the analog transitions of $^{62}$Ge and $^{70}$Kr: published values (squares)~\cite{Orrigo2021,Vitez2022} and values with AME2026 masses (circles). The dashed line is the expected value 2. Open symbols contain an extrapolated mass. (b) Smallest Gamow--Teller strength of even--even $N=Z$ nuclei that is compatible with mass and half-life. It would be the total strength if all of it lay at the daughter ground state. (c) Gap $\ME(Z,50)-2\,\ME(Z,52)+\ME(Z,54)$. The dashed line is a fit to $Z=42$--48. The two symbols at Sn differ only in the mass of $^{100}$Sn.}\label{fig:S6}\end{figure*}
+\end{document}

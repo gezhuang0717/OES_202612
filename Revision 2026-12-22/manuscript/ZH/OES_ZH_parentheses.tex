@@ -1,0 +1,2167 @@
+% !TEX TS-program = XeLaTeX
+% !TEX encoding = UTF-8 Unicode
+\documentclass[prc,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+\usepackage{xeCJK}
+% ! Local SC fonts reproduce the paper without installing system fonts.
+\setCJKmainfont[Path=fonts/,BoldFont=MassPaperSC-Bold.otf,ItalicFont=MassPaperSC-Regular.otf,BoldItalicFont=MassPaperSC-Bold.otf]{MassPaperSC-Regular.otf}
+\setCJKsansfont[Path=fonts/,BoldFont=MassPaperSC-Bold.otf]{MassPaperSC-Regular.otf}
+\setCJKmonofont[Path=fonts/,BoldFont=MassPaperSC-Bold.otf]{MassPaperSC-Regular.otf}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={按核子数奇偶性分辨的原子核质量滤波器：跨越壳闭合的奇偶交错与局域结构}}
+
+\graphicspath{{figures/}}
+\newcommand{\ME}{\mathrm{ME}}
+\newcommand{\Dthree}{\Delta^{(3)}}
+\newcommand{\Roes}{R^{\mathrm{OES}}}
+\newcommand{\Goes}{G_{\mathrm{OES}}}
+\newcommand{\Ab}{\bar{A}}
+\setlist{leftmargin=1.3em,itemsep=1pt,topsep=2pt}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\appendixname}{附录}
+\renewcommand{\acknowledgmentsname}{致谢}
+\makeatletter\def\Dated@name{日期：}\makeatother
+\renewcommand{\today}{\number\year~年~\number\month~月~\number\day~日}
+
+\setcounter{topnumber}{4}\setcounter{dbltopnumber}{4}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{.95}\renewcommand{\dbltopfraction}{.95}\renewcommand{\bottomfraction}{.6}\renewcommand{\textfraction}{.04}\renewcommand{\floatpagefraction}{.8}\renewcommand{\dblfloatpagefraction}{.8}
+\begin{document}
+\title{按核子数奇偶性分辨的原子核质量滤波器：\\
+跨越壳闭合的奇偶交错与局域结构}
+\author{葛壮（Zhuang Ge）}
+\email{zhuang.z.ge@jyu.fi}
+\affiliation{Department of Physics, University of Jyv\"askyl\"a, P.O.\ Box 35, FI-40014 Jyv\"askyl\"a, Finland}
+\date{2026 年 12 月 22 日}
+\begin{abstract}
+从低中子数一侧接近 $N=50$、82 和 126 时，沿同位素链的核结合能奇偶交错（OES）平均而言逐渐减弱。这一演化可用中子数增加两个时三点指标的增量来量化，即 $\Roes_n=\Dthree_n(N)-\Dthree_n(N-2)=(-1)^N R_n$，其中 $R_n$ 为双中子分离能残差。采用 AME2026 中的非外推质量，在各壳闭合两侧选取镜像区间，对同一组同位素链进行配对比较，得到平均增量分别上升 140、128 和 164~keV，对应的 95\% 联合置信区间分别为 $[55,226]$、$[69,187]$ 和 $[54,273]$~keV。这一变化度量紧邻壳闭合处的奇偶交错低于较远处的程度，且大部分产生于壳闭合下方。在远离壳闭合且 $N-Z\geq4$ 的 1480 个相邻对中，奇 $N$ 处的标准差为偶 $N$ 处的 1.40 倍（95\% 区间为 1.23--1.60；全部 1525 对为 1.32 倍）。相隔两个中子的增量几乎不相关，排除了奇中子能量的相互独立涨落。在 1006 个奇 $Z$ 核中，1002 个核的中子奇偶交错低于相邻偶 $Z$ 链的均值。越过 $^{208}$Pb 后，这种抑制减弱。越过 $^{132}$Sn 后能否确认恢复取决于质量间的相关性。2151 个增量中有 425 个具备完整的协方差信息，其完整协方差与对角近似所得标准不确定度之比的中位数为 0.992。在四种全局质量模型中，WS4 的十项滤波评分均为最高，但低估了 Sb 和 Bi 链的恢复幅度。在用于拟合的 2592 个 AME2026 核素上，五项和九项液滴模型的质量均方根误差分别为 $3.178\pm0.162$ 和 $2.446\pm0.125$~MeV。固定由 AME2020 确定的参数后，对新增的 146 个核素的误差分别为 $4.620\pm0.693$ 和 $2.918\pm0.254$~MeV。尽管质量均方根误差降低，对于 2136 个中子奇偶交错增量，两种 AME2026 拟合的均方根误差之差在统计上不显著（$-5.3$~keV，配对 95\% 区间为 $[-34.7,24.4]$~keV），且两种拟合均不优于增量的均值。
+\end{abstract}
+\maketitle
+\section{引言}\label{sec:intro}
+从原子核中移去一个中子所需的能量既取决于单粒子能级间距，也受到核子间关联的影响。核质量面的光滑变化反映了体积能、表面能、库仑能和对称能的贡献~\cite{Lunney2003}。局域质量差决定了粒子发射阈值和弱衰变能，也反映了配对与集体运动带来的额外结合能。
+
+潘宁阱、储存环和多次反射飞行时间质谱仪可精密测量短寿命核素的质量~\cite{Lunney2003,Blaum2006,Dilling2018,Ge2026,Radon1997,Wienholtz2013}。质量不确定度取决于核素和测量条件，可达几 keV/$c^2$ 或更低~\cite{Bollen2006,GeAg2024}。潘宁阱通过回旋频率比确定绝对质量和质量差，衰变能的测量不确定度可低于 1~keV~\cite{GeDy2021}。储存环通过测量回转周期或频率，约束了 $^{65}$As 附近的质子结合能，并确定了 P、S 和 Ar 的质子滴线位置~\cite{Tu2011,Yu2024}。在多次反射飞行时间质谱仪中，离子在静电反射镜之间多次反射，使微小的飞行时间差逐次增大。近期对 $^{84}$Mo 附近核素和丰中子 Ar 同位素的测量展示了该方法在稳定线两侧的应用~\cite{Kimura2025,Fu2026}。
+
+沿同位素链考察壳结构演化时，单中子分离能在相邻核之间呈现奇偶交错，而双中子分离能在很大程度上消去了这种交错。闭壳附近的单粒子能级间距变化可同时影响两者。比较奇偶交错的演化与双中子分离能的变化，有助于区分奇偶两条序列的共同移动与两者间距的改变。
+
+\paragraph{质量中的四种信号。} 本文反复涉及四种物理效应，每种都在质量中留下简单的痕迹（图~\ref{fig:S35}）。第一，中子配对可获得能量，因此最后一个中子在偶 $N$ 时比在奇 $N$ 时束缚得更紧，$S_n$ 沿同位素链呈锯齿状，锯齿的大小即奇偶交错。第二，壳层填满后，下一个中子必须进入更高的能级，分离能随之下降，降幅约等于能隙。第三，原子核发生形变时结合能增加，$S_{2n}$ 在本应下降处反而上升。第四，未配对的质子与未配对的中子相互吸引，奇奇核因此收回未配对中子所损失的部分能量，奇 $Z$ 链的锯齿较小。这些效应的大小在 0.1 至数 MeV 之间，而重核的总结合能约为 1000~MeV。滤波器去除巨大的光滑部分，保留微小的局域部分。
+
+\paragraph{从实验测量到质量评价。} 原子质量评价（AME）通过最小二乘平差将质量比与反应能、衰变能联系起来。共同的实验输入可使不同的评价质量相互关联。即使输入质量相互独立，奇偶性相同的相邻两个双中子分离能也因共用质量的系数符号相反而呈负相关。本文以 AME2020~\cite{Huang2021,Wang2021} 及 NUBASE2020~\cite{Kondev2021} 的基态和同核异能态指认为比较基准。相较于 AME2020，AME2026~\cite{AME2026a,AME2026b} 扩大了实验质量的覆盖范围，并降低了 1442 个核素的质量不确定度。NUBASE2026~\cite{NUBASE2026} 更新了能态指认。这些进展对局域质量滤波有两方面影响。一个新增的实验质量可同时补齐多个相互重叠的质量组合。已有质量精度的提高能在多大程度上降低质量差的不确定度，则取决于该质量的系数及其与其他输入质量之间的协方差。
+
+\paragraph{核素图上的壳结构演化。} 沿同位素链，双中子分离能 $S_{2n}(Z,N)=B(Z,N)-B(Z,N-2)$ 比较中子数奇偶性相同的两个核，因而削弱了结合能 $B$ 中主要的奇偶振荡。若再加入一对中子后 $S_{2n}$ 陡降，经验壳隙 $\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N+2)$ 便出现峰值。考察该峰随 $Z$ 的变化可追踪中子闭壳的演化。交换中子和质子的角色，即可沿同中子素链研究质子闭壳。这两类观测量均包含单粒子结构和关联能变化的贡献~\cite{Lunney2003,Sorlin2008,Otsuka2020}。
+
+丰中子 Mg 和 Si 核中传统的 $N=20$ 和 28 闭壳分别减弱~\cite{Sorlin2008,Otsuka2020}，而 Ca 同位素中则出现了明显的 $N=32$ 壳隙~\cite{Wienholtz2013}。Ca 两侧的质量测量表明，这一效应随质子数迅速变化。$^{52,53}$K 的质量给出约 3~MeV 的 $N=32$ 经验壳隙~\cite{RosenbuschK}。储存环测量在 Sc 中发现了明显的壳隙~\cite{XuSc}，精度更高的 Sc 质量进一步确定了该同中子素链的壳隙在 $^{52}$Ca 处达到最大值~\cite{LeistSc}。到 Ti 时，闭壳效应已明显减弱~\cite{LeistTi}。因此，即使只相差两个质子，闭壳效应的强度也可显著不同。
+
+在 $N=50$ 处，从 Zn 到 Se 的质量数据表明壳隙向 Ge 方向减小，并提示向 $^{78}$Ni 延伸时闭壳仍然存在~\cite{Hakala2008}。在 $N=82$ 处，Cd 同位素链说明了测量范围的重要性。$^{129\text{--}131}$Cd 的质量约束了闭壳两侧的单中子分离能~\cite{Atanasov2015,Knobel2016}。测得 $^{132}$Cd 的质量后，便可利用 $^{128,130,132}$Cd 的三个质量确定 $Z=50$ 以下的双中子壳隙~\cite{Manea2020}。在更重的核区，丰中子 Pt 和 Au 同位素的质量测量将 $N=126$ 闭壳的检验拓展到 $^{208}$Pb 以下的质子数区域~\cite{FreireFernandez2026}。
+
+在两个闭壳之间，$\delta_{2n}$ 可改变符号。$^{98}$Zr 增加一对中子成为 $^{100}$Zr 时，核形变迅速增大。对 $^{96\text{--}104}$Zr 的潘宁阱质量测量~\cite{Rinta2004} 使这一趋势可追踪至形变转变之后。在奇中子数序列中，$S_{2n}(^{101}\mathrm{Zr})$ 大于 $S_{2n}(^{99}\mathrm{Zr})$，因此 $N=59$ 处的 $\delta_{2n}$ 为负。Mo 和 Ru 的相应值为正，表明三条链中仅 Zr 在此处出现结合能的突增。在质子数更低的一侧，延伸至 $^{98}$Kr 的质量测量结合超越平均场的计算表明，集体关联可能一直延续至 $Z=36$~\cite{LunneyKr}。由此可见，形变转变是否突然发生和集体关联覆盖多大核区是两个不同的实验问题。
+
+\paragraph{质子闭壳与形变。} 固定 $N$ 的质量差可揭示经验质子壳隙对相邻核结构的敏感性。$Z=82$ 处的经验双质子壳隙为
+\begin{equation}
+ \delta_{2p}(82,N)=2B(82,N)-B(80,N)-B(84,N).
+\end{equation}
+三项依次对应 Pb、Hg 和 Po。即使 Pb 的结合能保持不变，任一相邻核的结合能增加 1~MeV，也会使经验壳隙减小 1~MeV。缺中子 Pb 核区恰好体现了这种敏感性。自洽计算表明，相邻 Hg 和 Po 核的形变可以解释质量差所给出的壳隙减小，而 Pb 的球形质子壳隙仍然较大~\cite{BenderPb}。
+
+形变本身也能产生壳隙。在 $Z>100$ 的重核区，No 和 Lr 的精密质量测量约束了形变闭壳 $N=152$ 处的局域结合能增益~\cite{Minaya2012}。这里需要考察的是，在形变能量极小点附近，额外的结合能如何随质子数变化。因此，用于定位球形闭壳的同一二阶差分也能检验形变核的壳结构。
+
+\paragraph{从单条同位素链到核素图。} 在 $\delta_{2n}$ 图上并列比较各同位素链，若峰位集中在近似相同的 $N$，则各链的 $S_{2n}$ 在该处共同下降。若峰位随 $Z$ 移动，则可确定哪些链的下降位置发生了变化。比较相邻的偶中子数和奇中子数序列，有助于区分两条序列共有的变化与两者间距的变化。$N=90$ 附近的稀土核区为区分壳隙变化和奇偶交错提供了实例。
+
+\paragraph{奇偶交错。} 质量关系可揭示结合能的周期性变化~\cite{Jensen1984}。三点、四点和五点差分 $\Delta^{(3,4,5)}$ 可量化奇偶交错（OES）~\cite{Bender2000}。除配对外，单粒子能级间距和形变也通过平均场影响奇偶交错~\cite{Satula1998,Dobaczewski2001,Duguet2002b}。
+因此，Dobaczewski \emph{et al.}\ 引入了若干结合能组合（他们称之为滤波器），分别估计对关联强度和
+能级间距~\cite{Dobaczewski2001}。Bender 等在球形半幻数核的平均场计算中倾向于采用五点估计量~\cite{Bender2000}。对于偶数 $N$，以相邻奇数 $N-1$ 为中心的三点公式 $\Delta_C^{(3)}(N)=[B(Z,N)+B(Z,N-2)-2B(Z,N-1)]/2$ 给出中子配对能隙的估计~\cite{Changizi2015}。奇偶交错已在整个
+核素图范围内得到研究（包括其同位旋依赖性），并与全局模型进行了对比~\cite{Litvinov2005,Bertsch2009,Hove2013}，其中闭壳附近的测量对模型提供了严格的检验。JYFLTRAP 在 $^{132}$Sn 以外区域的测量发现，中子奇偶交错在跨越 $N=82$ 时急剧下降，
+且呈现出当时的全局模型无法解释的质子数依赖性~\cite{Hakala2012}；壳模型
+计算后来重现了这一趋势~\cite{Coraggio2013}。在稀土区，
+所测核素链的中子配对弱于若干模型的预言~\cite{Vilen2018}。附录~\ref{app:cases} 用 AME2026 重新计算这些及其他已发表的实例。在奇 $Z$ 核中，奇奇核的额外结合对中子奇偶交错有贡献~\cite{Vogel1984}。全局拟合对偶 $Z$ 和奇 $Z$ 分别处理~\cite{Hove2013}。
+
+\paragraph{双重差分与局域质量关系。} 关于 $N$ 和 $Z$ 的混合差分描述加入质子后中子结合能增益的变化。将其解释为最后加入的质子和中子之间的相互作用时，需要考虑其他核子的重排。指标 $\delta V_{pn}$~\cite{Zhang1989} 可由 AME2003
+质量表提取~\cite{Cakirli2005,Brenner2006}，并与密度泛函理论进行了比较~\cite{Stoitsov2007}。
+壳模型分析表明，在 $N\ne Z$ 的偶偶核中，主要贡献来自质子--中子单极相互作用。对于 $N=Z$ 核，已有研究从自旋--同位旋对称性、Wigner 能、
+额外的同位旋标量单极相互作用和同位旋矢量对关联等方面解释双差分的增强~\cite{VanIsacker1995,Satula1997,Qi2012}。沿 $N=Z$ 线，$\delta V_{pn}$ 在奇--奇核与偶--偶核之间
+出现分裂~\cite{Wang2024}。AME2026 采用 LEBIT 潘宁阱实验组通过私人通信提交的更新测量结果，给出 $^{80}$Zr 的质量过剩为 $-54355.860(1490)$~keV~\cite{AME2026a,AME2026b}。As、Se 和 Br 的质量测量可检验 $A=70$ 附近的质子--中子相互作用如何随偏离 $N=Z$ 线而变化~\cite{Mardor2021}。最近有报道称，在丰中子
+Yb 中存在反常的质子--中子相互作用~\cite{Brown2026}。最后一个质子与最后一个中子之间的单位步长相互作用 $V_{1p1n}$ 本身即在
+偶--奇核与奇--偶核之间呈现奇偶交错，这会影响 Garvey--Kelson 关系和
+质量模型~\cite{Cheng2015}。Garvey--Kelson
+型局域质量关系~\cite{Garvey1966,Garvey1969} 是为消去独立粒子项而构造的线性组合，其
+微小残差已被用来为结合能中不可预测的部分设定界限~\cite{Barea2005}。
+
+\paragraph{质量模型。} 基准检验涵盖 WS4~\cite{WS4}、HFB-27（原文记为 HFB-27$^{*}$）~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4}。BSkG5 是后续参数化方案~\cite{BSkG5}。已有研究对核质量进行了基准检验~\cite{Sobiczewski2018,Qu2025}，对分离能残差建立了统计模型~\cite{Neufcourt2018}，并综合多个模型的预言以量化滴线位置的不确定度~\cite{Neufcourt2019,Neufcourt2020}。其他方法包括径向基函数与神经网络修正~\cite{Niu2016,NiuLiang2018}、机器学习质量预言~\cite{Lovell2022,Mumpower2022}以及模型差异的主成分分析~\cite{Wu2024}。质量残差小并不能保证模型准确重现局域差分。
+
+\paragraph{闭壳两侧奇偶交错的变化。} Sn 附近跨越 $N=82$ 时中子奇偶交错的下降与越过闭壳后的演化对应不同的观测量。从一个壳进入下一个壳时，交错幅度可能明显下降，随后在新壳内逐渐回升。为区分这两种效应，本文在闭壳两侧分别比较 $\Dthree_n(N)$ 与 $\Dthree_n(N-2)$。只要交错幅度恒定，无论其数值多大，两者之差均为零。进一步比较奇、偶中子数序列，可判断两者是否具有共同的变化趋势。
+
+这一比较涉及两个实验问题。质量修订或基态与同核异能态的分辨可能同时改变多个相邻质量差~\cite{Orford2020,Canete2024,Hukkanen2023}。此外，闭壳两侧已有测量的核素范围可能不同。因此，本文追踪两次评价之间的修订，在闭壳两侧比较同一组同位素链，并在误差传播中计入共用质量带来的关联。对配对与四极关联敏感的测量~\cite{ManeaPhD2014} 以及丰中子 La 同位素中 $S_{2n}$ 的局域升高~\cite{JariesLa2025}，为进一步考察不同物理效应对各滤波器的贡献提供了实验依据。
+
+\paragraph{研究范围。} 第~\ref{sec:theory}~节推导各滤波器的权重、中心、抑制阶数和频率响应。第~\ref{sec:compare}~节利用已知质量面和受控扰动，将其响应与 $\Delta^{(3,4,5)}$、$\delta_{2n}$ 和 $\delta V_{pn}$ 进行比较，确定分辨各信号所需的质量精度。第~\ref{sec:chains}~节在六个核区追踪 $S_{2n}$ 和 $\Roes_n$ 的演化。第~\ref{sec:closures} 至~\ref{sec:cores}~节考察闭壳、涨落的奇偶依赖性、奇质子抑制及 $^{132}$Sn 和 $^{208}$Pb 以外的核区，以整条链为抽样单元并用联合区间评估这些趋势。第~\ref{sec:models}~节检验四种模型的全局、分区和预测表现。第~\ref{sec:editions}~节分析从 AME2020 到 AME2026 的变化并给出新测量的优先次序。第~\ref{sec:discussion}~节讨论如何检验提出的物理解释，特别是如何区分奇偶性恒等式决定的相关性与光滑质量依赖性在模拟质量面上产生的相关性。附录~\ref{app:guide} 用通俗的语言说明每个滤波器和每幅图的含义。
+
+\section{理论：精确权重核及其含义}\label{sec:theory}
+
+\subsection{质量差分与原子核结构}\label{sec:basics}
+\paragraph{结合能的光滑部分。} 结合能 $B(Z,N)$ 主要由在核素图上缓慢变化的各项决定。在半经验质量公式~\cite{Weizsacker1935,BohrMottelson1969}
+\begin{equation}
+B_{\rm LD}=a_vA-a_sA^{2/3}-a_c\frac{Z(Z-1)}{A^{1/3}}-a_a\frac{(N-Z)^2}{A}+\delta_p
+\label{eq:semf}
+\end{equation}
+中，体积项、表面项、库仑项与对称能项随核子数平滑变化，沿核素链的曲率通常较小。以对称能项为例，
+$\partial_N^2[a_a(N-Z)^2/A]=2a_a(1-I)^2/A$，其中 $I=(N-Z)/A$；取 $a_a\approx23$~MeV，在 $A\approx120$
+处约为数百 keV。对关联、壳能隙以及剩余质子--中子相互作用叠加在这一背景之上，其能标从数百 keV 到数 MeV。
+之所以用质量差分来分离它们，是因为差分能以已知的阶次去除光滑部分。
+
+\paragraph{分离能与壳能隙。} 一阶差分给出分离能：沿同位素链为 $S_n(N)=B(N)-B(N-1)$ 和 $S_{2n}(N)=B(N)-B(N-2)$，
+沿同中子素链为 $S_p$ 与 $S_{2p}$。$Z$ 与 $N$ 的线性项（包括原子质量过剩与结合能之间的换算）在任何二阶或更高阶差分中都会抵消，
+因此下文的滤波器既可用 $\ME$ 写出，也可用 $-B$ 写出。$S_{2n}$ 随 $N$ 光滑减小，并在幻数之后下降，降幅由壳能隙决定；
+第~\ref{sec:compare}~节的二阶差分 $\delta_{2n}$ 度量的是这一降幅连同式~\eqref{eq:semf} 的光滑曲率。
+
+\paragraph{对关联与奇偶交错。} 中子（或质子）数为奇数的原子核，其结合通常比相邻偶数核的平均值弱。在对关联的 BCS 描述中，
+奇核子占据（阻塞）一个单粒子能级，不参与对散射。在对能隙为 $\Delta$ 的固定 BCS 场中，能级 $k$ 的准粒子能量为
+$E_k=[(\epsilon_k-\lambda)^2+\Delta^2]^{1/2}\geq\Delta$，其中 $\epsilon_k$ 为单粒子能量，$\lambda$ 为化学势~\cite{Bender2000,BohrMottelson1969,RingSchuck1980}。在稳定线附近，经验式 $12/\sqrt{A}$~MeV 描述奇偶交错的平均尺度，
+在 $A=144$ 时为 1~MeV~\cite{Litvinov2005}。这种奇偶交错（OES）的有限差分指标（如 $\Dthree$）并不是纯粹的对关联：费米面处单粒子能级的间距
+以及奇核子引起的形状极化也有贡献~\cite{Satula1998,Dobaczewski2001,Bertsch2009}。由于对关联依赖于费米面附近的能级密度，
+而闭壳处能级密度较低，壳闭合附近的奇偶交错可用来检验壳结构与对关联之间的相互作用~\cite{Changizi2015}。
+
+\paragraph{质子--中子相互作用。} 第~\ref{sec:compare}~节的双差分 $\delta V_{pn}$ 估计最后两个质子与最后两个中子之间的平均相互作用~\cite{Zhang1989,Cakirli2005}。
+价核子轨道的空间重叠增大可增强这一相互作用~\cite{Brenner2006}。其光滑分量通常随质量数的增大而减小。在 $N=Z$ 处出现峰值，此处 Wigner 能量有贡献~\cite{VanIsacker1995,Satula1997}。
+
+\paragraph{作为滤波器的有限差分。} 沿 $N$ 的 $m$ 阶差分可去除任何次数低于 $m$ 的多项式，而正负交替的权重则选出交错项
+$(-1)^N$，即核子数整数格点上的最高频率。因此，每个指标都是三种性质之间的折中：它对光滑背景的抑制阶数、它对所关心结构的响应，
+以及它放大不相关质量不确定度的因子 $\sqrt{\sum w^2}$。该因子适用于各质量标准不确定度相同的情形。
+
+\subsection{质量约定与双中子分离能残差}
+$\ME(Z,N)$ 为原子质量过剩（keV），且 $B(Z,N)=Z\,\ME({}^1\mathrm{H})+N\,\ME(n)-\ME(Z,N)$。
+同位素链上质子数固定，以下略去 $Z$：
+\begin{align}
+S_{2n}(N) &= \ME(N-2)+2\ME(n)-\ME(N), \label{eq:s2n}\\
+D(N) &= \ME(N+1)-2\ME(N)+\ME(N-1), \nonumber\\
+\Dthree(N) &= \tfrac{1}{2}(-1)^N D(N), \label{eq:d3}\\
+R_n(N) &= S_{2n}(N)-\tfrac{1}{2}\left[S_{2n}(N-1)+S_{2n}(N+1)\right], \label{eq:residual}\\
+\Roes_n(N) &= (-1)^N R_n(N). \label{eq:r}
+\end{align}
+下文中的每个滤波器 $F$ 都是线性的，$F(Z,N)=\sum_k w_k\,\ME(Z+\delta z_k,N+\delta n_k)$；其\emph{权重核}
+$\{w_k\}$ 决定了它在任意质量表上的取值、它的不确定度以及它所用到的质量列表。
+
+\subsection{质量过剩的三阶中心差分}
+将式~\eqref{eq:s2n} 代入式~\eqref{eq:residual}，$\ME(n)$ 项相互抵消，且 $\ME(N-1)$ 不再出现：
+\begin{align}
+R_n(N)&=\tfrac{1}{2}\big[\ME(N{+}1)-2\ME(N)\nonumber\\
+&\qquad+2\ME(N{-}2)-\ME(N{-}3)\big]\nonumber\\
+&=\tfrac{1}{2}\left[D(N)-D(N-2)\right].
+\label{eq:rkernel}
+\end{align}
+以 $x=N-1$ 为中心，偏移量 $j=(2,1,-1,-2)$ 对应的权重 $w_j=(1/2,-1,1,-1/2)$ 反对称。为考察滤波器对质量过剩中光滑分量 $f$ 的响应，引入形式步长 $h$。在 $x$ 处作 Taylor 展开得到（附录~\ref{app:taylor}）
+\begin{equation}
+\frac{1}{h^3}\sum_j w_j f(x+jh)
+=f^{(3)}(x)+\frac{h^2}{4}f^{(5)}(x)+\mathcal{O}(h^4).
+\label{eq:taylor}
+\end{equation}
+因此，对光滑质量趋势而言，式~\eqref{eq:rkernel} 探测的是 $N-1$ 处的三阶导数，截断误差的首项与 $h^2$ 成正比。实际计算以一个中子为步长（$h=1$），直接使用式~\eqref{eq:rkernel}。以下两种相消不依赖光滑性假设。权重核严格消去二次及以下的多项式，也消去振幅恒定的交错项 $a(-1)^N$，因为 $\sum_j w_j(-1)^j=0$。
+
+\subsection{与三点指标的恒等式}
+由于 $N$ 与 $N-2$ 的奇偶性相同，将式~\eqref{eq:rkernel} 乘以 $(-1)^N$ 并代入式~\eqref{eq:d3}，得到
+\begin{equation}
+\boxed{\;\Roes_n(N)=\Dthree(N)-\Dthree(N-2)\;}
+\label{eq:identity}
+\end{equation}
+$\Roes$ 的绝对值大，表示 $\Dthree$ 在相隔两个中子的核之间变化显著。配对与平均场的变化均可产生贡献。对式~\eqref{eq:identity} 求和，得到伸缩求和规则
+\begin{equation}
+\sum_{k=1}^{m}\Roes_n(N+2k)=\Dthree(N+2m)-\Dthree(N),
+\label{eq:sumrule}
+\end{equation}
+它将 $\Roes$ 沿同奇偶性子序列的任意平均与 $\Dthree$ 的端点值联系起来。
+这两个关系在完整的 AME2026\ 表上均在浮点舍入误差范围内成立（最大偏差分别为 $7\times10^{-12}$\ 和
+$7\times10^{-12}$~keV；权重核形式与 $S_{2n}$ 定义的一致程度达到 $10^{-11}$~keV）。
+
+$N$ 的奇偶性在物理上是重要的。在奇数 $N$ 处，$\Dthree$ 由对关联主导；在偶数 $N$ 处，它还包含
+费米面处单粒子能级间距的约一半~\cite{Satula1998}。
+因此，$\Roes$ 在奇数 $N$ 处对配对变化较为敏感，而在偶数 $N$ 处它还追踪
+能级密度的变化。两组增量的比较可检验奇偶交错增量对能级密度的敏感性。
+
+\paragraph{以 $^{133}$Sn 为例。}
+固定 $Z=50$，$\Dthree_n$ 从 $N=81$ 时的 $1059.738(2228)$ keV 降至 $N=83$ 时的 $616.259(2666)$ keV。因此 $\Roes_n(83)=-443.479(3181)$ keV，而 $R_n(83)=+443.479(3181)$ keV。两个三点指标中的 $N=82$ 质量严格相消，直接相加方差会将其重复计入。这里采用对角传播，将各质量标准不确定度按权重绝对值加权求和，得到任意相关性下的上界 5.995 keV。
+
+\subsection{壳能隙差分与奇偶交错增量}
+记 $S_{2n}(N)=b(N)+(-1)^N A(N)$，其中 $b$ 为缓变背景，$A$ 为交错振幅。这是一种
+尺度分离近似，而非唯一的分解：尖锐的壳闭合、形变、Wigner 项以及
+变化的奇偶交错都会对两部分产生贡献。记 $\Delta^2 b_N=b_{N+1}-2b_N+b_{N-1}$，由分解式得到（附录~\ref{app:decomp}）
+\begin{equation}
+\Roes_n(N)=A_N+\tfrac{1}{2}(A_{N-1}+A_{N+1})-\tfrac{1}{2}(-1)^N\Delta^2 b_N .
+\label{eq:roesdecomp}
+\end{equation}
+背景以交替的符号进入，因此相邻值的和与差对两部分的加权不同。
+在半整数位置定义
+\begin{align}
+K(N+\tfrac{1}{2})&=R_n(N)+R_n(N+1)\nonumber\\
+&\simeq-\tfrac{1}{2}\left(\Delta^2b_N+\Delta^2b_{N+1}\right), \label{eq:K}\\
+\Ab(N+\tfrac{1}{2})&=\tfrac{1}{2}\left[\Roes_n(N)+\Roes_n(N+1)\right] \nonumber\\
+&=\tfrac{1}{2}\big[\Dthree(N+1)-\Dthree(N-1)\nonumber\\
+&\qquad+\Dthree(N)-\Dthree(N-2)\big]. \label{eq:Abar}
+\end{align}
+式~\eqref{eq:K} 的近似忽略了 $S_{2n}$ 中交错振幅 $A_N$ 的差分。严格相消的条件应在\emph{质量过剩}上表述。若 $\delta\ME(N)=-[1+(-1)^N]\Delta(N)/2$ 且 $\Delta(N)=\Delta_0+b(N-N_0)$，则由式~\eqref{eq:identity} 得 $\Roes_n=2b$，因而 $K=0$、$\Ab=2b$。若线性变化的是 $A_N$，其对 $K$ 的贡献未必相消。
+对于光滑质量背景，$K$ 是质量的三阶差分，也是 $S_{2n}$ 的二阶差分，而 $\Ab$ 可消去三次及以下的多项式。
+两种剔除都不完全。对于 $x=N-N_0$ 且 $N_0$ 为偶数，$K[x^3]=12$、$K[x^4]=-24$ 且 $K[(-1)^Nx^2]=8$，而
+$\Ab[x^4]=-12$ 且 $\Ab[(-1)^Nx^2]=4$，均以各曲面的系数为单位。因此，$K$ 会对
+光滑背景的曲率以及弯曲的交错振幅产生响应，而 $\Ab$ 会对四次背景产生响应。
+
+两个权重核在同一位置上正交，$\sum_k w^K_k w^{\Ab}_k=0$，因为 $K$ 权重核是
+反对称的，而 $\Ab$ 权重核是对称的，二者均相对于 $N-\tfrac{1}{2}$ 而言（附录~\ref{app:ortho}）。因此，相等且互不相关的
+质量误差在同一位置上不会在 $K$ 与 $\Ab$ 之间产生相关。在相邻位置上，
+重叠为 $\pm1.75$，并且正交性并不意味着这些取值在统计上相互独立：第~\ref{sec:KA}~节
+表明，$\mathrm{Cov}(K,\Ab)$ 由 $\Roes$ 在偶数与奇数 $N$ 处的离散度严格确定。
+
+\subsection{奇偶性平衡窗口 $\Goes$}
+$\Goes(N_0)=\tfrac{1}{2}[\Roes(N_0+2)+\Roes(N_0+3)-\Roes(N_0)-\Roes(N_0+1)]$ 将较后一对的平均 $\Roes$
+与较前一对进行比较。根据式~\eqref{eq:identity}，
+\begin{align}
+\Goes(N_0)&=\Ab(N_0+\tfrac{5}{2})-\Ab(N_0+\tfrac{1}{2})\nonumber\\
+&=\tfrac{1}{2}\left[\delta_2^2\Dthree(N_0)+\delta_2^2\Dthree(N_0+1)\right],
+\label{eq:G}\\
+\delta_2^2f(N)&=f(N+2)-2f(N)+f(N-2). \nonumber
+\end{align}
+$\Goes$ 是奇、偶两条序列上 $\Dthree$ 步长为二的二阶差分的平均值。其权重核跨越八个核素 $\ME(N_0-3)\ldots\ME(N_0+4)$，权重核为
+$(-\tfrac{1}{4},\tfrac{3}{4},-\tfrac{1}{4},-\tfrac{5}{4},\tfrac{5}{4},\tfrac{1}{4},-\tfrac{3}{4},\tfrac{1}{4})$，适用于奇数 $N_0$（对于偶数
+$N_0$，所有符号翻转）。
+
+\paragraph{中心。}\label{sec:centres} 中子数 $N$、质子数 $Z$ 和质量数 $A=N+Z$ 均为整数。沿同位素链的滤波坐标 $x$ 表示质量差分的位置。$R_n$ 和 $\Roes_n$ 位于 $N$，$K$ 和 $\Ab$ 位于
+$x=N+\tfrac12$（两个相邻残差的中点），$\Goes$ 位于其第一个位置 $N_0$。在质量面上，$K$ 和 $\Ab$ 的六个
+质量跨越 $N-3\ldots N+2$，因此它们的中心为 $N-\tfrac12$；$R_n$ 的四个质量跨越
+$N-3\ldots N+1$（中心为 $N-1$），而 $\Goes$ 的八个质量跨越 $N_0-3\ldots N_0+4$（中心为 $N_0+\tfrac12$）。例如，$K(90.5)$ 由 $R_n(90)$ 与 $R_n(91)$ 相加得到，涉及 $N=87$ 至 92 的六个质量，输入区间的中心为 89.5。与谱学数据比较时需明确所采用的坐标。
+
+\subsection{跨链奇偶交错对比量及其增量}
+未配对质子会改变中子奇偶指标。三点指标 $\Dthree$ 的跨链对比量及其增量定义为
+\begin{align}
+C_\Delta(Z,N)&=\Dthree_n(Z,N)\nonumber\\
+&\quad-\tfrac{1}{2}\left[\Dthree_n(Z-1,N)+\Dthree_n(Z+1,N)\right], \label{eq:CD}\\
+C(Z,N)&=\Roes_n(Z,N)\nonumber\\
+&\quad-\tfrac{1}{2}\left[\Roes_n(Z-1,N)+\Roes_n(Z+1,N)\right]\nonumber\\
+&=C_\Delta(Z,N)-C_\Delta(Z,N-2). \label{eq:C}
+\end{align}
+按 Ishkhanov 等人~\cite{LDI19} 的约定，Madland--Nix 指标满足 $C_{\Delta,n}=(-1)^{Z+1}\delta_{np}$。其双中子差分 $C$ 描述这一对比量的演化。
+最后一个等式由式~\eqref{eq:identity} 根据线性性得出。对于奇数 $Z$，$C_\Delta$ 度量
+奇质子对中子 $\Dthree$ 的抑制程度（相对于其偶 $Z$ 近邻），而 $C$ 度量这种
+抑制随中子数变化的快慢。交换 $N\leftrightarrow Z$ 即得到奇中子的对应量。
+
+\subsection{质子对应量}
+交换 $N\leftrightarrow Z$ 并令 $\ME(n)\to\ME({}^1\mathrm{H})$，即可沿同中子素链得到基于 $S_{2p}$ 的 $R_p$、
+$\Roes_p(Z)=\Dthree_p(Z)-\Dthree_p(Z-2)$、$K_p$、$\Ab_p$、$G_p$、$C_{\Delta,p}$ 和 $C_p$。所有恒等式
+均可不加修改地沿用。
+
+\subsection{其他精确恒等式}\label{sec:identities}
+另外三个恒等式将这些滤波器与已有指标联系起来（证明见
+附录~\ref{app:newproofs}）。
+
+\paragraph{壳能隙差分与双中子壳能隙。} 利用双中子壳能隙指标
+$\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N+2)$，
+\begin{equation}
+K(N+\tfrac12)=\tfrac12\left[\delta_{2n}(N)-\delta_{2n}(N-1)\right].
+\label{eq:Kdelta}
+\end{equation}
+$K$ 是相邻两点双中子壳隙之差的一半：壳闭合会在 $K$ 中产生一个偶极结构，因为 $\delta_{2n}$ 在该处达到峰值。
+
+\paragraph{五点指标。} 结合能约定下的五点奇偶指标，
+\begin{multline*}
+\Delta^{(5)}(N)=\tfrac{(-1)^N}{8}\big[B(N+2)-4B(N+1)\\
++6B(N)-4B(N-1)+B(N-2)\big],
+\end{multline*}
+是经过平滑的三点指标，
+\begin{equation}
+\Delta^{(5)}(N)=\tfrac14\left[\Dthree(N-1)+2\Dthree(N)+\Dthree(N+1)\right].
+\label{eq:d5}
+\end{equation}
+因此，$\Delta^{(5)}$ 的步长为二的差分恰为三个相邻 $\Roes$ 值按 $(1,2,1)/4$ 加权的平均。
+
+\paragraph{跨链对比量是混合四阶差分。} 记 $\delta^2_x f(x)=f(x+1)-2f(x)+f(x-1)$，
+\begin{align}
+C_{\Delta,n}(Z,N)&=-\tfrac14(-1)^N\,\delta^2_N\delta^2_Z\,\ME(Z,N),\nonumber\\
+C_{\Delta,n}(Z,N)&=(-1)^{N+Z}\,C_{\Delta,p}(Z,N).
+\label{eq:CDmixed}
+\end{align}
+除整体符号 $-(-1)^N$ 外，该九点差分模板为外积 $(1,-2,1)\otimes(1,-2,1)/4$，由此得到 $\sum w^2=2.25$
+（表~\ref{tab:kernels}）。因此，$C_\Delta$ 的中子形式与质子形式对于奇奇核和
+偶偶核是同一个量，对于奇 $A$ 核则仅相差一个符号。$C_\Delta$ 沿两个方向各取一次二阶差分，而 $\delta V_{pn}$ 沿两个方向各取一次步长为二的一阶差分~\cite{Zhang1989}。对于奇奇
+中心（奇数 $N$），该差分模板对奇奇核的质量过剩赋予权重 $+1$，对其四个奇 $A$ 近邻赋予 $-\tfrac12$，对四个
+偶偶角点赋予 $+\tfrac14$。近邻核质量不变时，中心核的额外结合使 $C_{\Delta,n}$ 减小。该量也可写成文献~\cite{Cheng2015} 所研究的单位步长相互作用的混合差分。两种形式使用相同的九个质量。质子形式乘以 $(-1)^{N+Z}$ 后，各质量的系数与中子形式逐一相同。因此，无论质量协方差矩阵如何，两式之差的传播不确定度均为零，而各自的标准不确定度均非零。在 AME2026~\cite{AME2026b} 中，有 3131 个中心核具备所需的九个质量，其中 2015 个中心核的全部输入均为非外推值。
+
+\paragraph{跨壳差分。} 对于偶数中子闭壳点 $M$，由式~\eqref{eq:sumrule} 对相邻两项求和，得到
+\begin{align}
+T_n(M)&=\Dthree_n(M+2)-\Dthree_n(M-2)\nonumber\\
+&=\Roes_n(M)+\Roes_n(M+2).
+\label{eq:crossshell}
+\end{align}
+
+\subsection{频率响应}
+对于权重核 $\{w_j\}$（沿 $N$ 方向），其对 $\ME\propto e^{ikN}$ 的响应为 $H(k)=\sum_j w_j e^{ikj}$。
+对于二阶差分以及 $R_n$（以 $N-1$ 为中心），
+\begin{align}
+|H_D(k)|&=4\sin^2\tfrac{k}{2},\nonumber\\
+|H_R(k)|&=2|\sin k|\,(1-\cos k)=4|\sin k|\sin^2\tfrac{k}{2}.
+\end{align}
+在小 $k$ 处，$|H_D|\simeq k^2$ 而 $|H_R|\simeq k^3$；在 $k=\pi$（纯奇偶模式）处，$|H_D|=4$，而
+$|H_R|=0$（图~\ref{fig:kernels}）。将交错部分写成 $(-1)^N a(N)$，会把其谱移至
+$k=\pi+q$，此处 $|H_R(\pi+q)|=4|\sin q|\cos^2(q/2)\simeq4|q|$：在“交错参考系”中，$R_n$ 的作用相当于振幅的一阶
+导数，这又回到了式~\eqref{eq:identity}。
+
+当 $k=\pi+q$ 时，$K$ 对相邻残差求和，引入因子 $2|\sin(q/2)|$，故 $|H_K(\pi+q)|\simeq4q^2$。$\Ab$ 对相邻残差取带交错符号的半差，在 $k=0$ 附近有 $|H_{\Ab}(k)|=|\sin(k/2)H_R(k)|\simeq k^4/2$。
+
+这一图像无需公式即可理解。质量的光滑趋势相当于缓慢振荡，对应小 $k$；奇偶 $N$ 之间的交替是可能的最快振荡，对应 $k=\pi$；幅度缓慢变化的交替则紧邻 $k=\pi$。$\Dthree$ 直接透过这种交替。$\Roes$、$\Ab$ 和 $\Goes$ 阻挡恒定的交替，只透过其变化，正如坡度与山的高度无关。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig1_kernels}
+\caption{（a）作用于 $\ME(N+j)$ 的权重核，分别对应 $\Dthree$、$R_n$、$K$、$\Ab$ 和 $\Goes$（奇数 $N$ 或 $N_0$；
+对偶数中心，$\Dthree$、$\Ab$ 和 $\Goes$ 的权重核变号）。
+（b）频率响应 $|H(k)|$ 的绘图范围为 $0.01\leq k\leq0.995\pi$，对数坐标无法显示 $\pi$ 处的零值。低 $k$ 处的斜率给出背景剔除的阶数
+（$\Dthree\propto k^2$，$R_n,K\propto k^3$，$\Ab\propto k^4$，$\Goes\propto k^5$）；除 $\Dthree$ 外，所有滤波器
+在 $k=\pi$ 处均为零，即它们对大小恒定的奇偶交错没有响应。 在各整数中子数偏移 $j$ 处，竖线略微错开以便比较。权重和响应均无量纲。（b）的横轴 $k/\pi$ 和纵轴 $|H(k)|$ 均采用对数刻度。（b）中虚线为 $k^2$ 和 $k^3$ 的斜率参考线，点线标出 $k=\pi$，即质量随奇偶 $N$ 交替的情形。}
+\label{fig:kernels}
+\end{figure*}
+
+\subsection{质量滤波器的物理意义}
+这些滤波器沿两个方向组合已有质量差分。固定 $Z$ 时，$\Roes_n$ 和 $K$ 分别表征奇偶交错和壳隙的变化，奇偶平均量 $\Ab$ 和 $\Goes$ 分别表征交错幅度的斜率和曲率。固定 $N$ 时，$C_{\Delta,n}$ 比较三条相邻同位素链，其增量 $C$ 则表征跨链对比量沿同位素链的演化。各观测量共用输入质量，因而在统计上未必相互独立。以下实例均取自 AME2026，并汇总于表~\ref{tab:guide}。
+
+\paragraph{双中子分离能残差 $R_n$。}
+由式~\eqref{eq:residual} 可知，若 $S_{2n}$ 随 $N$ 线性变化，则 $R_n=0$。$R_n>0$ 表示 $S_{2n}(N)$ 高于 $S_{2n}(N-1)$ 与 $S_{2n}(N+1)$ 的平均值。壳闭合、形变的变化或 $S_{2n}$ 的奇偶交错均可产生这种曲率。第~\ref{sec:chains}~节沿各同位素链讨论这些贡献。Sn 中 $R_n$ 在 $N=82$ 处为 $1276.4(27)$~keV，在 $N=84$ 处为 $-1789.7(41)$~keV：$S_{2n}$ 先高于相邻两点的连线，随后低于该连线，这就是闭壳造成的折点。
+
+\paragraph{同奇偶性奇偶交错增量 $\Roes_n$。}
+$\Roes_n>0$ 表示 $\Dthree_n(N)$ 大于 $\Dthree_n(N-2)$。由式~\eqref{eq:identity} 可知，三点指标保持不变时，无论其大小，增量均为零。闭壳附近的单粒子能级间距也有贡献。在闭壳处，偶数位置 $M$ 和 $M+2$ 主要反映 $\Dthree(M)$ 的峰，该峰来自壳隙而非强配对。奇数位置 $M+1$ 不受此峰影响：Sn 在 $N=83$ 处的增量为 $-443.5(32)$~keV，说明闭壳上方交错较弱；Pb 在 $N=127$ 处为 $316.5(5)$~keV，说明闭壳上方交错较强。
+
+\paragraph{双中子壳隙半差 $K$。}
+$K>0$ 表示双中子壳隙指标增大。$K$ 的极大值不一定位于闭壳处。交错幅度的曲率也有贡献。由符号的先后可区分闭壳与形变的开始。在闭壳处，壳隙先升到峰值再下降，$K$ 先正后负，Pb 在 $x=125.5$ 和 127.5 处为 $1407.2(2)$ 和 $-1356.7(5)$~keV。在 $N=50$、82 或 126 两侧均有数据的 49 条链全部遵循这一次序。在形变开始处，壳隙经过极小值，次序相反，Sm 在 $x=89.5$ 和 90.5 处为 $-273.4(15)$ 和 $280.3(15)$~keV。
+
+\paragraph{奇偶平均交错增量 $\Ab$。}
+$\Ab>0$ 表示奇、偶中子序列的增量平均值为正。方向相反的增量可能相消。简言之，$\Ab$ 表示锯齿整体是在增大还是减小。Gd 在 $x=89.5$ 处为 $168.2(28)$~keV，在 90.5 处为 $-107.3(13)$~keV，即交错在形变开始之前增大，之后立即减小。
+
+\paragraph{奇偶平均交错曲率 $\Goes$。}
+$\Goes>0$ 表示相邻两对核的平均增量增大。下降趋势趋缓时曲率也可为正，此时斜率仍可为负。交错的极大值给出负值，极小值给出正值。例如 Sm 在 $N_0=89$ 处为 $-333.6(19)$~keV，该处交错达到极大。
+
+\paragraph{跨链奇偶交错对比量 $C_\Delta$。}
+固定 $N$ 时，奇 $Z$ 核的 $C_{\Delta,n}<0$ 表示其三点指标低于相邻两条偶 $Z$ 链的平均值。$N=Z$ 附近的尖点也可能有贡献。该量表示奇质子使锯齿减小了多少。Sb 在 $N=83$ 处为 $-396.8(38)$~keV，相当于同一 $N$ 处 Sn 与 Te 平均交错的 58\%。
+
+\paragraph{跨链奇偶交错对比量的增量 $C$。}
+若初始对比量为负，则 $C>0$ 表示中子数增加两个单位后抑制减弱或对比量变号。仅凭增量不能确定终点的符号。Bi 在 $N=129$ 处 $C=124.9(17)$~keV，表示对比量由 $-415.1(10)$ 减弱至 $-290.2(15)$~keV。
+
+\paragraph{跨壳奇偶交错差 $T_n$。}
+$T_n>0$ 表示壳上方的奇偶交错较强。式~\eqref{eq:crossshell} 中的中心值严格相消，因而该量不能确定中心峰的高度。
+
+\subsection{不确定度}
+对线性滤波器 $F=\sum_i w_i m_i$，先合并同一质量过剩 $m_i$ 的权重，再消去零系数。记质量表中的标准不确定度为 $u_i$，质量协方差矩阵为 $\boldsymbol\Sigma$。对角估计和协方差估计分别为
+\begin{align}
+u_d^2&=\sum_i w_i^2 u_i^2,\qquad u_c^2=\boldsymbol w^{\mathsf T}\boldsymbol\Sigma\boldsymbol w,\nonumber\\
+u_c^2&=\sum_i w_i^2\Sigma_{ii}+2\sum_{i<j} w_i w_j\Sigma_{ij}.\label{eq:covprop}
+\end{align}
+正相关使异号权重对应的方差减小，使同号权重对应的方差增大。受舍入影响，$\Sigma_{ii}$ 与 $u_i^2$ 可能略有差异。将原子质量数据中心（AMDC）以纳原子质量单位平方给出的矩阵元乘以 $(0.00093149410242)^2$，即得以 keV$^2$ 为单位的协方差。只有子矩阵完整且半正定时才给出 $u_c$ 的点估计。
+同一质量可进入四个相邻的 $R_n$。当质量误差相等且互不相关时，若假设这些残差相互独立，$\Goes$ 的实际标准不确定度为该估计的 $\sqrt{4.5/2.5}=1.34$ 倍（表~\ref{tab:kernels}）。
+
+\begin{table*}[tb]
+\centering\small
+\caption{各滤波器的权重核（针对同位素链给出）。$n$：质量的个数；当各质量误差不相关且均为
+$\sigma_m$ 时，滤波器的不确定度为 $\sigma_m\sqrt{\sum w^2}$。}
+\label{tab:kernels}
+\begin{tabular}{llccl}
+\toprule
+滤波器 & 所用质量 & $n$ & $\sum w^2$ & 测量对象\\
+\midrule
+$\Delta^{(3)}$ & $N\!-\!1,N,N\!+\!1$ & 3 & 1.50 & 奇偶指标（对关联 $+$ 平均场）\\
+$R_n,\;R_n^{\mathrm{OES}}$ & $N\!+\!1,N,N\!-\!2,N\!-\!3$ & 4 & 2.50 & 双中子分离能残差与同奇偶性增量\\
+$K$ & $N\!+\!2\ldots N\!-\!3$ & 6 & 3.00 & 壳能隙差分\\
+$\bar A$ & $N\!+\!2\ldots N\!-\!3$ & 6 & 1.75 & 奇偶交错增量\\
+$G_{\mathrm{OES}}$ & $N_0\!-\!3\ldots N_0\!+\!4$ & 8 & 4.50 & $\Delta^{(3)}$ 的曲率\\
+$C_\Delta$ & 相邻三条链 & 9 & 2.25 & 跨链奇偶交错对比量\\
+$C$ & 相邻三条链 & 12 & 3.75 & 跨链奇偶交错对比量的增量\\
+$T_n$ & $M\pm1,M\pm2,M\pm3$ & 6 & 3.00 & 跨壳奇偶交错差\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\section{数据、模型与统计方法}\label{sec:data}
+\paragraph{质量。}主要数据为 AME2026%
+~\cite{AME2026a,AME2026b} 中未经舍入的原子质量过剩：共 3723\ 个基态，其中 2687\ 个并非由质量面的趋势推导得出。
+筛选条件为中心核 $Z\geq8$ 且所有输入质量均非外推值。下文所称的“测量质量”指非外推评价值，可由质量关系网络间接确定。跨评价比较采用 NUBASE2020~\cite{Kondev2021} 和 NUBASE2016~\cite{Audi2017} 的基态记录。液滴模型拟合另直接读取 AME2020~\cite{Huang2021,Wang2021}。
+基态自旋、空间宇称以及同质异能态激发能取自 NUBASE2026~\cite{NUBASE2026}；
+任何质量滤波器均不使用它们。
+
+\paragraph{模型。} WS4 预言值不含径向基函数修正。由于未获得 BSkG5 质量表，比较中未纳入该模型。表~\ref{tab:modelrms}给出了在 2592\ 个
+$N,Z\ge8$ 的测量质量上以及在四个质量表共同覆盖的 2591\ 个质量上的质量 rms。
+
+\begin{table}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{四个模型质量表相对于 $N,Z\ge8$ 的 AME2026~\cite{AME2026b} 测量质量的质量 rms（keV）：分别基于各表所覆盖的
+全部质量（括号内为质量个数）以及由 2591\ 个质量组成的共同集合。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:modelrms}
+\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+\toprule
+ & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+各自集合 & 309\ (2592) & 533\ (2592) & 614\ (2592) & 632\ (2591)\\
+共同集合 & 307 & 532 & 613 & 632\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{协方差覆盖范围。} AME2026 通过质量平差确定质量协方差~\cite{AME2026a}。只有在已公布的协方差表覆盖全部所需质量对时，才能计算滤波器协方差 $\boldsymbol\Sigma_F=\mathbf W\boldsymbol\Sigma_m\mathbf W^{T}$，其中 $\mathbf W$ 的各行为滤波权重，$\boldsymbol\Sigma_m=\boldsymbol\Sigma$。式~\eqref{eq:covprop} 的对角估计提供统一基准。记 $\sigma_i=u_i$，则标准不确定度上界 $\sigma_{\max}=\sum_i|w_i|\sigma_i$ 适用于输入质量间的
+任意相关性均成立。在对滤波器值的方差进行解释时，需扣除平均的传播测量方差
+$\langle\mathbf w^{T}\boldsymbol\Sigma_m\mathbf w\rangle$，并在对质量不确定度施加截断的条件下
+重复该分析。
+
+\paragraph{统计。}相邻滤波值共用质量，因此自助法~\cite{Efron} 置信区间通过对整条
+同位素链（或同中子素链）进行重抽样得到，除另有说明外，重抽样次数为 1000--20\,000；对相邻链对进行重抽样可给出
+另一种估计。壳闭合比较仅涉及 5 至 21 条链，此时百分位自助区间偏窄，因此采用相互独立的链均值的 Student $t$ 区间。每个均值既给出普通的 95\% 区间，也给出按 Bonferroni 方法对所属比较族校正的联合区间，即 7 次配对比较（99.29\%）或 14 个窗口（99.64\%）。配对比较另附符号翻转检验，遍历 $n$ 条链数值的全部 $2^n$ 种正负号组合。当某一恒等式
+涉及协方差时，相关性以 Pearson 相关系数给出，其余情况下以 Spearman（秩）相关系数给出；
+偏相关去除了秩对 $A$ 或对 $A$ 和 $I=(N-Z)/A$ 的线性依赖。模型在滤波器
+$F$ 上的评分以两种方式给出。评分 $S_0=1-\langle(F_{\exp}-F_m)^2\rangle/\langle F_{\exp}^2\rangle$
+以恒为零的预言作为均方误差的比较基准。评分
+$S_\mu=1-\langle(F_{\exp}-F_m)^2\rangle/\mathrm{Var}(F_{\exp})$ 以同一组核素的滤波评价值的均值为基准。评分为负表示模型的均方误差大于相应基准的均方误差。对于均值较大的
+指标，例如 $\Delta^{(3)}$，即使残差大于观测值的离散度，$S_0$ 也可能接近 1。此时 $S_\mu$ 更有利于区分模型。
+两个模型之间 $S_\mu$ 的差值在相同的链上进行配对重抽样。
+
+\paragraph{零假设质量面。}为了区分光滑趋势、一般性的奇偶性结构以及相互重叠的权重核各自能够产生什么，
+另用合成质量面检验滤波器，这些质量面恰好在数据所用的位置上取值：白噪声、
+式~\eqref{eq:semf} 的液滴项、对关联项、示意性的壳项、Wigner 项、奇--奇结合项，
+以及它们的总和（第~\ref{sec:pn}~节）。
+
+\paragraph{不同评价间的比较。}沿中子和质子两个方向比较 $\Roes$、$\Goes$、$C$、$C_\Delta$、$\Ab$ 和 $K$。每组输入质量在 AME2020~\cite{Wang2021} 中至少有一个外推值，在 AME2026~\cite{AME2026b} 中均为非外推值。对版本 $y$，$F_y$ 为滤波值，$\sigma_y$ 为对角传播的标准不确定度。标准化变化量为 $z_{\rm sys}=(F_{2026}-F_{2020})/\sqrt{\sigma_{2026}^2+\sigma_{2020}^2}$，分母未计入跨版协方差。主导输入使 $|w_i(\ME_{i,2026}-\ME_{i,2020})|$ 最大。对模型 $m$，定义 $z_m=(F_{2026}-F_m)/\sqrt{\sigma_{2026}^2+r_m^2}$，其中 $r_m$ 为该模型覆盖的全部 AME2026 非外推样本上同一滤波器沿相同方向的模型均方根误差。筛查条件为 $|z_{\rm sys}|>2$、四个 $z_m$ 同号且 $\min_m|z_m|>1$。
+
+\section{与已有质量滤波器的比较}\label{sec:compare}
+
+以下三类常用指标用于检验第~\ref{sec:theory}~节的滤波器。
+
+\paragraph{奇偶指标。} 除式~\eqref{eq:d3} 的三点指标外，以质量过剩表示的四点和五点公式
+\begin{align}
+\Delta^{(4)}(N) &= \tfrac14(-1)^N\big[\ME(N{+}1)-3\ME(N)\nonumber\\
+&\qquad+3\ME(N{-}1)-\ME(N{-}2)\big], \label{eq:oldoes}\\
+\Delta^{(5)}(N) &= \tfrac18(-1)^{N+1}\big[\ME(N{+}2)\nonumber\\
+&\quad-4\ME(N{+}1)\nonumber\\
+&\quad+6\ME(N)-4\ME(N{-}1)\nonumber\\
+&\quad+\ME(N{-}2)\big] \nonumber
+\end{align}
+也可用于估计配对能隙~\cite{Jensen1984,Satula1998,Bender2000}。三种指标对纯交错质量面均给出 $\Delta$，
+该质量面取为 $\ME=-\Delta[1+(-1)^N]/2$（此处采用的归一化）；而点数较多的公式能
+去除更多的光滑背景。在偶 $N$ 处，$\Delta^{(3)}$ 还包含 Fermi 面附近
+单粒子能级的间距~\cite{Satula1998,Dobaczewski2001}。
+
+\paragraph{壳能隙指标。} 双中子壳能隙
+$\delta_{2n}(N)=S_{2n}(N)-S_{2n}(N{+}2)=\ME(N{-}2)-2\ME(N)+\ME(N{+}2)$~\cite{Lunney2003,Manea2020} 是在
+同一奇偶性的原子核上取的二阶差分，因此对任何恒定交错均无响应。它在幻数处出现峰值。
+
+\paragraph{双重差分。} 双重差分
+$\delta V_{pn}(Z,N)=-\tfrac14[\ME(Z,N)-\ME(Z,N{-}2)-\ME(Z{-}2,N)+\ME(Z{-}2,N{-}2)]$~\cite{Zhang1989,Stoitsov2007}
+估计偶偶核中最后两个质子与最后两个中子之间每个质子--中子对的平均相互作用。共有四对，故归一化因子为 $1/4$。Zhang 等人式（6）在中点 $(Z-1,N-1)$ 处给出的量为本文的 $4\delta V_{pn}(Z,N)$。
+
+\subsection{检验方案}
+表~\ref{tab:filters} 中的每个滤波器都是质量的固定线性组合，因此其对任意
+质量面的响应都可以精确计算。每个滤波器的测试对象包括七种模型质量面：
+\begin{itemize}
+\item 关于 $N$ 的多项式背景；
+\item 大小为 $\Delta$ 的恒定交错；
+\item 幅度沿链线性变化的交错，$\Delta(N)=\Delta_0+\beta(N-N_0)$（“斜率”）；
+\item 幅度按二次方变化的交错，$\Delta(N)=\Delta_0+\tfrac c2(N-N_0)^2$（“曲率”）；
+\item 质量过剩中的折点项 $500\max(0,N-M)$ keV，使 $S_{2n}$ 从 $M$ 到 $M+2$ 下降 1~MeV；
+\item 质量过剩中的双线性项 $\delta\ME_{pn}(Z,N)=\alpha_{pn}\,N\,Z$。$N$ 和 $Z$ 分别为中子数和质子数，$\alpha_{pn}$ 为每对中子和质子对应的常数能量系数（keV）；
+\item 奇--奇核的额外结合能 $\varepsilon>0$（keV）。对应的质量过剩项为 $\delta\ME_{oo}=-\varepsilon I_o(N)I_o(Z)$，其中 $I_o(x)=[1-(-1)^x]/2$。
+\end{itemize}
+对每个滤波器，还可计算其白噪声增益 $\sqrt{\sum w^2}$、沿链的频率响应 $|H(k)|$，
+以及在同一核素处其权重核与其他每个滤波器权重核之间的
+余弦。随后，在 AME2026 上采用合格值选取和
+第~\ref{sec:data}~节的四个模型，以同样的链自助抽样对所有滤波器进行比较。
+两个权重向量夹角的余弦等于两者的内积除以各自范数的乘积。
+
+\begin{table*}[tb]
+\caption{参照指标（上部）与奇偶交错诊断量（下部，含已有的 $C_\Delta$ 组合）。各列：$n_m$，质量个数；
+本底，被精确去除的 $N$ 的最高多项式次数（对二维滤波器，为被去除的
+质量面类别）；$\Delta$，对恒定交错的响应，以其大小为单位；斜率，对幅度
+每个中子变化 $\beta$ 的交错的响应，以 $\beta$ 为单位（四点指标对应 $N-1/2$ 处的局域值）；拐折，对
+$S_{2n}$ 下降 1~MeV 的峰值响应（单位为 keV），括号内为有响应的位置数；$\sqrt{\sum w^2}$，
+白噪声增益。$n$ 为 AME2026~\cite{AME2026b} 中全部符合筛选条件的滤波值个数。末列给出 WS4、HFB-27、FRDM-2012 和 BSkG4 四个模型中最低和最高的 $S_\mu$ 评分。评分仅采用四个模型共同覆盖的核素，以这些核素的滤波评价值的均值为基准。“$N$ 或 $Z$ 线性”：任何关于 $N$ 或关于 $Z$ 为线性的质量面。由 $R^{\rm OES}=(-1)^N R_n$ 可知，两者的响应绝对值和噪声增益相同。$R_n$ 的斜率响应交替变号（$\pm2$）。表中评分对应 $R^{\rm OES}$。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:filters}
+\centering\footnotesize
+{\setlength{\tabcolsep}{3.6pt}\begin{tabular}{llrrrrrrrr}
+\toprule
+滤波器 & 测量量 & $n_m$ & 本底 & $\Delta$ & 斜率 & 拐折 & $\sqrt{\sum w^2}$ & $n$ & $S_\mu$\\
+\midrule
+$\Delta^{(3)}$~\cite{Satula1998,Bender2000} & 奇偶交错指标 & 3 & 1 & 1 & $\Delta(N)$ & 250 (1) & 1.22 & 2356 & 0.35--0.78\\
+$\Delta^{(4)}$~\cite{Bender2000} & 奇偶交错指标 & 4 & 2 & 1 & $\Delta(N-\tfrac12)$ & 125 (2) & 1.12 & 2246 & 0.20--0.72\\
+$\Delta^{(5)}$~\cite{Bender2000} & 奇偶交错指标 & 5 & 3 & 1 & $\Delta(N)$ & 125 (3) & 1.05 & 2141 & 0.23--0.72\\
+$\delta_{2n}$~\cite{Lunney2003} & 壳能隙（单一奇偶性） & 3 & 1 & 0 & 0 & 1000 (3) & 2.45 & 2170 & 0.81--0.93\\
+$\delta V_{pn}$~\cite{Zhang1989} & 平滑 $pn$ 相互作用 & 4 & $f(N){+}g(Z)$ & 0 & 0 & 0 & 0.50 & 2077 & 0.89--0.96\\
+\midrule
+$R^{\rm OES}$ & 同奇偶性交错增量 & 4 & 2 & 0 & $+2$ & 250 (2) & 1.58 & 2151 & $-$0.32--0.59\\
+$K$ & 双中子壳隙半差 & 6 & 2 & 0 & 0 & 250 (4) & 1.73 & 2040 & 0.23--0.73\\
+$\bar A$ & 奇偶交错增量，$\perp K$ & 6 & 3 & 0 & $+2$ & 125 (4) & 1.32 & 2040 & $-$0.75--0.48\\
+$G_{\rm OES}$ & $\Delta^{(3)}$ 的曲率 & 8 & 4 & 0 & 0 & 250 (6) & 2.12 & 1848 & $-$0.32--0.57\\
+$C_\Delta$ & 奇核子 OES 对比 & 9 & $N$ 或 $Z$ 线性 & 0 & 0 & 0 & 1.50 & 1970 & 0.11--0.80\\
+\bottomrule
+\end{tabular}}
+
+\end{table*}
+
+图~\ref{fig:compare} 比较各滤波器的频率响应及其对结合能局域变化的响应，并给出四种模型对实验质量差的描述能力。(b) 中的人造同位素链只含两种效应，即 $N=82$ 处的闭壳和 $N=90$ 至 100 之间增大的对能隙，因此可直接看出各滤波器显示的是哪一种。(c) 中评分 1 表示完全准确，0 表示模型并不优于直接采用平均值，负值表示更差。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figB_comparison}
+\caption{参照指标与奇偶交错诊断量的比较。
+（a）~沿链的频率响应，横轴 $k/\pi$ 采用线性刻度，各自按其最大值归一化。已有的奇偶
+指标在 $k=\pi$ 处通过，该频率即对应交错本身。$\delta_{2n}$ 在 $k=\pi/2$ 处达到峰值。图中的增量滤波器
+在 $k=\pi$ 处为零，且为带通型。
+（b）~合成链上的滤波值（keV）。该链包含类液滴的光滑背景、位于 $N=82$ 的壳拐折，以及
+在 $N=90$ 与 100 之间每个中子增大 60~keV 的对能隙。$\Delta^{(3)}$ 跟随能隙变化，同时也
+对拐折有响应。$\delta_{2n}$ 在由背景曲率造成的偏移之上对拐折产生响应。$K$
+主要对拐折有响应，在能隙斜率改变处（$N=90$ 和 100）有微弱响应。$\bar A$ 度量能隙的增长，但也对拐折有响应。$\Dthree$ 和 $\delta_{2n}$ 的横坐标为 $x=N$，$K$ 和 $\bar A$ 的横坐标为 $x=N+1/2$。
+半整数表示 $N$ 与 $N+1$ 处两个残差的中点。（c）各滤波器在模型共同覆盖的 AME2026~\cite{AME2026b} 核素上的无量纲评分。每个模型左侧柱形为以样本均值为基准的 $S_\mu$，右侧空心圆为以零为基准的 $S_0$。黑色和相应模型颜色的误差棒分别表示两种评分在 5000 次整条同位素链配对自助重抽样中的中央 95\% 区间。每次重抽样均重新计算均值。评分为 1 表示完全符合，为 0 表示均方误差与基准相同，负值表示误差更大。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。（b）中点线标出 $N=82$ 的拐折，阴影带为对能隙增长的区间 $N=90$--100。（c）中的自助法区间不必对称，虚线左侧为已有指标，右侧为奇偶交错诊断量。}
+\label{fig:compare}
+\end{figure*}
+
+\subsection{已有质量滤波器的灵敏度}
+在 AME2026 中，$\Delta^{(3)}$ 的均方根为 1192~keV，远离壳闭合处的中位数为 992~keV。
+因此，能隙沿链的变化（即本工作的研究对象）只能以两个大数值之间的
+小差值的形式出现。在壳闭合处，$\Delta^{(3)}$ 还会对拐折产生响应，幅度为
+250~keV，对应于 $S_{2n}$ 每下降 1~MeV，这正是已知的对关联贡献与平均场
+贡献的混合~\cite{Satula1998,Dobaczewski2001}。在实验数据上，$\Delta^{(3)}$ 与 $\Delta^{(5)}$ 几乎是
+冗余的（Spearman $\rho$~=~0.87）。
+
+$\delta_{2n}$ 能抑制恒定交错和线性斜率，但只能去除线性背景。
+因此，质量面的光滑曲率会留下一个偏移：在远离壳闭合处，$\delta_{2n}$ 的中位数
+为 692~keV，与之相比，$-$9~keV 为 $K$ 的相应值。由于 $\delta_{2n}$ 每次只使用一种
+奇偶性，幅度沿链弯曲的交错会不均匀地泄漏到其中：泄漏量为 $-4c$（偶
+$N$ 处）和 $0$（奇 $N$ 处），因此不会被平均掉。式~\eqref{eq:Kdelta} 表明，
+$K$ 度量相邻中子数之间 $\delta_{2n}$ 变化量的一半。
+它能去除二次背景，仍能抑制恒定交错和线性交错，并且其来自
+曲率的泄漏 $\pm2c$ 在相邻位置之间变号，平均后相互抵消。
+
+\subsection{OES 滤波器的互补响应}
+
+\paragraph{对恒定幅度交错的响应。} 对于幅度恒定的交错以及次数至多为~2（$\Roes$、$K$）、3~（$\Ab$）或 4~（$\Goes$）的
+光滑背景，沿链滤波器 $\Roes$、$K$、$\Ab$ 和 $\Goes$ 的相应输出均为零。因此，交错的变化和
+壳结构的变化无需先拟合光滑质量公式即可显现。它们在 AME2026 上的均方根值分别为
+245~keV（$\Ab$）、340~keV（$\Roes$）和 480~keV（$K$），相比之下为 1192~keV（$\Delta^{(3)}$）。
+这种抑制存在第~\ref{sec:theory}~节给出的局限：弯曲的背景和弯曲的交错幅度会产生泄漏。
+
+\paragraph{交错的斜率可被直接测量。} 对于幅度变化的交错，$\Roes$ 和 $\Ab$ 给出 $2\beta$，其中
+幅度每个中子变化 $\beta$；对同一质量面，$K$ 和 $\Goes$ 给出零。对相隔两个中子的 $\Delta^{(3)}$ 作差可得到同样的响应。在频域中
+（图~\ref{fig:compare}a），缓慢变化的交错会填充 $k=\pi$ 附近的边带。在该处，$\Roes$
+和 $\Ab$ 的响应随与 $k=\pi$ 的距离线性增长，而 $K$ 的响应则按二次方增长。在
+图~\ref{fig:compare}b 的合成链中：
+\begin{itemize}
+\item $K$ 主要在拐折处产生响应（$\pm$250~keV）；
+\item $\Ab$ 在能隙增长处给出 $2\beta=120$~keV；
+\item $\Ab$ 也对拐折产生 125~keV 的响应，因此在壳闭合附近，两个滤波器都不能单独分离出某一种效应。
+\end{itemize}
+
+\paragraph{光滑项与奇--奇核额外结合的贡献。} 对双线性质量项沿中子数方向取步长为二的一阶差分，得到 $2\alpha_{pn}Z$。再沿质子数方向取步长为二的一阶差分，得到 $4\alpha_{pn}$。乘以 $\delta V_{pn}$ 定义中的 $-1/4$，其贡献为 $-\alpha_{pn}$。固定 $Z$ 时，该项随 $N$ 线性变化，因此其中子数二阶差分及对 $C_{\Delta,n}$ 的贡献均为零。
+
+对奇--奇核额外结合项，步长为二的差分保持奇偶性，故 $\delta V_{pn}=0$。奇 $Z$ 链的三点交错量改变 $-\varepsilon$，偶 $Z$ 链则不变。减去相邻两条链的均值后得到
+\begin{equation}
+ \delta C_{\Delta,n}=(-1)^Z\varepsilon .
+\end{equation}
+上述抵消以系数恒定为前提。第~\ref{sec:pn}~节还考察了随 $A$ 变化的结合能。
+\paragraph{共用质量。} 当质量误差相等且互不相关时，两个滤波器误差的相关系数等于权重向量夹角的余弦。在相同的指标 $N$ 下，$\Delta^{(3)}$ 与 $\delta_{2n}$ 为 $(-1)^N\,2/3$，$\delta_{2n}$ 与 $K$ 为 $1/\sqrt{2}\simeq0.71$，$K$ 与 $\Ab$ 为零。相距一步的 $K$ 与 $\Ab$ 的重叠量为未归一化的内积。
+
+\subsection{受控扰动与所需的质量精度}\label{sec:synthetic}
+表~\ref{tab:synthetic} 采用 $Z=50$ 的合成锡同位素链。背景取式~\eqref{eq:semf} 的 $-B_{\rm LD}$，其中 $\delta_p=0$，$(a_v,a_s,a_c,a_a)=(15.75,17.8,0.711,23.7)$~MeV。给质量叠加形状为 $\mathbf t$、幅度为 $a$ 的扰动后，中心 $N$ 处的滤波输出改变 $a\mathbf w_N^T\mathbf t$。若背景固定，各输入质量相互独立且标准不确定度均为 $\sigma$，则滤波输出的标准不确定度为 $\Gamma\sigma$。绝对变化峰值 $P$、噪声增益 $\Gamma$ 及使峰值至少达到两倍输出标准不确定度的 $\sigma$ 上限满足
+\begin{equation}
+ P(a)=|a|\max_N|\mathbf w_N^T\mathbf t|,\quad
+ \Gamma=\sqrt{\sum_i w_i^2},\quad
+ \sigma_{\rm req}=\frac{P(a)}{2\Gamma}.
+\end{equation}
+表中上限取 $a=50$~keV，随 $|a|$ 线性变化。该局域灵敏度判据不能给出从含噪数据中选取峰值的统计显著性。
+
+\paragraph{背景与交错。} 在 $A=120,121$ 处的光滑质量面上，$\Delta^{(3)}$ 留下 139~keV 的残余，
+$\delta_{2n}$ 留下 1114~keV；$\Roes$ 和 $K$ 分别留下 7{} 和 14~keV，$\Ab$ 和 $\Goes$ 留下的不足 1~keV。
+恒定交错由 $\Delta^{(3,4,5)}$ 给出，而被 $\delta_{2n}$ 和每个OES 滤波器所抑制。幅度每个中子增大
+50~keV 的交错在 $\Roes$ 和 $\Ab$ 中给出 100~keV，而在 $K$、$\Goes$ 和 $\delta_{2n}$ 中不产生任何响应。
+
+\paragraph{局域结构与大范围结构。} $S_{2n}$ 下降 1~MeV 在 $\delta_{2n}$ 中给出 1000~keV，在
+$\Roes$ 中给出 250~keV；即使考虑到其较大的噪声增益，$\delta_{2n}$ 仍是壳能隙最灵敏的指标
+（$\sigma_{\rm req}=10$，而后者为 4~keV）。分布在约六个中子上的 $S_{2n}$ 升高 1~MeV
+（类似于形变起始）在 $\delta_{2n}$ 中给出 311~keV，而在OES 滤波器中至多给出 36~keV：OES 滤波器减弱了渐变的响应。在 $N=Z$ 附近，Wigner 尖点会污染每个滤波器。
+
+\paragraph{单个质量。} 将 $N=71$ 处的质量增加 50~keV，各中心的输出变化等于 50~keV 乘以该质量的权重。扫描 $62\leq N\leq78$，以 keV 为单位有 $P=50\max_i|w_i|$。$\Delta^{(4)}$、$\Delta^{(5)}$ 和 $\Ab$ 的最大权重绝对值为 0.75，峰值最低，为 37.5~keV。$\delta_{2n}$ 的相应权重绝对值为 2，峰值最高，为 100~keV。八种滤波器的单个质量标准不确定度上限从 $\Ab$ 的 14.2~keV 到 $\Delta^{(3)}$ 和 $\delta_{2n}$ 的 20.4~keV。例如，$\Roes$ 给出 $50/(2\sqrt{2.5})=15.8$~keV。符号和大小相同的测量偏差会产生完全相同的响应分布，可通过独立质量测量加以检验。
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\caption{合成响应（keV）。首行给出 $N=70,71$ 处背景输出绝对值的最大值。其后各行给出相对于背景的变化绝对值。恒定交错取 $N=71$，交错梯度取 $64\leq N\leq76$ 的中位数（横线表示随位置变化的局域能隙），四种局域扰动取峰值。最后列出无量纲增益及各扰动幅度统一缩放至 50~keV 时的单个质量标准不确定度上限（keV）。}
+\label{tab:synthetic}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+特征 & $\Delta^{(3)}$ & $\Delta^{(4)}$ & $\Delta^{(5)}$ & $\delta_{2n}$ & $\Roes$ & $K$ & $\Ab$ & $G_{\rm OES}$\\
+\midrule
+光滑背景，$A=120,121$ & 139.2711 & 1.7786 & 0.0291 & 1114.4017 & 7.2358 & 14.2336 & 0.119 & 0.0095\\
+恒定交错，1~MeV & 1000 & 1000 & 1000 & 0 & 0 & 0 & 0 & 0\\
+交错梯度，50~keV/$n$ & -- & -- & -- & 0 & 100 & 0 & 100 & 0\\
+壳能隙，1~MeV & 250 & 125 & 125 & 1000 & 250 & 250 & 125 & 250\\
+形变开始，1~MeV & 40.917 & 4.892 & 2.014 & 311.223 & 19.158 & 36.312 & 6.701 & 7.703\\
+Wigner 尖点，$W=0.5$~MeV & 500 & 250 & 250 & 2000 & 500 & 500 & 250 & 500\\
+单个质量偏移，50~keV & 50 & 37.5 & 37.5 & 100 & 50 & 50 & 37.5 & 62.5\\
+\midrule
+噪声增益 $\sqrt{\sum w^2}$ & 1.225 & 1.118 & 1.046 & 2.449 & 1.581 & 1.732 & 1.323 & 2.121\\
+$\sigma_{\rm req}$，壳能隙 & 5.103 & 2.795 & 2.988 & 10.206 & 3.953 & 3.608 & 2.362 & 2.946\\
+$\sigma_{\rm req}$，形变开始 & 0.835 & 0.109 & 0.048 & 3.176 & 0.303 & 0.524 & 0.127 & 0.091\\
+$\sigma_{\rm req}$，Wigner 尖点 & 20.412 & 11.18 & 11.952 & 40.825 & 15.811 & 14.434 & 9.449 & 11.785\\
+$\sigma_{\rm req}$，单个质量偏移 & 20.412 & 16.771 & 17.928 & 20.412 & 15.811 & 14.434 & 14.174 & 14.731\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\subsection{模型区分}
+在实验数据上，参照指标与奇偶交错诊断量对四个模型的排序几乎相同
+（图~\ref{fig:compare}c 和第~\ref{sec:models}~节）。以数据方差为基准衡量，每个滤波器都能区分
+这些模型：$S_\mu$ 的范围为 0.20{} 至 0.96{}（参照指标）和 $-$0.75{} 至
+0.80{}（奇偶交错诊断量）。后者可以揭示模型未能重现的质量面局域特征。
+
+参与模型比较的五个奇偶交错诊断量各需 4--9 个质量，参照指标各需 3--5 个质量。另一个跨链对比增量 $C$ 在共用项抵消后仍需 12 个不同核素的质量，未纳入此项基准比较。$\Delta^{(3)}$ 和 $\Goes$ 的合格值分别为 2356 个和 1848 个，后者减少了 21.6\%。若要求四个模型均有预言，则分别剩余 2340 个和 1832 个位置。五个诊断量的白噪声增益为 1.32--2.12，介于 $\Delta^{(3)}$（1.22）和 $\delta_{2n}$（2.45）之间。
+
+\section{同位素链：从质量到 $\Roes_n$}\label{sec:chains}
+\subsection{核素图}
+图~\ref{fig:mapn}展示了四个中子滤波器在核素图上的分布%
+，交换 $Z$ 和 $N$ 即得到相应的质子滤波器%
+。幻数在 $\Roes$ 中表现为成对的极值条纹，这是因为偶数幻数处的 $\Dthree$ 包含
+壳能隙，而壳能隙以相反符号进入 $\Roes$，分别位于 $M$ 和 $M+2$ 处。$K$ 将每个壳闭合转化为一个偶极
+（式~\eqref{eq:Kdelta}），并在 $N\approx60$ 和 $N\approx90$ 附近的形变起始处显示出较弱的条带。
+
+图中两类结构可由形状区分。中子闭壳主要取决于中子数，在许多元素中出现于同一 $N$，形成笔直的竖条。形变取决于质子和中子的共同作用，其开始只出现在一组相邻元素中，形成短而不规则的斑块。孤立的深色单元需谨慎对待，因为一个不准确的质量会按固定图样改变若干相邻单元（第~\ref{sec:synthetic}~节）。图~\ref{fig:mapn}（d）中颜色最深处位于 $N=Z$ 附近的轻核，$N=Z$ 核的附加结合能在此进入滤波量。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig2_maps_neutron}
+\caption{采用 AME2026~\cite{AME2026b} 非外推质量计算的中子质量滤波器。（a）三点奇偶交错的双中子增量 $\Roes_n$。（b）双中子壳隙半差 $K_n$。（c）奇偶平均的交错增量 $\Ab_n$。（d）跨链奇偶交错对比量的变化 $C_n(Z,N)=C_{\Delta,n}(Z,N)-C_{\Delta,n}(Z,N-2)$。每行对应整数 $Z$。（a、d）单元中心位于 $x=N$，（b、c）位于 $x=N+1/2$（见第~\ref{sec:centres}~节）。例如，$x=90.5$ 处的 $K_n$ 比较 90 与 89 处的壳隙。虚线标出中子幻数（竖直）8、20、28、50、82、126 和至 82 为止的质子幻数（水平），其中竖直虚线在（b、c）中位于两列之间。图下方箭头指向 $N=60$ 和 90，即 Zr 和 Sm 附近形变开始处。红、蓝分别表示正、负值，浅黄色表示接近零。色标为反双曲正弦，100~keV 以下近似线性，以上近似对数，使小数值也清晰可见。（a）至（d）仅色标分别在 $\pm600$、$\pm1500$、$\pm400$ 和 $\pm400$~keV 处截断。灰色表示输入质量缺失或含外推值。}
+\label{fig:mapn}
+\end{figure*}
+
+\subsection{六个区域}
+图~\ref{fig:chains}在六个区域中各选取三条同位素链，沿第~\ref{sec:theory}~节的五个步骤加以追踪：
+$S_{2n}$、$\delta_{2n}$、$\Dthree_n$、$R_n$ 和 $\Roes_n$。图中各点仅使用非外推质量。
+
+除另有说明外，括号内数字表示按对角近似传播的标准不确定度，对应所列数值的末位。计算均值时，先合并共用质量的系数再传播不确定度。
+
+\paragraph{Ca、Ti、Cr（$N=28$、32、34）。}Ca 的 $S_{2n}$ 在 $N=28$、32 和 34 处下降，$\delta_{2n}$ 分别为 5723(2)、3824(12) 和 2460(250)~keV。Ti 和 Cr 在 $N=32$ 和 34 处的降幅较小。Ca 的 $\Dthree$ 在 $N=28$ 处达到峰值 2403.87(6)~keV，其中包含壳隙贡献。在 $N=29$、31 和 33 处，该量分别为 607.1(8)、595.4(10) 和 305(44)~keV，在 $N=32$ 子壳闭合处为 1406(22)~keV。在独立粒子极限下，单粒子能级间距对偶 $N$ 处三点指标的贡献为该间距的一半~\cite{Satula1998,Dobaczewski2001}。$R_n$ 和 $\Roes_n$ 在闭壳附近均出现数百 keV 量级的符号变化。$N=32$ 和 34 处的壳隙仅限于 Ca 附近的元素。通常的解释是，每增加一个 $f_{7/2}$ 质子，便吸引 $f_{5/2}$ 轨道上的中子并使该轨道下降，从而在 Ti 和 Cr 中重新填平壳隙~\cite{Otsuka2020}。
+
+\paragraph{Ni、Cu、Zn（$N=40$、50）。}$N=40$ 子壳在 Ni 中只给出 $\delta_{2n}$ 的一个不大的极大值。在 $N=32$--44 的每个中子数处，Cu 的中子奇偶交错均低于 Ni 和 Zn。Ni 与 Cu、Zn 与 Cu 的平均差分别为 276.3(12) 和 424.1(10)~keV（第~\ref{sec:pn}~节）。Zn 的 $\delta_{2n}$ 在 $N=50$ 处升至 3508(6)~keV。Cu 在 $Z=28$ 闭壳之外有一个质子，该质子吸引奇中子，使锯齿减小[图~\ref{fig:S35}(e)、(f)]。
+
+\paragraph{Zr、Mo、Ru（$N=56$、60）。}Zr 的 $\delta_{2n}$ 在 $N=56$ 和 57 处较大，而在 $N=59$ 处为负，对应于 $S_{2n}$ 跨越 $N=60$ 时的上升。根据 AME2026~\cite{AME2026b}，$N=59$ 处 Zr、Mo 和 Ru 的 $\delta_{2n}$ 分别为 $-864(23)$、$+115(9)$ 和 $+641(2)$~keV，括号内为对角近似下的标准不确定度。完整协方差传播给出 Zr 和 Ru 的标准不确定度分别为 22.6 和 1.3~keV，Mo 的协方差子矩阵不完整。Zr 的突增与形变起始相符，在 $N=59$ 处给出 $\Roes_n=787(11)$~keV（对角传播）。Mo 和 Ru 的转变较为平缓。简单地说，形成 $^{101}$Zr 的那一对中子本应比形成 $^{99}$Zr 的一对束缚得更弱，实际上却更紧，其差额来自原子核的形变。
+
+\paragraph{Sn、Sb、Te（$N=82$）。}在 $N=82$ 处，Sn、Sb 和 Te 的 $\delta_{2n}$ 分别为 6530(5)、6169(4) 和 5454(7)~keV。Sn 的 $\Dthree_n$ 在 $N=76$--81 和 $N=83$--86 两个区间内分别为 1.06--1.33 和 0.62--0.70~MeV。Sb 的相应范围为 0.82--1.20 和 0.29--0.57~MeV。在闭壳上方，Sb 的奇偶交错在三条链中最弱（第~\ref{sec:cores}~节）。三条链在 $N=76$--81 处的增量均为负。$N=82$ 上方较弱的交错已由壳模型计算重现~\cite{Coraggio2013}，在 $Z=50$ 附近最为明显。Ce 中两侧的奇 $N$ 数值 $862.5(22)$ 和 $872.9(19)$~keV 几乎相等。
+
+\paragraph{Sm、Gd、Dy（$N=90$）。}在 $N=89$ 处，三条链的 $\delta_{2n}$ 分别为 $-542.1(21)$、$-494.0(34)$ 和 $-246(8)$~keV。负值反映了形变起始附近 $S_{2n}$ 的上升。三条链在 $N=85$--89 处的 $\Roes_n$ 均为正。在 $N=89$ 处，增量分别为 272.5(14)、278(4) 和 188(5)~keV，在 $N=91$ 处则为 $-281.2(14)$、$-273.3(13)$ 和 $-258(7)$~keV。因此 $\Dthree_n$ 在转变前增大，随后减小。这一极大值并不需要更强的对关联。在 $N=89$ 处，奇核的两个邻核一个仍处于弱形变一侧，另一个已获得形变能，两者的平均能量较低，奇核因而显得束缚较弱。
+
+\paragraph{Pb、Bi、Po（$N=126$）。}在 $N=126$ 处，Pb、Bi 和 Po 的 $\delta_{2n}$ 分别为 4983.6(8)、4607(3) 和 4067.2(14)~keV。$N=114$--122 区间内的平均增量分别为 $-77.1(32)$、$-54.2(21)$ 和 $-77.1(29)$~keV。$N=129$--132 区间内的平均增量分别为 $27(7)$、$161(5)$ 和 $34.6(9)$~keV。Bi 的增量范围为 136--179~keV，而 Pb 和 Po 为 16--48~keV，表明 Bi 的恢复最强。其原因在于奇质子：它在 $N=127$ 处对交错的抑制最强，随着中子增加，这种抑制逐渐减弱（第~\ref{sec:cores}~节）。
+
+\paragraph{模型。}图~\ref{fig:chainmodels}针对每个区域的一条链，将 $\Dthree_n$ 和 $\Roes_n$ 与四个模型进行
+比较。所有模型都再现了壳闭合处的主要特征。在 Ca 中 $N=28$ 之后，
+它们预言的奇 $N$ 的 $\Dthree$ 值为 0.76--1.74~MeV，是测量值的 1.2 至 5.7 倍。在 Sb 中 $N=82$ 之后，它们高估了减弱后的奇偶交错。在 Gd 的形变起始处，$N=89$ 处的测量值
+$\Roes_n=278(4)$~keV 高于四个模型的预言（$-170$ 至 100~keV）。HFB-27 在 $N=82$ 和 $N=126$ 的
+下方和上方额外给出了 $\Roes_n$ 的大幅振荡，而数据中并没有这种振荡。
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.93\textwidth]{figC_chains}
+\caption{六个区域（列）中各三条同位素链，仅使用非外推质量：$S_{2n}$、$\delta_{2n}$、
+$\Dthree_n$、$R_n$ 和 $\Roes_n$（从上到下）。各链固定 $Z$，横轴为整数 $N$。前两行单位为 MeV，后三行单位为 keV，其中 $\Roes_n=(-1)^N R_n$。带数字的竖线：虚线为壳闭合 $N=28$、50、82 和 126；点划线为仅见于部分元素的壳隙 $N=32$（K--Ti）、34（Ca）、40（Ni）、56（Rb--Nb）和 98（Gd--Er）；点线为形变开始处 $N=60$ 和 90；双点划线为已提出但未获质量支持的壳隙 $N=100$（附录~\ref{app:three}）。 圆、方形和三角形按标题中同位素链的顺序排列。连线仅引导视线。 误差棒表示由质量方差对角项传播的一个标准不确定度，可能小于符号。 质量取自 AME2026~\cite{AME2026b}。水平实线为零线。}
+\label{fig:chains}
+\end{figure*}
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figC_models}
+\caption{每个区域一条链的 $\Dthree_n$（上）和 $\Roes_n$（下）：AME2026~\cite{AME2026b}（数据点）和四个模型
+（不同线型）。黑色细线连接相邻的 AME2026 数据点。各链固定 $Z$，横轴为整数 $N$。两行纵轴单位均为 keV，各图纵轴范围不同。 模型曲线表示预言中心值。 误差棒表示由质量方差对角项传播的一个标准不确定度，可能小于符号。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。带数字的竖线含义同图~\ref{fig:chains}。Zr 的 50 和 Gd 的 82 处虚线紧靠左边框。水平实线为零线。}
+\label{fig:chainmodels}
+\end{figure*}
+
+\section{跨越壳闭合的奇偶交错}\label{sec:closures}
+本节考察奇偶交错在闭壳附近是否减弱。简单的图像支持这一预期[图~\ref{fig:S35}(c)]：核子对通过在费米面附近的能级之间散射获得能量。在壳层中部，许多这样的能级是空的；紧邻闭壳时，能隙下方的能级几乎填满，上方的能级又相距很远，能量增益因此较小，交错应在闭壳两侧形成低谷。闭壳本身是例外，因为 $\Dthree(M)$ 包含壳隙的一半，在谷中形成一个峰。比较时须避免一个陷阱：闭壳两侧测量过的元素不同，元素之间的差别可能被误认为壳效应，因此两侧均采用同一组链。
+
+$\Roes$ 在四个相邻位置上的均值是 $\Dthree$ 的端点差。对于壳闭合 $M$ 上方的窗口 $M+3\ldots M+6$，有
+\begin{align}
+\tfrac14\sum_{N=M+3}^{M+6}\Roes(N)&=\tfrac14\big[\Dthree(M{+}6)+\Dthree(M{+}5)\nonumber\\
+&\qquad-\Dthree(M{+}2)-\Dthree(M{+}1)\big],
+\label{eq:telescope}
+\end{align}
+因此一条链内的四个值彼此相关。每条数据完整的链取四个值的均值，各链均值等权。主要比较采用与之镜像的窗口 $M-4\ldots M-1$，其端点为 $M-6$、$M-5$、$M-2$ 和 $M-1$ 处的 $\Dthree$。两个窗口均值之差严格等于
+\begin{align}
+\Delta\langle\Roes\rangle=\tfrac12\big[&\overline{\Delta}(-6,-5)+\overline{\Delta}(5,6)\nonumber\\
+&-\overline{\Delta}(-2,-1)-\overline{\Delta}(1,2)\big],
+\label{eq:valley}
+\end{align}
+其中 $\overline{\Delta}(i,j)$ 为 $\Dthree(M+i)$ 与 $\Dthree(M+j)$ 的均值。该值为正，表示距壳闭合一至两个中子处的奇偶交错小于距其五至六个中子处的奇偶交错。它度量壳闭合两侧低谷的深度，单凭这一量不能证明越过壳闭合后交错恢复。壳闭合处的 $\Dthree(M)$ 不进入任何窗口。另取 $M-5\ldots M-2$ 检验结果对下方窗口的敏感性。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figD6_closures}
+\caption{壳闭合附近的中子和质子奇偶交错。(a) 匹配链的平均三点指标 $\Dthree_n$ 随距壳闭合距离 $N-M$ 的变化，误差棒为均值的标准误。四条阴影带标出式~\eqref{eq:valley} 所用的内侧和外侧位置。仅绘出所有匹配链均有数据的点。(b) 镜像窗口的平均配对变化（实心），附 95\%（粗线）与联合（细线，七个壳闭合）$t$ 区间，以及每条链的数值（空心）。(c) 各壳闭合下方（空心）与上方（实心）$\Roes$ 的窗口均值，取本侧数据完整的所有链，附 95\%（粗线）与联合（细线，14 个窗口）$t$ 区间。彩色符号为同一组链的模型均值。窗口沿 $N$ 或 $Z$ 取 $M-5$ 至 $M-2$ 和 $M+3$ 至 $M+6$，虚线分隔中子与质子壳闭合。(d) $Z=82$ 下方窗口内每条同中子素链的四个质子奇偶交错增量及其均值，阴影带为 $N=102$--114。质量取自 AME2026~\cite{AME2026b}。模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。(b) 至 (d) 中水平实线为零线。(a) 中竖直虚线为壳闭合 $N=M$，(d) 中疏点线为 $N=104$，即 82--126 壳层的中点。}
+\label{fig:closures}
+\end{figure*}
+
+\paragraph{同链配对比较。} 表~\ref{tab:matched} 和图~\ref{fig:closures}b 比较两侧数据均完整的链。采用镜像窗口时，$N=50$、82 和 126 处的变化分别为 140、128 和 164~keV，联合区间分别为 $[55,226]$、$[69,187]$ 和 $[54,273]$~keV。在这三个壳闭合处，每条链的变化均为正。遍历各链数值的全部正负号组合，双侧 $p$ 值分别为 0.0039、0.0010 和 0.0039，已是 9、11 和 9 条链所能达到的最小值。$N=28$ 处七条链的变化介于 $-206$ 与 556~keV 之间，区间包含零。$Z=50$ 处五条同中子素链（$N=67$--71）给出 $-100$~keV，普通区间不含零，联合区间则包含零。$Z=28$ 处仅有三条链，不足以给出区间。
+
+\paragraph{低谷的形状。} 表~\ref{tab:levels} 分别列出两侧的贡献。在 $N=50$、82 和 126 处，壳闭合下方由外侧到内侧的下降分别占总变化的 58\%、72\% 和 84\%，其余来自上方的回升。三个壳闭合处的跨越行为不同。从下方内侧到上方内侧，平均 $\Dthree_n$ 在 $N=50$ 处下降 498~keV，在 $N=82$ 处下降 89~keV，而在 $N=126$ 处上升 175~keV。因此，两组内侧位置中较低的一组在 $N=50$ 和 82 处位于上方，在 $N=126$ 处位于下方（图~\ref{fig:closures}a）。
+
+\begin{table*}[tb]
+\centering\small
+\caption{跨壳闭合的同链配对比较。每组依次为两侧数据均完整的链数、配对变化均值（上方减下方，keV）、95\% Student $t$ 区间，以及对七个壳闭合的联合区间。上方均取 $M+3$ 至 $M+6$，下方分别从 $M-5$（备选）和 $M-4$（镜像）起连续取四个位置。链数少于四时以短横线表示。质量取自 AME2026~\cite{AME2026b}。}
+\label{tab:matched}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+壳闭合 & $n$ & 镜像 & 95\% & 联合 & $n$ & 备选 & 95\% & 联合\\
+\midrule
+$N=28$ & 7 & 126 & $[-98,351]$ & $[-241,493]$ & 6 & 223 & $[-42,488]$ & $[-228,675]$\\
+$N=50$ & 9 & 140 & $[85,196]$ & $[55,226]$ & 9 & 116 & $[48,184]$ & $[11,222]$\\
+$N=82$ & 11 & 128 & $[89,167]$ & $[69,187]$ & 10 & 80 & $[45,115]$ & $[27,134]$\\
+$N=126$ & 9 & 164 & $[93,234]$ & $[54,273]$ & 8 & 126 & $[59,193]$ & $[20,232]$\\
+$Z=28$ & 3 & 226 & --- & --- & 2 & 228 & --- & ---\\
+$Z=50$ & 5 & $-$100 & $[-183,-18]$ & $[-251,50]$ & 4 & $-$15 & $[-130,101]$ & $[-254,225]$\\
+$Z=82$ & 5 & 195 & $[173,216]$ & $[155,234]$ & 4 & 135 & $[70,199]$ & $[2,268]$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[tb]
+\centering\small
+\caption{表~\ref{tab:matched} 镜像比较所用各链在距壳闭合 $N-M$（或 $Z-M$）四组位置处的平均 $\Dthree$（keV）。“下降”和“回升”分别为壳闭合下方和上方外侧与内侧之差的一半，两者之和即式~\eqref{eq:valley} 的镜像变化。“跨越”为上方内侧减下方内侧。质量取自 AME2026~\cite{AME2026b}。}
+\label{tab:levels}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+壳闭合 & $n$ & $-6,-5$ & $-2,-1$ & $+1,+2$ & $+5,+6$ & 下降 & 回升 & 总和 & 跨越\\
+\midrule
+$N=28$ & 7 & 1487 & 1251 & 847 & 863 & 118 & 8 & 126 & $-$404\\
+$N=50$ & 9 & 1451 & 1287 & 789 & 906 & 82 & 59 & 140 & $-$498\\
+$N=82$ & 11 & 1076 & 892 & 803 & 876 & 92 & 37 & 128 & $-$89\\
+$N=126$ & 9 & 804 & 530 & 705 & 758 & 137 & 27 & 164 & 175\\
+$Z=28$ & 3 & 1540 & 1640 & 1269 & 1821 & $-$50 & 276 & 226 & $-$371\\
+$Z=50$ & 5 & 1087 & 1325 & 1164 & 1202 & $-$119 & 19 & $-$100 & $-$161\\
+$Z=82$ & 5 & 1034 & 897 & 885 & 1138 & 68 & 127 & 195 & $-$13\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{跨越壳闭合的差值。} 式~\eqref{eq:crossshell} 的 $T_n(M)=\Dthree_n(M+2)-\Dthree_n(M-2)$ 逐链检验同一不对称性（图~\ref{newendpoint}）。$N=50$ 处 17 条链的均值为 $-407$~keV $[-513,-300]$，$N=82$ 处 21 条链为 $-214$~keV $[-282,-145]$，$N=126$ 处 11 条链为 $+43$~keV $[-31,118]$。Sn 在 $M=82$ 处为 $-513.29(406)$~keV，Pb 在 $M=126$ 处为 $+4.52(83)$~keV。可见半幻链的奇偶交错跨越 $N=82$ 时明显下降，跨越 $N=126$ 时基本不变。$N=126$ 处五条偶 $Z$ 链的均值为 $+103$~keV $[34,171]$，六条奇 $Z$ 链为 $-6$~keV $[-137,125]$。奇 $Z$ 链的数值分布在 $-207$ 至 123~keV 之间，因而区间较宽。
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=.55\textwidth]{endpoint}
+\caption{60 条同位素链跨越中子闭壳 $M$ 的变化量 $T_n=\Delta_n^{(3)}(M+2)-\Delta_n^{(3)}(M-2)$。横轴以质子数 $Z$ 和元素符号标出各同位素链。各链采用 $N=M\pm1,M\pm2,M\pm3$，不含 $M$ 本身。各图纵轴单位为 keV，范围不同。（a）Ar 至 Ni，（b）Zn 至 Pd，（c）In 至 Tm，（d）Tl 至 Pa，依次对应 $M=28,50,82,126$，链数分别为 $n=11,17,21,11$。蓝圆和红方形分别为偶、奇 $Z$ 的 AME2026~\cite{AME2026a,AME2026b} 结果。实线和虚线分别连接相同质子数奇偶性的点。粗棒为对角近似的标准不确定度，灰色细棒为任意相关下的上界。空心正、倒三角分别为 LD5 和 LD9 及其拟合标准误，水平错开以便比较。部分误差棒小于符号。水平实线为 $T_n=0$，即壳闭合上下方的交错相等。带数字的竖线标出质子数：虚线为闭壳 $Z=20$、28、50 和 82，点划线为 $N=50$ 处的次壳层 $Z=40$（$^{90}$Zr）和 $N=82$ 处的 $Z=64$（$^{146}$Gd）。}
+\label{newendpoint}
+\end{figure*}
+
+\paragraph{各窗口的单独结果。} 图~\ref{fig:closures}c 和表~\ref{tab:closures} 给出全部 14{} 个窗口，每个窗口采用本侧数据完整的所有链。在 $N=50$、82 和 126 下方，均值的联合区间仍为负，说明 $\Dthree$ 在这些壳闭合前的最后几个同位素上减小（例如 $N=82$ 下方每增加两个中子变化 $-$62~keV）。$N=28$ 下方仅普通区间不含零。$N=50$、82 上方以及 $Z=28$、50、82 上方的均值为正（分别为 61、56、156、66\ 和 85~keV）。在 $N=28$ 和 $N=126$ 上方，以及 $Z=28$ 和 $Z=50$ 下方，区间包含零。所有壳闭合区域之外的 $\Roes$ 合格值，对中子平均为 $-$19~keV [$-$27, $-$9]，对质子平均为 17~keV [5, 28]。
+
+\paragraph{稳健性。}剔除任意一条链都不会使任何窗口均值越过零；变化最大的是 $N=28$ 下方的窗口：
+[$-$191, $-$110]~keV。将窗口平移一个位置，或改用两个或六个位置，
+$N=50$、82、126 下方以及 $N=50$、82、$Z=28$、50、82 上方每个窗口的符号均保持不变（表~\ref{tab:closrobust}）。
+旁观核子数为偶数和奇数的链在上述每个窗口中给出相同的符号；但其大小可能不同，例如
+在 $N=82$ 上方：偶 $Z$ 为 83~keV，奇 $Z$ 为 31~keV。
+
+\paragraph{$Z=82$ 下方的窗口。}有一个窗口的符号相反：在 $Z=82$ 下方，均值为正，
+58~keV [27, 88]，且在联合区间下仍为正。图~\ref{fig:closures}d
+给出了其背后的各条链。正的均值来自中子壳中部 $N=102$--114，该处各同中子素链均值的平均为
+90~keV，而其余链的平均为 $-$2~keV（共 7{} 条）；在该窗口内，Ir、Au
+以及（$N\ge106$ 时）Hg 处的增量为正，Pt 处的增量为负。形状共存现象~\cite{HeydeWood2011}以及缺中子 Hg 核中观测到的形状交错~\cite{Marsh2018}提示形变可能影响 $Z=82$ 附近的质子奇偶交错。仅凭质量差分无法分离该效应。该窗口也不如其他窗口稳健：向壳闭合方向移近一个
+位置（$Z=78$--81）时，其均值为 $-$25~keV。
+
+\paragraph{模型。}各模型仅部分再现了这一规律（图~\ref{fig:closures}c）。在 $N=28$、50、82 和 $Z=28$、50 上方，
+HFB-27 和 BSkG4 预测的壳闭合后上升大于观测值，最多可达观测值的五倍。总体而言，WS4 最为
+接近。FRDM-2012 在 $N=50$、82 和 126 上方不给出上升。
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.1pt}
+\caption{各壳闭合下方与上方 $\Roes$ 的链平衡均值（keV），基于具备全部四个值的 $n$ 条链，
+附普通 95\% 与联合（99.64\%）Student $t$ 区间。质量取自 AME2026~\cite{AME2026b}。}
+\label{tab:closures}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{下方，$M-5\ldots M-2$} & \multicolumn{4}{c}{上方，$M+3\ldots M+6$}\\
+壳闭合 & $n$ & 均值 & 95\% & 联合 & $n$ & 均值 & 95\% & 联合\\
+\midrule
+$N=28$ & 10 & $-$156 & $[-305,-7]$ & $[-414,102]$ & 12 & 42 & $[-13,97]$ & $[-51,135]$\\
+$N=50$ & 14 & $-$78 & $[-121,-34]$ & $[-148,-7]$ & 17 & 61 & $[48,74]$ & $[40,82]$\\
+$N=82$ & 15 & $-$62 & $[-84,-41]$ & $[-97,-27]$ & 19 & 56 & $[33,78]$ & $[19,92]$\\
+$N=126$ & 12 & $-$68 & $[-89,-46]$ & $[-103,-32]$ & 10 & 27 & $[-26,81]$ & $[-65,119]$\\
+$Z=28$ & 14 & $-$68 & $[-144,9]$ & $[-193,58]$ & 13 & 156 & $[94,218]$ & $[54,258]$\\
+$Z=50$ & 21 & $-$24 & $[-53,6]$ & $[-70,23]$ & 21 & 66 & $[36,96]$ & $[19,114]$\\
+$Z=82$ & 20 & 58 & $[27,88]$ & $[9,106]$ & 20 & 85 & $[57,113]$ & $[41,129]$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{1.8pt}
+\caption{壳闭合窗口的稳健性（keV）：链平衡均值、留一链均值的范围、沿远离壳闭合方向（外移）或朝向壳闭合方向（内移）
+平移一个位置的窗口、两个和六个位置的窗口，以及旁观核子数为偶数和奇数的链。短横线表示内移会进入紧邻
+壳闭合的排除位置。 质量取自 AME2026~\cite{AME2026b}。}
+\label{tab:closrobust}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+窗口 & 均值 & 留一 & 外移 & 内移 & 2 位 & 6 位 & 偶旁观 & 奇旁观\\
+\midrule
+$N=28$, 下方 & $-$156 & $-$191/$-$110 & $-$319 & $-$95 & $-$138 & $-$181 & $-$228 & $-$84\\
+$N=28$, 上方 & 42 & 24/53 & 60 & -- & 118 & 42 & 39 & 45\\
+$N=50$, 下方 & $-$78 & $-$91/$-$71 & $-$77 & $-$68 & $-$50 & $-$60 & $-$99 & $-$56\\
+$N=50$, 上方 & 61 & 59/65 & 58 & -- & 35 & 35 & 68 & 54\\
+$N=82$, 下方 & $-$62 & $-$68/$-$56 & $-$54 & $-$91 & $-$60 & $-$59 & $-$64 & $-$61\\
+$N=82$, 上方 & 56 & 51/61 & 81 & -- & 45 & 58 & 83 & 31\\
+$N=126$, 下方 & $-$68 & $-$75/$-$64 & $-$55 & $-$119 & $-$77 & $-$74 & $-$65 & $-$71\\
+$N=126$, 上方 & 27 & 12/41 & $-$7 & -- & 44 & 0 & 38 & 17\\
+$Z=28$, 下方 & $-$68 & $-$83/$-$48 & $-$353 & $-$26 & $-$125 & $-$183 & $-$22 & $-$114\\
+$Z=28$, 上方 & 156 & 140/166 & 128 & -- & 105 & 107 & 193 & 113\\
+$Z=50$, 下方 & $-$24 & $-$29/$-$18 & $-$26 & 2 & 64 & $-$7 & $-$27 & $-$19\\
+$Z=50$, 上方 & 66 & 59/72 & 72 & -- & 104 & 59 & 81 & 53\\
+$Z=82$, 下方 & 58 & 51/63 & 64 & $-$25 & 84 & 56 & 70 & 42\\
+$Z=82$, 上方 & 85 & 80/92 & 52 & -- & 105 & 62 & 90 & 80\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\paragraph{小结。} 凡能跨越 $N=50$、82 或 126 比较的链均呈现低谷。闭壳附近的交错比相距五至六个中子处平均小 12\%、13\% 和 21\%。这一减小大部分产生于最后几个中子填满壳层的过程中，与可用能级越来越少的预期一致。在闭壳上方六个中子以内，交错仅部分恢复。较弱的配对会产生这样的低谷，但 $\Dthree$ 还包含能级间距的贡献，因此仅凭质量不能证明这一成因（第~\ref{sec:discussion}~节）。
+
+\section{奇偶交错的奇偶性相关涨落}\label{sec:KA}
+本节考察质量面的不规则性出现在偶中子数还是奇中子数。偶 $N$ 核中所有中子均已配对，每一对分布在若干能级上，能量取决于这些能级的平均，在相邻同位素之间平滑变化。奇 $N$ 核中有一个中子占据单一能级，其能量取决于是哪一个能级，以及该能级如何随核的形状移动。因此预期不规则性主要出现在奇 $N$。滤波器本身不引入这种差别，因为除整体符号外，$\Roes$ 在两种奇偶性下的权重相同。
+
+\subsection{协方差、相关性与两种奇偶性}
+令 $E$ 和 $O$ 分别为一对相邻中子数中偶数中子数和奇数中子数处的 $\Roes$ 值。由
+式~\eqref{eq:K}和~\eqref{eq:Abar}可严格得到
+\begin{align}
+K=E-O,&\qquad \Ab=\tfrac12(E+O),\nonumber\\
+\mathrm{Cov}(K,\Ab)&=\tfrac12\left[\mathrm{Var}(E)-\mathrm{Var}(O)\right].
+\label{eq:paritycov}
+\end{align}
+这就是和差恒等式，对任意两个方差有限的变量均成立；无论 $E$ 与 $O$ 的协方差取何值，它都从式中
+消去。式~\eqref{eq:paritycov} 确定了协方差，从而确定了相关的符号，但并不确定其秩相关形式。Pearson 系数可由离散度和
+$\mathrm{Cov}(E,O)$ 严格得出：
+\begin{equation}
+\rho_P(K,\Ab)=\frac{\sigma_E^2-\sigma_O^2}{\sqrt{(\sigma_E^2+\sigma_O^2)^2-4\,\mathrm{Cov}(E,O)^2}}.
+\label{eq:pearsonKA}
+\end{equation}
+\paragraph{样本。} 一个相邻对的六个质量跨越 $N-3$ 至 $N+2$，其中 $N$ 为较小的中子数。取 $N-Z\geq4$ 时，每个输入核的中子数均大于质子数，因此任何一对都不包含 $N=Z$ 处的 Wigner 尖点。远离壳闭合的 1525{} 对中有 1480{} 对满足这一条件。增量最大的 20 对中有 14 对位于 $N-Z<4$，其中最大的是 $^{68}$As（$N=35$ 处为 1283~keV），因此这一条件对结果有影响。下文采用该样本，表~\ref{tab:parityall} 列出全部相邻对的相应结果。
+
+对这 1480{} 个相邻对，$\mathrm{Cov}(E,O)=4397$~keV$^2$（相关系数 0.34），
+式~\eqref{eq:pearsonKA} 与直接计算均给出 $\rho_P=-0.345$（95\% 区间
+[$-$0.47, $-$0.21]）；Spearman 相关系数为 $-$0.34。表~\ref{tab:parity}给出了各模型的
+相应量。因此，$K$ 与 $\Ab$ 的反相关正是 $\sigma_O>\sigma_E$ 这一陈述，下文分别分析奇、偶中子序列。
+
+在 AME2026 中，$\sigma_O/\sigma_E=1.40$，其 95\% 区间为 [1.23, 1.60]（对链重抽样）和
+[1.17, 1.61]（对链对重抽样）。中位数绝对偏差之比为 1.30。将 $N-Z$ 的下限从 3 提高到 10，比值仅在 1.39 与 1.42 之间变化［图~\ref{fig:paritysupp}(a)］。全部 1525 对给出 1.32 [1.08, 1.60]。1480 对中有 1355 对与下一对共享增量。每个增量只计一次，得到 1605 个值，比值为 1.39。按整条链随机交换奇偶标签，100\,000 次中没有一次达到观测比值（单侧 $p\leq1.0\times10^{-5}$）。按起始 $N$ 的奇偶性分组以避免组内重复使用增量，偶数和奇数组分别给出 1.39 和 1.42。两种奇偶性各至少有四个不同增量的 75 条链中，68 条满足 $\sigma_O>\sigma_E$（假定符号独立等概率，单侧符号检验 $p=5.8\times10^{-14}$）。共用校准误差可能导致链间相关。
+
+\paragraph{带符号的方差对比。}定义
+\begin{equation}
+D_{\rm OES}=\tfrac23\left(\sigma_O^2-\sigma_E^2\right),\qquad Q_{\rm OES}=\mathrm{sgn}(D_{\rm OES})\sqrt{|D_{\rm OES}|}.
+\label{eq:DQ}
+\end{equation}
+$D_{\rm OES}$ 是方差对比，$Q_{\rm OES}$ 是带符号的能量尺度；二者均不依赖任何模型假设。AME2026 给出
+$Q_{\rm OES}=77$~keV [58, 94]。自洽质量表给出更大的对比：$D_{\rm OES}$ 为数据的
+2.8{} 倍（HFB-27）和 2.0{} 倍（BSkG4）。WS4 给出负的对比，$Q_{\rm OES}=-71$~keV [$-$84, $-$57]，
+即层级反转；FRDM-2012 给出与零相容的对比（图~\ref{fig:parity}b）。反转或
+消失的对比表明某质量表未能再现测量到的层级；但并不表明该质量表
+不含奇中子涨落。
+
+\subsection{方差对比量的物理意义}
+\paragraph{参考面。}沿固定 $Z$ 的同位素链，将质量过剩写为
+\begin{equation}
+\ME(Z,N)=S_Z(N)+\eta_N\,q_n(Z,N),
+\label{eq:refsurf}
+\end{equation}
+其中 $\eta_N=\tfrac12[1-(-1)^N]$ 选出奇 $N$，$S_Z$ 是穿过该链偶 $N$ 成员的光滑质量面，
+$q_n$ 是奇中子相对于该面的额外能量。对于偶 $Z$，偶 $N$ 成员是偶--偶核。对于奇 $Z$，它们是奇 $A$ 核，因此
+$S_Z$ 包含奇质子的阻塞能，而 $q_n$ 除奇中子的能量外，还包含
+奇--奇核中奇质子与奇中子之间的剩余相互作用。于是
+\begin{align}
+\Roes(N_{\rm odd})&=q_n(N)-q_n(N-2)\nonumber\\
+&\quad-\tfrac12\left[\delta^2S_Z(N)-\delta^2S_Z(N-2)\right],\nonumber\\
+\Roes(N_{\rm even})&=\tfrac12\left[q_n(N+1)-q_n(N-3)\right]\nonumber\\
+&\quad+\tfrac12\left[\delta^2S_Z(N)-\delta^2S_Z(N-2)\right].
+\label{eq:qdecomp}
+\end{align}
+式~\eqref{eq:qdecomp} 中的曲率项符号相反。奇 $N$ 增量取奇中子序列上 $q_n$ 的一步变化，偶 $N$ 增量取相邻两步变化的平均值。若趋势为线性，两者的贡献相同。假设涨落部分平稳，方差为 $\gamma_0=s_q^2$，协方差为 $\gamma_j=\mathrm{Cov}[q_n(N),q_n(N-2j)]$，其中 $j=1,2$。若涨落与曲率相互独立，且其余贡献在两组样本中的方差相等，则方差之差为
+\begin{equation}
+\mathrm{Var}(O)-\mathrm{Var}(E)=\tfrac32\gamma_0-2\gamma_1+\tfrac12\gamma_2,
+\label{eq:gammas}
+\end{equation}
+从而 $s_q^2=(\sigma_O^2-\sigma_E^2)/(1.5-2\rho_1+0.5\rho_2)$，其中 $\rho_i=\gamma_i/\gamma_0$。
+
+\paragraph{数据排除相互独立的涨落。} 只有已知相邻奇核之间的相关，才能由式~\eqref{eq:gammas} 将该对比换算为涨落幅度 $s_q$。这一假设可以检验。若相继奇核的 $q_n$ 相互独立，且在奇 $N$ 增量中占主导，则相继两步 $q_n(N)-q_n(N-2)$ 以相反符号共用一个值，相关系数应为 $-\tfrac12$。图~\ref{fig:parity}c 显示，相隔两个中子的 $\Roes$ 之间，观测到的相关系数在奇 $N$ 处为 $-0.12$ [$-$0.22, $-$0.01]（711 对数值），在偶 $N$ 处为 $-0.05$ [$-$0.18, 0.09]（644 对）。奇 $N$ 的结果排除 $-\tfrac12$。相继增量几乎不相关，说明 $q_n$ 沿链的变化更接近随机游走，而不是围绕光滑曲线的独立散布。这表明奇中子能量在若干个同位素范围内连贯变化。式~\eqref{eq:qdecomp} 中 $S_Z$ 的曲率也有贡献，因此该检验约束的是两者之和。WS4 和 FRDM-2012 在奇 $N$ 处给出 $-0.39$ 和 $-0.42$，更接近独立散布；HFB-27 给出 $-0.30$，BSkG4 给出 $-0.08$。
+
+由于涨落幅度取决于这一相关，本文仅将 $Q_{\rm OES}$ 用作对比的带符号度量。表~\ref{tab:sens} 列出在若干假定相关下由该对比推得的 $s_q$。对所有质量表采用同一定义，因此与模型的比较不依赖于这一选择。
+
+\paragraph{测量噪声与不确定度截断。}传播得到的测量方差在偶数和奇数 $N$ 处的平均值分别为
+955~keV$^2$ 和 1704~keV$^2$，与 $\sigma_E^2$ 和 $\sigma_O^2$ 相比很小。扣除该方差后得到
+$\sigma_O/\sigma_E=1.41$ 和 $Q_{\rm OES}=73$~keV。将相邻对限制为其中每个质量的已知精度均在
+100、50、20、10 或 5~keV 以内者，分别给出 $\sigma_O/\sigma_E=1.42$、1.43、1.48、1.55{} 和 1.51{}
+（图~\ref{fig:parity}d）。最后一项包含 353{} 个相邻对，区间为 [1.28, 1.73]。若不限制 $N-Z$，同一精度上限给出 1.14 [0.77, 1.70]，因为 $N=Z$ 附近少数很大的增量主导了偶 $N$ 的离散度。
+
+\paragraph{关于其起源的两项检验。} 偶 $Z$ 链和奇 $Z$ 链均存在这一对比。比值在偶 $Z$ 链中为
+1.46 [1.20, 1.72]，在奇 $Z$ 链中为 1.35 [1.10, 1.63]，中位数绝对偏差之比分别为 1.37 和 1.19。若采用全部相邻对，标准差之比为 1.05 和 1.68，两者的差异来自 $N=Z$ 附近的少数增量。对于奇 $N$，根据 NUBASE2026~\cite{NUBASE2026} 中 $N-2$ 与 $N$ 两核的基态 $J^\pi$ 是否改变进行分组。发生改变组与未改变组的离散度之比在两类链中的置信区间均包含 1，估计值分别为 1.17\ [0.90, 1.56]（$p=0.16$，偶 $Z$ 链）
+和 0.94\ [0.78, 1.17]（$p=0.66$，奇 $Z$ 链）。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figE6_parity}
+\caption{远离壳闭合处按奇偶性区分的奇偶交错增量。(a) $N-Z\geq4$ 的相邻对在偶 $N$（$\sigma_E$）和奇 $N$（$\sigma_O$）处的标准差（实心，keV），细线连至全部相邻对的结果（空心）。虚线为恒定的 $Q_{\rm OES}$（keV），实线表示两者相等。(b) 式~\eqref{eq:DQ} 的带符号对比 $Q_{\rm OES}$ 及 95\% 区间，负值表示 $\sigma_O<\sigma_E$，阴影带为 AME2026 的区间。(c) 同一条链中相隔两个中子的 $\Roes$ 之间的相关系数，空心和实心分别为偶 $N$ 和奇 $N$。虚线标出 $-\tfrac12$，即奇中子能量相互独立时奇 $N$ 处的预期值。(d) 六个输入质量的最大标准不确定度不超过所示上限（keV）时的 $\sigma_O/\sigma_E$，实心为 $N-Z\geq4$，空心为全部相邻对，数字为 $N-Z\geq4$ 的对数。(b) 和 (c) 均取 $N-Z\geq4$。所有区间均为整链自助法的 95\% 区间。质量取自 AME2026~\cite{AME2026b}。模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。自助法区间不必对称。水平实线在 (b) 和 (c) 中为零线，在 (d) 中表示离散相等，即 $\sigma_O/\sigma_E=1$。}
+\label{fig:parity}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{远离壳闭合且 $N-Z\geq4$ 的 1480\ 个相邻对中 $\Roes$ 在偶数（$E$）与奇数（$O$）$N$ 处的离散度、$E$ 与 $O$ 的协方差、
+直接计算及由式~\eqref{eq:pearsonKA} 得到的 $K$ 与 $\Ab$ 的 Pearson 相关系数、Spearman
+相关系数，以及式~\eqref{eq:DQ} 的带符号对比。质量取自 AME2026~\cite{AME2026b}。模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:parity}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+质量表 & $\sigma_E$ & $\sigma_O$ & $\sigma_O/\sigma_E$ [95\%] & $\mathrm{Cov}(E,O)$ & $\rho_P(K,\Ab)$ & $\rho_P^{\rm calc}$ & $\rho_S(K,\Ab)$ & $D_{\rm OES}$ & $Q_{\rm OES}$ [95\%]\\
+ & keV & keV & & $10^3$keV$^2$ & & & & $10^3$keV$^2$ & keV\\
+\midrule
+AME2026 & 95 & 134 & 1.40 [1.23, 1.60] & 4.4 & $-$0.345 & $-$0.345 & $-$0.34 & 5.9 & 77 [58, 94]\\
+WS4 & 117 & 78 & 0.67 [0.56, 0.77] & $-$0.9 & 0.388 & 0.388 & 0.45 & $-$5.0 & $-$71 [$-$84, $-$57]\\
+HFB-27 & 178 & 237 & 1.33 [1.25, 1.42] & 20.1 & $-$0.312 & $-$0.312 & $-$0.35 & 16.3 & 128 [114, 139]\\
+FRDM-2012 & 131 & 134 & 1.03 [0.92, 1.15] & 1.9 & $-$0.028 & $-$0.028 & $-$0.02 & 0.7 & 26 [$-$45, 57]\\
+BSkG4 & 108 & 172 & 1.59 [1.52, 1.66] & 10.6 & $-$0.506 & $-$0.506 & $-$0.43 & 11.9 & 109 [100, 118]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{小结。} 奇 $N$ 处交错的变化比偶 $N$ 处更不规则，标准差之比为 1.40。这种不规则性并非在相邻同位素之间随机出现，而是在若干同位素范围内缓慢漂移，正如奇中子的能级及其环境逐渐变化时所预期的那样。基态自旋的改变并未带来可测出的更大跳变。仅描述平均对关联强度的质量模型会遗漏质量面的这一部分。
+
+\section{奇质子抑制与质子--中子关联}\label{sec:pn}
+本节考察单个未配对质子对中子奇偶交错的影响。奇中子没有配对伙伴，因而损失能量。若质子数也为奇数，两个未配对核子相互吸引，可收回部分损失[图~\ref{fig:S35}(e)、(f)]。奇 $Z$ 链的中子锯齿因此应小于相邻两条偶 $Z$ 链。$C_{\Delta,n}$ 直接度量这一差别，奇 $Z$ 处为负表示锯齿减小。
+
+$C_\Delta$ 是质量面的混合差分（式~\eqref{eq:CDmixed}）。利用最后一个质子与最后一个中子之间的单位步长经验
+相互作用 $V_{1p1n}(Z,N)=-[\ME(Z,N)-\ME(Z,N{-}1)-\ME(Z{-}1,N)+\ME(Z{-}1,N{-}1)]$，它可写为
+\begin{equation}
+C_{\Delta,n}(Z,N)=\tfrac{(-1)^N}{4}\,\nabla^+_Z\nabla^+_N V_{1p1n}(Z,N),
+\label{eq:CDV1}
+\end{equation}
+即单位步长相互作用的混合差分。Cheng 等人~\cite{Cheng2015} 研究了该相互作用的奇偶交错。奇质子可通过奇奇核的额外结合改变中子奇偶交错，已有全局拟合考虑了
+这一效应~\cite{Vogel1984,Hove2013}。以下在整个核素图范围内量化这一效应，并检验其可能成因。
+
+\paragraph{符号。} $C_{\Delta,n}$ 有 99.6\% 为负（统计范围为全部 1006{} 个奇 $Z$ 合格值；均值为
+$-$308~keV）。表~\ref{tab:exceptions} 列出了 4{} 个例外。$^{15}$F 位于质子滴线之外。
+$^{182,183,184}$Tl 位于 $Z=82$ 下方的中子壳中部，即第~\ref{sec:closures}~节所述的形状共存区；
+它们的差分模板包含低位同质异能态，而对于 $^{184}$Tl，NUBASE2026 给出的一个 $(7^+)$ 态位于所采用的 $2^-$ 基态\emph{下方}
+$50\pm30$~keV 处，因此基态指认直接影响结果。BSkG4 对全部三个 Tl 同位素给出正值，HFB-27 对其中两个给出接近零的值，
+而 WS4 和 FRDM-2012 给出 $-200$ 至
+$-290$~keV。
+
+\paragraph{与 $\delta V_{pn}$ 的关联。} 由于 $C_{\Delta,n}$ 的符号随 $Z$ 的奇偶性而变，它与 $\delta V_{pn}$ 的
+合并秩相关几乎相互抵消：$\rho=0.006$（基于 1857{} 个共同位置）。在每个
+奇偶性类别内部，相关都很强（图~\ref{fig:pn}a，表~\ref{tab:pn}）：$\rho=0.70$ 和 $0.68$（偶 $Z$），以及
+$-$0.68{} 和 $-$0.68{}（奇 $Z$）。采用奇偶性对齐的符号 $(-1)^ZC_{\Delta,n}$ 时，$\rho=0.69$；给定 $A$ 时
+偏相关为 0.29{}，给定 $A$ 和 $I$ 时为 0.37{}。
+
+\paragraph{零假设质量面。} 表~\ref{tab:null} 和图~\ref{fig:pn}b 将这两个滤波器应用于相同位置上的合成质量面。
+100~keV 的白噪声不产生关联（$|\rho|\le0.04$），因此相互重叠的权重核本身不会造成这种关联。液滴项、
+标准对关联项、示意性的壳项和 Wigner 项仅在约一半的情形下于奇 $Z$ 处给出负的
+$C_{\Delta,n}$。在所检验的各个单项中，只有奇--奇核的额外结合使 $C_{\Delta,n}$
+在奇 $Z$ 处处处为负（100\%），因为它降低奇 $Z$ 链的中子奇偶交错，而使偶 $Z$
+近邻保持不变。五项之和既再现了符号，也在每个类别内再现了接近 1 的秩相关：$A$ 和 $I$ 的两个光滑函数
+几乎完全秩相关，而仅去除秩的线性趋势的偏相关仍达 0.72{}。因此，奇偶性类别内部的关联本身并不能证明，
+在奇--奇结合与 $\delta V_{pn}$ 随质量的光滑标度之外，还存在局域的微观联系。数据所
+确立的是符号：正如奇--奇结合项所预言的，中子奇偶交错在奇 $Z$ 核中几乎处处减弱；
+而由式~\eqref{eq:CDV1}，这一减弱是单位步长质子--中子相互作用的混合差分。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figF6_pn}
+\caption{（a）1857\ 个共同合格位置上 $C_{\Delta,n}$ 对 $\delta V_{pn}$ 的分布，按 $Z$ 的奇偶性（颜色）和 $N$ 的奇偶性
+（标记）分类，并给出各类别的 Spearman 相关系数；两轴单位均为 keV，横轴为对数刻度，纵轴为线性刻度。所有数据点均按实际计算值绘制。（b）奇 $Z$ 处负 $C_{\Delta,n}$ 所占比例、$(-1)^Z C_{\Delta,n}$ 与 $\delta V_{pn}$ 的 Spearman 相关系数以及给定 $A=N+Z$ 和 $I=(N-Z)/A$ 时的偏秩相关，分别针对数据和在相同位置上计算的合成质量面。 （a）中蓝、橙分别表示偶、奇 $Z$，圆和方形分别表示偶、奇 $N$，点为中心值。（b）中黑色柱为所占比例，蓝色柱为相关系数，橙色柱为偏相关系数，点线为符号无偏向时的预期比例 0.5。实线为零线。 质量取自 AME2026~\cite{AME2026b}。}
+\label{fig:pn}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{$C_{\Delta,n}>0$ 的奇 $Z$ 值（keV）：数值及对角不确定度、不依赖相关性的不确定度上界、$N-Z$、
+基态 $J^\pi$、差分模板中各核素低于 300~keV 的态（激发能，单位 keV，取自 NUBASE2026~\cite{NUBASE2026}），以及
+模型值。 质量取自 AME2026~\cite{AME2026b}。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:exceptions}
+\begin{tabular}{lrrrlp{4.6cm}rrrr}
+\toprule
+核素 & $C_{\Delta,n}$ & $\sigma_{\max}$ & $N-Z$ & $J^\pi$ & 差分模板中 300 keV 以下的态 & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+$^{15}$F & 93(31) & 63 & $-$3 & 1/2$^{+}$ & 无 & -- & -- & -- & --\\
+$^{182}$Tl & 71(18) & 49 & 20 & (4$^{-}$) & \mbox{$^{181}$Hg~210}; \mbox{$^{182}$Tl~50}; \mbox{$^{183}$Pb~89} & $-$251 & $-$12 & $-$285 & 74\\
+$^{183}$Tl & 70(16) & 45 & 21 & 1/2$^{+}$ & \mbox{$^{181}$Hg~210}; \mbox{$^{183}$Hg~201}; \mbox{$^{182}$Tl~50}; \mbox{$^{184}$Tl~$-$50}; \mbox{$^{183}$Pb~89}; \mbox{$^{185}$Pb~70} & $-$199 & 4 & $-$288 & 57\\
+$^{184}$Tl & 48(18) & 47 & 22 & 2$^{-}$ & \mbox{$^{183}$Hg~201}; \mbox{$^{184}$Tl~$-$50}; \mbox{$^{185}$Pb~70} & $-$206 & $-$118 & $-$230 & 23\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize
+\caption{按奇偶性类别给出的 $C_{\Delta,n}$ 与 $\delta V_{pn}$ 的 Spearman 相关系数。 质量取自 AME2026~\cite{AME2026b}。}
+\label{tab:pn}
+\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+\toprule
+类别 & $n$ & $\rho_S(C_{\Delta,n},\delta V_{pn})$ & 偏相关（给定 $A$）\\
+\midrule
+偶 $Z$、偶 $N$ & 462 & +0.70 & +0.33\\
+偶 $Z$、奇 $N$ & 469 & +0.68 & +0.22\\
+奇 $Z$、偶 $N$ & 465 & $-$0.68 & $-$0.22\\
+奇 $Z$、奇 $N$ & 461 & $-$0.68 & $-$0.37\\
+合并 & 1857 & +0.006 & --\\
+合并，$(-1)^Z C_{\Delta,n}$ & 1857 & +0.69 & +0.29\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\caption{数据及相同位置上合成质量面的 $C_{\Delta,n}$：奇 $Z$ 处负值所占百分比、其均值、
+与 $\delta V_{pn}$ 的奇偶性对齐秩相关系数，以及给定 $A$ 和
+$I$ 时的偏相关。 质量取自 AME2026~\cite{AME2026b}。}
+\label{tab:null}
+\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{lrrrr}
+\toprule
+质量面 & 奇 $Z$ 为负 (\%) & 均值 (keV) & $\rho$ 对齐 & $\rho\,|\,A,I$\\
+\midrule
+AME2026 数据 & 99.6 & $-$308 & 0.69 & 0.37\\
+白噪声，100 keV & 50.1 & 0 & 0.00 & 0.00\\
+液滴 & 51.1 & 0 & 0.00 & 0.00\\
+对能，$\pm12/\sqrt{A}$~MeV & 51.1 & 0 & $-$1.00 & $-$1.00\\
+壳（Myers--Swiatecki） & 54.9 & 0 & $-$0.02 & $-$0.02\\
+Wigner，$47|N-Z|/A$~MeV & 50.3 & $-$34 & 0.15 & 0.30\\
+奇奇结合，$20/A$~MeV & 100.0 & $-$214 & 0.08 & $-$0.78\\
+五项之和 & 100.0 & $-$248 & 1.00 & 0.72\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\paragraph{小结。} 1006 例中除 4 例外，奇质子均使中子奇偶交错减小，平均减小 308~keV。对 $Z\geq20$、$N-Z\geq4$ 的奇 $N$ 核，减小量的中位数为相邻链交错的 24\%。奇奇核的附加结合能解释了其符号。与 $\delta V_{pn}$ 的相关对此结论帮助不大，因为两者在较重的核中都变小，其原因与局域结构无关。
+
+\section{$^{132}$Sn 和 $^{208}$Pb 附近的局域结构}\label{sec:cores}
+紧邻双幻核芯之外的核最便于研究质子与中子之间的吸引。在 $^{134}$Sb 和 $^{210}$Bi 中，一个质子和一个中子在近乎惰性的核芯外运动，质量因此几乎不受干扰地反映单个质子--中子对的能量。每增加一个中子，图像便复杂一分，因为新加入的中子之间也会配对。
+
+图~\ref{fig:oddproton} 追踪了 $^{56}$Ni、$^{132}$Sn 和 $^{208}$Pb 的奇 $Z$ 近邻核的 $C_{\Delta,n}$，
+并给出各模型及其残差。在 $^{132}$Sn 和 $^{208}$Pb 之外多一个中子处，Sb 和 Bi 的对比达到
+约 $-400$~keV，随后恢复。$^{132}$Sn 之外中子奇偶交错的减弱及其对 $Z$ 的依赖，
+已在 JYFLTRAP 测得的质量中观察到~\cite{Hakala2012}。TITAN 测得 $^{137}$Sb 和 $^{138}$Sb 的质量过剩分别为 $-60037(20)$ 和 $-54379(68)$~keV（文献~\cite{Simpson2026} 表~I）。滤波计算采用这两个核的 AME2026 评价质量，未将该实验值作为独立输入重复计入。仅凭质量表无法确定评估采用了哪些 TITAN 输入。Sb 链 $N=85$ 处，$^{136}$Sn 对 $C$ 的对角方差贡献为 $(29.156/4)^2/(10.614)^2=47\%$。在 $N=86$ 处，$^{138}$Sb 的贡献为 $(67.068/2)^2/(37.383)^2=80\%$。这两个输入在 AME2020 中均为外推值。在 $^{56}$Ni 附近，Cu 的对比在 $N=29$ 处最深，此处 $^{58}$Cu 满足
+$N=Z$；Co 的对比在 $N=27$ 处最深（$^{54}$Co，同样满足 $N=Z$）：Wigner 能量参与其中，这些值不应与
+Sb 和 Bi 直接比较。
+
+图~\ref{fig:oddproton}可分别检验模型对局域极小值位置及其深度的预言。对于 $N=83$ 的 Sb，HFB-27 给出 $+440.0$~keV，而 AME2026 给出 $-396.8(38)$~keV。对于 $N=127$ 的 Bi，同一模型正确预言了符号，但极小值更深（$-1015.0$~keV，AME2026 值为 $-415.1(10)$~keV）。上述不确定度按质量协方差矩阵的对角元传播。
+
+\paragraph{组态。} 评价的基态自旋和宇称~\cite{NUBASE2026} 为壳模型解释提供约束。
+$^{133}$Sn（$7/2^-$）和 $^{133}$Sb（$7/2^+$）的基态分别与 $\nu f_{7/2}$ 和 $\pi g_{7/2}$ 单粒子态相符，
+$^{209}$Pb（$9/2^+$）和 $^{209}$Bi（$9/2^-$）的基态分别与 $\nu g_{9/2}$ 和 $\pi h_{9/2}$ 态相符；
+$^{134}$Sb（暂定 $0^-$）和 $^{210}$Bi（$1^-$）的奇--奇基态分别与下列组态的多重态成员相符，即 $\pi g_{7/2}\nu f_{7/2}$ 和 $\pi h_{9/2}\nu g_{9/2}$
+多重态。$N=N_c+1$ 处的深极小恰好对应于核芯之外的这些首个奇--奇核，
+其中核芯外的单个质子--中子对贡献了其相互作用能；$-C_{\Delta,n}$ 度量的是
+中子奇偶交错相应的减弱。随着中子增加，对比逐渐恢复，这与该对能量随新增中子之间
+对关联的发展而被稀释的图像一致；定量描述则需要壳模型
+计算。
+
+\paragraph{对质量相关性的敏感性。} 图~\ref{fig:oddproton} 的 60 个 AME2026 对比量中，只有 10 个具备完整的 AMDC 协方差子矩阵。为便于比较，各链均显示相同的两种不确定度指标。例如，$^{134}$Sb 的 $C_{\Delta,n}=-396.77$~keV，对角近似下的标准不确定度为 3.85~keV，上界为 9.29~keV。该界由 $|\mathrm{Cov}(m_i,m_j)|\leq\sigma_i\sigma_j$ 导出，用于检验结果对未知相关性的敏感性，中心值保持不变。
+
+\paragraph{闭壳后的恢复。} 增量 $C$ 表示中子数增加两个单位时 $C_{\Delta,n}$ 的变化（表~\ref{tab:sbbi}）。传播不确定度前须合并共用质量的权重并消去相抵项。对 $N=130$ 的 Bi，对角近似给出 $C=136(6)$~keV，且 $C/\sigma_{\max}=13.5$。对 $N=85$ 和 86 的 Sb，相应增量分别为 $53(11)$ 和 $115(37)$~keV。增量与对角标准不确定度之比分别为 5.0 和 3.1，而保守比值 $C/\sigma_{\max}$ 分别为 2.0 和 1.7。因此，Sb 链恢复的证据比 Bi 链更依赖于未知的质量相关性。
+
+\paragraph{模型。} WS4 是全局最优的模型（第~\ref{sec:models}~节），但它低估了两个
+核芯之后的恢复：对全部六个核，其 $C$ 值比数据低 47--145~keV，因此几乎不给出恢复。HFB-27
+对 Sb 预言了错误的符号，对 $^{212,213}$Bi 给出的值则约大五倍。FRDM-2012 和 BSkG4 对 Sb 与数据的偏差在
+30--90~keV 以内，但它们对 Bi 的残差达到 $-137$~keV（FRDM-2012，$^{212}$Bi）和 $-152$~keV（BSkG4，
+$^{215}$Bi）。因此，局域滤波器揭示了被
+全局排序所掩盖的失效。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figG6_odd_proton}
+\caption{$^{56}$Ni、$^{132}$Sn 和 $^{208}$Pb 附近的中子奇偶交错对比量 $C_{\Delta,n}$。横坐标为整数差 $N-N_c$，竖直点线表示零点。从左到右依次为 $(Z_c,N_c)=(28,28),(50,82),(82,126)$。各图纵轴单位均为 keV。上排为质子数分别为 $Z_c-1$（空心方块）和 $Z_c+1$（实心圆）的 AME2026~\cite{AME2026b} 数据，其中 $Z_c$ 为核芯质子数。误差棒表示将非对角协方差置零后传播得到的标准不确定度。中排比较 $Z_c+1$ 链与四种模型的预言，下排给出模型值减去 AME2026 值的残差。阴影半宽 $\sigma_{\max}=\sum_i |w_i|\sigma_i$ 为任意允许的质量相关性下传播标准不确定度的上界。上、中两排阴影以 AME2026 值为中心，下排以零为中心。阴影不对应特定置信水平。各图纵轴刻度不同。 细连线仅引导视线。模型残差为正表示高估带符号的对比量。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。 三组同位素链依次为 Co 和 Cu、In 和 Sb、Tl 和 Bi。水平实线为零线。}
+\label{fig:oddproton}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{$^{132}$Sn 和 $^{208}$Pb 之后奇质子对比的同奇偶性变化 $C$（keV），并给出对角
+不确定度 $\sigma$、不依赖相关性的不确定度上界 $\sigma_{\max}$ 以及模型残差。 质量取自 AME2026~\cite{AME2026b}。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:sbbi}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & & & & & & \multicolumn{4}{c}{模型 $-$ AME2026}\\
+核素 & $C$ & $\sigma$ & $\sigma_{\max}$ & $C/\sigma$ & $C/\sigma_{\max}$ & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+$^{136}$Sb & 53 & 11 & 26 & 5.0 & 2.0 & $-$57 & $-$571 & 65 & 90\\
+$^{137}$Sb & 115 & 37 & 67 & 3.1 & 1.7 & $-$107 & $-$488 & $-$30 & $-$41\\
+$^{212}$Bi & 125 & 2 & 4 & 72.6 & 31.2 & $-$123 & 604 & $-$137 & $-$58\\
+$^{213}$Bi & 136 & 6 & 10 & 22.9 & 13.5 & $-$143 & 476 & $-$84 & $-$11\\
+$^{214}$Bi & 155 & 12 & 21 & 12.9 & 7.5 & $-$145 & $-$87 & $-$23 & $-$83\\
+$^{215}$Bi & 104 & 15 & 29 & 6.7 & 3.6 & $-$47 & $-$127 & 29 & $-$152\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\paragraph{小结。} 在核芯外多一个中子处，与相邻偶 $Z$ 链相比，奇质子使 Sb 的中子奇偶交错减小 58\%，使 Bi 减小 61\%，属于核素图上最大的比例之列。随着中子增加，该效应逐渐减弱。这一恢复在 Bi 中已确切证实，在 Sb 中则取决于尚未公布的质量相关性。四个模型在极小值的深度和恢复程度上与数据不符，彼此之间也不一致。
+
+\section{模型的全局与分区表现}\label{sec:models}
+本节考察质量模型对相邻核之间差别的描述能力。质量误差小的模型仍可能给不出局域结构，反之亦然。若模型误差在相邻核中几乎相同，则在滤波量中相消；若误差在相邻核之间跳变，则保留在滤波量中。质量均方根误差与滤波评分因此检验的是不同的性质。
+
+\paragraph{全局评分。} 图~\ref{fig:compare}c 和表~\ref{tab:skill} 在每个滤波器上比较了四个模型，
+所用为每个模型均覆盖的全部合格值。对于已确立的指标，以零为基准的评分较高
+（$S_0=0.90$--$0.98$），但这反映的是它们较大的均值（例如 $1065$~keV，对应 $\Delta^{(3)}$）。
+以样本均值为基准时，$S_\mu(\Delta^{(3)})=0.78$（WS4）、
+$0.68$（FRDM-2012）、$0.47$（BSkG4）和 $0.35$（HFB-27）。对于 $\Roes$，两种基准预言接近。WS4 给出 $S_\mu=0.59$（95\% 区间为 $[0.51,0.65]$）和 $S_0=0.60$ ($[0.52,0.66]$)。HFB-27 给出 $S_\mu=-0.32$（$[-0.64,-0.10]$），即均方误差比以样本均值为预言时高 32\%。WS4 的 $S_\mu$ 在
+10\ 个滤波器上最高（共 10\ 个滤波器），HFB-27 则在 9\ 个滤波器上最低；只有对 $C_\Delta$，HFB-27 与 BSkG4 的次序互换。在
+全部十个滤波器均有定义的 1676{} 个位置上，WS4 同样在每个滤波器上最优。
+
+\paragraph{模型差异的统计显著性。} 在相同的链上进行成对重抽样，差值
+$\Delta S_\mu=S_\mu^{\rm WS4}-S_\mu^{m}$ 在全部 30 个单项 95\% 区间中的下限均为正
+（表~\ref{tab:dskill}）；最小的下限 0.03{} 出现在与 FRDM-2012 的比较中。这十个滤波器共用质量且
+在代数上相互关联，因此这 30 项比较相互关联，区间未作多重校正；它们显示的是在
+对质量面不同加权下的同一排序。
+
+\paragraph{分区评分。} 表~\ref{tab:regional} 将五个滤波器按质量区域划分。WS4 并非处处最优：
+有 8{} 个单元（共 25{} 个）由其他模型更优，即 $A=150$ 以上的 $\Dthree$ 由 FRDM-2012 更优，
+$A=100$--150 的 $\Roes$ 由 BSkG4 更优。在 $A=150$--200 区域，$\Roes$ 的最高 $S_\mu$ 为 $-0.01$，四个模型的均方误差均高于以区域均值为预言的结果。
+
+\paragraph{不同评价的覆盖范围。} 在四种模型均有预测的 AME2026 非外推质量中，有 203 个在 NUBASE2016中缺失或为外推值，按 NUBASE2020筛选则得到 145 个。该条件无法确定最初的测量日期，也无法排除样本与模型拟合数据重叠。WS4 和 HFB-27 采用与 AME2012 对应的 2353 个质量进行标定~\cite{WS4,HFB27}。FRDM-2012 采用 AME2003 拟合~\cite{FRDM2012}。BSkG4 沿用 BSkG3 拟合方案，并报告了相对于 AME2020 中 2457 个质量的残差~\cite{BSkG4}。因此较早的覆盖子集可能与 BSkG4 的标定样本重叠。此比较检验质量预测，检验滤波预测还需核对每个输入质量。在这两个集合上，均方根误差分别为 WS4 439{}、BSkG4 673{}、HFB-27 715{} 和 FRDM-2012
+750~keV，以及 WS4 498{}、BSkG4 616{}、HFB-27 720{} 和 FRDM-2012 741~keV
+（表~\ref{tab:predict}）。WS4 在两个子集上的质量均方根误差均最小，尽管其误差增大了 1.4--1.6 倍；BSkG4 在全部
+测量质量上排名最后，而在新质量上排名第二。
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{四个模型共同覆盖的核素上的模型表现。对每个滤波器，$n$ 为符合筛选条件的 AME2026~\cite{AME2026b} 滤波值个数，SD 为其标准差（keV）。各模型分别列出以样本均值为基准的评分 $S_\mu$ 和均方根误差（keV）。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:skill}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+滤波器 & $n$ & 标准差 & \multicolumn{2}{c}{WS4} & \multicolumn{2}{c}{HFB-27} & \multicolumn{2}{c}{FRDM-2012} & \multicolumn{2}{c}{BSkG4}\\
+ & &  & $S_\mu$ & RMSE & $S_\mu$ & RMSE & $S_\mu$ & RMSE & $S_\mu$ & RMSE\\
+\midrule
+$\Delta^{(3)}$ & 2340 & 463 & 0.78 & 218 & 0.35 & 374 & 0.68 & 260 & 0.47 & 336\\
+$\Delta^{(4)}$ & 2230 & 385 & 0.72 & 205 & 0.20 & 345 & 0.61 & 241 & 0.31 & 320\\
+$\Delta^{(5)}$ & 2125 & 370 & 0.72 & 197 & 0.23 & 324 & 0.62 & 229 & 0.30 & 310\\
+$\delta_{2n}$ & 2154 & 1433 & 0.93 & 387 & 0.81 & 620 & 0.84 & 567 & 0.84 & 575\\
+$\delta V_{pn}$ & 2048 & 335 & 0.96 & 69 & 0.89 & 111 & 0.91 & 103 & 0.90 & 107\\
+\midrule
+$\Roes$ & 2135 & 318 & 0.59 & 203 & $-$0.32 & 366 & 0.38 & 249 & 0.12 & 298\\
+$K$ & 2024 & 445 & 0.73 & 233 & 0.23 & 390 & 0.54 & 303 & 0.40 & 343\\
+$\Ab$ & 2024 & 230 & 0.48 & 166 & $-$0.75 & 304 & 0.27 & 197 & $-$0.10 & 241\\
+$\Goes$ & 1832 & 377 & 0.57 & 248 & $-$0.32 & 433 & 0.35 & 303 & 0.07 & 364\\
+$C_\Delta$ & 1952 & 381 & 0.80 & 169 & 0.21 & 340 & 0.69 & 214 & 0.11 & 360\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{配对差 $\Delta S_\mu=S_\mu^{\rm WS4}-S_\mu^{m}$ 及其 95\% 链自助抽样区间。 质量取自 AME2026~\cite{AME2026b}。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:dskill}
+\begin{tabular}{lrrr}
+\toprule
+滤波器 & WS4 $-$ HFB-27 & WS4 $-$ FRDM-2012 & WS4 $-$ BSkG4\\
+\midrule
+$\Delta^{(3)}$ & 0.43 [0.35, 0.52] & 0.10 [0.06, 0.14] & 0.31 [0.20, 0.45]\\
+$\Delta^{(4)}$ & 0.52 [0.42, 0.65] & 0.11 [0.06, 0.17] & 0.41 [0.26, 0.63]\\
+$\Delta^{(5)}$ & 0.49 [0.38, 0.61] & 0.10 [0.05, 0.16] & 0.42 [0.24, 0.65]\\
+$\delta_{2n}$ & 0.11 [0.09, 0.15] & 0.08 [0.06, 0.11] & 0.09 [0.06, 0.12]\\
+$\delta V_{pn}$ & 0.07 [0.05, 0.08] & 0.05 [0.03, 0.07] & 0.06 [0.04, 0.08]\\
+$\Roes$ & 0.91 [0.69, 1.21] & 0.21 [0.14, 0.28] & 0.47 [0.26, 0.79]\\
+$K$ & 0.49 [0.37, 0.67] & 0.19 [0.13, 0.24] & 0.32 [0.18, 0.52]\\
+$\Ab$ & 1.22 [0.89, 1.67] & 0.21 [0.12, 0.32] & 0.58 [0.32, 0.94]\\
+$G_{\rm OES}$ & 0.89 [0.63, 1.23] & 0.21 [0.13, 0.30] & 0.50 [0.25, 0.84]\\
+$C_\Delta$ & 0.60 [0.47, 0.75] & 0.12 [0.06, 0.17] & 0.70 [0.62, 0.81]\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{各质量区域的模型评分 $S_\mu$ 以相应滤波器在该区域的均值为基准。每行最高分用粗体标出。 质量取自 AME2026~\cite{AME2026b}。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:regional}
+\begin{tabular}{llrrrrr}
+\toprule
+滤波器 & $A$ & $n$ & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+$\Delta^{(3)}$ & 0--60 & 314 & \textbf{0.81} & 0.23 & 0.57 & 0.34\\
+$\Delta^{(3)}$ & 60--100 & 408 & \textbf{0.70} & 0.25 & 0.67 & 0.17\\
+$\Delta^{(3)}$ & 100--150 & 604 & \textbf{0.63} & 0.05 & 0.57 & 0.35\\
+$\Delta^{(3)}$ & 150--200 & 594 & 0.47 & 0.00 & \textbf{0.49} & 0.45\\
+$\Delta^{(3)}$ & 200-- & 420 & 0.53 & $-$0.65 & \textbf{0.55} & 0.14\\
+$\delta_{2n}$ & 0--60 & 277 & \textbf{0.91} & 0.68 & 0.74 & 0.69\\
+$\delta_{2n}$ & 60--100 & 377 & \textbf{0.87} & 0.76 & 0.67 & 0.80\\
+$\delta_{2n}$ & 100--150 & 566 & 0.87 & 0.70 & 0.78 & \textbf{0.89}\\
+$\delta_{2n}$ & 150--200 & 558 & \textbf{0.57} & 0.06 & 0.48 & 0.40\\
+$\delta_{2n}$ & 200-- & 376 & 0.83 & 0.70 & \textbf{0.86} & 0.56\\
+$\delta V_{pn}$ & 0--60 & 250 & \textbf{0.91} & 0.78 & 0.80 & 0.73\\
+$\delta V_{pn}$ & 60--100 & 356 & \textbf{0.85} & 0.63 & 0.62 & 0.75\\
+$\delta V_{pn}$ & 100--150 & 536 & \textbf{0.54} & $-$0.12 & 0.02 & 0.44\\
+$\delta V_{pn}$ & 150--200 & 544 & 0.54 & 0.06 & 0.48 & \textbf{0.59}\\
+$\delta V_{pn}$ & 200-- & 362 & \textbf{0.69} & $-$0.45 & 0.30 & 0.35\\
+$\Roes$ & 0--60 & 269 & \textbf{0.61} & $-$0.57 & 0.31 & $-$0.18\\
+$\Roes$ & 60--100 & 372 & \textbf{0.56} & 0.11 & 0.40 & 0.28\\
+$\Roes$ & 100--150 & 561 & 0.70 & 0.00 & 0.56 & \textbf{0.75}\\
+$\Roes$ & 150--200 & 552 & \textbf{$-$0.01} & $-$1.90 & $-$0.17 & $-$0.48\\
+$\Roes$ & 200-- & 381 & \textbf{0.52} & $-$0.35 & 0.51 & $-$0.15\\
+$C_\Delta$ & 0--60 & 261 & \textbf{0.84} & 0.36 & 0.58 & 0.19\\
+$C_\Delta$ & 60--100 & 358 & 0.72 & 0.22 & \textbf{0.74} & 0.08\\
+$C_\Delta$ & 100--150 & 531 & \textbf{0.88} & 0.11 & 0.85 & 0.08\\
+$C_\Delta$ & 150--200 & 504 & \textbf{0.81} & $-$0.09 & 0.77 & $-$0.05\\
+$C_\Delta$ & 200-- & 298 & 0.72 & $-$0.76 & \textbf{0.74} & $-$0.17\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{在所有质量表均覆盖的全部测量质量上，以及相对 NUBASE2016 和 NUBASE2020新增覆盖的质量上的质量 rms（keV）~\cite{Audi2017,Kondev2021}。 质量取自 AME2026~\cite{AME2026b}。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:predict}
+\begin{tabular}{lrrrrr}
+\toprule
+质量 & $n$ & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+全部测量值 & 2591 & 307 & 532 & 613 & 632\\
+相对 2016 年新增 & 203 & 439 & 715 & 750 & 673\\
+相对 2020 年新增 & 145 & 498 & 720 & 741 & 616\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\paragraph{小结。} 无论对质量还是对全部十个滤波量，WS4 总体上最准确。即便如此，它在某些特定之处仍不成功，例如奇偶性对比以及双幻核芯之外的恢复。对 $A=150$--200 的双中子增量，没有模型优于其平均值。质量误差小并不保证局域结构正确。
+
+\section{AME2026 的更新与精密测量的优先事项}\label{sec:editions}
+新的质量以两种方式改变图像：取代外推值，这可使滤波值移动数百 keV；减小不确定度，这决定微小的结构是否真实。本节考察三个实例：Pt、Au 和 Ba 的近期测量，$N=90$ 附近的核区，以及从 AME2020 到 AME2026 成为纯实验值的全部滤波值。
+
+\subsection{近期精密质量测量的灵敏度}
+Pt 和 Au 的储存环测量~\cite{FreireFernandez2026} 以及涉及 Ba 的 JYFLTRAP 和 TITAN 测量~\cite{RauschBa,YehBa} 探测不同区域的质量面。给定替换向量 $\delta\mathbf m$，滤波值的精确变化为 $\delta\mathbf F=W\delta\mathbf m$，其中 $W$ 每行给出合并后的质量权重。图~\ref{fig:recent} 逐项比较各次测量与AME2026 评价值。GSI 的五项输入取自文献~\cite{FreireFernandez2026} 补充表~3，采用中性原子的质量过剩及拟合与系统不确定度的合成值。JYFLTRAP 的六个质量与 TITAN 的七项交叉核对数据分别取自两项研究的表~I~\cite{RauschBa,YehBa}。每次替换均保留 AME2026 的其余条目。计算滤波变化时，未变输入相消，参考方差为
+\begin{equation}
+ u^2_{\rm ref}(\delta F)=\sum_{i\in S}w_i^2(u_{i,\rm new}^2+u_{i,\rm AME}^2).
+\end{equation}
+其中 $S$ 为被替换的质量集合，$u_{i,\rm new}$ 和 $u_{i,\rm AME}$ 分别为新测量和 AME2026 评价值的标准不确定度。该对角近似忽略数据集内部及数据集之间的相关性。TITAN 七项质量差绝对值均小于相应不确定度平方和开方的 0.50 倍。仅凭数值相符无法确定评估是否采用这些数据。
+
+对偶数 $N$，单中子壳隙定义为 $\Delta_{1n}(N)\equiv S_n(N)-S_n(N+1)=2\Dthree_n(N)$。在 $^{205}$Au 的 $N=126$ 处，代入 GSI 数据后，$\Delta_{1n}$ 从 3047(29) 升至 3127(29)~keV，$\Roes_n$ 从 879(15) 升至 909(15)~keV。两者均只含非外推输入。$^{204}$Au 在前者中的系数为一，在后者中为零。双中子壳能隙还需要外推的 $^{207}$Au 质量。
+
+AME2026 中 $^{204}$Pt 基态的质量过剩为 $-18139.544(9688)$~keV。评价~\cite{AME2026a,AME2026b} 采用了实验组向评价者提供的更新测量结果。七月预印本~\cite{FreireFernandez2026} 给出 $-18023.27(692)$~keV，代入后 $S_{2n}$ 从 11590(27) 降至 11474(26)~keV。预印本质量过剩减去评价值得 $+116.27$~keV，若假定两者独立，合成标准不确定度为 11.91~keV。由于交叉协方差未知，该比较仅检验结果对输入选择的敏感性。预印本还列出了初步估计，其对 $^{205,206}$Pt 和 $^{207}$Au 的外推值分别比 AME2026 外推值高 180、150 和 250~keV。这些外推值差异不属于五项直接测量的替换。
+
+代入 JYFLTRAP 的 $^{146\text{--}151}$Ba 质量后，$x=N+1/2=90.5$ 处的 $K$ 从 $-192(8)$ 变为 $-170(8)$~keV。WS4 和 HFB-27 再现了形变起始附近的负号，FRDM-2012 和 BSkG4 则给出正值。代入新质量后，$K$ 从 $x=91.5$ 处的 $-109(5)$~keV 变为 $x=92.5$ 处的 $+19(4)$~keV，符号在这两个中点之间改变。在 $x=93.5$ 处，六个输入均来自 JYFLTRAP，$K$ 从 15(12) 升至 56(8)~keV。代入这六个质量后，$^{146}$Ba 的 $\Dthree_n$ 从 957(4) 升至 981(4)~keV。
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.88\textwidth]{figJ7_recent}
+\caption{替换输入质量的影响。（a）实测质量过剩减去 AME2026~\cite{AME2026b} 评价值。红色为 GSI 的 Pt 和 Au（文献~\cite{FreireFernandez2026} 补充材料表~3），蓝色为 JYFLTRAP 的 Ba（文献~\cite{RauschBa} 表~I），绿色空心符号为 TITAN 的 Cs 和 Ba（文献~\cite{YehBa} 表~I）。因相关性未知，不确定度平方和的平方根仅作参考。TITAN 数据仅用于核对。（b）GSI 替换前（灰色）后（橙色）Pt（圆）和 Au（方形）的中子奇偶交错增量。空心符号涉及外推质量。（c）至（f）由非外推质量得到的 Ba 交错量 $\Dthree_n$、增量 $\Roes_n$、壳隙差的一半 $K$ 和奇偶平均值 $\Ab$。菱形、黑圆和橙色方形分别为 AME2020~\cite{Wang2021}、AME2026 和以 JYFLTRAP 数据替换后的 AME2026。上图给出 WS4、FRDM-2012 和 BSkG4，下图以独立的 keV 标度给出 HFB-27~\cite{WS4,HFB27,FRDM2012,BSkG4}，并在实际横坐标上重复橙色数据点。（b）至（f）误差棒为按对角近似传播的一个标准不确定度。水平错开符号以免重叠。各图纵轴单位均为 keV。横轴在（a）中标出核素，在（b）至（d）中为整数 $N$，在（e、f）中为相邻残差的中点 $x=N+1/2$。竖线在（b）中标出壳闭合 $N=126$（虚线），在（c）至（f）中标出形变开始处 $N=90$（点线），在（e、f）中位于 89.5 和 90.5 之间。水平实线为零线。}
+\label{fig:recent}
+\end{figure*}
+\subsection{$N=90$ 附近双中子壳隙的演化}
+
+在 $N=88$ 与 92 之间，稀土核由弱形变转为强形变。在此过程中加入的每一对中子除通常的结合能外还获得形变能，$S_{2n}$ 因而下降变缓甚至上升，$\delta_{2n}$ 经过极小值。该极小值在 $K$ 中表现为先负后正，与闭壳相反。
+
+图~\ref{fig:K90} 将钡同位素链与相邻同位素链进行比较。为统一质量输入，各图均采用图~\ref{fig:recent} 中替换前的 AME2026 数据。在 $N+1/2=90.5$ 处，从 Xe 到 Pr（$54\leq Z\leq59$），$K$ 均为负值；从 Nd 到 Dy（$60\leq Z\leq66$），$K$ 均为正值。其中，Ba 和 Sm 的 $K$ 分别为 $-191.6(84)$~keV 和 $+280.3(15)$~keV。由式~(\ref{eq:Kdelta}) 可知，$K$ 的符号给出 $\delta_{2n}$ 的变化方向，其绝对值为壳隙变化量绝对值的一半。
+
+图~\ref{fig:K90}（c）中虚线右侧紧邻的一列比较 $N=89$ 和 90 处的壳隙。Pr 与 Nd 之间的符号变化指的是中心值。Pr 的 $K=-47(22)$~keV，因此变号位置的确定性低于 Ba 与 Sm 之间的差异。在 Ba 中，$\delta_{2n}$ 从 $801(15)$ 降至 $417.7(69)$~keV。尽管 $K$ 为负，壳隙仍为正。
+
+沿 Sm 同位素链，$\delta_{2n}$ 从 $N=88$ 时的 $4.8(22)$~keV 降至 $N=89$ 时的 $-542.1(21)$~keV，随后在 $N=90$ 时回升至 $18.4(22)$~keV。该局域极小值对应于相邻两点 $K(89.5)=-273.4(15)$~keV 和 $K(90.5)=+280.3(15)$~keV。两式中 $\delta_{2n}(89)$ 的系数符号相反，因此这两个数值描述同一极小值的两侧。上述不确定度均采用对角近似。计入 AMDC 协方差后，Sm 的这两个标准不确定度分别降至 0.45 和 0.75~keV。Ba 在 $x=90.5$ 处缺少完整的协方差。
+
+将虚线两侧的相邻两列相加，可消去奇中子数核的壳隙。在固定 $Z$ 下，
+\begin{equation}
+ 2[K(89.5)+K(90.5)]=\delta_{2n}(90)-\delta_{2n}(88).
+\label{eq:Kpair}
+\end{equation}
+等式右边比较两个偶中子数核的壳隙。该差值在 Sm 中为 $+13.7(39)$~keV，在 Ba、Nd 和 Gd 中分别为 $-417(19)$、$-394.3(74)$ 和 $+226.2(70)$~keV。尽管 Nd 在 90.5 处为正值，壳隙的回升仅抵消了此前的部分下降。Sm 的壳隙回到接近原值的位置，而 Gd 的壳隙则超过原值。仅凭 $K(90.5)$ 为正无法区分这三种情况。计算上述对角近似下的不确定度时，先按系数 $(-1,3,-3,1)$ 合并 $N=86,88,90,92$ 处的质量过剩。若假定图中两点相互独立，就会错误地保留共同的奇中子数壳隙对方差的贡献。
+
+图~\ref{fig:K90}（c）的 130 个格点中，44 个具备完整的 AMDC 协方差。其 $u_c/u_d$ 的中位数为 0.903，范围为 0.078 至 1.056。仅 Sm、Eu、Gd 和 Dy 在 89.5 与 90.5 两列均具备完整协方差。式~\eqref{eq:Kpair} 消去奇中子数核的质量后，还可对 Nd、Pm 和 Tb 的偶中子数壳隙差进行完整的协方差传播（表~\ref{tab:paircov}）。
+
+Sm 从 $N=89$ 到 90 的壳隙回升幅度为 $560.5$~keV。相比之下，计入完整协方差后，两个偶中子数核的壳隙差为 $13.7(17)$~keV。非对角项对方差的贡献为 $-11.93$~keV$^2$，使总方差降至 $3.03$~keV$^2$。其中贡献最大的是 $^{150}$Sm 和 $^{152}$Sm，两者的协方差 $0.528$~keV$^2$ 乘以系数 $2(3)(-3)=-18$。因此标准不确定度从 3.87 降至 1.74~keV。Dy 的降幅则不足 1\%。相邻两个 $K$ 值的相关系数在 Eu 中为 $-0.85$，在 Dy 中为 $+0.31$。
+
+对于协方差不完整的链，以 $a$ 表示 AMDC 已覆盖质量的加权和的标准不确定度，将其与其余各质量的贡献组成长度序列 $\ell=(a,|w_j|u_j,\ldots)$。由三角不等式及反三角不等式，任何半正定补全下的 $u_c$ 均介于 $\max(0,2\max\ell-\sum\ell)$ 和 $\sum\ell$ 之间。Ba 的不确定度上限为 24.86~keV，远小于壳隙下降幅度 416.52~keV。Xe 的不确定度上限则超过变化量的绝对值，因而壳隙下降的显著性对未知相关性敏感。
+
+\begin{table}[tb]
+\caption{壳隙变化 $\mathcal{D}=\delta_{2n}(90)-\delta_{2n}(88)$ 及标准不确定度，单位为 keV。$u_d$ 使用质量表的对角误差，$u_c$ 使用完整 AMDC 子矩阵。缺少完整矩阵时，末列给出标准不确定度的上下限。 质量取自 AME2026~\cite{AME2026a,AME2026b}。}
+\label{tab:paircov}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrc}
+\toprule
+元素 & $\mathcal{D}$ & $u_d$ & $u_c$ & $u_c/u_d$ & $[u_{\min},u_{\max}]$\\
+\midrule
+Xe & $-40.530$ & 30.19 & --- & --- & $[0.00,50.58]$\\
+Cs & $-303.980$ & 37.55 & --- & --- & $[28.22,44.98]$\\
+Ba & $-416.518$ & 18.88 & --- & --- & $[11.26,24.86]$\\
+La & $-549.544$ & 35.68 & --- & --- & $[17.33,50.66]$\\
+Ce & $-175.433$ & 45.13 & --- & --- & $[42.29,47.80]$\\
+Pr & $-417.278$ & 11.87 & --- & --- & $[0.00,19.62]$\\
+Nd & $-394.284$ & 7.42 & 6.49 & 0.874 & ---\\
+Pm & $+363.682$ & 8.10 & 7.83 & 0.967 & ---\\
+Sm & $+13.655$ & 3.87 & 1.74 & 0.450 & ---\\
+Eu & $+766.032$ & 5.38 & 3.81 & 0.707 & ---\\
+Gd & $+226.237$ & 7.01 & 6.04 & 0.862 & ---\\
+Tb & $+684.913$ & 12.66 & 12.17 & 0.961 & ---\\
+Dy & $+117.469$ & 22.95 & 22.74 & 0.991 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sm 的 $\delta_{2n}(89)$ 为负，意味着 $S_{2n}(91)$ 大于 $S_{2n}(89)$。当新加入的一对中子通过集体关联获得额外结合能时，通常随中子数下降的双中子分离能可能转而上升。若每增加一对中子所获得的额外结合能近似恒定，则主要表现为 $S_{2n}$ 整体平移，难以在 $K$ 中产生同等幅度的信号。因此，图中极值位置随质子数的移动反映了每对中子带来的结合能增益的变化。相比之下，尽管理论预言丰中子 Ba 核的形状会发生演化，实验给出的 $S_{2n}$ 仍单调下降，且从 $N=93$ 起下降更快~\cite{RauschBa}。要判定内禀形状是否改变，还需激发能和电四极跃迁强度等独立证据。
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.95\textwidth]{K90}
+\caption{$N=90$ 附近双中子壳隙的局域变化，包括 Xe 至 Dy（$Z=54$--66）的 13 条同位素链。$K(x)=[\delta_{2n}(N)-\delta_{2n}(N-1)]/2$，横坐标 $x=N+1/2$ 为两个相邻残差的中点。$K$ 为正表示壳隙从 $N-1$ 到 $N$ 增大。（a）柱状图。（b）每条链一条脊线，Ba 和 Sm 填色。（c）核素图投影。130 个彩色格点各跨一个中子间隔，使用六个非外推 AME2026 质量~\cite{AME2026b}，最突出的位置已框出，名称列于右侧同一高度。（d）局域峰或谷，即 $K(x)$ 减去 $K(x-2)$ 与 $K(x+2)$ 的平均值，绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。（e）Ba 和（f）Sm 在 AME2026（圆）、AME2020~\cite{Wang2021}（方形）和四个模型中的数值，误差棒长于符号时方形略向右移。（g）、（h）模型减 AME2026，灰带为实验不确定度。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 118、275、217 和 170~keV。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。$x=90$ 处的点线标出形变开始处，分隔中心位于 89.5 和 90.5 的格点。误差棒为由对角质量方差得到的一个标准不确定度，可能小于符号。}
+\label{fig:K90}
+\end{figure*}
+
+\subsection{跨版评价的变化}
+\paragraph{筛查。} 1632 个滤波值所需的质量在两版中均有列出。每个滤波值在 AME2020~\cite{Wang2021} 中至少涉及一个外推质量，在 AME2026~\cite{AME2026b} 中仅涉及非外推质量
+（图~\ref{fig:screen}a）。其中 47{} 个（2.88\%）满足 $|z_{\rm sys}|>2$，少于单位正态分布的 4.55\%，
+而 $z_{\rm sys}$ 的样本标准差为 0.81。跨版正协方差会减小差值的方差，可能是分布变窄的原因之一。在更高阈值下，9{} 个值
+（0.55\%）满足 $|z_{\rm sys}|>3$，而预期为 0.27\%。一个修订后的质量会改变多个滤波器值，因此
+每个滤波值均可追溯到对其变化起主导作用的输入质量（表~\ref{tab:revisions}，图~\ref{fig:screen}b）。在 $|z_{\rm sys}|=3$ 以外的 9{}
+个值来自 4{} 项修订：$^{30}$Ar 以及
+$^{243}$Np 基态的新增非外推质量（AME2020 曾由系统学对其进行估计），以及 $^{67}$Fe 和 $^{145}$Tb 的修订质量。对于 $^{67}$Fe，AME2026 未采用 $^{67}$Fe 与 $^{84}$Kr 的频率比数据（文献~\cite{AME2026a} 表 I 中标记为 B）。两版评价均保留暂定的 $1/2^-$ 基态指认。对于
+$^{145}$Tb，$(3/2^+)$ 同质异能态的激发能评价值也发生了变化~\cite{Kondev2021,NUBASE2026}。在 $|z_{\rm sys}|=2$ 以外的 47{} 个值
+主要来自 12 个输入质量的变化。两版共享输入且缺少跨版协方差，无法据此确定不确定度标定是否准确。
+
+\paragraph{候选。} 仅 $^{68}$Co 的 $\Ab_p$ 和 $^{80}$Y 的 $C_\Delta$ 满足后续判据（表~\ref{tab:cands}，图~\ref{fig:screen}c）。两者的 AME2026 值均位于 AME2020 估计值与四个模型预言之间。对于 $^{80}$Y，$+210.9$~keV 的变化几乎全部来自九个输入质量中的三个，即 $^{80}$Zr（$+101.0$~keV）、$^{79}$Y（$+92.8$~keV）和 $^{81}$Zr（$+16.0$~keV），见表~\ref{tab:y80} 和图~\ref{fig:S11}。其中仅 $^{80}$Zr 在 AME2020 中为外推值 $-54760(300)$~keV，占 AME2020 中 $C_\Delta$ 方差的 60\%。本文统一采用 AME2026 的 $-54355.860(1490)$~keV。这一例子说明一个新质量如何取代外推值，而它能否作为候选取决于与模型的比较。$^{68}$As 的 $C_n$ 相对 AME2020 和四个模型的偏差同号，但 $z_{\rm sys}=1.996$ 低于阈值。$^{68}$As 和 $^{80}$Y 均满足 $N-Z=2$。对于 $^{68}$As，这并不能确立同位旋标量
+对关联的贡献：仅一个类 Wigner 项 $w|N-Z|$ 就会给出 $C_n=\pm w$（在 $N-Z=2$ 处），因为此时 $C$ 的权重核
+触及 $N=Z$。$^{80}$Y 的 $C_\Delta$ 权重核对这样的项没有响应。鉴于共检验了 1632{} 个值，该列表是
+探索性的：它是测量与计算的优先事项清单，而非新物理的证据。
+
+\paragraph{所需精度。} 当 $S_{2n}$ 下降 50~keV 时，$\delta_{2n}$ 和 $\Roes$ 对应的上限分别为 10.2 和 4.0~keV。单个质量偏移 20 或 100~keV 时，单个质量偏移一行的上限分别乘以 0.4 或 2。未知协方差限制了 Sb 和 Tl 的比较。对 $^{68}$Co、$^{68}$As、$^{80}$Y 及其近邻核，10--20~keV 仅为实验规划的参考量级。各候选核均需根据实际输入不确定度和相关性单独传播误差。
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figI6_screen}
+\caption{（a）在 AME2020~\cite{Wang2021} 中至少涉及一个外推质量而在 AME2026~\cite{AME2026b} 中均无外推质量的 1632 个滤波值的 $z_{\rm sys}$ 分布。计数轴在（a）中为对数刻度，在（b）中为线性刻度。括号内为标准正态分布的预期数。曲线仅覆盖预期数至少为一的区间。（b）按主导质量统计 $|z_{\rm sys}|>2$ 的个数，并标出质量过剩变化（AME2026 减去 AME2020，keV）。蓝色表示新增非外推质量，灰色表示修订质量，黑色为超过 3 的部分。（c）相对 AME2020（菱形）和四个模型~\cite{WS4,HFB27,FRDM2012,BSkG4} 的标准化偏差。$\pm2$ 处的点线为筛选阈值，仅适用于 $z_{\rm sys}$。仅 $^{68}$Co 和 $^{80}$Y 满足判据。核素标记给出整数 $(Z,N)$。例如 $^{68}$Co 的 $(27,41)$ 对应 $Z+1/2=27.5$ 处的 $\Ab_p$。阴影所示的 $^{68}$As 满足 $z_{\rm sys}=1.996<2$。（a）中实线为按总个数归一的标准正态分布，（c）中实线为零线。}
+\label{fig:screen}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\caption{对 $|z_{\rm sys}|>2$ 的滤波值变化起主导作用的输入质量。$n_2$ 和 $n_3$ 分别为超过阈值 2 和 3 的个数。质量过剩之差 $\Delta\ME$（AME2026 减 AME2020）以及输入质量的标准不确定度 $u_{20}$（AME2020）和 $u_{26}$（AME2026）均以 keV 为单位~\cite{Wang2021,AME2026b}。星号表示 AME2020 外推质量。基态自旋和宇称取自 NUBASE2020 和 NUBASE2026~\cite{Kondev2021,NUBASE2026}，符号 \# 表示系统学估计。}
+\label{tab:revisions}
+\begin{tabular}{lrrrrrcc}
+\toprule
+核素 & $n_2$ & $n_3$ & $\Delta\ME$ & $u_{20}$ & $u_{26}$ & $J^\pi$ (NUBASE2020) & $J^\pi$ (NUBASE2026)\\
+\midrule
+$^{67}$Fe & 9 & 3 & $-306.4$ & 3.82 & 9.78 & \textrm{(1/2-)} & \textrm{(1/2-)}\\
+$^{243}$Np$^*$ & 3 & 3 & $+108.3$ & 32.00 & 10.01 & \textrm{5/2+\#} & \textrm{5/2(-\#)}\\
+$^{145}$Tb & 3 & 2 & $+518.8$ & 110.90 & 27.95 & \textrm{(11/2-)} & \textrm{(11/2-)}\\
+$^{30}$Ar$^*$ & 1 & 1 & $-892.5$ & 179.00 & 80.91 & \textrm{0+} & \textrm{0+}\\
+$^{60}$Ga$^*$ & 7 & 0 & $-425.3$ & 200.00 & 12.91 & \textrm{(2+)} & \textrm{(2+)}\\
+$^{38}$Sc$^*$ & 5 & 0 & $-407.1$ & 200.00 & 14.01 & \textrm{2-\#} & \textrm{2-\#}\\
+$^{80}$Zr$^*$ & 5 & 0 & $+404.1$ & 300.00 & 1.49 & \textrm{0+} & \textrm{0+}\\
+$^{205}$Au$^*$ & 4 & 0 & $-499.5$ & 200.00 & 13.97 & \textrm{3/2+\#} & \textrm{3/2+\#}\\
+$^{74}$Ni$^*$ & 3 & 0 & $+252.0$ & 200.00 & 2.77 & \textrm{0+} & \textrm{0+}\\
+$^{71}$Kr & 3 & 0 & $+271.2$ & 128.77 & 24.03 & \textrm{(5/2)-} & \textrm{(1/2)-}\\
+$^{77}$Y$^*$ & 2 & 0 & $-468.8$ & 203.00 & 3.82 & \textrm{5/2+\#} & \textrm{5/2+\#}\\
+$^{79}$Y & 2 & 0 & $-185.6$ & 80.11 & 0.42 & \textrm{5/2+\#} & \textrm{5/2+\#}\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{$^{68}$Co 和 $^{80}$Y 满足判据。图~\ref{fig:screen}c 阴影区的 $^{68}$As 仅供比较。末列表示五个偏差是否同号。根据式~\eqref{eq:CDmixed}，$^{80}$Y 的中子与质子对比量相等，故只列一次。 质量取自 AME2020~\cite{Wang2021}, AME2026~\cite{AME2026b}。 模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:cands}
+\begin{tabular}{llrrrrrc}
+\toprule
+核 & 滤波器 & $z_{\rm sys}$ & $z$ (WS4) & $z$ (HFB-27) & $z$ (FRDM-2012) & $z$ (BSkG4) & 同号\\
+\midrule
+$^{68}$Co & $\Ab_p$ & $-$2.508 & +1.467 & +1.303 & +3.325 & +1.934 & 否\\
+$^{80}$Y & $C_{\Delta,p}$ & +2.164 & $-$1.795 & $-$1.593 & $-$1.643 & $-$1.019 & 否\\
+$^{68}$As & $C_n$ & +1.996 & +4.726 & +3.243 & +4.962 & +3.670 & 是\\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\paragraph{光滑参考。} 用两种不含壳修正的液滴拟合检验整体质量误差减小是否意味着局域质量差的误差也减小（附录~\ref{ldsec}）。拟合从五项（LD5）扩展至九项（LD9）后，2592 个 AME2026 质量的均方根误差由 $3.178\pm0.162$ 降至 $2.446\pm0.125$~MeV。对拟合范围内的 2136 个中子奇偶交错增量，两者的均方根误差为 $318.7\pm17.2$ 和 $313.4\pm17.9$~keV，而增量自身的标准差为 317.7~keV，相应评分为 $S_\mu=-0.01$ 和 0.03。因此两种拟合对增量的预言均不优于其均值，两者相差的 $-5.3$~keV（配对 95\% 区间为 $[-34.7,24.4]$~keV）不能视为改进。这符合预期，因为滤波器消去了附加项所描述的光滑部分。对于保留光滑部分的指标，九项拟合确实包含信息，$\Dthree_n$ 和 $\delta_{2n}$ 的 $S_\mu$ 分别为 0.49 和 0.58。
+
+\section{讨论}\label{sec:discussion}
+
+\paragraph{物理图像。} 以上结果可归入同一图像。中子奇偶交错取决于核子对可用能级的多少、奇中子所占据的特定能级，以及奇中子与奇质子之间的吸引。第一种依赖至少定性地解释了闭壳两侧的低谷；第二种可自然地解释奇 $N$ 核为何比偶 $N$ 核更不规则；第三种减小奇 $Z$ 链的交错，且在双幻核芯附近减小的比例最大。质量模型对这些效应平均大小的描述优于对其变化的描述，且各模型失效之处不同：HFB-27 和 BSkG4 夸大了若干闭壳上方交错的回升，FRDM-2012 在 $N=50$、82 和 126 上方没有回升，WS4 则颠倒了两种奇偶性的次序。局域滤波量因此能指出模型的哪个成分需要改进，而质量均方根误差做不到这一点。以下各段说明这一图像得到多大程度的支持。
+
+\paragraph{滤波器的性质与局限。} 较强的响应可能来自多种机制。三次质量背景和交错振幅的二次变化均影响 $K$，四次背景则影响 $\Ab$。滤波器之间的相关性既可来自式~\eqref{eq:paritycov} 这样的恒等式，也可来自对 $A$ 的共同依赖（第~\ref{sec:pn}~节）。这些效应限制了对配对、壳结构和质子--中子相互作用贡献的分离。
+
+\paragraph{物理解释的约束。} 在壳闭合两侧比较相同的核素链时，距 $N=50$、82 和 126 一至两个中子处的奇偶交错小于距其五至六个中子处的奇偶交错。这一变化大部分产生于壳闭合下方，只有在 $N=126$ 处平均交错在跨越壳闭合时增大（第~\ref{sec:closures}~节）。质子数据提供了另一种检验。$Z=50$ 处未能证实有相应的恢复，而 $Z=82$ 下方的增大集中在壳中部，且依赖窗口选择（第~\ref{sec:closures}~节）。
+
+全局符合程度对局域结构的约束也有限。表~\ref{tab:skill} 中 WS4 的十项评分点估计均最高，HFB-27 在其中九项上最低，但 WS4 给出的奇偶方差大小关系与实验相反，也低估了 $^{132}$Sn 和 $^{208}$Pb 之后的恢复程度（第~\ref{sec:KA}、\ref{sec:cores} 和 \ref{sec:models}~节）。就相对大小而言，奇质子抑制在双幻核芯附近最强，$N=127$ 处的 Bi、$N=125$ 处的 Tl 和 $N=83$ 处的 Sb 分别达到 61\%、59\% 和 58\%。就绝对大小而言，它在 $N=Z$ 附近的较轻核中最大。在 1006 个奇 $Z$ 数据中，仅 $^{15}$F 和三个缺中子的 Tl 同位素的符号与其余数据不同（第~\ref{sec:pn}~节）。这些分区检验补充了第~\ref{sec:chains}~节的逐链比较。
+
+\paragraph{物理假设与实验检验。}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item[H1] \emph{壳闭合附近的奇偶交错谷反映了在费米面附近单粒子能级密度
+较低之处对关联的减弱。} 由于 $\Dthree$ 还包含平均场部分~\cite{Satula1998,Dobaczewski2001}，
+仅凭该谷无法将两者区分开。可在 HFB 计算中改变对关联强度，重新计算窗口均值以检验对关联的贡献。相邻奇核的第一激发态能量可为低能谱提供补充约束。
+\item[H2] \emph{奇偶性对比度量的是奇中子相对于参考面的能量变化，这种变化在若干个同位素范围内保持相关。} 相隔两个中子的核之间观测到的相关排除了相互独立的涨落（第~\ref{sec:KA}~节）。自洽模型给出的较大对比可能与阻塞处理有关。仅含光滑对关联项的模型可能未能描述这些变化。检验：由采用不同阻塞处理（等填充、精确
+阻塞、时间反演破缺）的质量表求得的对比，以及由完整链的计算求得的相关结构。
+\item[H3] \emph{$^{132}$Sn 附近的奇质子对比会像 $^{208}$Pb 附近那样恢复。} 检验：
+$^{139}$Sb 的质量，以及 $^{135-138}$Sb 输入数据的协方差。
+\item[H4] \emph{在 Wigner 项之外，质子--中子对关联对 $N-Z=2$ 处的奇质子对比也有贡献。} 所考察的两个核素中，仅 $^{80}$Y 满足筛选判据，正比于 $|N-Z|$ 的项不影响其 $C_\Delta$。$^{68}$As 的 $C_n$ 略低于阈值，并且会受到这种项的影响。检验：在一致处理 $N=Z$ 处尖点的条件下改变质子--中子对关联强度，并用独立方法测量 $^{80}$Y 近邻核的质量。
+\end{enumerate}
+
+\paragraph{局限。} 即使是第~\ref{sec:models}~节的新增覆盖子集，也可能与模型拟合数据重叠。主体统计使用质量误差的对角近似。附录~\ref{ldsec} 另对完整的 AMDC 子矩阵作误差传播。跨评价协方差
+无法获得。BSkG5 和更新的 HFB 质量表未包括在内。
+
+\section{结论}\label{sec:conclusions}
+三项物理结果最为突出。$N=50$、82 和 126 附近的中子奇偶交错弱于远离闭壳处。奇中子数处交错的变化比偶中子数处更不规则。奇质子几乎处处减小中子奇偶交错，且在紧邻 $^{132}$Sn 之外和 $^{208}$Pb 附近减小的比例最大。四个质量模型均不能定量重现全部三项结果。
+
+OES 滤波器表征奇偶交错沿同位素链的变化及其在相邻链之间的差异。权重核、抑制阶数、频率响应和中心位置均可由质量有限差分解析导出。受控扰动检验揭示了这些滤波器与 $\Delta^{(3,4,5)}$、$\delta_{2n}$ 和 $\delta V_{pn}$ 的响应差异。OES 滤波器与已有滤波器对四种模型给出的总体排序相近。按核子数奇偶性分别比较，则可揭示总体排序所掩盖的局域偏差。
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{链。} 从 $S_{2n}$ 追踪到 $\Roes_n$，这些滤波器显示出壳闭合、Ca 的子壳、
+$N=60$ 和 $N=90$ 处的形变起始，以及奇 $Z$ 链中减小的奇偶交错；各模型在特定位置失效，例如
+Ca 在 $N=28$ 之后的奇 $N$ 奇偶交错，以及 Gd 中形变起始之前奇偶交错的上升。
+\item \emph{壳闭合。} 中子奇偶交错在 $N=50,82,126$ 下方减弱，对同一组链，距壳闭合一至两个中子处的奇偶交错比距其五至六个中子处小 140、128 和 164~keV，联合区间分别为 $[55,226]$、$[69,187]$ 和 $[54,273]$~keV，其中 58\% 至 84\% 的变化位于壳闭合下方。跨越壳闭合的差值在 $N=50$ 和 82 处为负，在 $N=126$ 处与零相容。$N=28$ 处的七条链以及为数不多的配对同中子素链不足以得出类似结论。
+\item \emph{奇偶性对比。} 当 $N-Z\geq4$ 时，奇 $N$ 奇偶交错增量的离散大于偶 $N$ 的，$\sigma_O/\sigma_E=1.40$
+[1.23, 1.60]。扣除测量噪声及采用不同不确定度截断后，比值保持在 1.40 至 1.55 之间，并且在偶 $Z$ 和奇 $Z$ 链中均存在。包括触及 $N=Z$ 尖点在内的全部相邻对给出 1.32 [1.08, 1.60]。奇 $N$ 的方差较大，因此 $K$ 与 $\Ab$ 的协方差为负。相隔两个中子的增量几乎不相关，排除了奇中子能量的相互独立涨落。自洽质量模型给出的对比更大，WS4 的符号相反，FRDM-2012 的区间包含零。
+\item \emph{奇质子对比。} $C_\Delta$ 是单位步长质子--中子相互作用的混合差分，并且正如奇--奇结合项所预言的那样，
+在奇 $Z$ 处几乎处处为负；它在奇偶性类别内与 $\delta V_{pn}$ 的关联可由光滑的零假设质量面再现。
+越过 $^{208}$Pb 后，抑制减弱。越过 $^{132}$Sn 后相应趋势的显著性取决于 Sb 核素质量间的协方差。
+\item \emph{模型。} WS4 在十个滤波器上的全局评分最高，在两个新增覆盖子集上的质量均方根误差最小，但它在
+$^{132}$Sn 和 $^{208}$Pb 之后几乎没有给出奇质子恢复；在 $A=150$--200 区域，四个模型对 $\Roes$ 的预言均未优于区域均值。
+\item \emph{评价数据与精度。} 按所用筛选判据，九项超过 $3\sigma$ 的变化均源自四个输入质量。共享数据限制了跨版标定检验。
+若输入质量独立且精度相同，单个质量偏移 50~keV 时，八种滤波器对应的名义 $2\sigma$ 单个质量标准不确定度上限为 14.2--20.4~keV。壳能隙变化 50~keV 时，上限为 2.4--10.2~keV。
+\end{enumerate}
+
+附录~\ref{ldsec} 的两种液滴参考模型表明，应分别报告整体质量误差与局部差分误差。拟合从五项扩展至九项使质量误差降低 23\%，但两种拟合对中子奇偶交错增量的预言均不优于其均值。给定输入时，协方差改变滤波器的不确定度；仅选用协方差完整的数据还会改变所比较的核素范围。
+
+\paragraph{展望。} 以下三项扩展可将这些诊断转化为检验：
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item 所有所需质量对的协方差，包括涉及次级核素的质量对；
+\item BSkG5~\cite{BSkG5} 以及对关联与阻塞经过调变的 HFB 质量表，在相同的滤波器和链上进行评估；
+\item 在第~\ref{sec:editions}~节所列位置上的新精密质量。
+\end{itemize}
+
+\begin{acknowledgments}
+感谢芬兰科学院项目（编号 354589、345869 和 354968）的支持。
+本项目获得欧盟“地平线欧洲”研究与创新计划资助，资助协议编号 101057511（EURO-LABS）。
+\end{acknowledgments}
+
+\appendix
+\section{推导}\label{app:proofs}
+
+\subsection{$R_n$ 的权重核}\label{app:kernel}
+由式~\eqref{eq:s2n}，$S_{2n}(N\pm1)=\ME(N\pm1-2)+2\ME(n)-\ME(N\pm1)$，因此
+\begin{align*}
+&\tfrac{1}{2}[S_{2n}(N-1)+S_{2n}(N+1)]\\
+&\quad=\tfrac{1}{2}[\ME(N-3)-\ME(N-1)\\
+&\qquad\;+\ME(N-1)-\ME(N+1)]+2\ME(n)\\
+&\quad=\tfrac{1}{2}[\ME(N-3)-\ME(N+1)]+2\ME(n).
+\end{align*}
+从 $S_{2n}(N)=\ME(N-2)-\ME(N)+2\ME(n)$ 中减去上式，即得式~\eqref{eq:rkernel}；$\ME(N-1)$ 相互抵消。
+展开 $D(N)-D(N-2)$ 可重现相同的四项，从而证明了第二种形式。
+
+\subsection{Taylor 展开}\label{app:taylor}
+令 $\mu_m=\sum_j w_j j^m$。由反对称性，所有偶数阶矩均为零。前三个奇数阶矩为 $\mu_1=1-1-1+1=0$、$\mu_3=4-1-1+4=6$ 和 $\mu_5=16-1-1+16=30$。若 $f$ 具有连续的七阶导数，展开至六次项并除以 $h^3$，得到式~\eqref{eq:taylor} 中的系数 $\mu_3/3!=1$ 和 $\mu_5/5!=1/4$。由于 $\sum_j|w_j j^7|=130$，余项的绝对值不超过 $(130/7!)h^4\max_{|t-x|\leq 2h}|f^{(7)}(t)|$。
+
+\subsection{恒等式与求和规则}
+$(-1)^N R_n(N)=\tfrac{1}{2}(-1)^ND(N)-\tfrac{1}{2}(-1)^{N-2}D(N-2)=\Dthree(N)-\Dthree(N-2)$。在
+$N+2,\ldots,N+2m$ 上求和，经伸缩求和即得式~\eqref{eq:sumrule}。
+
+\subsection{分解}\label{app:decomp}
+令 $S_{2n}=b+(-1)^NA$，则 $R_n(N)=b_N-\tfrac{1}{2}(b_{N-1}+b_{N+1})+(-1)^NA_N-\tfrac{1}{2}[(-1)^{N-1}A_{N-1}+(-1)^{N+1}A_{N+1}]
+=-\tfrac{1}{2}\Delta^2b_N+(-1)^N[A_N+\tfrac{1}{2}(A_{N-1}+A_{N+1})]$。乘以 $(-1)^N$ 即得式~\eqref{eq:roesdecomp}。
+将 $R_n(N)$ 与 $R_n(N+1)$ 相加，消去了主导的 $A$ 项，剩下
+$K=-\tfrac{1}{2}(\Delta^2b_N+\Delta^2b_{N+1})+\tfrac{(-1)^N}{2}[A_N-A_{N+1}+A_{N-1}-A_{N+2}]$，其中 $A$ 仅
+通过差值进入。将 $\Roes(N)$ 与 $\Roes(N+1)$ 取平均，剩下的背景为
+$-\tfrac{1}{4}(-1)^N(\Delta^2b_N-\Delta^2b_{N+1})$，即 $b$ 的三阶差分。
+
+\subsection{$K$ 与 $\Ab$ 的正交性}\label{app:ortho}
+关于 $N-\tfrac{1}{2}$，$K$ 在偏移 $(+\tfrac{5}{2},\ldots,-\tfrac{5}{2})$ 处的权重核为
+$(\tfrac{1}{2},-\tfrac{1}{2},-1,1,\tfrac{1}{2},-\tfrac{1}{2})$，是反对称的；$\Ab$ 的权重核为
+$(-1)^N(-\tfrac{1}{4},\tfrac{3}{4},-\tfrac{1}{2},-\tfrac{1}{2},\tfrac{3}{4},-\tfrac{1}{4})$，是对称的。反对称向量
+与对称向量的标量积为零，因此对于互不相关且相等的质量误差，$\mathrm{cov}(K,\Ab)=\sigma_m^2\sum w^Kw^{\Ab}=0$。
+
+\subsection{$\Goes$ 作为 $\Dthree$ 的曲率}
+由式~\eqref{eq:identity}，$\Roes(N_0+2)-\Roes(N_0)=\Dthree(N_0+2)-2\Dthree(N_0)+\Dthree(N_0-2)$，对
+$N_0+3,N_0+1$ 同理；二者之和的一半即为式~\eqref{eq:G}。汇总四个 $R_n$ 值的权重核，即得文中所列的
+八个权重核系数，且 $\sum w^2=4.5$。
+
+\subsection{奇核子对比}
+$C=\Roes(Z,N)-\tfrac{1}{2}[\Roes(Z-1,N)+\Roes(Z+1,N)]$；对每一项应用式~\eqref{eq:identity} 并重新组合，
+得到 $C_\Delta(Z,N)-C_\Delta(Z,N-2)$。其权重核涉及十二个质量，且 $\sum w^2=3.75$。
+
+\subsection{其他恒等式的证明}\label{app:newproofs}
+\emph{式~\eqref{eq:Kdelta}。} $\delta_{2n}(N)-\delta_{2n}(N-1)=S_{2n}(N)-S_{2n}(N+2)-S_{2n}(N-1)+S_{2n}(N+1)$。由
+式~\eqref{eq:residual}，$R_n(N)+R_n(N+1)=S_{2n}(N)+S_{2n}(N+1)-\tfrac12[S_{2n}(N-1)+S_{2n}(N+1)+S_{2n}(N)+S_{2n}(N+2)]
+=\tfrac12[S_{2n}(N)+S_{2n}(N+1)-S_{2n}(N-1)-S_{2n}(N+2)]$，即上一行的一半。
+
+\emph{式~\eqref{eq:d5}。} 令 $D(N)=\ME(N+1)-2\ME(N)+\ME(N-1)=-\delta^2_N B$（$B$ 的线性项相互抵消），则
+$\tfrac14[\Dthree(N-1)+2\Dthree(N)+\Dthree(N+1)]=\tfrac{(-1)^N}{8}[-D(N-1)+2D(N)-D(N+1)]=\tfrac{(-1)^N}{8}\delta^4_N B$，
+且 $\delta^4_N B=B(N+2)-4B(N+1)+6B(N)-4B(N-1)+B(N-2)$。
+
+\emph{式~\eqref{eq:CDmixed}。} $\Dthree_n(Z,N)=\tfrac12(-1)^N\delta^2_N\ME(Z,N)$，因此
+$C_{\Delta,n}=\tfrac12(-1)^N\delta^2_N[\ME(Z,N)-\tfrac12\ME(Z-1,N)-\tfrac12\ME(Z+1,N)]=-\tfrac14(-1)^N\delta^2_N\delta^2_Z\ME$。
+在 $N\leftrightarrow Z$ 下重复相同的步骤，得到 $C_{\Delta,p}=-\tfrac14(-1)^Z\delta^2_Z\delta^2_N\ME$；由于差分
+算子可交换，故 $C_{\Delta,n}=(-1)^{N+Z}C_{\Delta,p}$。
+
+\section*{数据可用性}
+滤波计算采用 AME2020 和 AME2026 评价质量~\cite{Wang2021,AME2026b}。核态指认与覆盖范围比较采用 NUBASE2016、NUBASE2020 和 NUBASE2026 数据~\cite{Audi2017,Kondev2021,NUBASE2026}。WS4、HFB-27 和 FRDM-2012 质量表~\cite{WS4,HFB27,FRDM2012}取自 RIPL-4~\cite{RIPL4}。BSkG4 质量表单独读取~\cite{BSkG4}。
+于韦斯屈莱大学核素图~\cite{JYUchart}可由 AME2026 沿同位素链、同中子素链以及在整个核素图上计算本文所用的全部滤波器，并以文本文件导出所绘数值及其不确定度。另有六个实例的三维交互视图，可导出数据~\cite{JYUatlas}。附录~\ref{app:three} 列出重现补充图所需的设置。
+
+\begin{thebibliography}{99}
+\bibitem{Lunney2003} D.~Lunney, J.~M.~Pearson, and C.~Thibault, \href{https://doi.org/10.1103/RevModPhys.75.1021}{Rev.\ Mod.\ Phys.~\textbf{75}, 1021} (2003).
+\bibitem{Blaum2006} K.~Blaum, \href{https://doi.org/10.1016/j.physrep.2005.10.011}{Phys.\ Rep.~\textbf{425}, 1} (2006).
+\bibitem{Dilling2018} J.~Dilling, K.~Blaum, M.~Brodeur, and S.~Eliseev, \href{https://doi.org/10.1146/annurev-nucl-102711-094939}{Annu.\ Rev.\ Nucl.\ Part.\ Sci.~\textbf{68}, 45} (2018).
+\bibitem{Ge2026} Z.~Ge \emph{et al.}, \href{https://arxiv.org/abs/2611.21588}{arXiv:2611.21588} [nucl-ex] (2026).
+\bibitem{Radon1997} T.~Radon \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.78.4701}{Phys.\ Rev.\ Lett.~\textbf{78}, 4701} (1997).
+\bibitem{Wienholtz2013} F.~Wienholtz \emph{et al.}, \href{https://doi.org/10.1038/nature12226}{Nature~\textbf{498}, 346} (2013).
+\bibitem{Bollen2006} G.~Bollen \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.96.152501}{Phys.\ Rev.\ Lett.~\textbf{96}, 152501} (2006).
+\bibitem{GeAg2024} Z. Ge \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.133.132503}{Phys.\ Rev.\ Lett.\ \textbf{133}, 132503} (2024).
+\bibitem{GeDy2021} Z. Ge \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.127.272301}{Phys.\ Rev.\ Lett.\ \textbf{127}, 272301} (2021).
+\bibitem{Tu2011} X.~L.~Tu \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.106.112501}{Phys.\ Rev.\ Lett.~\textbf{106}, 112501} (2011).
+\bibitem{Yu2024} Y.~Yu \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.133.222501}{Phys.\ Rev.\ Lett.~\textbf{133}, 222501} (2024).
+\bibitem{Kimura2025} S.~Kimura \emph{et al.}, \href{https://doi.org/10.1103/2dyn-q7wp}{Phys.\ Rev.\ Lett.~\textbf{135}, 152701} (2025).
+\bibitem{Fu2026} C.~Y.~Fu \emph{et al.}, \href{https://doi.org/10.1103/krq1-t8pr}{Phys.\ Rev.\ Lett.~\textbf{137}, 062502} (2026).
+\bibitem{Huang2021} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/abddb0}{Chin.\ Phys.\ C~\textbf{45}, 030002} (2021).
+\bibitem{Wang2021} M.~Wang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/abddaf}{Chin.\ Phys.\ C~\textbf{45}, 030003} (2021).
+\bibitem{Kondev2021} F.~G.~Kondev \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/abddae}{Chin.\ Phys.\ C~\textbf{45}, 030001} (2021).
+\bibitem{AME2026a} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebcec}{Chin.\ Phys.\ C~\textbf{50}, 120002} (2026).
+\bibitem{AME2026b} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebceb}{Chin.\ Phys.\ C~\textbf{50}, 120003} (2026).
+\bibitem{NUBASE2026} F.~G.~Kondev \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebced}{Chin.\ Phys.\ C~\textbf{50}, 120001} (2026).
+\bibitem{Sorlin2008} O.~Sorlin and M.-G.~Porquet, \href{https://doi.org/10.1016/j.ppnp.2008.05.001}{Prog.\ Part.\ Nucl.\ Phys.~\textbf{61}, 602} (2008).
+\bibitem{Otsuka2020} T.~Otsuka \emph{et al.}, \href{https://doi.org/10.1103/RevModPhys.92.015002}{Rev.\ Mod.\ Phys.~\textbf{92}, 015002} (2020).
+\bibitem{RosenbuschK} M.~Rosenbusch \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.114.202501}{Phys.\ Rev.\ Lett.~\textbf{114}, 202501} (2015).
+\bibitem{XuSc} X.~Xu \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.99.064303}{Phys.\ Rev.\ C~\textbf{99}, 064303} (2019).
+\bibitem{LeistSc} E.~Leistenschneider \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.126.042501}{Phys.\ Rev.\ Lett.~\textbf{126}, 042501} (2021).
+\bibitem{LeistTi} E.~Leistenschneider \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.120.062503}{Phys.\ Rev.\ Lett.~\textbf{120}, 062503} (2018).
+\bibitem{Hakala2008} J.~Hakala \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.101.052502}{Phys.\ Rev.\ Lett.~\textbf{101}, 052502} (2008).
+\bibitem{Atanasov2015} D.~Atanasov \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.115.232501}{Phys.\ Rev.\ Lett.~\textbf{115}, 232501} (2015).
+\bibitem{Knobel2016} R.~Kn{\"o}bel \emph{et al.}, \href{https://doi.org/10.1016/j.physletb.2016.01.039}{Phys.\ Lett.\ B~\textbf{754}, 288} (2016).
+\bibitem{Manea2020} V.~Manea \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.124.092502}{Phys.\ Rev.\ Lett.~\textbf{124}, 092502} (2020).
+\bibitem{FreireFernandez2026} D.~Freire-Fern{\'a}ndez \emph{et al.}, \href{https://arxiv.org/abs/2607.10894}{arXiv:2607.10894} [nucl-ex] (2026).
+\bibitem{Rinta2004} S.~Rinta-Antila \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.70.011301}{Phys.\ Rev.\ C~\textbf{70}, 011301(R)} (2004).
+\bibitem{LunneyKr} D.~Lunney \emph{et al.}, \href{https://doi.org/10.1103/dhbh-12sc}{Phys.\ Rev.\ C~\textbf{112}, 034307} (2025).
+\bibitem{BenderPb} M.~Bender \emph{et al.}, Eur.\ Phys.\ J.\ A~\textbf{14}, 23 (2002), \href{https://arxiv.org/abs/nucl-th/0110057}{arXiv:nucl-th/0110057}.
+\bibitem{Minaya2012} E.~Minaya Ramirez \emph{et al.}, \href{https://doi.org/10.1126/science.1225636}{Science~\textbf{337}, 1207} (2012).
+\bibitem{Jensen1984} A.~S.~Jensen, P.~G.~Hansen, and B.~Jonson, \href{https://doi.org/10.1016/0375-9474(84)90116-7}{Nucl.\ Phys.\ A~\textbf{431}, 393} (1984).
+\bibitem{Bender2000} M.~Bender, K.~Rutz, P.-G.~Reinhard, and J.~A.~Maruhn, \href{https://doi.org/10.1007/s10050-000-4504-z}{Eur.\ Phys.\ J.\ A~\textbf{8}, 59} (2000).
+\bibitem{Satula1998} W.~Satu{\l}a, J.~Dobaczewski, and W.~Nazarewicz, \href{https://doi.org/10.1103/PhysRevLett.81.3599}{Phys.\ Rev.\ Lett.~\textbf{81}, 3599} (1998).
+\bibitem{Dobaczewski2001} J.~Dobaczewski \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.63.024308}{Phys.\ Rev.\ C~\textbf{63}, 024308} (2001).
+\bibitem{Duguet2002b} T.~Duguet, P.~Bonche, P.-H.~Heenen, and J.~Meyer, \href{https://doi.org/10.1103/PhysRevC.65.014311}{Phys.\ Rev.\ C~\textbf{65}, 014311} (2002).
+\bibitem{Changizi2015} S.~A.~Changizi, C.~Qi, and R.~Wyss, \href{https://doi.org/10.1016/j.nuclphysa.2015.04.010}{Nucl.\ Phys.\ A~\textbf{940}, 210} (2015).
+\bibitem{Litvinov2005} Yu.~A.~Litvinov \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.95.042501}{Phys.\ Rev.\ Lett.~\textbf{95}, 042501} (2005).
+\bibitem{Bertsch2009} G.~F.~Bertsch \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.79.034306}{Phys.\ Rev.\ C~\textbf{79}, 034306} (2009).
+\bibitem{Hove2013} D.~Hove, A.~S.~Jensen, and K.~Riisager, \href{https://doi.org/10.1103/PhysRevC.88.064329}{Phys.\ Rev.\ C~\textbf{88}, 064329} (2013).
+\bibitem{Hakala2012} J.~Hakala \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.109.032501}{Phys.\ Rev.\ Lett.~\textbf{109}, 032501} (2012).
+\bibitem{Coraggio2013} L.~Coraggio, A.~Covello, A.~Gargano, and N.~Itaco, \href{https://doi.org/10.1103/PhysRevC.88.041304}{Phys.\ Rev.\ C~\textbf{88}, 041304(R)} (2013).
+\bibitem{Vilen2018} M.~Vilen \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.120.262701}{Phys.\ Rev.\ Lett.~\textbf{120}, 262701} (2018).
+\bibitem{Vogel1984} P.~Vogel \emph{et al.}, \href{https://doi.org/10.1016/0370-2693(84)91068-2}{Phys.\ Lett.\ B~\textbf{139}, 227} (1984).
+\bibitem{Zhang1989} J.-Y.~Zhang, R.~F.~Casten, and D.~S.~Brenner, \href{https://doi.org/10.1016/0370-2693(89)91273-2}{Phys.\ Lett.\ B~\textbf{227}, 1} (1989).
+\bibitem{Cakirli2005} R.~B.~Cakirli, D.~S.~Brenner, R.~F.~Casten, and E.~A.~Millman, \href{https://doi.org/10.1103/PhysRevLett.94.092501}{Phys.\ Rev.\ Lett.~\textbf{94}, 092501} (2005), \href{https://doi.org/10.1103/PhysRevLett.95.119903}{\textbf{95}, 119903(E)} (2005).
+\bibitem{Brenner2006} D.~S.~Brenner, R.~B.~Cakirli, and R.~F.~Casten, \href{https://doi.org/10.1103/PhysRevC.73.034315}{Phys.\ Rev.\ C~\textbf{73}, 034315} (2006).
+\bibitem{Stoitsov2007} M.~Stoitsov \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.98.132502}{Phys.\ Rev.\ Lett.~\textbf{98}, 132502} (2007).
+\bibitem{VanIsacker1995} P.~Van Isacker, D.~D.~Warner, and D.~S.~Brenner, \href{https://doi.org/10.1103/PhysRevLett.74.4607}{Phys.\ Rev.\ Lett.~\textbf{74}, 4607} (1995).
+\bibitem{Satula1997} W.~Satu{\l}a \emph{et al.}, \href{https://doi.org/10.1016/S0370-2693(97)00711-9}{Phys.\ Lett.\ B~\textbf{407}, 103} (1997).
+\bibitem{Qi2012} C.~Qi, \href{https://doi.org/10.1016/j.physletb.2012.10.011}{Phys.\ Lett.\ B~\textbf{717}, 436} (2012).
+\bibitem{Wang2024} Y.~P.~Wang \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.132.232501}{Phys.\ Rev.\ Lett.~\textbf{132}, 232501} (2024).
+\bibitem{Mardor2021} I.~Mardor \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.103.034319}{Phys.\ Rev.\ C~\textbf{103}, 034319} (2021).
+\bibitem{Brown2026} C.~L.~Brown \emph{et al.}, \href{https://arxiv.org/abs/2603.08908}{arXiv:2603.08908} [nucl-ex] (2026).
+\bibitem{Cheng2015} Y.~Y.~Cheng, Y.~M.~Zhao, and A.~Arima, \href{https://doi.org/10.1103/PhysRevC.91.024314}{Phys.\ Rev.\ C~\textbf{91}, 024314} (2015).
+\bibitem{Garvey1966} G.~T.~Garvey and I.~Kelson, \href{https://doi.org/10.1103/PhysRevLett.16.197}{Phys.\ Rev.\ Lett.~\textbf{16}, 197} (1966).
+\bibitem{Garvey1969} G.~T.~Garvey \emph{et al.}, \href{https://doi.org/10.1103/RevModPhys.41.S1}{Rev.\ Mod.\ Phys.~\textbf{41}, S1} (1969).
+\bibitem{Barea2005} J.~Barea, A.~Frank, J.~G.~Hirsch, and P.~Van Isacker, \href{https://doi.org/10.1103/PhysRevLett.94.102501}{Phys.\ Rev.\ Lett.~\textbf{94}, 102501} (2005).
+\bibitem{WS4} N.~Wang, M.~Liu, X.~Wu, and J.~Meng, \href{https://doi.org/10.1016/j.physletb.2014.05.049}{Phys.\ Lett.\ B~\textbf{734}, 215} (2014).
+\bibitem{HFB27} S.~Goriely, N.~Chamel, and J.~M.~Pearson, \href{https://doi.org/10.1103/PhysRevC.88.061302}{Phys.\ Rev.\ C~\textbf{88}, 061302(R)} (2013).
+\bibitem{FRDM2012} P.~M{\"o}ller, A.~J.~Sierk, T.~Ichikawa, and H.~Sagawa, \href{https://doi.org/10.1016/j.adt.2015.10.002}{At.\ Data Nucl.\ Data Tables~\textbf{109--110}, 1} (2016).
+\bibitem{BSkG4} G.~Grams \emph{et al.}, \href{https://doi.org/10.1140/epja/s10050-025-01503-x}{Eur.\ Phys.\ J.\ A~\textbf{61}, 35} (2025).
+\bibitem{BSkG5} G.~Grams \emph{et al.}, \href{https://doi.org/10.1016/j.physletb.2026.140590}{Phys.\ Lett.\ B~\textbf{879}, 140590} (2026). \href{https://arxiv.org/abs/2601.05968}{arXiv:2601.05968}.
+\bibitem{Sobiczewski2018} A.~Sobiczewski, Yu.~A.~Litvinov, and M.~Palczewski, \href{https://doi.org/10.1016/j.adt.2017.05.001}{At.\ Data Nucl.\ Data Tables~\textbf{119}, 1} (2018).
+\bibitem{Qu2025} X.-Y.~Qu \emph{et al.}, \href{https://doi.org/10.1007/s41365-025-01821-1}{Nucl.\ Sci.\ Tech.~\textbf{36}, 231} (2025).
+\bibitem{Neufcourt2018} L.~Neufcourt, Y.~Cao, W.~Nazarewicz, and F.~Viens, \href{https://doi.org/10.1103/PhysRevC.98.034318}{Phys.\ Rev.\ C~\textbf{98}, 034318} (2018).
+\bibitem{Neufcourt2019} L.~Neufcourt \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.122.062502}{Phys.\ Rev.\ Lett.~\textbf{122}, 062502} (2019).
+\bibitem{Neufcourt2020} L.~Neufcourt \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.101.044307}{Phys.\ Rev.\ C~\textbf{101}, 044307} (2020).
+\bibitem{Niu2016} Z.~M.~Niu \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.94.054315}{Phys.\ Rev.\ C~\textbf{94}, 054315} (2016).
+\bibitem{NiuLiang2018} Z.~M.~Niu and H.~Z.~Liang, \href{https://doi.org/10.1016/j.physletb.2018.01.002}{Phys.\ Lett.\ B~\textbf{778}, 48} (2018).
+\bibitem{Lovell2022} A.~E.~Lovell, A.~T.~Mohan, T.~M.~Sprouse, and M.~R.~Mumpower, \href{https://doi.org/10.1103/PhysRevC.106.014305}{Phys.\ Rev.\ C~\textbf{106}, 014305} (2022).
+\bibitem{Mumpower2022} M.~R.~Mumpower, T.~M.~Sprouse, A.~E.~Lovell, and A.~T.~Mohan, \href{https://doi.org/10.1103/PhysRevC.106.L021301}{Phys.\ Rev.\ C~\textbf{106}, L021301} (2022).
+\bibitem{Wu2024} X.-H.~Wu and P.~Zhao, \href{https://doi.org/10.1007/s11433-023-2342-4}{Sci.\ China Phys.\ Mech.\ Astron.~\textbf{67}, 272011} (2024).
+\bibitem{Orford2020} R.~Orford \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.102.011303}{Phys.\ Rev.\ C~\textbf{102}, 011303(R)} (2020).
+\bibitem{Canete2024} L.~Canete \emph{et al.}, \href{https://doi.org/10.1016/j.physletb.2024.138663}{Phys.\ Lett.\ B~\textbf{853}, 138663} (2024).
+\bibitem{Hukkanen2023} M.~Hukkanen \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.107.014306}{Phys.\ Rev.\ C~\textbf{107}, 014306} (2023).
+\bibitem{ManeaPhD2014} V.~Manea, Ph.D.\ thesis, CSNSM Orsay, 2014, \url{https://theses.hal.science/tel-01093204}.
+\bibitem{JariesLa2025} A. Jaries \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.134.042501}{Phys.\ Rev.\ Lett.\ \textbf{134}, 042501} (2025).
+\bibitem{Weizsacker1935} C. F. von Weizs\"acker, \href{https://doi.org/10.1007/BF01337700}{Z. Phys. \textbf{96}, 431} (1935).
+\bibitem{BohrMottelson1969} A.~Bohr and B.~R.~Mottelson, \href{https://cir.nii.ac.jp/crid/1971712334830817292}{\emph{Nuclear Structure, Vol. I: Single-Particle Motion}} (W. A. Benjamin, New York, 1969).
+\bibitem{RingSchuck1980} P.~Ring and P.~Schuck, \href{https://doi.org/10.1007/978-3-642-61852-9}{\emph{The Nuclear Many-Body Problem}} (Springer, Berlin, 1980).
+\bibitem{LDI19} B. S. Ishkhanov \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/43/1/014104}{Chin. Phys. C \textbf{43}, 014104} (2019), Eq.~(19).
+\bibitem{Audi2017} G.~Audi \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/41/3/030001}{Chin.\ Phys.\ C~\textbf{41}, 030001} (2017).
+\bibitem{Efron} B. Efron, \href{https://doi.org/10.1214/aos/1176344552}{Ann. Stat. \textbf{7}, 1} (1979).
+\bibitem{HeydeWood2011} K.~Heyde and J.~L.~Wood, \href{https://doi.org/10.1103/RevModPhys.83.1467}{Rev.\ Mod.\ Phys.~\textbf{83}, 1467} (2011).
+\bibitem{Marsh2018} B.~A.~Marsh \emph{et al.}, \href{https://doi.org/10.1038/s41567-018-0292-8}{Nat.\ Phys.~\textbf{14}, 1163} (2018).
+\bibitem{Simpson2026} R.~Simpson \emph{et al.}, \href{https://arxiv.org/abs/2607.05647}{arXiv:2607.05647} [nucl-ex] (2026).
+\bibitem{RauschBa} S. Rausch \emph{et al.}, \href{https://arxiv.org/abs/2612.07157}{arXiv:2612.07157} [nucl-ex] (2026).
+\bibitem{YehBa} T.-H. Yeh \emph{et al.}, \href{https://arxiv.org/abs/2608.05476}{arXiv:2608.05476} [nucl-th] (2026).
+\bibitem{RIPL4} \href{https://github.com/IAEA-NDS/RIPL-4}{\emph{Reference Input Parameter Library {RIPL-4}, nuclear mass tables provided by S.~Goriely}}, IAEA Nuclear Data Section (2024).
+\bibitem{JYUchart} 葛壮，\href{https://users.jyu.fi/~zgexy/CoN_PT/}{核素图与元素周期表}，于韦斯屈莱大学（访问日期：2026 年 12 月 22 日）。
+\bibitem{JYUatlas} 葛壮，\href{https://users.jyu.fi/~zgexy/oes/atlas.html?lang=zh}{奇偶交错：AME2026，六个交互实例}，于韦斯屈莱大学（访问日期：2026 年 12 月 22 日）。
+\bibitem{Hartley2018} D.~J. Hartley \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.120.182502}{Phys.\ Rev.\ Lett.~\textbf{120}, 182502} (2018).
+\bibitem{Patel2014} Z.~Patel \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.113.262502}{Phys.\ Rev.\ Lett.~\textbf{113}, 262502} (2014).
+\bibitem{LDB36} H. A. Bethe and R. F. Bacher, \href{https://doi.org/10.1103/RevModPhys.8.82}{Rev. Mod. Phys. \textbf{8}, 82} (1936).
+\bibitem{LDM66} W. D. Myers and W. J. Swiatecki, \href{https://doi.org/10.1016/0029-5582(66)90639-0}{Nucl. Phys. \textbf{81}, 1} (1966).
+\bibitem{LDR08} G. Royer, \href{https://doi.org/10.1016/j.nuclphysa.2008.04.002}{On the coefficients of the liquid drop model mass formulae and nuclear radii}, Nucl. Phys. A \textbf{807}, 105 (2008).
+\bibitem{Ropke} G. R\"opke, \href{https://events.ift.uni.wroc.pl/event/68/sessions/30/attachments/111/175/Roepke3Karpacz2021.pdf}{Equation of state for nuclear matter with correlations and clustering} (Karpacz, 2021), Bethe--Weizsaecker mass formula.
+\bibitem{PTD} P. Teixeira-Dias, \href{https://www.pp.rhul.ac.uk/~ptd/TEACHING/PH2510/nuclear-2-d.pdf}{The semi-empirical mass formula}, PH2510, Royal Holloway, University of London, p.~1.
+\bibitem{RG} G. Royer and C. Gautier, \href{https://doi.org/10.1103/PhysRevC.73.067302}{Phys.\ Rev.\ C~\textbf{73}, 067302} (2006), \href{https://arxiv.org/abs/nucl-th/0608064}{arXiv:nucl-th/0608064}, Eqs.~(5) and (7).
+\bibitem{Chaudhuri2013} A.~Chaudhuri \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.88.054317}{Phys.\ Rev.\ C~\textbf{88}, 054317} (2013).
+\bibitem{Meisel2015} Z.~Meisel \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.114.022501}{Phys.\ Rev.\ Lett.~\textbf{114}, 022501} (2015).
+\bibitem{Michimasa2018} S.~Michimasa \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.121.022506}{Phys.\ Rev.\ Lett.~\textbf{121}, 022506} (2018).
+\bibitem{Guenaut2007} C.~Gu\'enaut \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.75.044303}{Phys.\ Rev.\ C~\textbf{75}, 044303} (2007).
+\bibitem{Mougeot2018} M.~Mougeot \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.120.232501}{Phys.\ Rev.\ Lett.~\textbf{120}, 232501} (2018).
+\bibitem{Welker2017} A.~Welker \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.119.192502}{Phys.\ Rev.\ Lett.~\textbf{119}, 192502} (2017).
+\bibitem{WangM2023} M.~Wang \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.130.192501}{Phys.\ Rev.\ Lett.~\textbf{130}, 192501} (2023).
+\bibitem{Chen2009} L.~Chen \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.102.122503}{Phys.\ Rev.\ Lett.~\textbf{102}, 122503} (2009).
+\bibitem{Mougeot2021} M.~Mougeot \emph{et al.}, \href{https://doi.org/10.1038/s41567-021-01326-9}{Nat.\ Phys.~\textbf{17}, 1099} (2021).
+\end{thebibliography}
+
+\clearpage
+\onecolumngrid
+\setcounter{section}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}\renewcommand{\theHequation}{supp.\arabic{equation}}
+\renewcommand{\theHsection}{supp.\arabic{section}}\renewcommand{\theHfigure}{supp.\arabic{figure}}\renewcommand{\theHtable}{supp.\arabic{table}}
+
+\section{三维实例}\label{app:three}
+图~\ref{fig:S01}--\ref{fig:S14} 以 $N$ 和 $Z$ 为坐标，给出正文所讨论核区的滤波值。所有数值均按第~\ref{sec:theory}~节的权重由 AME2026 质量过剩~\cite{AME2026b} 重新计算，仅绘出不含外推输入的位置。每幅图用多种形式表示同一物理量：壳闭合在脊线图 (b) 中最明显，区域规律见核素图 (c)，局域峰或谷见 (d)。每种物理量采用一种色标：恒为正的量在第 2 和第 98 百分位处饱和，有正负的量以零为中心，(d) 采用反双曲正弦标度。高度为线性标度。框出的位置为局域峰或谷最显著的位置，在含 $N=Z$ 线的图中为绝对值最大的位置，且彼此分开。本节的不确定度采用对角近似。
+
+\paragraph{竖直参考线。} 全文各图中带数字的竖线遵循同一规则，且仅画在相应元素处。虚线标出闭壳。点划线标出仅见于部分元素的壳隙，$\delta_{2n}$ 在该数值处或其近邻有局域极大：K--Ti 中的 $N=32$、Ca 中的 34、Ni 中的 40、Rb--Nb 中的 56、Gd--Er 中的 98、Yb--Hf 中的 104、Hf--Os 中的 108 和 Cm--No 中的 152；质子方面为 $N=50$ 处的 $Z=40$、$N=82$ 处的 64 和 $N=152$ 处的 100。点线标出形变开始处 $N=60$（Kr--Mo）和 $N=90$（Ba--Dy）。$\delta_{2n}$ 在此前一个中子处取极小值：Rb--Mo 在 $N=59$（Zr 为 $-864(23)$~keV），Nd--Dy 在 $N=89$（Sm 为 $-542(2)$~keV）。Ba--Ce 的极小值位于 $N=91$ 且较浅，Kr 直至 $N=60$ 未见极小值。
+
+$^{160,162}$Eu 的质量和 $\beta$ 衰变给出 $N=98$ 处形变壳隙的证据~\cite{Hartley2018}，$^{164}$Sm 和 $^{166}$Gd 的能级曾用以提出 $N=100$ 处的形变壳隙~\cite{Patel2014}。JYFLTRAP 测得的质量不支持 $N=100$ 处的壳闭合~\cite{Vilen2018}，AME2026 与此一致。$\delta_{2n}$ 的局域极大在 Sm、Gd（$1063(3)$~keV）和 Tb 中位于 $N=97$，在 Dy（$1170(2)$~keV）中位于 98，在 Ho 和 Er 中位于 99，而 $N=100$ 处在 Gd 中仅为 $735(5)$~keV，在 Dy 中仅为 $716(3)$~keV。因此 $N=100$ 以双点划线画出并标以问号。另有极大值位于 Yb 的 $N=104$（$1142(1)$~keV）和 W 的 $N=108$（$1150(2)$~keV）。在 Pt、Hg 和 Pb 中，$N=104$ 处的疏点线仅表示 82--126 壳层的中点。
+
+同样的量可在于韦斯屈莱大学核素图~\cite{JYUchart} 中交互显示。选择 AME2026，在“着色”菜单中选取滤波器以绘制核素图，或在“物理量”菜单中选取以绘制同位素链，将输入限制为 AME 实验质量，并以 CSV 导出数值。下列各图对应的条目为 $\Delta_n^{(3)}$、$\delta_{2n}$、$R_n^{\mathrm{OES}}$、$R_p^{\mathrm{OES}}$、$K_n$、$\bar A_n$、$G_n^{\mathrm{OES}}$、$C\Delta_n$ 和 $\delta V_{pn}$。文献~\cite{JYUatlas} 提供可旋转视图，包括全图的 $\Roes_n$、其 LD9 残差、相对 AME2020 的变化、两种奇偶性序列、协方差的影响以及 $N=90$ 附近的 $K$。
+
+\begin{table}[h!]
+\centering\small
+\caption{从 AME2020~\cite{Wang2021} 到 AME2026~\cite{AME2026b}，各输入质量对 $^{80}$Y 的 $C_{\Delta}$ 变化的贡献。质量过剩和贡献的单位为 keV，贡献为权重乘以质量变化。末列为各质量在 AME2020 数值对角方差中所占的比例。星号表示 AME2020 外推值。}
+\label{tab:y80}
+\begin{tabular}{lrrrrr}
+\toprule
+核素 & 权重 & AME2020 & AME2026 & 对变化的贡献 & 方差占比 (\%)\\
+\midrule
+$^{78}$Sr & $+0.25$ & $-63173.949(7452)$ & $-63171.297(5675)$ & $+0.7$ & 0.0\\
+$^{79}$Sr & $-0.50$ & $-65479.664(7421)$ & $-65474.913(2490)$ & $-2.4$ & 0.1\\
+$^{80}$Sr & $+0.25$ & $-70311.467(3464)$ & $-70311.468(3464)$ & $-0.0$ & 0.0\\
+$^{79}$Y & $-0.50$ & $-57803(80)$ & $-57988.546(419)$ & $+92.8$ & 17.0\\
+$^{80}$Y & $+1.00$ & $-61148.162(6242)$ & $-61148.165(6242)$ & $-0.0$ & 0.4\\
+$^{81}$Y & $-0.50$ & $-65712.919(5405)$ & $-65719.088(2482)$ & $+3.1$ & 0.1\\
+$^{80}$Zr & $+0.25$ & $-54760(300)$$^*$ & $-54355.860(1490)$ & $+101.0$ & 59.7\\
+$^{81}$Zr & $-0.50$ & $-57524(92)$ & $-57556(10)$ & $+16.0$ & 22.6\\
+$^{82}$Zr & $+0.25$ & $-63614.063(1584)$ & $-63615.372(1340)$ & $-0.3$ & 0.0\\
+总和 & & & & $+210.9$ & 100\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S01}
+\caption{$N=82$ 附近的三点指标 $\Dthree_n$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=82$），点线为形变开始处（$N=90$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。Sn 链由 $N=81$ 处的 $1059.7(22)$~keV 降至 $N=83$ 处的 $616.3(27)$~keV，壳闭合处峰值为 $2470.4(24)$~keV。Ce 链两侧几乎相等，分别为 $862.5(22)$ 和 $872.9(19)$~keV。可见跨越壳闭合的下降集中在 $Z=50$ 附近。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 192、319、215 和 129~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S01}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S02}
+\caption{S 至 Co 的双中子壳隙 $\delta_{2n}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=28$），点划线为仅见于部分元素的壳隙（$N=32$、34），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。Ca 在 $N=28$ 处的壳隙为 $5722.7(16)$~keV，在 $N=32$ 处为 $3824(12)$~keV。$N=32$ 处的壳隙在 Sc、Ti 和 Cr 中依次降至 $3456(42)$、$2600(28)$ 和 $1638.3(27)$~keV，说明该壳隙仅局限于少数同位素链。Ca 在 $N=34$ 处的 $2462(251)$~keV 受不确定度限制。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 511、823、1233 和 1041~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S02}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S03}
+\caption{$N=50$ 附近的中子奇偶交错增量 $\Roes_n$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=50$），点划线为仅见于部分元素的壳隙（$N=56$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。颜色按 $\operatorname{arsinh}(x/150\,\mathrm{keV})$ 标度。壳闭合处 $\Dthree_n$ 的峰值以相反符号进入 $N=50$ 和 $N=52$，例如 Zr 的 $+869.2(58)$ 和 $-1435.5(14)$~keV，两条脊携带相同信息。$N=51$ 处的增量给出 $N=49$ 至 51 的下降。$N=56$ 处的正值见于 Rb 至 Mo（$Z=37$--42）。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 250、196、272 和 311~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S03}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S04}
+\caption{$N=126$ 附近的中子奇偶交错增量 $\Roes_n$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=126$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。颜色按 $\operatorname{arsinh}(x/150\,\mathrm{keV})$ 标度。与图~\ref{fig:S03} 不同，紧邻壳闭合上方的 $N=127$ 处增量为正，Pb 为 $316.5(5)$~keV，Hg 为 $135(11)$~keV，而 $N=51$ 处为负。奇偶交错从 $N=125$ 到 127 增大（表~\ref{tab:levels}）。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 156、323、155 和 216~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S04}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S05}
+\caption{$N=60$ 附近的壳隙半差 $K_n$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：点划线为仅见于部分元素的壳隙（$N=56$），点线为形变开始处（$N=60$），在 (c) 和 (d) 中位于两列之间。Zr 的 $K$ 在 $N+1/2=58.5$ 处为 $-922(11)$~keV，在 61.5 处为 $507(15)$~keV。先谷后脊的结构见于 Rb 至 Nb，在 Mo 中减弱（59.5 和 60.5 处分别为 $-296.9(62)$ 和 $235(11)$~keV），在 Ru 和 Kr 中几乎消失，由此可确定形变开始时结合能快速增加的范围。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 227、346、373 和 313~keV。对于 Zr，只有 WS4 在 $N+1/2=58.5$ 处给出深谷，其余三个模型在该处为 $-174$ 至 $-47$~keV，未能给出 $N=60$ 处形变的突然开始。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S05}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S06}
+\caption{$N=90$ 附近的奇偶平均增量 $\Ab_n$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：点划线为仅见于部分元素的壳隙（$N=98$），点线为形变开始处（$N=90$），在 (c) 和 (d) 中位于两列之间。$N=90$ 之前为正、之后为负，表明奇偶交错在形变开始时达到极大值。Gd 的平均增量由 89.5 处的 $+168.2(28)$~keV 变为 90.5 处的 $-107.3(13)$~keV。Ba 和 Cs 链没有类似的脊。同一核区的 $K$ 见图~\ref{fig:K90}。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 146、144、168 和 137~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S06}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S07}
+\caption{$^{132}$Sn 附近的横向对比 $C_{\Delta,n}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=82$），点线为形变开始处（$N=90$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。奇 $Z$ 链的中子奇偶交错较小，因此各行正负相间。抑制在刚越过壳闭合处最强，Sb 在 $N=83$ 处为 $-396.8(38)$~keV。此后升至 $N=86$ 处的 $-252(37)$~keV，这一趋势取决于 Sb 的质量及其协方差（第~\ref{sec:cores}~节）。I 链在 $N=84$ 至 87 介于 $-343$ 与 $-312$~keV 之间。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 102、388、125 和 228~keV。WS4 和 FRDM-2012 给出了奇 $Z$ 抑制的大小，但没有给出 Sb 在 $N=82$ 之后的增强。HFB-27 和 BSkG4 未给出一致的抑制。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S07}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S08}
+\caption{$^{208}$Pb 附近的横向对比 $C_{\Delta,n}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=126$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。Bi 的对比值由 $N=125$ 处的 $-43.7(24)$~keV 突变至 $N=127$ 处的 $-415.1(10)$~keV，在 $N=132$ 处恢复到 $-117(17)$~keV。Tl 则减弱至 $N=127$ 处的 $-61.4(58)$~keV。$Z=82$ 两侧的两条链变化方向相反。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 99、317、106 和 211~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S08}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S09}
+\caption{$N=Z$ 附近的质子--中子双差分 $\delta V_{pn}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。(c)、(d) 中实线为 $N=Z$，点线为 $N-Z=4$。带数字的竖线：虚线为闭壳（$N=20$、28），点划线为仅见于部分元素的壳隙（$N=32$、34、40），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。四个质量沿两个方向均以步长 2 选取（第~\ref{sec:compare}~节）。该区域内 $N=Z$ 的 17 个核平均为 1530~keV，$N-Z=2$ 的 22 个核平均为 676~keV。Ge 从 $N=32$ 到 34 由 $1258.2(93)$ 降至 $613.8(11)$~keV，此后基本不变。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 72、110、124 和 81~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S09}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S10}
+\caption{$N=Z$ 附近的中子奇偶交错增量 $\Roes_n$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。(c)、(d) 中实线为 $N=Z$，点线为 $N-Z=4$。带数字的竖线：虚线为闭壳（$N=20$、28），点划线为仅见于部分元素的壳隙（$N=32$、34、40），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。颜色按 $\operatorname{arsinh}(x/200\,\mathrm{keV})$ 标度。$N-Z<4$ 的 76 个核绝对值中位数为 386~keV，$N-Z\geq4$ 的 223 个核为 118~keV。进入第~\ref{sec:KA}~节奇偶性样本的最大值来自 $^{68}$As，在 $N=35$ 处为 $1283(20)$~keV。该图说明了选取 $N-Z\geq4$ 的原因，点线即为这一界限。图中还可见 $N=28$ 壳闭合。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 340、328、449 和 295~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S10}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S11}
+\caption{两版评价中 $^{80}$Y 附近的横向对比 $C_{\Delta,n}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。(c)、(d) 中实线为 $N=Z$，点线为 $N-Z=4$。空心方块和点线为 AME2020~\cite{Wang2021}（含外推质量），实心圆为 AME2026。$^{80}$Y（$Z=39$，$N=41$）由 $-853(97)$ 变为 $-642.2(84)$~keV。表~\ref{tab:y80} 给出九个输入质量各自的贡献。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 340、557、314 和 482~keV。在 $N\leq47$ 处，四个模型对 Zr 预言的对比均弱于 AME2026。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S11}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S12}
+\caption{扣除光滑参考 LD9 后的壳隙 $\delta_{2n}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=82$），点线为形变开始处（$N=90$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。模型数值扣除同一参考值。附录~\ref{ldsec} 的九项拟合在 $^{132}$Sn 处扣除 782~keV，剩余 5747~keV。在 $N=81$--83 之外，平均残差为 $-340$~keV，即光滑参考高估了壳闭合之间的 $\delta_{2n}$。$N=88$--90 附近剩余的结构与形变的开始有关。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 398、510、554 和 317~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S12}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S13}
+\caption{$Z=82$ 附近的质子奇偶交错增量 $\Roes_p$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$Z=82$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。颜色按 $\operatorname{arsinh}(x/100\,\mathrm{keV})$ 标度。横轴为质子数，框出的两行为同中子素链。$N=126$ 处 $Z=82$ 和 84 的值为 $1221(10)$ 和 $-1103.8(13)$~keV，而 $N=106$ 处壳闭合信号弱得多，为 $176(19)$ 和 $-93(19)$~keV。$Z=77$--80、$N=106$--113 附近的正值使第~\ref{sec:closures}~节中 $Z=82$ 下方窗口的均值为正。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 263、200、176 和 171~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S13}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S14}
+\caption{$N=82$ 以上奇偶平均交错的曲率 $\Goes$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=82$），点线为形变开始处（$N=90$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。颜色按 $\operatorname{arsinh}(x/250\,\mathrm{keV})$ 标度。横轴为八质量窗口 $N_0-3$ 至 $N_0+4$ 的起始位置 $N_0$。$N_0=82$--84 处的正负变化来自壳闭合。Sm 在 $N_0=89$ 处另有 $-333.6(19)$~keV 的极小值，对应形变开始时奇偶交错向下弯曲。Ba 没有这样的极小值。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 164、280、292 和 181~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S14}
+\end{figure*}
+
+
+\clearpage
+\section{全部相邻对的奇偶性对比与假定的相关}\label{app:parity}
+表~\ref{tab:parityall} 给出不限制 $N-Z$ 时与表~\ref{tab:parity} 相同的分析，图~\ref{fig:paritysupp}(a) 给出结果对这一条件的依赖。表~\ref{tab:sens} 和图~\ref{fig:paritysupp}(b) 利用式~\eqref{eq:gammas}，在相邻奇核相关系数为 $\rho_1$ 且 $\rho_2=\rho_1^2$ 的假定下，将受限样本的对比换算为涨落幅度 $s_q$。数据无法在该模型中确定 $\rho_1$，但排除以 $\rho_1=0$ 作为完整描述，因为相互独立的数值会使相继奇 $N$ 增量之间的相关系数为 $-\tfrac12$（第~\ref{sec:KA}~节）。
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=.85\textwidth]{S15}
+\caption{(a) AME2026~\cite{AME2026b} 中较小中子数成员的 $N-Z$ 不低于横轴数值的相邻对的 $\sigma_O/\sigma_E$，附 95\% 整链自助区间。虚线为第~\ref{sec:KA}~节采用的条件。(b) $N-Z\geq4$ 时，由对比推得的涨落幅度 $s_q$ 随假定相关系数 $\rho_1$ 的变化。模型预言见文献~\cite{HFB27,BSkG4}。(a) 中的自助法区间不必对称，水平实线表示离散相等。(b) 中实线、虚线和点线分别为 AME2026、HFB-27 和 BSkG4。}
+\label{fig:paritysupp}
+\end{figure}
+
+\begin{table}[h!]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{同表~\ref{tab:parity}，但采用远离壳闭合的全部 1525 个相邻对。质量取自 AME2026~\cite{AME2026b}。模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:parityall}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+质量表 & $\sigma_E$ & $\sigma_O$ & $\sigma_O/\sigma_E$ [95\%] & $\mathrm{Cov}(E,O)$ & $\rho_P(K,\Ab)$ & $\rho_P^{\rm calc}$ & $\rho_S(K,\Ab)$ & $D_{\rm OES}$ & $Q_{\rm OES}$ [95\%]\\
+ & keV & keV & & $10^3$keV$^2$ & & & & $10^3$keV$^2$ & keV\\
+\midrule
+AME2026 & 118 & 157 & 1.32 [1.08, 1.60] & 5.5 & $-$0.285 & $-$0.285 & $-$0.32 & 7.0 & 84 [44, 111]\\
+WS4 & 146 & 106 & 0.73 [0.56, 0.92] & $-$0.9 & 0.308 & 0.308 & 0.44 & $-$6.7 & $-$82 [$-$111, $-$41]\\
+HFB-27 & 178 & 250 & 1.40 [1.31, 1.51] & 20.3 & $-$0.361 & $-$0.361 & $-$0.36 & 20.5 & 143 [126, 161]\\
+FRDM-2012 & 151 & 136 & 0.90 [0.79, 1.04] & 2.1 & 0.102 & 0.102 & 0.02 & $-$2.8 & $-$53 [$-$86, 31]\\
+BSkG4 & 118 & 196 & 1.66 [1.44, 1.87] & 10.8 & $-$0.512 & $-$0.512 & $-$0.44 & 16.2 & 127 [107, 149]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{在 $N-Z\geq4$ 的样本中，由 AME2026~\cite{AME2026b} 对比在假定的相邻奇核相关系数 $\rho_1$ 下推得的涨落幅度 $s_q$，
+分别给出未扣除与扣除测量方差的结果。}
+\label{tab:sens}
+\begin{tabular}{lrrrrr}
+\toprule
+$\rho_1$ & $-$0.3 & 0.0 & 0.3 & 0.5 & 0.7\\
+\midrule
+$s_q$ (keV) & 64 & 77 & 97 & 119 & 160\\
+扣除噪声 & 61 & 73 & 92 & 114 & 153\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\twocolumngrid
+\section{光滑结合能参考与协方差}\label{ldsec}
+液滴图像将原子核结合能与核的大小及组成联系起来。魏茨泽克、贝特和巴赫的早期工作~\cite{Weizsacker1935,LDB36}之后，宏观能与壳修正被分别处理~\cite{LDM66}。Royer 比较了不同的表面、同位旋和电荷修正项~\cite{LDR08}。通过拟合两种不含显式壳修正的参考模型，检验整体质量拟合的改善能否同时提高对局部差分的描述能力。
+
+\subsection{两种结合能公式的完整定义}
+$Z$ 为质子数，$N$ 为中子数，$A=N+Z$ 为质量数，$I=(N-Z)/A$ 为相对中子过剩。配对符号 $P=[(-1)^Z+(-1)^N]/2$ 对偶偶核、奇奇核及奇质量数核分别为 $+1$、$-1$ 和零。结合能 $B$ 取正值，以 MeV 为单位。两个模型分别为
+\begin{align}
+B_5={}&a_v A-a_s A^{2/3}-a_c Z(Z-1)A^{-1/3}\nonumber\\
+ &-a_a A\,I^2+a_p P A^{-\kappa},\label{ldfive}\\
+B_9={}&a_v A-a_s A^{2/3}-a_c Z(Z-1)A^{-1/3}\nonumber\\
+ &-a_a A\,I^2+a_p P A^{-\kappa}+a_{ss} A^{2/3} I^2\nonumber\\
+ &-a_W |I|+a_d Z^2/A-a_k A^{1/3}.\label{ldnine}
+\end{align}
+表~\ref{ldparam} 给出两组拟合系数及 LD9 各项对 $^{132}$Sn 结合能的贡献。
+
+\begin{table*}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{AME2026~\cite{AME2026a,AME2026b} 系数及计算实例。每项为 $a_j X_j$。LD5 和 LD9 分别由式（\ref{ldfive}）与式（\ref{ldnine}）独立拟合，横线表示不含该项。末列为各项对 $^{132}$Sn 的 LD9 结合能贡献，保留正负号。系数及能量的单位为 MeV，指数 $\kappa$ 无量纲。 误差为条件标准误，方括号为指数敏感性范围。}
+\label{ldparam}
+\begin{tabular}{cllrrr}\toprule
+$a_j$ & $X_j$ & 物理含义 & LD5 & LD9 & $^{132}$Sn\\\midrule
+$a_{v}$ & $A$ & 体积项：短程核力导致平均结合能趋于饱和 & $15.493\pm0.062$ & $16.368\pm0.249$ & $2160.605\pm32.920$\\
+$a_{s}$ & $-A^{2/3}$ & 表面项：表面核子的近邻较少 & $17.101\pm0.195$ & $23.730\pm1.576$ & $-615.203\pm40.860$\\
+$a_{c}$ & $-Z(Z-1)A^{-1/3}$ & 库仑项：质子对之间的静电排斥 & $0.7007\pm0.0042$ & $0.7403\pm0.0103$ & $-356.220\pm4.960$\\
+$a_{a}$ & $-A\,I^2$ & 体对称项：中子数与质子数不平衡的能量代价 & $22.706\pm0.181$ & $31.876\pm0.934$ & $-247.277\pm7.242$\\
+$a_{p}$ & $P A^{-\kappa}$ & 配对项：偶偶核的额外结合 & $12.042\pm1.817$ & $6.372\pm0.752$ & $1.072\pm0.127$\\
+$a_{ss}$ & $A^{2/3}I^2$ & 表面对称项：有限尺寸减小不对称能代价 & --- & $57.078\pm4.795$ & $86.963\pm7.306$\\
+$a_{W}$ & $-|I|$ & 维格纳项：中子数与质子数相等处的尖点 & --- & $55.399\pm7.895$ & $-13.430\pm1.914$\\
+$a_{d}$ & $Z^2/A$ & 库仑修正项：有限电荷弥散度的有效修正 & --- & $1.408\pm0.162$ & $26.668\pm3.069$\\
+$a_{k}$ & $-A^{1/3}$ & 曲率项：核尺寸展开的下一阶 & --- & $-9.571\pm2.618$ & $48.732\pm13.331$\\
+$\kappa$ & --- & 配对指数 & 0.5 （固定） & 0.365 [0.30, 0.40] & ---\\
+
+\bottomrule\end{tabular}\end{table*}
+表~\ref{ldparam} 应按列读取，两种模型共有的五个系数均重新拟合。九项指九个线性项，另有一个配对指数。核密度近似恒定时，半径正比于 $A^{1/3}$，面积正比于 $A^{2/3}$，库仑能代价正比于质子对数除以半径。合并两个对称能项得到能量代价 $(a_a-a_{ss}A^{-1/3})A\,I^2$，正的表面修正减小了有限核的不对称能代价。维格纳项在 $N=Z$ 处形成尖点。电荷修正项考虑质子分布表面的弥散性。曲率项为尺寸展开的下一阶，按上述符号约定，负的曲率系数增大结合能。
+
+以 $^{132}$Sn 为例，$(Z,N)=(50,82)$，$P=1$，$I=32/132$。LD5 与 LD9 的配对贡献分别为 $1.048\pm0.158$ 和 $1.072\pm0.127$ MeV。虽然 $a_p$ 相差较大，配对贡献却相近，说明比较配对系数时必须同时给出指数。将末列各项按未舍入值求和，得到 LD9 结合能 $1091.909\pm0.592$ MeV。用 $\mathrm{ME}=Z\mathrm{ME}({}^{1}\mathrm H)+N\mathrm{ME}(n)-1000B$ 转为 keV 单位的质量过剩。此原子质量约定保留电子结合能效应。
+
+\subsection{参数标定与跨评价检验}
+拟合对每个核赋相同权重，最小化质量残差平方和。选取 $N,Z\geq8$ 的非外推基态，AME2020 和 AME2026 分别有 2457 和 2592 个核，两套评价分别拟合。基态指认分别与 NUBASE2020 和 NUBASE2026~\cite{Kondev2021,NUBASE2026} 核对。将 2020 年数据按质子数划分为十个连续区间。每个指数下轮流以九组拟合线性系数并预测余下一组。先在 $0\leq\kappa\leq1$ 内按 0.05 步长扫描，再用有界最小化细化。LD5 保留传统的 $\kappa=1/2$。固定 2020 年系数，在 2026 年新增覆盖的 146 个核上，LD5 和 LD9 的均方根误差分别为 $4.620\pm0.693$ 和 $2.918\pm0.254$ MeV。按基态质量表的外推标记逐项比较，2026 年为非外推值而 2020 年缺失或为外推值的核共有 148 个。这 148 个核与 AME2026 第一部分~\cite{AME2026a} 图 2 中的红色空心圆逐一对应，该文正文报告的数目为 142。要求 $N,Z\geq8$ 后排除 $^{9}$N 和 $^{18}$Mg，余下 146 个核。四种模型的共同样本还需排除 BSkG4 未覆盖的 $^{28}$O，因此包含 145 个核。仅凭评价表的收录情况不能确定测量日期或判定测量与模型标定相互独立。下文采用 2026 年重新拟合的系数，训练集均方根误差分别为 $3.178\pm0.162$ 和 $2.446\pm0.125$ MeV。LD9 各列归一化后的设计矩阵条件数为 1331，系数为彼此相关的有效参数。固定指数后按同位素链重采样 1000 次，$a_v,a_s,a_k$ 的标准误差分别为 0.25、1.58 和 2.62 MeV。
+
+\paragraph{由 AME2026 确定配对指数。}
+为区分指数和质量样本的影响，对每个试探值 $\kappa$ 均用相同的 2592 个核重新拟合全部线性系数。直接最小化 AME2026 质量均方根误差，LD5 和 LD9 分别给出 $\kappa=0.47024$ 和 0.39703。对 AME2026 采用相同的十组交叉验证，所得指数分别为 0.55207 和 0.42309。两种选择均不用于固定 AME2020 参数的预测检验。表~\ref{ldparam} 和后续模型比较仍采用参考指数 $1/2$ 和 0.36496。
+
+按参考拟合、质量均方根误差最小拟合和分组交叉验证拟合的顺序，LD9 的 $a_p$ 分别为 6.372、7.352 和 8.249 MeV，而 $a_p100^{-\kappa}$ 仅从 1.187 变为 1.181 和 1.175 MeV。质量均方根误差分别为 2.44570、2.44563 和 2.44567 MeV。保留额外小数位是为了显示同一样本上各拟合的差异。LD5 的相应结果为 3.17826、3.17821 和 3.17862 MeV。
+
+与总结合能相比，配对指数更直接地影响奇偶交错随质量数的变化。按上述顺序，2341 个中子三点指标的 LD9 均方根误差分别为 330.2、331.6 和 334.1 keV，2136 个中子奇偶交错增量的相应结果为 313.42、313.23 和 313.08 keV。同奇偶性差分使缓慢变化的配对振幅大部分抵消。对于 2215 个质子三点指标，分组交叉验证使均方根误差比参考拟合增加 6.7 keV（固定拟合参数，按同中子素链配对重采样 5000 次，95\% 区间为 3.1 至 10.4 keV）。因此，优化跨质子数区间的质量预测未必能改善局部奇偶交错的描述。
+
+\subsection{质量协方差对滤波值不确定度的影响}
+在模型系数固定的条件下，按式~\eqref{eq:covprop} 传播实验质量的不确定度。2151 个中子奇偶交错增量中有 425 个具备完整协方差。逐核比值的中位数为 0.992，两个中位数之比为 0.982。此处仅传播实验不确定度，不含模型参数不确定度和模型偏差。
+
+对全部质子数沿两个方向计算 $\Delta^{(3)},R^{\rm OES},K,\bar{A},G_{\rm OES},C_\Delta,C$，27602 行中有 3249 行的协方差完整。要求中心核 $Z\geq8$ 后对应 3229/27063。表~\ref{covall} 扩展至 57662 行，其中 10461 行的协方差完整。各行共享质量，也包括仅差符号的观测量。分离能计算包括中子或氢原子参考质量。$V_{1p1n}$ 定义为 $-\mathrm{ME}(Z,N)+\mathrm{ME}(Z-1,N)+\mathrm{ME}(Z,N-1)-\mathrm{ME}(Z-1,N-1)$。
+\begin{table*}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{AME2026~\cite{AME2026a,AME2026b} 滤波器比较，能量单位为 keV。$n$、$\kappa$ 分别表示沿中子数、质子数方向，混合差分只列一次。$S_1,S_2$ 分别为单、双核子分离能，$\delta_2$ 为双核子壳隙。$L$ 为中心核 $Z\geq8$ 的实验行数，$H$ 为其中 AMDC 矩阵完整的行数。随后三列为 $H$ 上对角与完整标准不确定度的中位数及逐核比值 $r=u_c/u_d$ 的中位数。$J$ 要求全部参与差分的原子核满足 $Z,N\geq8$。$Q$ 为 $J$ 与 $H$ 的交集大小。$E_i$ 为相应集合内 LD$i$ 与实验差值的非加权均方根。 均方根的不确定度来自固定拟合结果后的整链重采样。}
+\label{covall}
+\begin{tabular}{clrrrrrrrrrrr}\toprule
+ & $F$ & $L$ & $H$ & $u_d$ & $u_c$ & $r$ & $J$ & $E_5(J)$ & $E_9(J)$ & $Q$ & $E_5(Q)$ & $E_9(Q)$\\\midrule
+n & $\Delta^{(3)}$ & 2356 & 650 & 2.45 & 2.32 & 0.994 & 2341 & $383.7\pm25.0$ & $330.2\pm15.7$ & 647 & $322.9\pm18.7$ & $307.2\pm18.3$\\
+n & $\Delta^{(4)}$ & 2246 & 487 & 2.11 & 1.92 & 0.986 & 2231 & $348.7\pm25.0$ & $295.9\pm14.1$ & 484 & $282.4\pm19.7$ & $253.1\pm14.2$\\
+n & $\Delta^{(5)}$ & 2141 & 369 & 1.86 & 1.71 & 0.982 & 2126 & $335.4\pm24.4$ & $282.7\pm13.4$ & 368 & $261.9\pm18.1$ & $233.8\pm14.5$\\
+n & $R$ & 2151 & 425 & 3.71 & 3.65 & 0.992 & 2136 & $318.7\pm17.2$ & $313.4\pm17.9$ & 424 & $314.0\pm26.8$ & $319.2\pm26.9$\\
+n & $R^{\mathrm{OES}}$ & 2151 & 425 & 3.71 & 3.65 & 0.992 & 2136 & $318.7\pm17.2$ & $313.4\pm17.9$ & 424 & $314.0\pm26.8$ & $319.2\pm26.9$\\
+n & $\delta_2$ & 2170 & 552 & 5.55 & 5.43 & 0.998 & 2155 & $1042.9\pm59.6$ & $930.9\pm38.4$ & 551 & $1011.5\pm83.7$ & $955.7\pm68.8$\\
+n & $K$ & 2040 & 279 & 3.66 & 3.75 & 0.993 & 2025 & $448.3\pm25.1$ & $422.9\pm21.5$ & 279 & $412.3\pm53.4$ & $390.5\pm47.6$\\
+n & $\bar A$ & 2040 & 279 & 2.83 & 2.60 & 0.982 & 2025 & $229.7\pm12.6$ & $230.4\pm13.4$ & 279 & $211.4\pm23.9$ & $211.6\pm23.4$\\
+n & $G_{\mathrm{OES}}$ & 1848 & 163 & 4.79 & 4.49 & 0.988 & 1833 & $377.6\pm22.4$ & $373.1\pm21.2$ & 163 & $317.5\pm57.6$ & $316.1\pm58.7$\\
+n & $C$ & 1773 & 36 & 5.77 & 5.65 & 0.972 & 1758 & $190.5\pm17.5$ & $212.9\pm27.1$ & 36 & $75.5\pm8.6$ & $75.5\pm8.6$\\
+n & $C_\Delta$ & 1970 & 106 & 3.39 & 3.23 & 0.978 & 1953 & $381.3\pm20.4$ & $330.0\pm13.2$ & 106 & $272.1\pm19.9$ & $254.3\pm13.3$\\
+pn & $\delta V_{pn}$ & 2077 & 405 & 1.40 & 1.37 & 0.999 & 2049 & $177.7\pm21.8$ & $110.3\pm10.6$ & 405 & $159.2\pm25.3$ & $92.4\pm12.2$\\
+pn & $V_{1p1n}$ & 2258 & 413 & 4.79 & 4.72 & 0.998 & 2235 & $456.3\pm28.7$ & $382.1\pm18.5$ & 411 & $396.8\pm30.9$ & $375.5\pm39.1$\\
+n & $T_n$ & 60 & 6 & 2.71 & 2.24 & 0.982 & 60 & $312.8\pm27.6$ & $309.7\pm25.3$ & 6 & $293.2\pm80.7$ & $303.7\pm83.9$\\
+n & $S_1$ & 2473 & 876 & 3.23 & 3.06 & 0.999 & 2458 & $777.1\pm40.6$ & $622.1\pm20.4$ & 873 & $711.5\pm33.4$ & $644.2\pm26.6$\\
+n & $S_2$ & 2379 & 840 & 3.32 & 3.25 & 1.000 & 2364 & $1318.0\pm68.8$ & $1046.7\pm33.4$ & 837 & $1227.2\pm57.9$ & $1099.0\pm40.7$\\
+\midrule
+p & $\Delta^{(3)}$ & 2234 & 532 & 2.99 & 2.90 & 0.998 & 2215 & $371.3\pm18.4$ & $315.6\pm11.8$ & 530 & $354.1\pm24.8$ & $291.8\pm16.2$\\
+p & $\Delta^{(4)}$ & 2083 & 341 & 2.78 & 2.69 & 0.994 & 2056 & $311.2\pm15.7$ & $267.3\pm9.7$ & 338 & $317.1\pm24.5$ & $255.4\pm17.8$\\
+p & $\Delta^{(5)}$ & 1924 & 218 & 2.55 & 2.44 & 0.991 & 1900 & $292.0\pm15.4$ & $248.8\pm9.2$ & 216 & $296.2\pm26.3$ & $249.6\pm21.5$\\
+p & $R$ & 1945 & 280 & 5.04 & 4.82 & 0.996 & 1910 & $351.0\pm19.7$ & $344.7\pm19.2$ & 277 & $300.8\pm32.7$ & $275.9\pm28.5$\\
+p & $R^{\mathrm{OES}}$ & 1945 & 280 & 5.04 & 4.82 & 0.996 & 1910 & $351.0\pm19.7$ & $344.7\pm19.2$ & 277 & $300.8\pm32.7$ & $275.9\pm28.5$\\
+p & $\delta_2$ & 1987 & 453 & 7.61 & 7.59 & 1.000 & 1963 & $1294.7\pm87.3$ & $985.9\pm44.0$ & 451 & $1153.0\pm107.9$ & $950.6\pm72.3$\\
+p & $K$ & 1781 & 135 & 5.37 & 5.25 & 0.994 & 1749 & $480.5\pm27.4$ & $453.7\pm23.0$ & 133 & $427.7\pm73.1$ & $332.5\pm45.0$\\
+p & $\bar A$ & 1781 & 135 & 4.16 & 4.09 & 0.986 & 1749 & $251.9\pm14.8$ & $251.4\pm15.2$ & 133 & $223.7\pm39.0$ & $164.2\pm19.3$\\
+p & $G_{\mathrm{OES}}$ & 1488 & 71 & 6.23 & 6.17 & 0.974 & 1461 & $391.4\pm25.7$ & $387.8\pm24.4$ & 70 & $220.5\pm33.5$ & $192.3\pm28.3$\\
+p & $C$ & 1686 & 32 & 7.04 & 6.54 & 0.960 & 1659 & $197.2\pm17.7$ & $215.2\pm25.7$ & 32 & $130.4\pm36.1$ & $123.1\pm31.1$\\
+p & $C_\Delta$ & 1970 & 106 & 3.39 & 3.23 & 0.978 & 1953 & $381.3\pm19.2$ & $330.0\pm12.0$ & 106 & $272.1\pm24.0$ & $254.3\pm18.7$\\
+p & $S_1$ & 2401 & 804 & 3.56 & 3.45 & 0.999 & 2377 & $940.3\pm63.2$ & $601.1\pm18.4$ & 801 & $750.0\pm37.3$ & $575.7\pm25.2$\\
+p & $S_2$ & 2304 & 763 & 4.06 & 4.01 & 1.000 & 2272 & $1612.9\pm96.2$ & $982.6\pm29.9$ & 759 & $1335.7\pm67.6$ & $942.4\pm36.3$\\
+\bottomrule\end{tabular}\end{table*}
+图~\ref{ldfig} 分别给出质量相关性对传播不确定度的影响及从 LD5 到 LD9 的模型误差变化。
+
+\begin{figure*}[tb]
+\centering\includegraphics[width=.94\textwidth]{LD_cov}
+\caption{AME2026~\cite{AME2026a,AME2026b} 不确定度与模型误差。（a）各滤波器的点为逐核计算的无量纲比值 $u_{\rm AMDC}/u_{\rm diag}$的中位数，横线表示第 5 至第 95 百分位数。（b、c）分别在全部合格样本和协方差完整的子集上计算均方根误差变化百分比 $100(E_9/E_5-1)$。负值表示 LD9 误差较小。混合差分和中子跨壳端点量仅列一次。两图样本不同，模型系数相同。 虚线在（a）中表示不确定度相同（1），在（b、c）中表示均方根误差不变（0）。蓝色圆为中子和混合滤波器，红色方形为质子滤波器。}
+\label{ldfig}
+\end{figure*}
+
+\subsection{模型比较的不确定度}
+对带符号基向量 $h$，拟合条件方差为 $h^{T}\Sigma_a h$。若质量过剩滤波权重为 $w_i$，则 $h=-1000\sum_i w_i X_i$，单位为 keV/MeV。固定指数后按整条同位素链重拟合 1000 次，估计系数协方差 $\Sigma_a$。以 $^{132}$Sn 为例，AME2026 原子质量换算结合能为 $1102.84318(198)$ MeV（对角传播）。计入参数相关后 LD9 标准误为 0.592 MeV。两者均未包含缺失的壳效应。拟合与实验共享数据，残差误差不能直接独立相加。
+AME2026 质量均方根误差采用固定系数下的 5000 次整链重采样。表~\ref{covall} 中两种模型的滤波均方根误差采用相同的 5000 次固定残差配对重采样，中子及混合滤波器按中心 $Z$ 分组，质子滤波器按中心 $N$ 分组，衡量链组成的影响。跨链共享质量仍可产生相关性。指数范围通过在已有试验点逐次去掉一个验证组重新评分得到，保持各折预测不变，仅表示敏感性。
+在拟合范围内的 2136 个中子奇偶交错增量上，LD5 和 LD9 的均方根误差分别为 $318.75\pm17.24$ 和 $313.42\pm17.88$ keV。偶 $N$ 误差从 $393.82\pm22.66$ 降至 $353.56\pm15.89$ keV，奇 $N$ 误差从 $221.81\pm14.24$ 升至 $268.35\pm30.59$ keV。总体改善掩盖了相反的变化趋势。仅选拟合范围内协方差完整的 424 个增量，排序反转（$313.95\pm26.76$ 与 $319.19\pm26.95$ keV）。图~\ref{ldfig} 中的反转来自样本选择。仅改变误差传播方式不会改变中心值和非加权均方根误差。 整链配对抽样 5000 次后，LD9 减 LD5 的 95\% 百分位区间在全体、偶中子及奇中子样本上分别为 $[-34.7,24.4]$、$[-75.7,-10.8]$ 和 $[-1.3,95.0]$ keV。只有偶中子组区间不含零，未作多重检验校正。
+表~\ref{histuq} 比较历史参数组和本文重新拟合的参数组的预言。
+
+在固定 $Z$ 下，对两侧相邻质量均已知的奇 $N$ 核，表~\ref{histuq} 中的残差为 $\epsilon_3=\Delta^{(3)}_{n,\mathrm{model}}-\Delta^{(3)}_{n,\mathrm{AME2026}}$［式~\eqref{eq:d3}］。令 $e_B=B_{\mathrm{model}}-B_{\mathrm{AME2026}}$，则该残差为 $[e_B(N+1)-2e_B(N)+e_B(N-1)]/2$。它检验局域奇偶交错，而 $\Roes_n$ 衡量增加两个中子时交错量的变化。从 LD5 到 LD9，质量均方根误差减小，奇 $N$ 三点指标均方根误差的相对降幅较小。两组拟合均采用各自样本中的评价质量。
+
+\begin{table*}[tb]\centering\scriptsize\setlength{\tabcolsep}{2pt}\caption{液滴模型参数和均方根误差。固定参数取自 R\"opke~\cite{Ropke}、Teixeira-Dias~\cite{PTD} 以及 Royer 和 Gautier~\cite{RG}（计算时略去后者预印本式（7）中的壳修正）。五个系数的单位为 MeV，配对指数 $\kappa$ 无量纲。LD5 和 LD9 的参数见表~\ref{ldparam}。AME2020~\cite{Wang2021} 和 AME2026~\cite{AME2026b} 两列给出质量均方根误差（MeV）。末列为 AME2026 中以 1185 个奇 $N$ 核为中心的中子三点指标均方根误差（keV）。不确定度为固定系数下整条同位素链自助重抽样 5000 次所得的标准误。}
+\label{histuq}\begin{tabular}{lrrrrrrrrr}\toprule 参数组 & $a_v$ & $a_s$ & $a_c$ & $a_a$ & $a_p$ & $\kappa$ & AME2020 & AME2026 & $\mathrm{rms}(\epsilon_3)$\\\midrule
+R\"opke & 15.75 & 17.8 & 0.711 & 23.7 & 11.18 & 0.5 & $7.41\pm0.24$ & $7.39\pm0.24$ & $340.2\pm16.6$\\
+Teixeira-Dias & 15.5 & 16.8 & 0.72 & 23.0 & 34.0 & 0.75 & $9.13\pm0.50$ & $9.22\pm0.50$ & $443.7\pm34.5$\\
+Royer & 15.7827 & 17.9042 & 0.72404 & 23.7193 & 11.0 & 0.5 & $3.87\pm0.20$ & $4.03\pm0.22$ & $340.4\pm15.6$\\
+LD5 & \multicolumn{6}{c}{表~\ref{ldparam}} & $3.08\pm0.15$ & $3.18\pm0.16$ & $354.9\pm21.1$\\
+LD9 & \multicolumn{6}{c}{表~\ref{ldparam}} & $2.42\pm0.13$ & $2.446\pm0.125$ & $333.3\pm18.8$\\
+\bottomrule\end{tabular}\end{table*}
+
+图~\ref{newendpoint} 将式~\eqref{eq:crossshell} 的 $T_n$ 与两个拟合模型的结果进行比较。以 Sn 为例，该点比较以 $^{130}$Sn 和 $^{134}$Sn 为中心的两组三点指标，采用 $^{129,130,131}$Sn 和 $^{133,134,135}$Sn 的质量。$^{132}$Sn 的质量相消。Sn 在 $M=82$ 的实验变化为 $-513.29(406)$ keV，两个模型分别给出 $-25.06\pm2.39$ 和 $-19.03\pm1.38$ keV，均明显低估变化幅度。Pb 在 126 的对应数值为 $+4.52(83)$、$-12.09\pm1.21$ 和 $-9.88\pm0.75$ keV。每组三个误差依次为实验对角传播误差、LD5 和 LD9 拟合标准误。两例均无完整协方差。60 条链中仅 6 条符合条件。Ce 在 $M=82$ 处的 $T_n=-113.01$~keV，对角近似与完整协方差传播所得标准不确定度分别为 2.97 和 1.67~keV。完整协方差仅适用于 $M=28$ 的 Cr 和 Co、$M=50$ 的 Sr 和 Zr 以及 $M=82$ 的 Ce 和 Sm。
+
+Fe 在 $M=28$ 处的 LD9 预言为较大的负值，原因有所不同。低中子数一侧的三点指标以 $N=Z$ 的 $^{52}$Fe 为中心。将六个质量权重作用于质量过剩中的 Wigner 项 $+a_W|I|$，得到 $-1082\pm154$~keV，完整 LD9 结果为 $-1168\pm152$~keV。单项不确定度仅来自 $a_W$，总不确定度包含系数协方差。因此与实验值 $-988.7(10)$~keV 相符并不能单独确定壳效应。
+
+
+
+
+
+\clearpage
+\onecolumngrid
+\section{用 AME2026 重新计算已发表的实例}\label{app:cases}
+本节将滤波量用于文献中的实例。所有数值均由 AME2026 质量过剩~\cite{AME2026b} 计算，而非取自原文，含外推输入的位置不列入。空心方块为 AME2020 数值~\cite{Wang2021}，曲线为相同权重下 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的预言。图~\ref{fig:S26} 汇总模型误差。不确定度取对角近似，以括号给出末位数字的不确定度。表~\ref{tab:cases} 比较部分数值。
+
+\paragraph{中子壳隙，$N=20$ 至 152（图~\ref{fig:S17}）。}
+$^{32}$Mg 处的壳隙为 $1093.2(41)$~keV，首次潘宁阱测量的结果为 1.10(3)~MeV~\cite{Chaudhuri2013}。$N=19$ 处更低，$N=20$ 之后回升（图~\ref{fig:S21}），因此 Mg 的最小壳隙并不在传统壳闭合处。$N=28$ 处 Ar 的数值为 $4545.0(62)$~keV，与该壳闭合延续至 $Z=18$ 的结论一致~\cite{Meisel2015}。$N=32$ 的壳隙在 Ca 处最大~\cite{Wienholtz2013}。$N=34$ 处 Ca 的数值为 $2462(251)$~keV，高于 Sc 和 Ti，与文献~\cite{Michimasa2018} 相符，但其不确定度来自 $^{56}$Ca。Ti 的数值由 AME2020 的 $2185(272)$~keV 降至 $1628(20)$~keV，说明 $N=34$ 的壳隙更集中于 Ca。
+
+$N=40$ 处的极大值位于 Ni，为 $1707.5(65)$~keV，不到 Ca 在 $N=32$ 处壳隙的一半，与质量中未见壳闭合信号的结论一致~\cite{Guenaut2007}。Ni 以下的 Fe 为 $1063(10)$~keV，该区集体性逐渐增强~\cite{Mougeot2018}。$N=50$ 处壳隙在 Ge 处有极小值 $3144.8(35)$~keV~\cite{Hakala2008}，到 Zn 又升至 $3507.5(55)$~keV，与 $^{78}$Ni 的双幻性相符~\cite{Welker2017}。$N=82$ 处从 Sn 移去两个质子使壳隙由 $6529.7(52)$ 降至 $4532(75)$~keV~\cite{Manea2020}。Tb 在 AME2020 中的不规则数值 $3597(112)$~keV 已更新为 $4115(32)$~keV，与相邻同位素链一致。$N=152$ 的形变壳隙~\cite{Minaya2012} 在 Fm 处最大，为 $1348(12)$~keV，No 为 $1227(12)$~keV，Cm 为 $834(10)$~keV。四个模型对 Fm 的预言都偏小，对 No 只有 FRDM-2012 略高于实验值（图~\ref{fig:S22}）。
+
+\paragraph{质子--中子双差分（图~\ref{fig:S18}）。}
+对于 $N=Z$ 核，已发表的工作对偶偶核采用两步差分，对奇奇核采用
+\begin{equation}
+\delta V_{pn}^{\rm oo}(Z,N)=B(Z,N)-B(Z,N-1)-B(Z-1,N)+B(Z-1,N-1),
+\label{eq:voo}
+\end{equation}
+并发现两者在 $Z=28$ 以上趋势相反~\cite{WangM2023,Wang2024}。AME2026 在 Rb 之前重现了这一结果。奇奇核的数值由 Cu 的 $2182.5(11)$~keV 升至 As 的 $3031(38)$~keV 和 Rb 的 $3293(42)$~keV，偶偶核则由 Zn 的 $1396.9(73)$~keV 降至 Kr 的 $1220(35)$~keV。由 Cu 到 As，WS4 和 FRDM-2012 的数值下降，BSkG4 几乎不变，HFB-27 的上升不足实验值的三分之一。以下两点使这一图像更为明确。第一，$^{78}$Y 的数值仅为 $1880(13)$~keV，其输入 $^{77}$Y 和 $^{78}$Y 在 AME2020 中为外推值。因此，若表中质量对应基态，则上升趋势并未延续到 $A=78$。$^{70}$Br 的质量在 AME2026 中改为外推值，故不给出其数值。第二，两种定义测量的量不同。式~\eqref{eq:voo} 连接四种奇偶组合的核，保留了未配对质子与中子的附加结合。两步形式连接奇偶性相同的核，用于同样的奇奇核时，Cu 为 $1252.7(11)$~keV，As 为 $1388.4(83)$~keV，与偶偶核接近。因此，图 (a) 中两组数值的明显分离主要来自式~\eqref{eq:voo} 的奇偶组成。
+
+在 $^{208}$Pb 附近，两种价核子位于闭壳同侧时相互作用较强~\cite{Cakirli2005,Brenner2006}。Pb 的数值由 $N=126$ 处的 $429.8(19)$~keV 降至 $N=128$ 处的 $159.7(45)$~keV，这一变化由 $^{208}$Hg 的质量测量确立~\cite{Chen2009}。Po 则由 $130.1(3)$ 升至 $359.2(2)$~keV。$^{132}$Sn 处出现同样的交换，Sn 为 $634.4(58)$ 和 $135(16)$~keV，Te 为 $232.2(13)$ 和 $501.0(13)$~keV。可见该规律对两个重双幻核都成立（图~\ref{fig:S23}）。四个模型都给出了 Pb 的下降和 Po 的上升，但幅度偏小（图~\ref{fig:S25}）。从 $N=126$ 到 128，Pb 的数值在 AME2026 中下降 270~keV，在模型中仅下降 33 至 177~keV。
+
+\paragraph{$N=60$ 和 90 处形变的开始（图~\ref{fig:S19}）。}
+$\delta_{2n}$ 为负表示 $S_{2n}$ 随 $N$ 增大。在 $N=59$ 处，这一现象见于 Rb 至 Nb，在 Zr 附近最强，Zr 为 $-864(23)$~keV，Sr 为 $-479.9(99)$~keV。Kr 的数值仍为正，即 $689(48)$~keV，与该链中形变逐渐开始的结论一致~\cite{LunneyKr}，Ru 也为正。在 $N=89$ 处，Sm 的极小值为 $-542.1(21)$~keV，Gd 为 $-494.0(34)$~keV，Ce 和 Ba 保持为正。四个模型中只有 WS4 在 Zr 的 $N=59$ 处给出负值，为 $-146$~keV，没有一个模型接近 Zr 或 Sm 的实测深度（图~\ref{fig:S25}）。因此，Zr 在 $N=60$ 处的转变比 $N=90$ 处图示的任何一条链都更强。奇偶交错在两个核区均有响应，Zr 在 $N=59$ 处达到 $1211(12)$~keV，Sm 在 $N=89$ 处达到 $1330.2(10)$~keV，此时奇 $N$ 处的数值高于两侧的偶 $N$ 核。这种极大值来自结合能的曲率，不能作为配对增强的证据。
+
+\paragraph{$\Dthree_n$ 中的配对与形状效应（图~\ref{fig:S20}）。}
+稀土区奇 $N$ 处的数值在 $N=97$ 降至 Nd 的 $524.3(23)$~keV 和 Sm 的 $534.8(65)$~keV，对 Sm，WS4、HFB-27、FRDM-2012 和 BSkG4 分别给出 $816$、$852$、$770$ 和 $846$~keV。这与文献~\cite{Vilen2018} 得到的弱中子配对一致，图~\ref{fig:S24} 表明该现象遍及丰中子区。在 $^{100}$Sn 附近，In 和 Sn 的奇偶交错曾用于检验从头计算~\cite{Mougeot2021}。新的 $^{101}$Sn 质量使 $N=51$ 处的 $\Dthree_n$ 由 $736(327)$ 变为 $1094(120)$~keV。$N=53$ 处的数值在 AME2020 中需要外推输入，现为 $1097.4(89)$~keV，奇 $N$ 序列因而变得规则。$N=51$ 处剩余的不确定度来自 $^{100}$Sn。
+
+$^{181,183,185}$Hg 的电荷半径大于相邻偶核~\cite{Marsh2018}。质量的奇偶交错主要在 $^{183}$Hg 处有响应，$\Dthree_n$ 为 $1156.5(98)$~keV，而 $N=101$ 和 105 处分别为 $1257(17)$ 和 $1259(16)$~keV。Pb 在 $N=103$ 处为 $1330(18)$~keV，没有凹陷。可见三个同位素的半径交错在质量中并没有同样规则的信号。在 $N=96$--114 范围内，WS4、HFB-27、FRDM-2012 和 BSkG4 对 Hg 的 $\Dthree_n$ 平均低估 272、333、212 和 253~keV。
+
+\paragraph{整个核素图（图~\ref{fig:S27}--\ref{fig:S34}）。}
+图~\ref{fig:S27} 给出全部具有实测输入的核的两种壳隙，并减去液滴 LD9（附录~\ref{ldsec}），使轻核和重核的壳效应可在同一标度下比较。$N=28$、50、82 和 126 处的中子壳隙平均比 LD9 大 $3219$~keV。在 $Z\ge30$ 的核中，最深的极小值为 $^{98}$Y 的 $-2136$~keV、$^{99}$Zr 的 $-1951$~keV 和 $^{150}$Pm 的 $-1711$~keV。它们位于 $N=59$ 和 89，即形变在 $N=60$ 和 90 开始之前一个中子处。形变壳隙表现为局域的正值，例如 $^{252}$Fm 的 $851$~keV。对质子，$Z=82$ 处的超出量由 $N=128$ 的 $3867$~keV 降至 $N=104$ 的 $574$~keV。在 $N=48$--62 的多数同中子素中，$Z=40$ 附近 $\delta_{2p}$ 的最大超出量位于 $Z=39$，此时所比较的两对质子分处 $Z=38$ 和 40 两侧。
+
+图~\ref{fig:S28}(b) 和 \ref{fig:S29}(b) 中的质子--中子相互作用在全部 $2114$ 个位置均为正。最小值为 $^{210}$Po 的 $130.1(3)$~keV。对偶数 $Z=16$--40，$N=Z$ 处的平均值为 $1650$~keV，$N=Z+4$ 处为 $707$~keV。在 $^{208}$Pb 附近，质子和中子同处闭壳以下或同处闭壳以上时该量较大，$^{208}$Pb 为 $429.8(19)$~keV，$^{212}$Po 为 $359.2(2)$~keV；分处两侧时较小，$^{210}$Pb 为 $159.7(45)$~keV，$^{210}$Po 为 $130.1(3)$~keV。
+
+在两次评估中均有实测值的 $2538$ 个质量中，$303$ 个的变化超过一倍 AME2020 标准差，$40$ 个超过三倍（图~\ref{fig:S30}）。$352$ 个核的不确定度减小到一半以下，$148$ 个质量在 AME2020 中没有实测值。相对变化最大的是 $^{162}$Tb 的 $284.2$~keV 和 $^{67}$Fe 的 $-306.4$~keV。相邻核的质量常一同移动。在 $Z=60$--66、$N=83$--92 的 $70$ 个质量过剩中有 $67$ 个减小，变化的中位数为 $-1.6$~keV。滤波量的权重之和为零，因此全部输入的共同移动相互抵消，而单个质量的变化不会抵消。
+
+图~\ref{fig:S31} 将 $Z\ge8$ 的 $\delta_{2n}$ 预测值与 AME2026 比较。均方根偏差为 WS4 $387$~keV、HFB-27 $626$~keV、FRDM-2012 $568$~keV 和 BSkG4 $575$~keV。误差在闭壳旁形成竖直条带。在 $N=28$、50、82 和 126 处，WS4 平均低估壳隙 $568$~keV，其余三个模型的平均值为正，介于 $83$ 与 $197$~keV 之间。
+
+图~\ref{fig:S32} 中的配对能隙对中子只取奇数 $N$，对质子只取奇数 $Z$，此时 $\Dthree$ 受能级间距的影响最小~\cite{Satula1998}。两种能隙都随中子过剩而减小。在远离闭壳处，用 $\Dthree A^{1/3}=a-b\,[(N-Z)/A]^2$ 拟合，偶数 $Z$ 的中子能隙给出 $a=6.64(13)$ 和 $b=49.3(37)$~MeV，偶数 $N$ 的质子能隙给出 $a=6.12(16)$ 和 $b=41.2(58)$~MeV。文献~\cite{Vogel1984} 曾提出 $a=7.2$、$b=44$~MeV 的形式。另一种核子数为奇数时 $a$ 较小，为 $5.15(13)$ 和 $4.58(17)$~MeV，即第~\ref{sec:pn}~节所讨论的奇奇核减弱。
+
+图~\ref{fig:S34} 将 $\delta V_{pn}$ 减 LD9 与四个模型的平均值比较。两幅图的大尺度分布相似：质子和中子填充各自壳层的相应部分时大多为正，一个壳层接近填满而另一个接近空时为负。$Z\ge28$ 的相关系数为 $0.74$。模型中的局域极大值较弱。在 $^{132}$Sn 处，AME2026 的超出量为 $303$~keV，模型为 $46$~keV；在 $^{208}$Pb 处分别为 $197$ 和 $81$~keV。在形变开始处，$^{101}$Mo（$N=59$）达 $297$~keV，模型为 $35$~keV；$^{150}$Pr（$N=91$）达 $285$~keV，模型为 $200$~keV。在各模型中，仅 WS4 在 Mo 链（$N=54$--66）上的最大值位于 $N=59$，为 $201$~keV，而四个模型在 Pr 链（$N=86$--96）上的最大值均位于 $N=91$。
+
+图~\ref{fig:S33} 给出哪一个新质量最能区分各模型。图中包括 AME2026 所列、尚无实测质量、且能补全至少一个 $\delta_{2n}$ 或 $\delta_{2p}$ 值的核（$563$ 个），或能补全 $\delta V_{pn}$ 值的核（$348$ 个）。颜色表示四个预测值之间的最大差异。对 $Z\ge28$，许多最大值位于 $N=Z$ 附近。$^{82}$Mo 的质量可确定 $^{84}$Mo 处的 $\delta_{2n}$，预测值相差 $2431$~keV；$^{78}$Zr 可确定 $^{80}$Zr 处的值，相差 $2350$~keV。这一差异可能部分来自对 Wigner 能的不同处理。在丰中子侧，$^{206}$Pt 和 $^{207}$Au 可补全 $^{204}$Pt 和 $^{205}$Au 处的 $N=126$ 壳隙，预测值相差 $2182$ 和 $2195$~keV。对 $\delta V_{pn}$，$^{135}$In 的质量可检验 $^{132}$Sn 以外 $^{137}$Sb 处的值，差异为 $352$~keV。该图未考虑产额和半衰期。
+
+\begin{table}[h!]
+\centering\small\setlength{\tabcolsep}{8pt}
+\caption{已发表实例在 AME2020~\cite{Wang2021}、AME2026~\cite{AME2026b} 和四个模型~\cite{WS4,HFB27,FRDM2012,BSkG4} 中的数值，单位为 keV。上标 oo 表示式~\eqref{eq:voo}。短横表示输入含外推值。}
+\label{tab:cases}
+\begin{tabular}{lrrrrrr}
+\toprule
+量与核素 & AME2020 & AME2026 & WS4 & HFB-27 & FRDM-2012 & BSkG4\\
+\midrule
+$\delta_{2n}$, $^{32}$Mg & $1099.8(96)$ & $1093.2(41)$ & $1346$ & $2227$ & $2470$ & $1801$\\
+$\delta_{2n}$, $^{46}$Ar & $4514(18)$ & $4545.0(62)$ & $3615$ & $3052$ & $3760$ & $2601$\\
+$\delta_{2n}$, $^{52}$Ca & $3783(49)$ & $3824(12)$ & $3623$ & $2275$ & $1350$ & $2197$\\
+$\delta_{2n}$, $^{54}$Ca & $2545(268)$ & $2462(251)$ & $2447$ & $1591$ & $1110$ & $1538$\\
+$\delta_{2n}$, $^{56}$Ti & $2185(272)$ & $1628(20)$ & $1725$ & $1402$ & $470$ & $1640$\\
+$\delta_{2n}$, $^{68}$Ni & $1707.5(65)$ & $1707.5(65)$ & $2058$ & $1659$ & $1620$ & $1128$\\
+$\delta_{2n}$, $^{82}$Ge & $3146.4(59)$ & $3144.8(35)$ & $2892$ & $2984$ & $4330$ & $2497$\\
+$\delta_{2n}$, $^{130}$Cd & $4532(75)$ & $4532(75)$ & $4759$ & $5622$ & $5260$ & $5831$\\
+$\delta_{2n}$, $^{252}$Fm & $1342(13)$ & $1348(12)$ & $1013$ & $522$ & $1240$ & $831$\\
+$\delta_{2n}$, $^{254}$No & $1248(23)$ & $1227(12)$ & $977$ & $425$ & $1270$ & $891$\\
+$\delta V_{pn}^{\rm oo}$, $^{66}$As & $2925(85)$ & $3031(38)$ & $2101$ & $1414$ & $1670$ & $1559$\\
+$\delta V_{pn}^{\rm oo}$, $^{74}$Rb & $3293(42)$ & $3293(42)$ & $1791$ & $901$ & $1670$ & $1554$\\
+$\delta V_{pn}^{\rm oo}$, $^{78}$Y & --- & $1880(13)$ & $1860$ & $949$ & $1310$ & $1840$\\
+$\delta V_{pn}$, $^{72}$Kr & --- & $1220(35)$ & $1270$ & $840$ & $1048$ & $946$\\
+$\Dthree_n$, $^{159}$Sm & $534.7(65)$ & $534.8(65)$ & $816$ & $852$ & $770$ & $846$\\
+$\Dthree_n$, $^{101}$Sn & $736(327)$ & $1094(120)$ & $1042$ & $684$ & $1075$ & $983$\\
+$\Dthree_n$, $^{183}$Hg & $1156.2(98)$ & $1156.5(98)$ & $946$ & $742$ & $1040$ & $910$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S17}
+\caption{沿同中子素链 $N=20$、28、32、34、40、50、82、126 和 152 的双中子壳隙 $\delta_{2n}$。实心圆为 AME2026~\cite{AME2026b}，空心方块为 AME2020~\cite{Wang2021}，误差棒为一倍对角标准不确定度。彩色曲线为四个模型~\cite{WS4,HFB27,FRDM2012,BSkG4}，仅在 AME2026 有测量输入处画出。竖直虚线标出质子闭壳。即 $Z=20$、28、50 和 82，仅在位于图内时画出。点划线标出 $N=50$ 处的 $Z=40$、$N=82$ 处的 $Z=64$ 和 $N=152$ 处的 $Z=100$。误差棒长于符号时，AME2020 方块略向右移。}
+\label{fig:S17}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S18}
+\caption{质子--中子双差分。(a) 采用已发表定义的 $N=Z$ 核，偶偶核用两步形式，奇奇核用式~\eqref{eq:voo}。(b) 两类核均用两步形式的 AME2026 数值。(c) $^{132}$Sn 附近和 (d) $^{208}$Pb 附近的同位素链，两步形式，AME2026。符号同图~\ref{fig:S17}。质量取自文献~\cite{AME2026b,Wang2021}，模型取自文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。(a) 中上方的测量点为奇奇核，下方为偶偶核。虚线在 (a) 和 (b) 中标出 $A=56$，即 $N=Z=28$，在 (c) 中标出 $N=82$，在 (d) 中标出 $N=126$。}
+\label{fig:S18}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S19}
+\caption{AME2026~\cite{AME2026b} 中 $N=60$（左）和 $N=90$（右）附近形变的开始。(a)、(b) 双中子分离能。(c)、(d) 壳隙 $\delta_{2n}$，$S_{2n}$ 随 $N$ 增大处为负。(e)、(f) 三点奇偶交错。点线标出形变开始处 $N=60$ 和 $N=90$，点划线标出 $N=56$（Rb--Nb）和 $N=98$（Gd--Er）的壳隙，(c) 和 (d) 中的水平线为零线。涉及外推质量的位置未画出。}
+\label{fig:S19}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S20}
+\caption{已发表检验实例中的三点中子奇偶交错 $\Dthree_n$。(a)--(c) $N=90$ 以上的稀土核。(d)--(f) $^{100}$Sn 附近的同位素链。(g)--(i) 缺中子的 Pt、Hg 和 Pb。符号同图~\ref{fig:S17}。质量取自文献~\cite{AME2026b,Wang2021}，模型取自文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。带数字的竖线：虚线为闭壳 $N=50$，点线为形变开始处 $N=90$，点划线为 Gd 中 $N=98$ 附近的壳隙，双点划线为已提出但未获质量支持的壳隙 $N=100$，疏点线为 $N=104$，即 82--126 壳层的中点。}
+\label{fig:S20}
+\end{figure}
+\clearpage
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S21}
+\caption{反转岛附近的双中子壳隙 $\delta_{2n}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=20$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。$N=20$ 的壳隙由 Ca 到 Si 逐渐减小，在 Mg 处消失。Mg 的壳隙在 $N=19$、20 和 21 处分别为 $599.1(53)$、$1093.2(41)$ 和 $2484.1(76)$~keV。S 在 $N=20$ 处仍为 $4535.4(72)$~keV。$^{28}$Si 处的极大值包含 $N=Z$ 核的附加结合。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 752、1198、1204 和 1035~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S21}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S22}
+\caption{$N=152$ 附近的形变壳隙 $\delta_{2n}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：点划线为仅见于部分元素的壳隙（$N=152$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。Fm 的壳隙在 $N=151$、152 和 153 处为 $947(29)$、$1348(12)$ 和 $1064(15)$~keV，Cf 在 $N=152$ 处为 $919.4(54)$~keV，可见该脊随 $Z$ 增大而形成。四个模型中只有 FRDM-2012 的 Fm 链极大值位于 $N=152$。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 192、369、165 和 349~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S22}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S23}
+\caption{$^{208}$Pb 附近的质子--中子双差分 $\delta V_{pn}$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：虚线为闭壳（$N=126$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。图 (c) 显示 $Z=82$ 和 $N=126$ 划分的四个象限。质子和中子同在闭壳以下或同在闭壳以上时数值较大，其余象限较小。Pb 和 Po 两条链在 $N=126$ 与 128 之间相交。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 49、78、80 和 78~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S23}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.89\textwidth]{S24}
+\caption{稀土区的三点指标 $\Dthree_n$。(a) 柱状图。(b) 每条链一条脊线，(e) 和 (f) 的链填色。(c) 核素图，框出最突出的位置，名称列于右侧同一高度。空白处无法由实测质量得到数值。(d) 局域峰或谷，即数值减去链内 $N\pm2$（或 $Z\pm2$）两个近邻的平均值。绿色为峰，紫色为谷，浅黄色表示变化平滑，斜线格表示缺少近邻。(e)、(f) 框出的两条链在 AME2026（圆）、AME2020（空心方块）和四个模型中的数值；误差棒长于符号时，AME2020 方块略向右移。(g)、(h) 模型减 AME2026，灰带为实验不确定度。(c)、(d) 中黑框标出 (e)、(f) 所示的链，青色方框和圆圈标出已命名的位置。(e)--(h) 中水平实线为零线。带数字的竖线：点划线为仅见于部分元素的壳隙（$N=98$、104、108），点线为形变开始处（$N=90$），双点划线为已提出但未获质量支持的壳隙（$N=100$），在 (c) 和 (d) 中框出该列，且仅画在相应元素处。在 $N=90$ 附近的极大值之后，各链的奇偶交错均随 $N$ 减小。Sm 由 $N=89$ 处的 $1330.2(10)$~keV 降至 $N=97$ 处的 $534.8(65)$~keV，Eu 由 $1121.8(10)$ 降至 $424.2(57)$~keV。$N=97$ 和 99 处的低值位于 JYFLTRAP 的测量区域~\cite{Vilen2018}。两条链中 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 的均方根偏差为 184、274、165 和 194~keV。质量取自文献~\cite{AME2026b,Wang2021}，可在文献~\cite{JYUchart} 中交互绘制。}
+\label{fig:S24}
+\end{figure*}
+
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S25}
+\caption{四个模型的局域检验。(a)--(d) 跨越 $N=60$ 的壳隙 $\delta_{2n}$。(e)--(h) 跨越 $N=90$ 的壳隙。(i)--(l) 跨越 $N=82$ 的两步形式 $\delta V_{pn}$。(m)--(p) 跨越 $N=126$ 的同一量。符号同图~\ref{fig:S17}。质量取自文献~\cite{AME2026b,Wang2021}，模型取自文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。点线标出形变开始处 $N=60$（第一行）和 90（第二行），点划线标出 Sr 和 Zr 中 $N=56$ 的壳隙，虚线标出壳闭合 $N=82$（第三行）和 126（第四行）。(a)--(h) 中的水平线为零线。}
+\label{fig:S25}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S26_parentheses}
+\caption{已发表实例的模型误差。(a) AME2026 数值以及模型减 AME2026，单位为 keV，红色为高估，蓝色为低估，浅黄色为接近零。(b) 同一差值的绝对值，采用对数坐标，虚线标出 100~keV。上标 oo 表示式~\eqref{eq:voo}。质量取自文献~\cite{AME2026b}，模型取自文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。自上而下以空白分隔的四组依次为壳隙、形变开始处的 $\delta_{2n}$、$\delta V_{pn}$ 和 $\Delta^{(3)}_n$。}
+\label{fig:S26}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.84\textwidth]{S27}
+\caption{减去液滴 LD9 后整个核素图上的壳隙。(a) 中子壳隙 $\delta_{2n}$。(b) 质子壳隙 $\delta_{2p}$。红色表示壳隙大于 LD9，蓝色表示小于，浅黄色表示接近零。颜色按 $\operatorname{arsinh}(x/300\,\mathrm{keV})$ 标度。灰色表示 AME2026 所列但该量缺少完整实测输入的核。图外带数字的虚线标出闭壳。青色方框为插图所放大的区域，插图中的黑线框出带数字的列和行，线型规则同附录~\ref{app:three}。质量取自文献~\cite{AME2026b}。}
+\label{fig:S27}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.84\textwidth]{S28}
+\caption{整个核素图的立体图。(a) $Z\ge10$ 的 $\delta_{2n}$ 减 LD9，颜色同图~\ref{fig:S27}。高度截断于 $-1500$ 和 5000~keV，涉及 $37$ 个柱。(b) $Z\ge16$ 的 $\delta V_{pn}$，颜色为对数标度，高度截断于 2000~keV（$3$ 个柱）。高度为线性标度。底面上的虚线标出 $N=50$、82 和 126。质量取自文献~\cite{AME2026b}。}
+\label{fig:S28}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.84\textwidth]{S29}
+\caption{整个核素图上的配对和质子--中子相互作用。(a) $Z\ge2$ 的 $\Dthree_n$。(b) 两步形式的 $\delta V_{pn}$。颜色为对数标度。灰色表示 AME2026 所列但该量缺少完整实测输入的核。图外带数字的虚线标出闭壳。青色方框为插图所放大的区域，插图中的黑线框出带数字的列和行，线型规则同附录~\ref{app:three}。质量取自文献~\cite{AME2026b}。}
+\label{fig:S29}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.84\textwidth]{S30}
+\caption{AME2020 至 AME2026 的变化。(a) 质量过剩的变化除以 AME2020 不确定度。标出名称的是 $Z\ge20$ 且变化超过六倍标准差的核。(b) AME2026 与 AME2020 不确定度之比，对数标度，大于 1 的值与 1 同色。黑色表示在 AME2020 中没有实测质量的核。灰色表示外推质量和未给出不确定度的质量。图外带数字的虚线标出闭壳。质量取自文献~\cite{AME2026b,Wang2021}。}
+\label{fig:S30}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.96\textwidth]{S31}
+\caption{整个核素图上中子壳隙的误差，即模型减 AME2026：(a) WS4~\cite{WS4}，(b) HFB-27~\cite{HFB27}，(c) FRDM-2012~\cite{FRDM2012}，(d) BSkG4~\cite{BSkG4}。红色为高估，蓝色为低估，浅黄色为接近零。颜色按 $\operatorname{arsinh}(x/200\,\mathrm{keV})$ 标度。各图给出 $Z\ge8$ 的均方根偏差。灰色表示 AME2026 所列但该量缺少完整实测输入的核。图外带数字的虚线标出闭壳。质量取自文献~\cite{AME2026b}。}
+\label{fig:S31}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.84\textwidth]{S32}
+\caption{整个核素图上的配对能隙。(a) 奇数 $N$ 的 $\Dthree_n$。(b) 奇数 $Z$ 的 $\Dthree_p$。颜色为对数标度。插图给出 $Z\ge20$ 且 $N-Z>2$ 的能隙乘以 $A^{1/3}$ 与 $(N-Z)/A$ 的关系，不含紧邻闭壳的核子数。圆点和三角分别对应另一种核子数为偶数和奇数。曲线为 $a-b\,[(N-Z)/A]^2$ 的等权拟合，正文中的标准误差由整条同中子素链 (a) 或同位素链 (b) 的 1000 次重抽样得到。灰色表示 AME2026 所列的其他核。图外带数字的虚线标出闭壳。质量取自文献~\cite{AME2026b}。}
+\label{fig:S32}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.84\textwidth]{S33}
+\caption{最能区分各模型的未测质量。每个彩色格为一个尚无实测质量的核，仅测量该核即可补全 (a) 一个壳隙 $\delta_{2n}$ 或 $\delta_{2p}$，或 (b) 一个 $\delta V_{pn}$ 值。颜色表示 WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 对该量预测值之间的最大差异，对数标度。标出名称的是 $Z\ge28$ 中最大的 14 个。图外带数字的虚线标出闭壳。实测质量取自文献~\cite{AME2026b}。}
+\label{fig:S33}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.84\textwidth]{S34}
+\caption{$Z\ge16$ 的两步形式 $\delta V_{pn}$ 减液滴 LD9。(a) AME2026~\cite{AME2026b}。(b) WS4~\cite{WS4}、HFB-27~\cite{HFB27}、FRDM-2012~\cite{FRDM2012} 和 BSkG4~\cite{BSkG4} 在相同位置的平均值。红色表示相互作用强于 LD9，蓝色表示较弱，浅黄色表示接近零。颜色按 $\operatorname{arsinh}(x/50\,\mathrm{keV})$ 标度。灰色表示 AME2026 所列的其他核。图外带数字的虚线标出闭壳。青色方框为插图所放大的区域，插图中的黑线框出带数字的列和行，线型规则同附录~\ref{app:three}。}
+\label{fig:S34}
+\end{figure}
+\clearpage
+\section{滤波器与图的阅读指南}\label{app:guide}
+本附录面向初次接触质量滤波器的读者，不含新结果，用通俗的语言说明各量的含义以及在每幅图中应注意什么。图~\ref{fig:S35} 给出其背后的四种效应，表~\ref{tab:guide} 列出每个滤波器所回答的问题。结论的数值与限定条件以正文为准。
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=.93\textwidth]{S35}
+\caption{滤波器背后的物理效应。(a) Sn 的单中子分离能 $S_n$，实心为偶 $N$，空心为奇 $N$。(b) Sn 的三点奇偶交错 $\Dthree_n$，即 (a) 中锯齿高度的一半，偶 $N$（实心）和奇 $N$（空心）分别绘出。(c) 最后一对中子附近单粒子能级的示意图：壳层中部（左）和紧邻闭壳处（右），绿色箭头表示核子对可散射进入的能级。(d) Zr（圆）和 Mo（方块）的双中子分离能。(e) Sn、Sb 和 Te 在奇 $N$ 处的 $\Dthree_n$，箭头为 Sb 在 $N=83$ 处的对比量 $C_\Delta$，自 Sn 与 Te 的平均值（短虚线）量起。(f) 奇 $N$ 核中最后的质子 (p) 和中子 (n) 的示意图：偶 $Z$（左）和奇 $Z$（右）。竖直虚线为 $N=82$ 闭壳，点线为 $N=60$ 处形变开始。误差棒为一倍对角标准不确定度，多数小于符号。质量取自文献~\cite{AME2026b}。}
+\label{fig:S35}
+\end{figure}
+\begin{table}[h!]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{各滤波器所回答的问题、符号的含义以及 AME2026~\cite{AME2026b} 中的实例（取整）。“锯齿”指 $S_n$ 的奇偶交错。带不确定度的数值见正文和图中。}
+\label{tab:guide}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}}
+\toprule
+滤波器 & 所回答的问题 & 正值 & 负值 & 实例（keV）\\
+\midrule
+$\delta_{2n}$ & 中子对的束缚下降多少？ & $S_{2n}$ 正常下降，闭壳处很大 & $S_{2n}$ 上升：形变开始 & $^{132}$Sn 处 $6530$，$^{99}$Zr 处 $-864$\\[2pt]
+$\Dthree$, 奇 $N$ & 未配对中子损失多少能量？ & 奇核束缚较弱（通常情形） & 仅见于 $N=Z$ 的奇奇核 & Sn 中 $N=82$ 下方 $1060$，上方 $616$\\[2pt]
+$\Dthree$, 偶 $N$ & 同上，另加能级间距的一半 & 通常情形；峰表示壳隙 & 未观察到 & $^{132}$Sn 处 $2470$\\[2pt]
+$\Roes$ & 两个中子之间锯齿是否变化？ & 增大 & 减小 & Sn 在 $N=83$ 处 $-443$，Pb 在 $N=127$ 处 $316$\\[2pt]
+$K$ & 壳隙在上升还是下降？ & 上升 & 下降 & Pb：先 $1407$ 后 $-1357$；Sm：先 $-273$ 后 $280$\\[2pt]
+$\Ab$ & 锯齿整体增大还是减小？ & 增大 & 减小 & Gd 在 $N=90$ 处：先 $168$ 后 $-107$\\[2pt]
+$\Goes$ & 锯齿有极大值还是极小值？ & 极小值 & 极大值 & Sm 在 $N_0=89$ 处 $-334$\\[2pt]
+$C_\Delta$, 奇 $Z$ & 奇质子使锯齿改变多少？ & 大于偶 $Z$ 邻链（1006 例中 4 例） & 较小（通常情形） & Sb 在 $N=83$ 处 $-397$，Bi 在 $N=127$ 处 $-415$\\[2pt]
+$T_n$ & 闭壳上方的锯齿是否大于下方？ & 上方较大 & 上方较小 & Sn 为 $-513$，Pb 为 $5$\\[2pt]
+$\delta V_{pn}$ & 最后的质子与中子吸引有多强？ & 吸引（全部实测情形） & 未观察到 & $^{208}$Pb 处 $430$，$^{210}$Pb 处 $160$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{正文各图}
+\noindent\textbf{图~\ref{fig:kernels}。} (b) 中质量的缓慢趋势位于左侧，奇偶 $N$ 的交替位于右边缘，曲线高处即滤波器的响应所在。$\Dthree$ 在右边缘最高，因此度量锯齿本身；其余滤波器在该处为零，因此只显示锯齿的变化。左侧上升越陡，去除的光滑背景越多。\par\smallskip
+\noindent\textbf{图~\ref{fig:compare}。} (b) 是已知答案的检验：$\delta_{2n}$ 在恒定偏移之上显示 $N=82$ 的闭壳，$K$ 将其变为一正一负两个尖峰，$\Ab$ 则以平台显示对能隙的缓慢增大。没有哪个滤波器只显示一种效应。(c) 为模型评分：1 为完全准确，0 不优于平均值，低于 0 则更差。常用指标的评分较高，因为它们有很大一部分是光滑且易于预言的。\par\smallskip
+\noindent\textbf{图~\ref{fig:mapn}。} 笔直的竖条为中子闭壳，在许多元素中位于同一 $N$。$N=60$ 和 90 箭头附近的短斑块为形变开始，仅见于部分元素。(b) 中闭壳先红后蓝，形变开始则先蓝后红。大片浅色区域的结合能变化平滑。\par\smallskip
+\noindent\textbf{图~\ref{fig:chains}。} 每列自上而下阅读。$S_{2n}$ 平稳下降，在闭壳处骤降，在形变开始处上升。$\delta_{2n}$ 将骤降变为峰，将上升变为谷。$\Dthree$ 给出锯齿的大小，其在闭壳处的峰包含壳隙的一半。最后两行只显示变化，两者为同一数据，区别仅在于是否带交替符号。\par\smallskip
+\noindent\textbf{图~\ref{fig:chainmodels}。} 在大壳隙主导之处曲线与数据点一致，在信号来自奇中子之处则偏离。有两处最为明显：Ca 在 $N=28$ 之后，模型给出的奇 $N$ 锯齿过大；Gd 在 $N=89$ 处，实测增量 $277.6(43)$~keV 高于全部四条曲线。HFB-27 的强烈振荡是该模型自身的性质，数据中没有对应。\par\smallskip
+\noindent\textbf{图~\ref{fig:closures}。} (a) 显示低谷：数据点自左向闭壳下沉，在其右侧仍保持较低。(b) 中每个空心符号为一种元素，位于零线以上表示闭壳附近的锯齿小于远离闭壳处；$N=50$、82 和 126 处全部符号均在零线以上。(c) 分别处理两侧。(d) 表明 $Z=82$ 下方的反常结果来自中子壳层中部附近的核。\par\smallskip
+\noindent\textbf{图~\ref{newendpoint}。} 每个符号比较闭壳上方与下方各两个中子处的锯齿。位于零线以下表示闭壳上方的交错较弱，$N=50$ 和 82 处的多数元素如此，在 $Z=50$ 附近最强。$N=126$ 处的符号分布在零线两侧。$^{208}$Pb 与 $^{132}$Sn 的表现因此不同，分别为 $4.5(8)$ 和 $-513.3(41)$~keV。\par\smallskip
+\noindent\textbf{图~\ref{fig:parity}。} (a) 中数据点高出实线的距离表示奇 $N$ 核更不规则的程度，AME2026、HFB-27 和 BSkG4 在线上方，WS4 在下方。(c) 中若为 $-\tfrac12$，则表示奇中子的能量在相邻奇核之间随机跳变；数据接近零，说明该能量缓慢漂移。(d) 表明结果并非由不精确的质量引起，因为仅用精确质量时它依然存在。\par\smallskip
+\noindent\textbf{图~\ref{fig:pn}。} (a) 中几乎所有奇 $Z$ 点均在零线以下，即奇质子减小中子锯齿。偶 $Z$ 点在零线以上，因为它们是与奇 $Z$ 邻链比较的。(b) 在人造质量上重复同一检验：各单项中，只有奇奇核的附加结合能处处给出观测到的符号。图中还表明，光滑的人造质量也会产生很高的相关，因此仅凭相关不能证明存在共同的局域成因。\par\smallskip
+\noindent\textbf{图~\ref{fig:oddproton}。} 先看实心圆，即比核芯多一个质子的元素：在 Sb 和 Bi 中，它们在核芯外多一个中子处降至尖锐的极小值，随后回升。空心方块（少一个质子）的行为相反：Tl 中的减小量由 $N=125$ 处的 $-246.3(27)$~keV 减弱至 $N=127$ 处的 $-61.4(58)$~keV。处于各自壳层相同区域的质子与中子强烈吸引，缺少的质子与新增的中子则不然。中间一行表明，没有模型能同时给出极小值和恢复过程。\par\smallskip
+\noindent\textbf{图~\ref{fig:recent}。} 本图检验结论在多大程度上依赖单次测量。(a) 中远离零的点表示该质量会改变 AME2026。其余各图中，橙色符号与黑色或灰色符号之间的距离即对滤波量的影响。Ba 中的变化为数十 keV，不改变 $N=90$ 附近结构的符号。最大的质量差超过 100~keV，出现在五个 Pt、Au 核中的三个。\par\smallskip
+\noindent\textbf{图~\ref{fig:K90}。} (c) 中从 Nd 到 Dy，点线左侧为蓝色，右侧为红色：其壳隙在 $N=89$ 处降至极小值后回升，这是形状突变的标志。从 Xe 到 Pr 没有红色一列，说明变化较弱或较平缓。(e)、(f) 并列给出两种情形：Ba 没有极小值，Sm 有。没有模型能同时给出 Sm 中完整的下降与回升。\par\smallskip
+\noindent\textbf{图~\ref{fig:screen}。} (a) 的直方图显示外推质量被实测质量取代后滤波值移动了多少。其分布窄于正态曲线，提示 AME2020 的外推比所给不确定度更准确。(b) 中少数较大的变化来自几个质量，每个质量进入多个滤波量。(c) 给出值得进一步研究的两个核：其数值移动超过两倍标准差，且四个模型均位于新值的同一侧。\par\smallskip
+\subsection{附录各图}
+\noindent\textbf{图~\ref{fig:S01}。} $N=82$ 处的高脊为壳隙。考察对关联应比较其两侧的奇数位置：Sn 中由 $1059.7(22)$ 降至 $616.3(27)$~keV，Ce 中保持不变，为 $862.5(22)$ 和 $872.9(19)$~keV。交错的下降因此在 $Z=50$ 附近最强。\par\smallskip
+\noindent\textbf{图~\ref{fig:S02}。} $N=28$ 的脊贯穿多种元素，$N=32$ 的脊仅限于 Ca 附近。Ca 的两个壳隙为 $5722.7(16)$ 和 $3824(12)$~keV，其间仅为 $687.3(32)$~keV。Cr 在 $N=32$ 处已无信号。Fe 在 $N=26$ 处的高值来源不同，来自 $N=Z$ 的附加结合。\par\smallskip
+\noindent\textbf{图~\ref{fig:S03}。} $N=50$ 的壳隙在 $N=50$ 处产生正条纹，在 $N=52$ 处产生负条纹。两者之间的一列反映对关联：$N=51$ 处 Kr 为 $-603.2(24)$，Zr 为 $-602.9(39)$~keV，说明紧邻闭壳上方的交错弱于下方。\par\smallskip
+\noindent\textbf{图~\ref{fig:S04}。} $N=126$ 和 128 处的条纹来自壳隙。$N=127$ 处的增量在 Pb 中为 $316.5(5)$~keV，在 Po 中为 $383.5(16)$~keV，均为正，与 $N=51$ 和 83 相反。紧邻 $N=126$ 下方的奇核交错异常小，因此跨越闭壳时上升。Bi 中仅为 $-21.4(24)$~keV，因为奇质子在同一处开始起作用。\par\smallskip
+\noindent\textbf{图~\ref{fig:S05}。} Zr 的壳隙先向 $N=56$ 子壳上升，$x=56.5$ 处为 $532.7(43)$~keV，随后骤降，58.5 处为 $-922(11)$~keV，再回升，61.5 处为 $507(15)$~keV。在偶 $Z$ 元素中，这是核素图上最强的形变开始。多两个质子的 Mo 中，同一序列平缓得多，说明形状变化强烈依赖质子数。\par\smallskip
+\noindent\textbf{图~\ref{fig:S06}。} $N=90$ 左侧为正、右侧为负，表示交错在形状变化之前增大，之后减小。Sm 在 $x=89.5$ 和 90.5 处为 $135.8(12)$ 和 $-141.0(11)$~keV。Ba 的数值始终较小，没有这样的极大值。\par\smallskip
+\noindent\textbf{图~\ref{fig:S07}。} 偶 $Z$ 与奇 $Z$ 各行符号交替，因为每条链均与两条邻链比较，只有奇 $Z$ 行显示奇质子的影响。质子与中子位于闭壳同一侧时影响最大：$N=82$ 上方的 Sb 为 $-396.8(38)$~keV，下方的 In 为 $-534.7(69)$~keV。跨越 $N=82$ 后，In 减弱至 $-147(43)$~keV。\par\smallskip
+\noindent\textbf{图~\ref{fig:S08}。} $^{208}$Pb 处规律相同。核芯之上多一个质子的 Bi，跨越 $N=126$ 时由 $-43.7(24)$ 跃变至 $-415.1(10)$~keV；少一个质子的 Tl 则由 $-246.3(27)$ 减弱至 $-61.4(58)$~keV。\par\smallskip
+\noindent\textbf{图~\ref{fig:S09}。} 脊沿 $N=Z$ 延伸，该处质子与中子填充相同的轨道，相互作用最强。Ge 在 $N=Z$ 处为 $1258.2(93)$~keV，多两个中子处为 $613.8(11)$~keV，相差一倍。这就是 Wigner 能的局域表现。\par\smallskip
+\noindent\textbf{图~\ref{fig:S10}。} 对角线附近的大数值来自 $N=Z$ 处的尖点，而非对关联。该滤波器跨越四个中子数，混合了尖点两侧的核。极端情形为 $^{68}$As，达 $1283(20)$~keV。因此在尖点有影响的分析中，正文要求 $N-Z\geq4$。\par\smallskip
+\noindent\textbf{图~\ref{fig:S11}。} 本图说明一个新质量的作用。采用 AME2020 外推的 $^{80}$Zr 质量时，Y 中的减小量似乎向 $N=Z$ 增大，在 $^{80}$Y 处达到 $-853(97)$~keV；采用实测质量后趋势反转，$N=42$、41 和 40 处分别为 $-731.5(59)$、$-642.2(84)$ 和 $-606.5(57)$~keV。\par\smallskip
+\noindent\textbf{图~\ref{fig:S12}。} 减去液滴之后，缓变部分消失，闭壳立于平坦的基底之上。壳隙出现在 $N=81$、82 和 83，因为凡跨越闭壳的中子对都会感受到它。剩余高度由 Sn 向较重元素降低，即质子也闭壳时壳隙最大。\par\smallskip
+\noindent\textbf{图~\ref{fig:S13}。} 这是质子对应的情形。$Z=82$ 和 84 处的条纹来自质子壳隙。值得注意的是 $Z=82$ 下方、中子壳层中部附近的一片正值，例如 $N=106$ 处的 Au 为 $307(25)$~keV。该处球形与形变形状能量接近，可能影响质子交错。\par\smallskip
+\noindent\textbf{图~\ref{fig:S14}。} 很深的负值表示交错有尖锐的极大值。Sm 在 $N_0=89$ 处为 $-333.6(19)$~keV，Ba 则为正值 $143(10)$~keV。尖锐的极大值因此只属于形状突变的元素。\par\smallskip
+\noindent\textbf{图~\ref{fig:paritysupp}。} (a) 中各点几乎水平，说明奇 $N$ 处较大的不规则性与所选核距 $N=Z$ 的远近无关。(b) 说明本文为何给出对比量而非奇中子的能量：后者依赖于对相邻核相关性的假设，而数据不能确定这一假设。\par\smallskip
+\noindent\textbf{图~\ref{ldfig}。} (a) 中接近 1 的点表示，忽略质量之间的相关仅使典型滤波值的不确定度改变百分之几；较长的横条则提醒个别核可能有很大偏差。(b)、(c) 表明，改进液滴公式可改善分离能、壳隙和 $\Dthree$ 等保留光滑部分的量，而几乎不影响不含光滑部分的增量。\par\smallskip
+\noindent\textbf{图~\ref{fig:S17}。} 每个分图沿元素追踪一个中子数。闭壳处数值普遍较高，质子也闭壳时出现峰。$N=20$ 的壳隙由 S 的 $4535.4(72)$~keV 骤降至 Mg 的 $1093.2(41)$~keV，说明 $N=20$ 在该处不再是幻数。$N=32$ 和 34 处仅 Ca 附近的元素有壳隙。$N=152$ 处的极大值位于 Fm，为形变核的壳隙。\par\smallskip
+\noindent\textbf{图~\ref{fig:S18}。} (a) 与 (b) 为相同的核。(a) 中两条曲线分开，主要是因为奇奇核与偶偶核采用了不同的公式；(b) 中采用同一公式，两者重合。(c)、(d) 显示跨越 $N=82$ 和 126 时的角色互换：一种元素下降而邻近元素上升，因为新加入的中子由与质子同侧变为异侧，或反之。\par\smallskip
+\noindent\textbf{图~\ref{fig:S19}。} 在 (a)、(b) 中寻找曲线停止下降之处：原子核发生形变，每对中子获得额外能量。这在 (c)、(d) 中表现为零线以下的谷，Zr 在 $N=59$、Sm 在 $N=89$ 处最深。(e)、(f) 中交错在同一位置有极大值，它反映形状变化，并不表示配对更强。\par\smallskip
+\noindent\textbf{图~\ref{fig:S20}。} 上排表明，稀土核的奇 $N$ 交错在 $N=97$ 附近降至约 0.5~MeV，低于模型预言。$N=98$ 形变壳隙附近可用能级较少，这是可能的原因之一。中排给出 $^{100}$Sn 附近的核区。下排中 $^{183}$Hg 处的谷与已知的形状交替同时出现，而 Pb 没有谷。\par\smallskip
+\noindent\textbf{图~\ref{fig:S21}。} Si 和 S 的壳隙直到 $N=20$ 均较高，随后下降，符合闭壳的特征。Mg 在 $N=20$ 处已很小，极小值 $599.1(53)$~keV 位于 $N=19$。在这些核中，中子跨越壳隙激发的形变态低于闭壳态，该区域称为反转岛~\cite{Sorlin2008,Otsuka2020}。\par\smallskip
+\noindent\textbf{图~\ref{fig:S22}。} Fm 在 $N=152$ 处的峰为 $1348(12)$~keV，$N=150$ 处为 $555(14)$~keV，约为 $^{132}$Sn 壳隙的五分之一。它仍然重要，因为在如此重的核中，仅靠液滴几乎不能提供稳定性。该壳隙只存在于形变形状中。\par\smallskip
+\noindent\textbf{图~\ref{fig:S23}。} 图在 $^{208}$Pb 周围分为四个象限。质子与中子同在闭壳以下或同在以上时相互作用较强，为 $429.8(19)$ 和 $359.2(2)$~keV；在混合象限中较弱，为 $159.7(45)$ 和 $130.1(3)$~keV。处于壳层相同部分的轨道彼此相似，重叠良好。\par\smallskip
+\noindent\textbf{图~\ref{fig:S24}。} 偶 $N$ 条纹高于奇 $N$ 条纹，因为偶 $N$ 包含能级间距的一半。沿奇数位置，Sm 的交错由 $N=89$ 的 $1330.2(10)$~keV 降至 $N=97$ 的 $534.8(65)$~keV；Er 下降较少，为 $912.0(10)$~keV。交错最弱的区域因此是较轻的丰中子稀土核。\par\smallskip
+\noindent\textbf{图~\ref{fig:S25}。} 每行在四种元素中检验一种结构。Zr、Sm 和 Gd 中，实测的形变开始处的谷比任何模型都深。跨越 $N=126$ 时，所有模型在 Pb 和 Po 中给出的变化方向正确，但低估了其大小。在 $N=82$ 的 Sn 中，FRDM-2012 甚至方向相反。\par\smallskip
+\noindent\textbf{图~\ref{fig:S26}。} (a) 沿行看颜色：整行同色表示所有模型偏向同一方向，提示它们共同缺少某种物理；颜色混杂的行反映模型之间的差别。(b) 给出误差大小，多数超过 100~keV，远大于实验不确定度。\par\smallskip
+\noindent\textbf{图~\ref{fig:S27}。} 去除液滴后只剩壳效应。(a) 中的红色竖条为中子闭壳，(b) 中的红色横条为质子闭壳。(a) 中 $N=59$ 和 89 处的深蓝色斑点为形变开始。闭壳之间的淡红色区域为形变核的壳隙。\par\smallskip
+\noindent\textbf{图~\ref{fig:S28}。} 以地形图表示同样的信息。$N=50$、82 和 126 的闭壳如墙一般立于近乎平坦的平原上。(b) 中质子--中子相互作用由轻核到重核缓慢减小，因为核越大，两个给定核子的重叠越小。左侧的高边缘为 $N=Z$ 线。\par\smallskip
+\noindent\textbf{图~\ref{fig:S29}。} (a) 中的棋盘图样为偶数与奇数位置之差，深色列为闭壳；整体向右变淡，说明较重核的配对较弱。(b) 中轻核处的深色带沿 $N=Z$ 延伸，$^{208}$Pb 附近的插图显示图~\ref{fig:S23} 的四个象限。\par\smallskip
+\noindent\textbf{图~\ref{fig:S30}。} (a) 显示质量在何处移动。成片的相邻核颜色相同，这在其质量通过共同测量相互关联时是预期的。这种共同移动在滤波量中相消；孤立的深色单元则不相消，会改变局域结构。(b) 显示何处进行了新的精密测量。\par\smallskip
+\noindent\textbf{图~\ref{fig:S31}。} 完美的模型应处处呈浅黄色。闭壳旁的红蓝竖带表示模型给出的壳隙位置正确，但高度或宽度不符。WS4 总体颜色最浅，但在闭壳处为蓝色，即低估了壳隙。\par\smallskip
+\noindent\textbf{图~\ref{fig:S32}。} 由于只采用奇数位置，这是质量所能给出的最纯净的对关联图。插图中两种能隙均随中子过剩增大而减小，即丰中子核的配对弱于相同质量数、接近 $N=Z$ 的核。较低的曲线对应另一种核子数为奇数的核，其质子--中子吸引使锯齿减小。\par\smallskip
+\noindent\textbf{图~\ref{fig:S33}。} 深色格表示其质量可用于判别模型的核。四个预言在该处相差可达数 MeV，而测量精度达到 0.1~MeV 即足以区分。许多深色格位于 $N=Z$ 附近以及远离稳定线的闭壳附近。本图排列的是质量的重要性，而非测量的难度。\par\smallskip
+\noindent\textbf{图~\ref{fig:S34}。} 红色区域中质子与中子占据各自壳层的相应部分，蓝色区域则不然，数据与模型在这一大尺度图样上一致。(a) 中位于 $^{132}$Sn、$^{208}$Pb 以及 $^{101}$Mo 和 $^{150}$Pr 附近形变开始处的鲜明红点，在 (b) 中较淡。\par\smallskip
+
+\end{document}

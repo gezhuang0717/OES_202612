@@ -1,0 +1,55 @@
+\clearpage
+\onecolumngrid
+\setcounter{section}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}\renewcommand{\theHequation}{supp.\arabic{equation}}
+\renewcommand{\theHsection}{supp.\arabic{section}}\renewcommand{\theHfigure}{supp.\arabic{figure}}\renewcommand{\theHtable}{supp.\arabic{table}}
+
+\section{三维实例}\label{app:three}
+图~\ref{fig:S01}--\ref{fig:S14} 以 $N$ 和 $Z$ 为坐标，给出正文所讨论核区的滤波值。所有数值均按第~\ref{sec:theory}~节的权重由 AME2026 质量过剩~\cite{AME2026b} 重新计算，仅绘出不含外推输入的位置。每幅图用多种形式表示同一物理量：壳闭合在脊线图 (b) 中最明显，区域规律见核素图 (c)，局域峰或谷见 (d)。每种物理量采用一种色标：恒为正的量在第 2 和第 98 百分位处饱和，有正负的量以零为中心，(d) 采用反双曲正弦标度。高度为线性标度。框出的位置为局域峰或谷最显著的位置，在含 $N=Z$ 线的图中为绝对值最大的位置，且彼此分开。本节的不确定度采用对角近似。
+
+\paragraph{竖直参考线。} 全文各图中带数字的竖线遵循同一规则，且仅画在相应元素处。虚线标出闭壳。点划线标出仅见于部分元素的壳隙，$\delta_{2n}$ 在该数值处或其近邻有局域极大：K--Ti 中的 $N=32$、Ca 中的 34、Ni 中的 40、Rb--Nb 中的 56、Gd--Er 中的 98、Yb--Hf 中的 104、Hf--Os 中的 108 和 Cm--No 中的 152；质子方面为 $N=50$ 处的 $Z=40$、$N=82$ 处的 64 和 $N=152$ 处的 100。点线标出形变开始处 $N=60$（Kr--Mo）和 $N=90$（Ba--Dy）。$\delta_{2n}$ 在此前一个中子处取极小值：Rb--Mo 在 $N=59$（Zr 为 @G{40,59}~keV），Nd--Dy 在 $N=89$（Sm 为 @G{62,89}~keV）。Ba--Ce 的极小值位于 $N=91$ 且较浅，Kr 直至 $N=60$ 未见极小值。
+
+$^{160,162}$Eu 的质量和 $\beta$ 衰变给出 $N=98$ 处形变壳隙的证据~\cite{Hartley2018}，$^{164}$Sm 和 $^{166}$Gd 的能级曾用以提出 $N=100$ 处的形变壳隙~\cite{Patel2014}。JYFLTRAP 测得的质量不支持 $N=100$ 处的壳闭合~\cite{Vilen2018}，AME2026 与此一致。$\delta_{2n}$ 的局域极大在 Sm、Gd（@G{64,97}~keV）和 Tb 中位于 $N=97$，在 Dy（@G{66,98}~keV）中位于 98，在 Ho 和 Er 中位于 99，而 $N=100$ 处在 Gd 中仅为 @G{64,100}~keV，在 Dy 中仅为 @G{66,100}~keV。因此 $N=100$ 以双点划线画出并标以问号。另有极大值位于 Yb 的 $N=104$（@G{70,104}~keV）和 W 的 $N=108$（@G{74,108}~keV）。在 Pt、Hg 和 Pb 中，$N=104$ 处的疏点线仅表示 82--126 壳层的中点。
+
+同样的量可在于韦斯屈莱大学核素图~\cite{JYUchart} 中交互显示。选择 AME2026，在“着色”菜单中选取滤波器以绘制核素图，或在“物理量”菜单中选取以绘制同位素链，将输入限制为 AME 实验质量，并以 CSV 导出数值。下列各图对应的条目为 $\Delta_n^{(3)}$、$\delta_{2n}$、$R_n^{\mathrm{OES}}$、$R_p^{\mathrm{OES}}$、$K_n$、$\bar A_n$、$G_n^{\mathrm{OES}}$、$C\Delta_n$ 和 $\delta V_{pn}$。文献~\cite{JYUatlas} 提供可旋转视图，包括全图的 $\Roes_n$、其 LD9 残差、相对 AME2020 的变化、两种奇偶性序列、协方差的影响以及 $N=90$ 附近的 $K$。
+
+\begin{table}[h!]
+\centering\small
+\caption{从 AME2020~\cite{Wang2021} 到 AME2026~\cite{AME2026b}，各输入质量对 $^{80}$Y 的 $C_{\Delta}$ 变化的贡献。质量过剩和贡献的单位为 keV，贡献为权重乘以质量变化。末列为各质量在 AME2020 数值对角方差中所占的比例。星号表示 AME2020 外推值。}
+\label{tab:y80}
+@@Y80@@
+\end{table}
+
+\clearpage
+%%FIGURES%%
+
+\clearpage
+\section{全部相邻对的奇偶性对比与假定的相关}\label{app:parity}
+表~\ref{tab:parityall} 给出不限制 $N-Z$ 时与表~\ref{tab:parity} 相同的分析，图~\ref{fig:paritysupp}(a) 给出结果对这一条件的依赖。表~\ref{tab:sens} 和图~\ref{fig:paritysupp}(b) 利用式~\eqref{eq:gammas}，在相邻奇核相关系数为 $\rho_1$ 且 $\rho_2=\rho_1^2$ 的假定下，将受限样本的对比换算为涨落幅度 $s_q$。数据无法在该模型中确定 $\rho_1$，但排除以 $\rho_1=0$ 作为完整描述，因为相互独立的数值会使相继奇 $N$ 增量之间的相关系数为 $-\tfrac12$（第~\ref{sec:KA}~节）。
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=.85\textwidth]{S15}
+\caption{(a) AME2026~\cite{AME2026b} 中较小中子数成员的 $N-Z$ 不低于横轴数值的相邻对的 $\sigma_O/\sigma_E$，附 95\% 整链自助区间。虚线为第~\ref{sec:KA}~节采用的条件。(b) $N-Z\geq4$ 时，由对比推得的涨落幅度 $s_q$ 随假定相关系数 $\rho_1$ 的变化。模型预言见文献~\cite{HFB27,BSkG4}。}
+\label{fig:paritysupp}
+\end{figure}
+
+\begin{table}[h!]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{同表~\ref{tab:parity}，但采用远离壳闭合的全部 1525 个相邻对。质量取自 AME2026~\cite{AME2026b}。模型预言见文献~\cite{WS4,HFB27,FRDM2012,BSkG4}。}
+\label{tab:parityall}
+@@PARITYALL@@
+\end{table}
+
+\begin{table}[h!]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{在 $N-Z\geq4$ 的样本中，由 AME2026~\cite{AME2026b} 对比在假定的相邻奇核相关系数 $\rho_1$ 下推得的涨落幅度 $s_q$，
+分别给出未扣除与扣除测量方差的结果。}
+\label{tab:sens}
+@@SENS@@
+\end{table}
+
+\clearpage
+\twocolumngrid
+%%LIQUIDDROP%%

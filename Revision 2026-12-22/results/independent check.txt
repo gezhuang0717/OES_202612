@@ -1,0 +1,211 @@
+OK  UQ/data/filters.csv, values: 57662 values, largest difference 4e-06 keV
+OK  UQ/data/filters.csv, uncertainties: 57662 values, largest difference 0.0004 keV
+   rows that use an extrapolated mass: 0
+   positions with measured inputs that the table leaves out: none
+OK  model masses WS4: 8847 values, largest difference 5.8e-11 keV
+   missing in our table: 0 []
+OK  model masses HFB-27: 8507 values, largest difference 5.8e-11 keV
+   missing in our table: 0 []
+OK  model masses FRDM-2012: 8244 values, largest difference 5.8e-11 keV
+   missing in our table: 0 []
+OK  model masses BSkG4: 7012 values, largest difference 1.2e-10 keV
+   missing in our table: 0 []
+OK  S01 (D3) AME2026: 251 values, largest difference 1.3e-11 keV
+OK  S01 uncertainty: 251 values, largest difference 5e-07 keV
+OK  S01 AME2020: 251 values, largest difference 1.1e-11 keV
+OK  S01 AME2020 uncertainty: 251 values, largest difference 5e-07 keV
+OK  S01 WS4: 251 values, largest difference 7.3e-12 keV
+OK  S01 HFB-27: 251 values, largest difference 7.3e-12 keV
+OK  S01 FRDM-2012: 251 values, largest difference 3.6e-12 keV
+OK  S01 BSkG4: 251 values, largest difference 1.9e-11 keV
+OK  S01 local peak or dip: 187 values, largest difference 5e-07 keV
+OK  S02 (gap) AME2026: 148 values, largest difference 1.3e-11 keV
+OK  S02 uncertainty: 148 values, largest difference 4.9e-07 keV
+OK  S02 AME2020: 148 values, largest difference 1.4e-11 keV
+OK  S02 AME2020 uncertainty: 148 values, largest difference 5e-07 keV
+OK  S02 WS4: 148 values, largest difference 1.8e-12 keV
+OK  S02 HFB-27: 148 values, largest difference 7.3e-12 keV
+OK  S02 FRDM-2012: 148 values, largest difference 1.8e-12 keV
+OK  S02 BSkG4: 148 values, largest difference 2e-11 keV
+OK  S02 local peak or dip: 100 values, largest difference 4.5e-13 keV
+OK  S03 (Roes) AME2026: 207 values, largest difference 1.7e-11 keV
+OK  S03 uncertainty: 207 values, largest difference 5e-07 keV
+OK  S03 AME2020: 207 values, largest difference 1.8e-11 keV
+OK  S03 AME2020 uncertainty: 207 values, largest difference 5e-07 keV
+OK  S03 WS4: 207 values, largest difference 7.7e-12 keV
+OK  S03 HFB-27: 207 values, largest difference 7.3e-12 keV
+OK  S03 FRDM-2012: 207 values, largest difference 7.3e-12 keV
+OK  S03 BSkG4: 207 values, largest difference 2.5e-11 keV
+OK  S03 local peak or dip: 151 values, largest difference 5e-07 keV
+OK  S04 (Roes) AME2026: 259 values, largest difference 6.4e-12 keV
+OK  S04 uncertainty: 259 values, largest difference 5e-07 keV
+OK  S04 AME2020: 255 values, largest difference 5.7e-12 keV
+OK  S04 AME2020 uncertainty: 255 values, largest difference 5e-07 keV
+OK  S04 WS4: 259 values, largest difference 5.5e-12 keV
+OK  S04 HFB-27: 259 values, largest difference 4.1e-12 keV
+OK  S04 FRDM-2012: 259 values, largest difference 3.6e-12 keV
+OK  S04 BSkG4: 259 values, largest difference 1.1e-11 keV
+OK  S04 local peak or dip: 186 values, largest difference 2.3e-13 keV
+OK  S05 (K) AME2026: 164 values, largest difference 1.6e-11 keV
+OK  S05 uncertainty: 164 values, largest difference 5e-07 keV
+OK  S05 AME2020: 164 values, largest difference 1.7e-11 keV
+OK  S05 AME2020 uncertainty: 164 values, largest difference 5e-07 keV
+OK  S05 WS4: 164 values, largest difference 3.6e-12 keV
+OK  S05 HFB-27: 164 values, largest difference 7.3e-12 keV
+OK  S05 FRDM-2012: 164 values, largest difference 7.3e-12 keV
+OK  S05 BSkG4: 164 values, largest difference 2.5e-11 keV
+OK  S05 local peak or dip: 112 values, largest difference 5e-07 keV
+OK  S06 (Abar) AME2026: 176 values, largest difference 1.3e-11 keV
+OK  S06 uncertainty: 176 values, largest difference 5e-07 keV
+OK  S06 AME2020: 176 values, largest difference 1.4e-11 keV
+OK  S06 AME2020 uncertainty: 176 values, largest difference 5e-07 keV
+OK  S06 WS4: 176 values, largest difference 1.1e-11 keV
+OK  S06 HFB-27: 176 values, largest difference 5.9e-12 keV
+OK  S06 FRDM-2012: 176 values, largest difference 7.3e-12 keV
+OK  S06 BSkG4: 176 values, largest difference 1.8e-11 keV
+OK  S06 local peak or dip: 116 values, largest difference 2.8e-14 keV
+OK  S07 (CD) AME2026: 198 values, largest difference 5e-07 keV
+OK  S07 uncertainty: 198 values, largest difference 5e-07 keV
+OK  S07 AME2020: 198 values, largest difference 5e-07 keV
+OK  S07 AME2020 uncertainty: 198 values, largest difference 5e-07 keV
+OK  S07 WS4: 198 values, largest difference 7.3e-12 keV
+OK  S07 HFB-27: 198 values, largest difference 7.3e-12 keV
+OK  S07 FRDM-2012: 198 values, largest difference 3.6e-12 keV
+OK  S07 BSkG4: 198 values, largest difference 3.1e-11 keV
+OK  S07 local peak or dip: 142 values, largest difference 1e-06 keV
+OK  S08 (CD) AME2026: 212 values, largest difference 3.6e-12 keV
+OK  S08 uncertainty: 212 values, largest difference 5e-07 keV
+OK  S08 AME2020: 210 values, largest difference 5.3e-12 keV
+OK  S08 AME2020 uncertainty: 210 values, largest difference 5e-07 keV
+OK  S08 WS4: 212 values, largest difference 8.2e-12 keV
+OK  S08 HFB-27: 212 values, largest difference 3.9e-12 keV
+OK  S08 FRDM-2012: 212 values, largest difference 5.5e-12 keV
+OK  S08 BSkG4: 212 values, largest difference 3.9e-12 keV
+OK  S08 local peak or dip: 151 values, largest difference 5e-14 keV
+OK  S09 (Vpn) AME2026: 304 values, largest difference 5e-07 keV
+OK  S09 uncertainty: 304 values, largest difference 5e-07 keV
+OK  S09 AME2020: 304 values, largest difference 5e-07 keV
+OK  S09 AME2020 uncertainty: 304 values, largest difference 5e-07 keV
+OK  S09 WS4: 304 values, largest difference 3.6e-12 keV
+OK  S09 HFB-27: 304 values, largest difference 2.3e-12 keV
+OK  S09 FRDM-2012: 304 values, largest difference 2.3e-12 keV
+OK  S09 BSkG4: 304 values, largest difference 6.9e-12 keV
+OK  S09 local peak or dip: 213 values, largest difference 1e-06 keV
+OK  S10 (Roes) AME2026: 299 values, largest difference 1.7e-11 keV
+OK  S10 uncertainty: 299 values, largest difference 5e-07 keV
+OK  S10 AME2020: 299 values, largest difference 1.8e-11 keV
+OK  S10 AME2020 uncertainty: 299 values, largest difference 4.9e-07 keV
+OK  S10 WS4: 299 values, largest difference 1.5e-11 keV
+OK  S10 HFB-27: 299 values, largest difference 7.7e-12 keV
+OK  S10 FRDM-2012: 299 values, largest difference 1.1e-11 keV
+OK  S10 BSkG4: 299 values, largest difference 2.2e-11 keV
+OK  S10 local peak or dip: 209 values, largest difference 2.3e-13 keV
+OK  S11 (CD) AME2026: 76 values, largest difference 5e-07 keV
+OK  S11 uncertainty: 76 values, largest difference 5e-07 keV
+OK  S11 AME2020: 76 values, largest difference 5e-07 keV
+OK  S11 AME2020 uncertainty: 76 values, largest difference 4.9e-07 keV
+OK  S11 WS4: 76 values, largest difference 7.3e-12 keV
+OK  S11 HFB-27: 76 values, largest difference 7.3e-12 keV
+OK  S11 FRDM-2012: 76 values, largest difference 5.5e-12 keV
+OK  S11 BSkG4: 76 values, largest difference 2.3e-11 keV
+OK  S11 local peak or dip: 40 values, largest difference 5e-07 keV
+OK  S12 (gap) AME2026: 257 values, largest difference 2.2e-11 keV
+OK  S12 uncertainty: 257 values, largest difference 5e-07 keV
+OK  S12 AME2020: 257 values, largest difference 2.5e-11 keV
+OK  S12 AME2020 uncertainty: 257 values, largest difference 5e-07 keV
+OK  S12 WS4: 257 values, largest difference 1.5e-11 keV
+OK  S12 HFB-27: 257 values, largest difference 1.5e-11 keV
+OK  S12 FRDM-2012: 257 values, largest difference 7.3e-12 keV
+OK  S12 BSkG4: 257 values, largest difference 3.6e-11 keV
+OK  S12 local peak or dip: 190 values, largest difference 1e-06 keV
+OK  S13 (RoesP) AME2026: 303 values, largest difference 7.6e-12 keV
+OK  S13 uncertainty: 303 values, largest difference 5e-07 keV
+OK  S13 AME2020: 299 values, largest difference 5.8e-12 keV
+OK  S13 AME2020 uncertainty: 299 values, largest difference 5e-07 keV
+OK  S13 WS4: 303 values, largest difference 9.5e-12 keV
+OK  S13 HFB-27: 303 values, largest difference 3.6e-12 keV
+OK  S13 FRDM-2012: 303 values, largest difference 9.1e-12 keV
+OK  S13 BSkG4: 303 values, largest difference 1.3e-11 keV
+OK  S13 local peak or dip: 194 values, largest difference 5.7e-14 keV
+OK  S14 (G) AME2026: 168 values, largest difference 2.3e-11 keV
+OK  S14 uncertainty: 168 values, largest difference 4.9e-07 keV
+OK  S14 AME2020: 168 values, largest difference 5e-07 keV
+OK  S14 AME2020 uncertainty: 168 values, largest difference 5e-07 keV
+OK  S14 WS4: 168 values, largest difference 9.1e-12 keV
+OK  S14 HFB-27: 168 values, largest difference 9.1e-12 keV
+OK  S14 FRDM-2012: 168 values, largest difference 9.1e-12 keV
+OK  S14 BSkG4: 168 values, largest difference 3e-11 keV
+OK  S14 local peak or dip: 104 values, largest difference 1.1e-13 keV
+OK  S21 (gap) AME2026: 120 values, largest difference 1.3e-11 keV
+OK  S21 uncertainty: 120 values, largest difference 5e-07 keV
+OK  S21 AME2020: 120 values, largest difference 1.1e-11 keV
+OK  S21 AME2020 uncertainty: 120 values, largest difference 5e-07 keV
+OK  S21 WS4: 120 values, largest difference 3.6e-12 keV
+OK  S21 HFB-27: 120 values, largest difference 7.3e-12 keV
+OK  S21 FRDM-2012: 120 values, largest difference 3.6e-12 keV
+OK  S21 BSkG4: 120 values, largest difference 1.3e-11 keV
+OK  S21 local peak or dip: 72 values, largest difference 9.1e-13 keV
+OK  S22 (gap) AME2026: 65 values, largest difference 1.7e-11 keV
+OK  S22 uncertainty: 65 values, largest difference 4.9e-07 keV
+OK  S22 AME2020: 65 values, largest difference 2.3e-11 keV
+OK  S22 AME2020 uncertainty: 65 values, largest difference 5e-07 keV
+OK  S22 WS4: 65 values, largest difference 1.5e-11 keV
+OK  S22 HFB-27: 65 values, largest difference 1.5e-11 keV
+OK  S22 FRDM-2012: 65 values, largest difference 7.3e-12 keV
+OK  S22 BSkG4: 65 values, largest difference 2.3e-11 keV
+OK  S22 local peak or dip: 29 values, largest difference 5.7e-14 keV
+OK  S23 (Vpn) AME2026: 185 values, largest difference 1.4e-12 keV
+OK  S23 uncertainty: 185 values, largest difference 4.9e-07 keV
+OK  S23 AME2020: 184 values, largest difference 1.5e-12 keV
+OK  S23 AME2020 uncertainty: 184 values, largest difference 4.9e-07 keV
+OK  S23 WS4: 185 values, largest difference 1.4e-12 keV
+OK  S23 HFB-27: 185 values, largest difference 4.5e-13 keV
+OK  S23 FRDM-2012: 185 values, largest difference 9.1e-13 keV
+OK  S23 BSkG4: 185 values, largest difference 2.3e-12 keV
+OK  S23 local peak or dip: 130 values, largest difference 7.1e-14 keV
+OK  S24 (D3) AME2026: 255 values, largest difference 1.1e-11 keV
+OK  S24 uncertainty: 255 values, largest difference 5e-07 keV
+OK  S24 AME2020: 255 values, largest difference 1.1e-11 keV
+OK  S24 AME2020 uncertainty: 255 values, largest difference 5e-07 keV
+OK  S24 WS4: 255 values, largest difference 7.7e-12 keV
+OK  S24 HFB-27: 255 values, largest difference 7.7e-12 keV
+OK  S24 FRDM-2012: 255 values, largest difference 7.7e-12 keV
+OK  S24 BSkG4: 255 values, largest difference 1.6e-11 keV
+OK  S24 local peak or dip: 187 values, largest difference 2.2e-13 keV
+OK  K90 (K) AME2026: 130 values, largest difference 1.7e-11 keV
+OK  K90 uncertainty: 130 values, largest difference 5e-07 keV
+OK  K90 AME2020: 130 values, largest difference 1.8e-11 keV
+OK  K90 AME2020 uncertainty: 130 values, largest difference 5e-07 keV
+OK  K90 WS4: 130 values, largest difference 7.3e-12 keV
+OK  K90 HFB-27: 130 values, largest difference 7.3e-12 keV
+OK  K90 FRDM-2012: 130 values, largest difference 7.3e-12 keV
+OK  K90 BSkG4: 130 values, largest difference 2.3e-11 keV
+OK  K90 local peak or dip: 78 values, largest difference 5.7e-14 keV
+OK  S17 values: 794 values, largest difference 5e-05 keV
+OK  S17 uncertainties: 231 values, largest difference 5e-05 keV
+OK  S18 values: 249 values, largest difference 5e-05 keV
+OK  S18 uncertainties: 165 values, largest difference 5e-05 keV
+OK  S19 values: 491 values, largest difference 4e-05 keV
+OK  S19 uncertainties: 491 values, largest difference 5e-05 keV
+OK  S20 values: 778 values, largest difference 1.6e-11 keV
+OK  S20 uncertainties: 242 values, largest difference 5e-05 keV
+OK  S25 values: 1231 values, largest difference 5e-05 keV
+OK  S25 uncertainties: 351 values, largest difference 5e-05 keV
+OK  S26 values: 125 values, largest difference 5e-05 keV
+OK  S26 uncertainties: 25 values, largest difference 4.9e-05 keV
+OK  S35 values: 69 values, largest difference 4e-05 keV
+OK  S35 uncertainties: 69 values, largest difference 5e-05 keV
+OK  S27 values: 4118 values, largest difference 5e-05 keV
+OK  S27 uncertainties: 4118 values, largest difference 5e-05 keV
+OK  S28 values: 4108 values, largest difference 5e-05 keV
+OK  S28 uncertainties: 4108 values, largest difference 5e-05 keV
+OK  S29 values: 4530 values, largest difference 5e-05 keV
+OK  S29 uncertainties: 4530 values, largest difference 5e-05 keV
+OK  S30 changes and ratios: 7614 values, largest difference 5e-05 keV
+OK  S31 model gaps: 8619 values, largest difference 3.8e-11 keV
+OK  S32 values: 2328 values, largest difference 5e-05 keV
+OK  S32 uncertainties: 2328 values, largest difference 5e-05 keV
+OK  S33 model values and differences: 6600 values, largest difference 3.5e-11 keV
+OK  S34 values and model means: 3944 values, largest difference 5e-05 keV
+
+PROBLEMS: 0

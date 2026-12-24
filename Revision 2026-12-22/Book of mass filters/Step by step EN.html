@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-22" />
+  <title>Step by step: reproduce every plot and number</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">body{max-width:52em;margin:2em auto;padding:0 1em;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;line-height:1.55}img{max-width:100%}table{border-collapse:collapse;margin:1em 0}td,th{border-bottom:1px solid #ccd;padding:.25em .7em}code{background:#f3f4f6;padding:.1em .3em}pre{background:#f3f4f6;padding:.8em;overflow:auto}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Step by step: reproduce every plot and number</h1>
+<p class="subtitle">From the GitHub download to the finished manuscript,
+on Windows, macOS and Linux</p>
+<p class="date">22 December 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#what-you-will-get" id="toc-what-you-will-get"><span class="toc-section-number">1</span> What you will get</a></li>
+<li><a href="#step-1-install-the-programs" id="toc-step-1-install-the-programs"><span class="toc-section-number">2</span> Step 1: install the
+programs</a></li>
+<li><a href="#step-2-download-the-repository" id="toc-step-2-download-the-repository"><span class="toc-section-number">3</span> Step 2: download the
+repository</a></li>
+<li><a href="#step-3-prepare-python" id="toc-step-3-prepare-python"><span class="toc-section-number">4</span>
+Step 3: prepare Python</a></li>
+<li><a href="#step-4-calculate-one-filter" id="toc-step-4-calculate-one-filter"><span class="toc-section-number">5</span> Step 4: calculate one
+filter</a></li>
+<li><a href="#step-5-recompute-the-statistics" id="toc-step-5-recompute-the-statistics"><span class="toc-section-number">6</span> Step 5: recompute the
+statistics</a></li>
+<li><a href="#step-6-draw-the-figures" id="toc-step-6-draw-the-figures"><span class="toc-section-number">7</span> Step 6: draw the figures</a></li>
+<li><a href="#step-7-change-a-figure" id="toc-step-7-change-a-figure"><span class="toc-section-number">8</span> Step 7: change a figure</a></li>
+<li><a href="#step-8-build-the-manuscripts" id="toc-step-8-build-the-manuscripts"><span class="toc-section-number">9</span> Step 8: build the
+manuscripts</a></li>
+<li><a href="#step-9-check" id="toc-step-9-check"><span class="toc-section-number">10</span> Step 9: check</a></li>
+<li><a href="#step-10-everything-at-once" id="toc-step-10-everything-at-once"><span class="toc-section-number">11</span> Step 10: everything at
+once</a></li>
+<li><a href="#if-something-goes-wrong" id="toc-if-something-goes-wrong"><span class="toc-section-number">12</span> If something goes wrong</a></li>
+<li><a href="#all-scripts" id="toc-all-scripts"><span class="toc-section-number">13</span> All scripts</a></li>
+</ul>
+</nav>
+<h1 data-number="1" id="what-you-will-get"><span class="header-section-number">1</span> What you will get</h1>
+<p>If you follow all steps, your computer will recompute the filter
+values from the AME2026 mass table, all statistics, all 39 figures of
+the manuscript in English and Chinese, the plotted data as CSV files,
+the book of mass filters, and the manuscript PDFs. Every step says what
+you should see. You can stop after any step.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>I want to …</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>look at one filter for one nucleus</td>
+<td>Steps 1–3, then 4</td>
+</tr>
+<tr class="even">
+<td>redraw one figure</td>
+<td>Steps 1–3, then 6</td>
+</tr>
+<tr class="odd">
+<td>change a title, colour or range</td>
+<td>Step 7</td>
+</tr>
+<tr class="even">
+<td>redo everything</td>
+<td>Steps 1–10</td>
+</tr>
+<tr class="odd">
+<td>understand the formulas</td>
+<td>the <a href="Book%20of%20mass%20filters%20EN.pdf">Book of mass
+filters</a></td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="2" id="step-1-install-the-programs"><span class="header-section-number">2</span> Step 1: install the programs</h1>
+<p><strong>Needed for all plots:</strong> Git and Python 3.11 or newer.
+<strong>Needed for the PDFs only:</strong> TeX Live (or MacTeX), pandoc
+and poppler.</p>
+<p><strong>Windows</strong></p>
+<ol type="1">
+<li>Install Git from <a href="https://git-scm.com" class="uri">https://git-scm.com</a> and keep the default answers. This
+also installs <em>Git Bash</em>.</li>
+<li>Install Python from <a href="https://www.python.org" class="uri">https://www.python.org</a>. On the first page tick
+<strong>Add python.exe to PATH</strong>.</li>
+<li>For the PDFs, install TeX Live from <a href="https://tug.org/texlive/" class="uri">https://tug.org/texlive/</a>
+and pandoc from <a href="https://pandoc.org" class="uri">https://pandoc.org</a>.</li>
+<li>For the scripts that end in <code>.sh</code>, install Ubuntu once:
+open PowerShell as administrator, type <code>wsl --install</code>, and
+restart. Inside Ubuntu use the Linux commands of this guide.</li>
+</ol>
+<p><strong>macOS</strong></p>
+<pre><code>brew install git python pandoc poppler
+brew install --cask mactex font-noto-sans-cjk-sc</code></pre>
+<p><strong>Linux (Ubuntu, Debian) and Ubuntu inside Windows</strong></p>
+<pre><code>sudo apt install git python3 python3-venv unzip
+sudo apt install pandoc poppler-utils fonts-noto-cjk
+sudo apt install texlive-publishers texlive-xetex
+sudo apt install texlive-lang-chinese texlive-latex-extra</code></pre>
+<h1 data-number="3" id="step-2-download-the-repository"><span class="header-section-number">3</span> Step 2: download the
+repository</h1>
+<p>Open a terminal (Windows: <em>Git Bash</em>) in the folder where you
+keep your work.</p>
+<pre><code>git clone --depth 1 --branch claude/revision-2026-12-22 \
+  https://github.com/gezhuang0717/OES_202612.git
+cd OES_202612</code></pre>
+<p>The repository is private, so GitHub asks you to sign in. The
+download needs about 1.3 GB of disk space.</p>
+<p><strong>You should see</strong> the folders
+<code>Revision 2026-12-22</code>, <code>LD2026</code>, <code>UQ</code>
+and others. Always keep the whole repository together, because the
+scripts read their input from several folders.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AME2026 masses</td>
+<td><code>LD2026/input/mass_1.mas26</code></td>
+</tr>
+<tr class="even">
+<td>AME2020 masses</td>
+<td><code>LD2026/input/mass_1.mas20</code></td>
+</tr>
+<tr class="odd">
+<td>Liquid-drop fits LD5 and LD9, uncertainties, filter table</td>
+<td><code>UQ/data/</code></td>
+</tr>
+<tr class="even">
+<td>WS4, HFB-27, FRDM-2012, BSkG4 masses in one table</td>
+<td><code>Revision 2026-12-22/inputs/model_masses.csv</code></td>
+</tr>
+<tr class="odd">
+<td>Original model tables</td>
+<td><code>downloads/research/OES_Models.zip</code></td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="4" id="step-3-prepare-python"><span class="header-section-number">4</span> Step 3: prepare Python</h1>
+<p>A virtual environment keeps the packages of this project apart from
+everything else.</p>
+<p><strong>Windows (Git Bash)</strong></p>
+<pre><code>python -m venv oes_python
+source oes_python/Scripts/activate
+pip install -r &quot;Revision 2026-12-22/code/requirements.txt&quot;</code></pre>
+<p><strong>macOS and Linux</strong></p>
+<pre><code>python3 -m venv oes_python
+source oes_python/bin/activate
+pip install -r &quot;Revision 2026-12-22/code/requirements.txt&quot;</code></pre>
+<p>Then go to the code folder. All following commands are typed
+there.</p>
+<pre><code>cd &quot;Revision 2026-12-22/code&quot;</code></pre>
+<p>File names contain spaces, so always write them in quotation marks.
+In a new terminal, repeat the <code>source …</code> line. If
+<code>python</code> is not found, type <code>python3</code>.</p>
+<h1 data-number="5" id="step-4-calculate-one-filter"><span class="header-section-number">5</span> Step 4: calculate one filter</h1>
+<pre><code>python &quot;11 calculate one filter.py&quot; K 50 82</code></pre>
+<p><strong>You should see</strong> six masses with their weights, and in
+the last line <code>1719.9</code> with uncertainty <code>3.5</code> for
+AME2026, followed by AME2020 and the four models. For a whole chain give
+two neutron numbers:</p>
+<pre><code>python &quot;11 calculate one filter.py&quot; gap 20 28 34</code></pre>
+<p>The names of all filters are shown by
+<code>python &quot;11 calculate one filter.py&quot; list</code>.</p>
+<h1 data-number="6" id="step-5-recompute-the-statistics"><span class="header-section-number">6</span> Step 5: recompute the
+statistics</h1>
+<pre><code>python &quot;1 statistics.py&quot;</code></pre>
+<p>This gives the numbers of the closure, parity and liquid-drop
+sections. They are written to <code>results/</code>. The random numbers
+start from fixed seeds, so the intervals are the same each time.</p>
+<p><strong>Where the filter table comes from.</strong>
+<code>UQ/data/filters.csv</code> holds all filter values with
+uncertainties. <code>10 build book.py</code> recalculates the neutron
+filters directly from the AME2026 mass table and compares them with this
+file. To repeat the older steps as well (liquid-drop fits and
+covariances) run, in this order,</p>
+<pre><code>cd ../../LD2026
+python fit.py
+python profile_fit.py
+cd ../UQ
+python analysis.py
+python paired.py
+cd &quot;../Revision 2026-12-22/code&quot;</code></pre>
+<p>This overwrites files in <code>LD2026/results</code> and
+<code>UQ/data</code>. To get the originals back, type
+<code>git checkout -- ../../LD2026 ../../UQ</code>.</p>
+<h1 data-number="7" id="step-6-draw-the-figures"><span class="header-section-number">7</span> Step 6: draw the figures</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Figures</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1–S14, S21–S24 and 12</td>
+<td><code>python &quot;2 plot 3D examples.py&quot;</code></td>
+</tr>
+<tr class="even">
+<td>only one of them, for example S6</td>
+<td><code>python &quot;2 plot 3D examples.py&quot; S06</code></td>
+</tr>
+<tr class="odd">
+<td>Fig. 12</td>
+<td><code>python &quot;2 plot 3D examples.py&quot; K90</code></td>
+</tr>
+<tr class="even">
+<td>6, 8 and S15</td>
+<td><code>python &quot;3 plot figures 6 8 and S15.py&quot;</code></td>
+</tr>
+<tr class="odd">
+<td>S17–S20, S25, S26</td>
+<td><code>python &quot;7 plot published cases.py&quot;</code></td>
+</tr>
+<tr class="even">
+<td>S27–S31</td>
+<td><code>python &quot;16 plot chart of nuclides.py&quot;</code></td>
+</tr>
+<tr class="odd">
+<td>only S18</td>
+<td><code>python &quot;7 plot published cases.py&quot; S18</code></td>
+</tr>
+<tr class="even">
+<td>1–5, 7, 9–11, 13 and S16</td>
+<td><code>sh &quot;9 draw other main figures.sh&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Script 9 needs a Unix shell: macOS, Linux, or Ubuntu inside Windows.
+The others run everywhere.</p>
+<p><strong>You should see</strong> new PDF files in
+<code>../figures/</code>. The plotted numbers are in
+<code>../data for 3D figures/</code>,
+<code>../data for published cases/</code> and
+<code>../data for main figures/</code>, one CSV per figure.
+<code>Figure atlas.md</code> shows each figure with its caption, script
+and data file.</p>
+<p><strong>To draw the same plot in Excel or Origin</strong>, open the
+CSV file and plot <code>N</code> against <code>AME2026_keV</code>, with
+<code>sigma_diag_keV</code> as error bar. The columns are explained in
+<code>Manual EN.md</code>.</p>
+<h1 data-number="8" id="step-7-change-a-figure"><span class="header-section-number">8</span> Step 7: change a figure</h1>
+<ol type="1">
+<li>Open the script in a text editor, for example VS Code or IDLE.</li>
+<li>Find the figure. In script 2 each figure is one line of
+<code>CASES</code>. In script 7 each is a function <code>S17()</code> to
+<code>S26()</code>. In script 16 the lists after <code>chart(</code> set
+the magnified regions: title, first and last N, first and last Z.</li>
+<li>Change what you need:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>range of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></td>
+<td><code>Z=(a,b)</code>, <code>N=(a,b)</code> in script 2</td>
+</tr>
+<tr class="even">
+<td>the two chains drawn in panels e and f</td>
+<td><code>pick</code> in script 2</td>
+</tr>
+<tr class="odd">
+<td>colours of the models</td>
+<td><code>MODEL</code> in script 2</td>
+</tr>
+<tr class="even">
+<td>colour maps</td>
+<td><code>PAL</code>, <code>DIV</code>, <code>DEP</code> in
+<code>colors.py</code>, used by every nuclide chart</td>
+</tr>
+<tr class="odd">
+<td>axis labels and titles</td>
+<td><code>set_xlabel</code>, <code>set_ylabel</code>,
+<code>set_title</code></td>
+</tr>
+<tr class="even">
+<td>viewing angle of a 3D panel</td>
+<td><code>view_init(height, rotation)</code></td>
+</tr>
+<tr class="odd">
+<td>size</td>
+<td><code>figsize</code>, in inches</td>
+</tr>
+<tr class="even">
+<td>file format</td>
+<td>the ending of the name in <code>savefig</code>, for example
+<code>.png</code> or <code>.svg</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li>Save and run the command from step 6. If the result is wrong,
+<code>git checkout -- &quot;2 plot 3D examples.py&quot;</code> restores the
+original.</li>
+</ol>
+<p><strong>A new region as an exercise.</strong> Copy the line of S06 in
+<code>CASES</code>, give it a new name such as <code>S30</code>, set
+your own ranges, and run
+<code>python &quot;2 plot 3D examples.py&quot; S30</code>.</p>
+<h1 data-number="9" id="step-8-build-the-manuscripts"><span class="header-section-number">9</span> Step 8: build the
+manuscripts</h1>
+<pre><code>sh &quot;run all.sh&quot; tex</code></pre>
+<p>This puts the text in <code>../text/</code> and the tables into the
+TeX files and compiles four PDFs: English and Chinese, each with ± and
+with uncertainties in parentheses. By hand, on any system:</p>
+<pre><code>python &quot;4 build manuscript.py&quot;
+cd ../manuscript/EN
+pdflatex OES_EN
+pdflatex OES_EN
+pdflatex OES_EN
+cd ../ZH
+xelatex OES_ZH
+xelatex OES_ZH
+xelatex OES_ZH
+cd ../../code</code></pre>
+<p>If some Chinese characters are missing after script 4, type
+<code>git checkout -- ../manuscript/ZH/fonts</code> and compile
+again.</p>
+<h1 data-number="10" id="step-9-check"><span class="header-section-number">10</span> Step 9: check</h1>
+<pre><code>python &quot;5 check numbers.py&quot;</code></pre>
+<p><strong>You should see</strong> the number of checked values and
+<code>0</code> problems. The script compares numbers quoted in the text
+and captions with the calculated files. To see which files differ from
+the downloaded ones, type <code>git status</code>. PDF files always
+differ, because they contain the date. A CSV file should not differ, or
+only in the last digit.</p>
+<h1 data-number="11" id="step-10-everything-at-once"><span class="header-section-number">11</span> Step 10: everything at once</h1>
+<pre><code>sh &quot;run all.sh&quot;</code></pre>
+<p>On a Linux computer with two processor cores this takes about 4
+minutes. The figures and manuscripts were tested on 22 December 2026
+with a fresh download in an empty folder: 39 figures, 412 checked
+numbers, 0 problems. macOS and Windows were not tested.</p>
+<h1 data-number="12" id="if-something-goes-wrong"><span class="header-section-number">12</span> If something goes wrong</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Message</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>No module named …</code></td>
+<td>The environment is not active. Repeat the <code>source …</code> line
+of step 3.</td>
+</tr>
+<tr class="even">
+<td><code>can&#39;t open file</code></td>
+<td>You are in the wrong folder, or the quotation marks are
+missing.</td>
+</tr>
+<tr class="odd">
+<td><code>No such file … mass_1.mas26</code></td>
+<td>Part of the repository is missing. Clone it again as a whole.</td>
+</tr>
+<tr class="even">
+<td><code>UnicodeDecodeError</code> or <code>UnicodeEncodeError</code>
+on Windows</td>
+<td>Type <code>export PYTHONUTF8=1</code> in Git Bash, then repeat the
+command.</td>
+</tr>
+<tr class="odd">
+<td>Empty boxes instead of Chinese in a figure</td>
+<td>Install Noto Sans CJK (step 1), then delete the matplotlib cache
+folder shown by
+<code>python -c &quot;import matplotlib;print(matplotlib.get_cachedir())&quot;</code>.</td>
+</tr>
+<tr class="even">
+<td><code>revtex4-2.cls not found</code></td>
+<td>Install <code>texlive-publishers</code>, or the package
+<code>revtex</code> in the TeX Live manager.</td>
+</tr>
+<tr class="odd">
+<td><code>sh: command not found</code></td>
+<td>Use Git Bash or Ubuntu, not the Windows command prompt.</td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="13" id="all-scripts"><span class="header-section-number">13</span> All scripts</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 statistics.py</td>
+<td>statistics and tables</td>
+</tr>
+<tr class="even">
+<td>2 plot 3D examples.py</td>
+<td>3D figures and Fig. 12</td>
+</tr>
+<tr class="odd">
+<td>3 plot figures 6 8 and S15.py</td>
+<td>closures, parity contrast, liquid drop</td>
+</tr>
+<tr class="even">
+<td>4 build manuscript.py</td>
+<td>TeX files from text and tables</td>
+</tr>
+<tr class="odd">
+<td>5 check numbers.py</td>
+<td>numbers in the text against the data</td>
+</tr>
+<tr class="even">
+<td>6 make model masses.py</td>
+<td>one table from the original model files</td>
+</tr>
+<tr class="odd">
+<td>7 plot published cases.py</td>
+<td>published cases and model comparison</td>
+</tr>
+<tr class="even">
+<td>8 atlas file list and ZIPs.py</td>
+<td>figure atlas, file list, submission packages</td>
+</tr>
+<tr class="odd">
+<td>9 draw other main figures.sh</td>
+<td>remaining main figures</td>
+</tr>
+<tr class="even">
+<td>10 build book.py</td>
+<td>this guide and the book, with all checks of the formulas</td>
+</tr>
+<tr class="odd">
+<td>11 calculate one filter.py</td>
+<td>one filter, step by step</td>
+</tr>
+<tr class="even">
+<td>run all.sh</td>
+<td>scripts 1–5 and 7–10</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
