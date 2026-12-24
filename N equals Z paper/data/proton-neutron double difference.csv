@@ -1,0 +1,40 @@
+﻿nucleus,A,type,dVpn,u,input
+20Ne,20,even-even,4078.429,0.091,measured
+22Na,22,odd-odd,4306.693,0.144,measured
+24Mg,24,even-even,3137.695,0.041,measured
+26Al,26,odd-odd,4034.960,0.105,measured
+28Si,28,even-even,3017.708,0.028,measured
+30P,30,odd-odd,2845.724,0.365,measured
+32S,32,even-even,2254.029,0.052,measured
+34Cl,34,odd-odd,2866.424,0.394,measured
+36Ar,36,even-even,1984.275,0.024,measured
+38K,38,odd-odd,3284.418,0.301,measured
+40Ca,40,even-even,2076.151,0.069,measured
+42Sc,42,odd-odd,3187.331,0.106,measured
+44Ti,44,even-even,2185.643,0.184,measured
+46V,46,odd-odd,3727.804,1.396,measured
+48Cr,48,even-even,1691.099,1.949,measured
+50Mn,50,odd-odd,2495.922,7.951,measured
+52Fe,52,even-even,1604.049,1.952,measured
+54Co,54,odd-odd,2736.177,1.848,measured
+56Ni,56,even-even,1675.401,0.603,measured
+58Cu,58,odd-odd,2182.538,1.072,measured
+60Zn,60,even-even,1396.870,7.301,measured
+62Ga,62,odd-odd,2677.974,10.631,measured
+64Ge,64,even-even,1258.196,9.294,measured
+66As,66,odd-odd,3030.846,38.244,measured
+68Se,68,even-even,1228.869,15.178,measured
+72Kr,72,even-even,1220.025,34.990,measured
+74Rb,74,odd-odd,3293.229,42.199,measured
+76Sr,76,even-even,1223.812,8.252,measured
+78Y,78,odd-odd,1879.978,12.818,measured
+80Zr,80,even-even,1158.195,45.808,mirror mass
+82Nb,82,odd-odd,3065.561,94.164,mirror mass
+84Mo,84,even-even,1123.485,47.136,mirror mass
+86Tc,86,odd-odd,3404.205,135.140,mirror mass
+88Ru,88,even-even,1062.952,48.706,mirror mass
+90Rh,90,odd-odd,2566.834,139.181,mirror mass
+92Pd,92,even-even,1012.796,50.339,mirror mass
+94Ag,94,odd-odd,2740.846,138.835,mirror mass
+96Cd,96,even-even,971.618,52.420,mirror mass
+98In,98,odd-odd,2419.066,263.995,mirror mass

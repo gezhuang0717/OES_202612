@@ -1,0 +1,109 @@
+# Figure atlas: nuclear masses along N = Z
+
+[Front page](README.md) · [中文](Figure%20atlas%20ZH.md)
+
+Every figure is drawn by [code/2 draw figures.py](code/2%20draw%20figures.py); `python "2 draw figures.py" 5` redraws only Fig. 5.
+
+## Fig. 1: Weights and response of the eight filters
+
+![Figure 1](figures/Fig%201.png)
+
+Filters used in this work. (a)–(h) Weights of the masses, with the central nucleus at $(N_0,Z_0)$. The dashed line is $N=Z$. Red and blue squares carry positive and negative weights. (i) Response of each filter to one unit of the term named on the left, for a filter placed at $N=Z$. A zero in the first row means that the Wigner cusp cancels exactly. The last row gives the smooth part of a liquid drop at $A=80$ in MeV, calculated with the parameters of Ge2026 without symmetry, pairing and Wigner terms.
+
+Data: none; the weights are defined in code/masses.py · [PDF](figures/Fig%201.pdf) · function `f1()`
+
+## Fig. 2: Three gaps at N = Z
+
+![Figure 2](figures/Fig%202.png)
+
+\(a\) Two-neutron gap (circles), two-proton gap (squares) and $\alpha$ gap (diamonds) of even–even $N=Z$ nuclei from AME2026. The dashed curve is the contribution $4W$ of the Wigner energy to $\delta_{2n}$ and $\delta_{2p}$ for $W=47/A$ MeV. Vertical dashed lines mark $A=28$, 40, 56 and 100. In the gray range at least one of the two usual gaps needs a proton-rich mass that has not been measured. (b) Left bars: sum of the two usual gaps. Right bars: the proton–neutron interaction of Eq. (4). Their difference, printed above, is the $\alpha$ gap in MeV. Most uncertainties are smaller than the symbols.
+
+Data: [gaps along N=Z.csv](data/gaps%20along%20N%3DZ.csv) · [PDF](figures/Fig%202.pdf) · function `f2()`
+
+## Fig. 3: Alpha gap: map, walls and chains
+
+![Figure 3](figures/Fig%203.png)
+
+The $\alpha$ gap of even–even nuclei. (a) Map. The diagonal dashed line is $N=Z$. Horizontal and vertical dashed lines follow $Z$ or $N=8$, 14, 20, 28 and 50. Black frames mark the crossings discussed in the text, and the violet frame marks $^{80}$Zr. The color scale is linear near zero and logarithmic beyond. (b) The same values as walls at constant $N-Z$. (c) Chains of constant $N-Z$. Vertical dashed lines mark $Z=28$ and 50. The dotted line is the smooth liquid drop at $N=Z$. (d) Enlarged part between the closures. The shaded band contains $^{76}$Sr and $^{80}$Zr. Peaks that leave the panel belong to $N=50$. Error bars smaller than the symbols are not visible.
+
+Data: [alpha gap map.csv](data/alpha%20gap%20map.csv), [gaps along N=Z.csv](data/gaps%20along%20N%3DZ.csv) · [PDF](figures/Fig%203.pdf) · function `f3()`
+
+## Fig. 4: Is a double closure the sum of two?
+
+![Figure 4](figures/Fig%204.png)
+
+\(a\) $\alpha$ gap of doubly magic nuclei against the sum of the proton and neutron ridges next to them. The dashed line marks equality and the band $\pm0.35$ MeV. (b) Remainder $\Xi$ of Eq. (5) in AME2026 (filled circles) and in four mass models (open symbols). The dashed line and the band have the same meaning as in (a). $^{80}$Zr is shown for comparison. Where no error bar is visible it is smaller than the symbol.
+
+Data: [additivity.csv](data/additivity.csv) · [PDF](figures/Fig%204.pdf) · function `f4()`
+
+## Fig. 5: Wigner coefficient up to 96Cd
+
+![Figure 5](figures/Fig%205.png)
+
+\(a\) Wigner coefficient of Eq. (6) multiplied by $A$. Circles use measured masses only. Diamonds use one mass derived from a mirror nucleus. Open symbols connected by lines are mass models. The orange line is $47$ MeV \[Satula1997\], and the band shows the mean and standard deviation of the measured values for $20\leq A\leq76$. (b) Proton–neutron double difference of even–even (circles) and odd–odd (squares) $N=Z$ nuclei. Open symbols contain a predicted mass. The dotted curve $\kappa/A$ follows from $T(T+1)$ with $\kappa=76$ MeV. Vertical dashed lines mark $A=28$, 40, 56 and 100.
+
+Data: [Wigner coefficient.csv](data/Wigner%20coefficient.csv), [proton-neutron double difference.csv](data/proton-neutron%20double%20difference.csv) · [PDF](figures/Fig%205.pdf) · function `f5()`
+
+## Fig. 6: Proton-neutron pairs and isospin ladder
+
+![Figure 6](figures/Fig%206.png)
+
+\(a\) Energy of odd–odd nuclei above the mean of their even–even neighbors with the same $N-Z$: $T=1$ states (circles) and $T=0$ states (open diamonds) at $N=Z$, and ground states at $N=Z+2$ (squares). The curve and the band show $152/A$ MeV and the scatter of the data for $46\leq A\leq82$. (b) The $T=0$ term $d$ of Eq. (8) in units of $W$. The dashed line is the SU(4) value 1 and the dotted line the earlier estimate 0.56 quoted in Satula1997. Red bars are new. (c) Ratio of the excitation energies of the $T=2$ and $T=1$ states at $N=Z$. Horizontal lines are the ratios for $T^2$, $T(T+1)$ and $T(T+4)$. Filled circles use measured $T=1$ states on both sides, open circles use the curve in (a). Vertical dashed lines in (a) and (c) mark $A=28$, 40 and 56.
+
+Data: [isospin rungs.csv](data/isospin%20rungs.csv), [pair staggering at constant N-Z.csv](data/pair%20staggering%20at%20constant%20N-Z.csv), [isospin parameter x.csv](data/isospin%20parameter%20x.csv) · [PDF](figures/Fig%206.pdf) · function `f6()`
+
+## Fig. 7: Isospin symmetry, predicted masses, half-lives
+
+![Figure 7](figures/Fig%207.png)
+
+\(a\) Curvature $c$ of the $T=1$ triplets. Circles are measured, squares contain at least one extrapolated AME2026 value. The dashed line is a linear fit to the measured triplets with $A\geq26$. (b) Masses of odd–odd $N=Z$ nuclei relative to the prediction adopted here. Triangles show the two methods separately. In the shaded range no mass is measured. (c) Half-lives of superallowed Fermi decays: measured (circles), calculated with the predicted masses (diamonds) and with the extrapolated AME2026 masses (squares). A symbol without error bar in (c) is a calculated value or has an uncertainty smaller than the symbol.
+
+Data: [triplet curvature.csv](data/triplet%20curvature.csv), [odd-odd N=Z masses.csv](data/odd-odd%20N%3DZ%20masses.csv) · [PDF](figures/Fig%207.pdf) · function `f7()`
+
+## Fig. 8: Mass of 100Sn and what is measured near N = Z
+
+![Figure 8](figures/Fig%208.png)
+
+\(a\) Mass excess of $^{100}$Sn. The value of AME2026 corresponds to the $\beta$-decay energy of Hinke2012. The second point follows from the decay energy of Lubos2019 and the $^{100}$In mass of Mougeot2021. The diamond and the band are the estimate from additivity. Open symbols are mass models. (b) Nuclei near $N=Z$. The green scale gives the uncertainty of measured AME2026 masses. Orange cells are predicted here from isospin symmetry, and the red frames mark the odd–odd $N=Z$ nuclei of Table I.
+
+Data: [proton-rich masses from mirror nuclei.csv](data/proton-rich%20masses%20from%20mirror%20nuclei.csv), [odd-odd N=Z masses.csv](data/odd-odd%20N%3DZ%20masses.csv) · [PDF](figures/Fig%208.pdf) · function `f8()`
+
+## Fig. S1: The same nuclei seen with and without the cusp
+
+![Figure S1](figures/Fig%20S1.png)
+
+The same nuclei seen by two filters. Each wall is a chain of even–even nuclei with constant $N-Z$. (a) The double difference $\delta V_{pn}$ is almost twice as large at $N=Z$ (red) as at $N-Z=2$. This step is the Wigner cusp. (b) In the $\alpha$ gap the chain with $N=Z$ joins the others without a step, and only the closures at $Z$ or $N=28$ and 50 stand out. For $^{80}$Zr to $^{100}$Sn, (a) uses one mirror-derived mass per nucleus at $N=Z$.
+
+Data: [proton-neutron double difference.csv](data/proton-neutron%20double%20difference.csv), [alpha gap map.csv](data/alpha%20gap%20map.csv) · [PDF](figures/Fig%20S1.pdf) · function `s1()`
+
+## Fig. S2: Coulomb slope and nuclei with N < Z
+
+![Figure S2](figures/Fig%20S2.png)
+
+\(a\) Coulomb slope $b(A)$ of measured mirror pairs minus the smooth fit. The band is the scatter of the data. Vertical dashed lines mark $A=40$ and 56, where the slope jumps because the last proton enters a new shell. (b) AME2026 mass excess of nuclei with $N<Z$ minus the value obtained from the mirror nucleus. The error bars combine both uncertainties. Measured nuclei scatter around zero. Most extrapolated nuclei between $A=78$ and 92 lie below zero and are thus more bound in AME2026 than isospin symmetry suggests.
+
+Data: [mirror slopes.csv](data/mirror%20slopes.csv), [proton-rich masses from mirror nuclei.csv](data/proton-rich%20masses%20from%20mirror%20nuclei.csv) · [PDF](figures/Fig%20S2.pdf) · function `s2()`
+
+## Fig. S3: Proton capture and alpha separation energy
+
+![Figure S3](figures/Fig%20S3.png)
+
+\(a\) Separation energies that control proton capture at the $N=Z$ waiting points: $S_p$ of the nucleus with one more proton (circles) and $S_{2p}$ of the nucleus with two more protons (diamonds). Open symbols contain a mirror-derived mass. Below the horizontal line the captured protons are unbound. (b) $\alpha$ separation energy of the $N=Z$ nuclei. A small value, as at $^{72}$Kr and $^{84}$Mo, favors $(p,\alpha)$ and $(\gamma,\alpha)$ reactions. Uncertainties not visible are smaller than the symbols.
+
+Data: [capture energies.csv](data/capture%20energies.csv) · [PDF](figures/Fig%20S3.pdf) · function `s3()`
+
+## Fig. S4: Alpha gap: models minus AME2026, 3D
+
+![Figure S4](figures/Fig%20S4.png)
+
+Deviation of the $\alpha$ gap in four mass models from AME2026, in MeV, for chains with $N-Z=0$ (red) to 8 (violet). Gray lines mark zero. Values beyond $\pm3$ MeV are drawn at the limit. The rms value of each panel refers to all nuclei shown.
+
+Data: [alpha gap map.csv](data/alpha%20gap%20map.csv) · [PDF](figures/Fig%20S4.pdf) · function `s4()`
+
+## Fig. S5: Odd-odd staggering in 3D; alpha gap in the models
+
+![Figure S5](figures/Fig%20S5.png)
+
+\(a\) Energy $P$ of odd–odd ground states above their even–even neighbors, Eq. (7), for $N-Z=0$ (front) to 6 (back). At $N=Z$ the bars fall below those of the neighboring chain from $A=62$ on, because the proton and the neutron form a $T=1$ pair. (b) $\alpha$ gap at $N=Z$ in AME2026 and in the four mass models. Vertical dashed lines mark $A=28$, 40, 56 and 100.
+
+Data: [pair staggering at constant N-Z.csv](data/pair%20staggering%20at%20constant%20N-Z.csv), [gaps along N=Z.csv](data/gaps%20along%20N%3DZ.csv) · [PDF](figures/Fig%20S5.pdf) · function `s5()`

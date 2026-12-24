@@ -17,6 +17,7 @@ Everything for the paper is in this folder: the manuscripts, every figure with i
 | get the numbers behind a figure | table of figures below |
 | submit the paper | [ZIP](manuscript/OES_EN_submission.zip) |
 | find any file | [File list.csv](File%20list.csv) |
+| read the second paper, on nuclei near N = Z | [Nuclear masses along N = Z](../N%20equals%20Z%20paper/README.md) |
 
 ## Documents
 

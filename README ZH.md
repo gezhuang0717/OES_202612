@@ -13,6 +13,7 @@
 | [图集](Revision%202026-12-22/Figure%20atlas.md) | 全部 39 幅图及图注、数据和程序 |
 | [逐步复现指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) | 从下载到每幅图 |
 | [质量滤波量手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) | 每个滤波量的推导、含义和算例 |
+| **[新论文：沿 N = Z 的原子核质量](N%20equals%20Z%20paper/README%20ZH.md)** | Wigner 能、质子–中子对、双幻性、预言质量和更多想法 |
 | [修改清单](Revision%202026-12-22/What%20changed.md) | 自 12 月 20 日以来的修改 |
 | [早期版本](Older%20versions.md) | 早期论文、报告、100 篇文献的核查 |
 
@@ -21,6 +22,7 @@
 | 文件夹 | 内容 |
 |---|---|
 | [Revision 2026-12-22](Revision%202026-12-22) | **当前版本**：论文、图、数据、程序、手册、指南 |
+| [N equals Z paper](N%20equals%20Z%20paper) | 第二篇论文及其图、数据、程序和手册 |
 | [LD2026](LD2026) | AME 与 NUBASE 质量表（输入）和液滴拟合 |
 | [UQ](UQ) | 含不确定度和协方差的滤波量总表 |
 | [Literature](Literature) | 12 月 19 日版本、文献表及引文核查 |

@@ -17,6 +17,7 @@
 | 获取某幅图的数据 | 见下方图表 |
 | 投稿 | [ZIP](manuscript/OES_ZH_submission.zip) |
 | 查找任一文件 | [File list.csv](File%20list.csv) |
+| 阅读第二篇论文：N = Z 附近的核 | [沿 N = Z 的原子核质量](../N%20equals%20Z%20paper/README%20ZH.md) |
 
 ## 文档
 
