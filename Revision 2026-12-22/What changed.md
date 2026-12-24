@@ -6,7 +6,7 @@ Base text: the 20 December submission, with the author block, shorter abstract a
 
 ## What changed · 主要修改
 1. **Closures (Sec. VI).** The quantity is stated exactly (Eq. 27): staggering 1–2 neutrons from the closure compared with 5–6 neutrons away. New Table VI gives the four levels. Intervals are Student t instead of bootstrap, because there are only 5–21 chains. The cross-shell difference T_n moved here from the liquid-drop section.
-2. **Parity contrast (Sec. VII).** Main sample N−Z ≥ 4 (1480 pairs): 1.40 [1.23, 1.60]. All 1525 pairs: 1.32 [1.08, 1.60], Table S2. The 84 keV scale is no longer a result. A direct test excludes independent fluctuations.
+2. **Parity contrast (Sec. VII).** Main sample N−Z ≥ 4 (1480 pairs): 1.40 [1.23, 1.60]. All 1525 pairs, as on arXiv: 1.32 [1.08, 1.60], Table S2. The abstract gives both values. The 84 keV scale is no longer a result. A direct test excludes independent fluctuations.
 3. **Liquid drop.** Moved to Appendix S3. The main text states that neither fit predicts the increments better than their mean.
 4. **80Y and 68As.** Table S1 and Fig. S11 trace the change to 80Zr, 79Y and 81Zr. 80Zr uses AME2026 only. H4 rewritten.
 5. **Notation.** Covariance Σ (was C), exponent κ (was p), background b, slope β and noise gain Γ (all were g), change 𝒟 (was D).
@@ -64,6 +64,7 @@ Base text: the 20 December submission, with the author block, shorter abstract a
     - The arXiv source file is saved as `manuscript/arXiv 2612.31895v1 EN.tex`. arXiv 源文件已保存。
     - Tables are marked cell by cell, and the arXiv form of Tables V, VI, VIII and IX, whose numbers changed, is printed at the end. 表格逐格标记，数值有改变的 arXiv 表 V、VI、VIII、IX 的原表附在最后。
     - Remake it with `code/18 mark changes since arXiv version.py`. 可用程序 18 重新生成。
+21. **Abstract · 摘要.** The ratio for all pairs, 1.32, now stands beside 1.40 in both languages, so that readers of the arXiv version see that the two values belong to different samples. 中英文摘要在 1.40 之外同时给出全部核素对的比值 1.32，便于 arXiv 版读者看出两个数值对应不同样本。
 
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |

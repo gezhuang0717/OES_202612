@@ -1,15 +1,19 @@
 """Mark every change between the arXiv version (arXiv:2612.31895v1, 19 December 2026) and the present English manuscript.
 Run:  python "18 mark changes since arXiv version.py"      Needs latexdiff and pdflatex (both in TeX Live), about one minute.
+      python "18 mark changes since arXiv version.py" december   compares with the version of 20 December instead (PDF only).
 Reads   ../manuscript/arXiv 2612.31895v1 EN.tex   (source file as published on arXiv)
         ../manuscript/EN/OES_EN.tex               (present version, with its figures)
 Writes  ../manuscript/Changes since arXiv version EN.tex and .pdf
 Blue wavy = added, red struck out = removed. latexdiff cannot mark tables, so this script does it:
 long formulas in the text are marked by colour alone, changed cells and new tables are blue, and the arXiv form of each table with changed numbers is printed in red at the end.
-To compare with another version, change OLD (and the words "arXiv version" in END)."""
-import re,shutil,subprocess,tempfile
+To compare with another version, add its file, its name and the name of the result to CASES."""
+import re,shutil,subprocess,sys,tempfile
 from pathlib import Path
 D=B=Path(__file__).resolve().parents[1]/'manuscript'
-OLD,NEW,OUT=D/'arXiv 2612.31895v1 EN.tex',B/'EN'/'OES_EN.tex','Changes since arXiv version EN'
+CASES={'arxiv':(D/'arXiv 2612.31895v1 EN.tex','arXiv:2612.31895v1','arXiv:2612.31895v1 (19 December 2026)','Changes since arXiv version EN'),
+       'december':(B.parents[1]/'downloads/submission/20261220_all_figures/OES_EN.tex','20 December 2026','the version of 20 December 2026','Changes since 20 December EN')}
+CASE=sys.argv[1] if len(sys.argv)>1 else 'arxiv'
+OLD,SHORT,LONG,OUT=CASES[CASE];NEW=B/'EN'/'OES_EN.tex'
 old,new=(p.read_text(encoding='utf8') for p in(OLD,NEW))
 W=Path(tempfile.mkdtemp())
 
@@ -113,23 +117,25 @@ i=d.index(r'\begin{document}');d=d[:i]+longmath(d[i:])
 subprocess.run(['pdflatex','-draftmode','-interaction=nonstopmode','arxiv.tex'],cwd=W,capture_output=True,timeout=300)
 aux=(W/'arxiv.aux').read_text(encoding='latin1')
 num={k:re.search(r'\\newlabel\{'+re.escape(k)+r'\}\{\{(.*?)\}\{',aux)[1] for k in numbers}
-END='\n\\clearpage\\onecolumngrid\n\\section*{Note on this comparison}\nThis file compares the present version with arXiv:2612.31895v1 (19 December 2026). Blue text was added and red text was removed. Long formulas in the text are marked by colour alone. In tables, blue cells are new or changed. Figures appear in their present form only. All 14 arXiv figures were redrawn, and their captions are marked. Equation and reference numbers are those of the present version. The tables below are the arXiv form of each table whose numbers changed.\\par\n'
+nfig=len(re.findall(r'\\begin\{figure',old))
+END='\n\\clearpage\\onecolumngrid\n\\section*{Note on this comparison}\nThis file compares the present version with '+LONG+'. Blue text was added and red text was removed. Long formulas in the text are marked by colour alone. In tables, blue cells are new or changed. Figures appear in their present form only. All '+str(nfig)+' earlier figures were redrawn, and their captions are marked. Equation and reference numbers are those of the present version. The tables below are the earlier form of each table whose numbers changed.\\par\n'
 for k in numbers:
     t=O[k];a,b=caption(t)
     body=re.sub(r'\\label\{[^}]*\}','',t[:a-9]+t[b+1:])
     body=re.sub(r'\\(?:begin|end)\{table\*?\}(?:\[[^]]*\])?','',body).strip()
-    END+='\n\\bigskip\\noindent\\begin{minipage}{\\textwidth}\\color{red}\\centering\n{\\small\\parbox{.92\\textwidth}{TABLE '+num[k]+' of arXiv:2612.31895v1. '+t[a:b]+'}\\par}\\medskip\n'+body+'\n\\end{minipage}\\par\n'
+    END+='\n\\bigskip\\noindent\\begin{minipage}{\\textwidth}\\color{red}\\centering\n{\\small\\parbox{.92\\textwidth}{TABLE '+num[k]+' of '+SHORT+'. '+t[a:b]+'}\\par}\\medskip\n'+body+'\n\\end{minipage}\\par\n'
 d=d.replace(r'\end{document}',END+r'\end{document}')
 d=d.replace(r'\graphicspath{{figures/}}',r'\graphicspath{{figures/}{EN/figures/}}')
-d=re.sub(r'(?m)^%DIF (DEL|ADD) [ab]\.tex.*$',lambda m:'%DIF '+m[1]+(' arXiv 2612.31895v1 EN.tex' if m[1]=='DEL' else ' EN/OES_EN.tex'),d)
+d=re.sub(r'(?m)^%DIF (DEL|ADD) [ab]\.tex.*$',lambda m:'%DIF '+m[1]+(' '+OLD.name if m[1]=='DEL' else ' EN/OES_EN.tex'),d)
 (D/(OUT+'.tex')).write_text(d,encoding='utf8')
 
 # 5. PDF
 log=pdflatex(OUT,D)
 for x in('.aux','.log','.out','Notes.bib'):(D/(OUT+x)).unlink(missing_ok=True)
 shutil.rmtree(W)
+if CASE!='arxiv':(D/(OUT+'.tex')).unlink()
 bad=[x for x in log.split('\n') if x.startswith('!') or 'undefined' in x or 'multiply' in x]
-print(f'{marked} tables marked, of which {len(set(N)-set(O))} new; arXiv form printed for',', '.join(f'{num[k]} ({k})' for k in numbers))
+print(f'{marked} tables marked, of which {len(set(N)-set(O))} new; earlier form printed for',', '.join(f'{num[k]} ({k})' for k in numbers))
 wide=[float(x) for x in re.findall(r'Overfull \\hbox \(([\d.]+)pt too wide\) in paragraph',log)]
 print('Lines that stick out by more than 10 pt:',sorted(x for x in wide if x>10))
 print('LaTeX problems:',len(bad),*bad[:8],sep='\n  ');print(re.search(r'Output written.*',log)[0])
