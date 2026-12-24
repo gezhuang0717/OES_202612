@@ -15,6 +15,7 @@ Run every program in this folder, with quotation marks around the name. Install 
 | [17 plot reading guide.py](17%20plot%20reading%20guide.py) | Fig. S35, the physics behind the filters | 图 S35，滤波器背后的物理 | figures/, data for published cases/ |
 | [8 atlas file list and ZIPs.py](8%20atlas%20file%20list%20and%20ZIPs.py) | Figure atlas, file list, submission ZIPs | 图集、文件清单、投稿包 | Figure atlas.md, File list.csv |
 | [9 draw other main figures.sh](9%20draw%20other%20main%20figures.sh) | Figs. 1–5, 7, 9–11, 13, S16 | 图 1–5、7、9–11、13、S16 | figures/, data for main figures/ |
+| [18 mark changes since arXiv version.py](18%20mark%20changes%20since%20arXiv%20version.py) | All changes against arXiv:2612.31895v1, TeX and PDF | 相对 arXiv:2612.31895v1 的全部修改，TeX 和 PDF | manuscript/ |
 | [10 build book.py](10%20build%20book.py) | Book of mass filters and step-by-step guide | 滤波量手册和逐步指南 | Book of mass filters/ |
 | [11 calculate one filter.py](11%20calculate%20one%20filter.py) | One filter for one nucleus, every step shown | 逐步计算一个核的一个滤波量 | screen |
 | [12 independent check.py](12%20independent%20check.py) | Recalculates 242,785 values from the original mass tables with separate code | 用独立代码由原始质量表重算 242785 个值 | results/independent check.txt |

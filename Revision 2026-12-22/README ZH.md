@@ -9,7 +9,7 @@
 | 目的 | 打开 |
 |---|---|
 | 阅读论文 | [论文 PDF](manuscript/ZH/OES_ZH.pdf) |
-| 查看修改 | [What changed.md](What%20changed.md) · [修改标记 PDF（英文）](manuscript/Changes%20since%2020%20December%20EN.pdf) |
+| 查看修改 | [What changed.md](What%20changed.md) · [相对 arXiv 版的修改，PDF（英文）](manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [TEX](manuscript/Changes%20since%20arXiv%20version%20EN.tex) · [相对 12 月 20 日稿的修改，PDF（英文）](manuscript/Changes%20since%2020%20December%20EN.pdf) |
 | 浏览全部图 | [图集](Figure%20atlas.md) |
 | 理解某个滤波量 | [质量滤波量手册](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) |
 | 重画一幅图或全部重做 | [逐步复现指南](Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) |
@@ -116,6 +116,7 @@ cd "Revision 2026-12-22/code"
 | [17 plot reading guide.py](code/17%20plot%20reading%20guide.py) | 图 S35，滤波器背后的物理 | figures/, data for published cases/ |
 | [8 atlas file list and ZIPs.py](code/8%20atlas%20file%20list%20and%20ZIPs.py) | 图集、文件清单、投稿包 | Figure atlas.md, File list.csv |
 | [9 draw other main figures.sh](code/9%20draw%20other%20main%20figures.sh) | 图 1–5、7、9–11、13、S16 | figures/, data for main figures/ |
+| [18 mark changes since arXiv version.py](code/18%20mark%20changes%20since%20arXiv%20version.py) | 相对 arXiv:2612.31895v1 的全部修改，TeX 和 PDF | manuscript/ |
 | [10 build book.py](code/10%20build%20book.py) | 滤波量手册和逐步指南 | Book of mass filters/ |
 | [11 calculate one filter.py](code/11%20calculate%20one%20filter.py) | 逐步计算一个核的一个滤波量 | 屏幕 |
 | [12 independent check.py](code/12%20independent%20check.py) | 用独立代码由原始质量表重算 242785 个值 | results/independent check.txt |

@@ -9,7 +9,7 @@ Everything for the paper is in this folder: the manuscripts, every figure with i
 | Task | Open |
 |---|---|
 | read the paper | [Paper, PDF](manuscript/EN/OES_EN.pdf) |
-| see what changed | [What changed.md](What%20changed.md) · [changes marked, PDF](manuscript/Changes%20since%2020%20December%20EN.pdf) |
+| see what changed | [What changed.md](What%20changed.md) · [changes since arXiv, PDF](manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [TEX](manuscript/Changes%20since%20arXiv%20version%20EN.tex) · [changes since 20 December, PDF](manuscript/Changes%20since%2020%20December%20EN.pdf) |
 | see all figures | [Figure atlas](Figure%20atlas.md) |
 | understand a filter | [Book of mass filters](Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) |
 | redo a figure or everything | [Step-by-step guide](Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) |
@@ -116,6 +116,7 @@ Run the program in the folder `code`. Add the name in brackets to draw only that
 | [17 plot reading guide.py](code/17%20plot%20reading%20guide.py) | Fig. S35, the physics behind the filters | figures/, data for published cases/ |
 | [8 atlas file list and ZIPs.py](code/8%20atlas%20file%20list%20and%20ZIPs.py) | Figure atlas, file list, submission ZIPs | Figure atlas.md, File list.csv |
 | [9 draw other main figures.sh](code/9%20draw%20other%20main%20figures.sh) | Figs. 1–5, 7, 9–11, 13, S16 | figures/, data for main figures/ |
+| [18 mark changes since arXiv version.py](code/18%20mark%20changes%20since%20arXiv%20version.py) | All changes against arXiv:2612.31895v1, TeX and PDF | manuscript/ |
 | [10 build book.py](code/10%20build%20book.py) | Book of mass filters and step-by-step guide | Book of mass filters/ |
 | [11 calculate one filter.py](code/11%20calculate%20one%20filter.py) | One filter for one nucleus, every step shown | screen |
 | [12 independent check.py](code/12%20independent%20check.py) | Recalculates 242,785 values from the original mass tables with separate code | results/independent check.txt |

@@ -60,6 +60,10 @@ Base text: the 20 December submission, with the author block, shorter abstract a
     - Discussion and Conclusions open with the physical picture. 讨论和结论以物理图像开头。
     - New Appendix S5, reading guide: Fig. S35, a table of what each filter asks, and an explanation of all 48 figures. 新附录 S5“阅读指南”：图 S35、滤波器一览表以及全部 48 幅图的解释。
     - Corrected: the odd-proton suppression is largest next to doubly magic cores only in relative terms (61% in Bi, 59% in Tl, 58% in Sb). In keV it is largest in light nuclei near N = Z. 更正：奇质子抑制仅就相对大小而言在双幻核附近最强；以 keV 计，在 N = Z 附近的轻核中最大。
+20. **Comparison with the arXiv version · 与 arXiv 版的比较.** `manuscript/Changes since arXiv version EN.pdf` and `.tex` mark every change since arXiv:2612.31895v1 (19 December 2026, the only version there). 标出相对 arXiv:2612.31895v1（2026 年 12 月 19 日，目前唯一版本）的全部修改。
+    - The arXiv source file is saved as `manuscript/arXiv 2612.31895v1 EN.tex`. arXiv 源文件已保存。
+    - Tables are marked cell by cell, and the arXiv form of Tables V, VI, VIII and IX, whose numbers changed, is printed at the end. 表格逐格标记，数值有改变的 arXiv 表 V、VI、VIII、IX 的原表附在最后。
+    - Remake it with `code/18 mark changes since arXiv version.py`. 可用程序 18 重新生成。
 
 ## Numbers that changed · 改变的数值
 | Quantity | 20 December | 22 December |

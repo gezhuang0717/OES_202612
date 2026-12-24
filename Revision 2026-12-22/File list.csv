@@ -120,6 +120,7 @@ code/14 write READMEs.py,Writes the READMEs,https://github.com/gezhuang0717/OES_
 code/15 check error bars.py,"Statistics of the parity contrast, closures and liquid-drop scores",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/15%20check%20error%20bars.py
 code/16 plot chart of nuclides.py,Draws the whole-chart maps S27-S34,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/16%20plot%20chart%20of%20nuclides.py
 code/17 plot reading guide.py,Draws the teaching figure S35 of the reading guide,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/17%20plot%20reading%20guide.py
+code/18 mark changes since arXiv version.py,Marks every change since arXiv:2612.31895v1 and makes the TeX and PDF,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/18%20mark%20changes%20since%20arXiv%20version.py
 code/2 plot 3D examples.py,"Draws Figs. 12, S1-S14 and S21-S24",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/2%20plot%203D%20examples.py
 code/3 plot figures 6 8 and S15.py,"Draws Figs. 6, 8 and S15",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/3%20plot%20figures%206%208%20and%20S15.py
 code/4 build manuscript.py,Builds both TeX manuscripts,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/code/4%20build%20manuscript.py
@@ -307,6 +308,8 @@ inputs/model_window_means.csv,Input table for script 1 or 3,https://github.com/g
 inputs/pair_noise.csv,Input table for script 1 or 3,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/inputs/pair_noise.csv
 inputs/spin_test.csv,Input table for script 1 or 3,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/inputs/spin_test.csv
 manuscript/Changes since 20 December EN.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/Changes%20since%2020%20December%20EN.pdf
+manuscript/Changes since arXiv version EN.pdf,"All changes since arXiv:2612.31895v1, blue added, red removed",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf
+manuscript/Changes since arXiv version EN.tex,"All changes since arXiv:2612.31895v1, blue added, red removed",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.tex
 manuscript/EN/OES_EN.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/OES_EN.pdf
 manuscript/EN/OES_EN.tex,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/OES_EN.tex
 manuscript/EN/OES_EN_parentheses.pdf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/EN/OES_EN_parentheses.pdf
@@ -421,6 +424,7 @@ manuscript/ZH/figures/figJ7_recent.pdf,"Manuscript file, figure or font",https:/
 manuscript/ZH/fonts/MassPaperSC-Bold.otf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/fonts/MassPaperSC-Bold.otf
 manuscript/ZH/fonts/MassPaperSC-Regular.otf,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/fonts/MassPaperSC-Regular.otf
 manuscript/ZH/fonts/OFL.txt,"Manuscript file, figure or font",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/ZH/fonts/OFL.txt
+manuscript/arXiv 2612.31895v1 EN.tex,"TeX source of the paper as published on arXiv, 19 December 2026",https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/manuscript/arXiv%202612.31895v1%20EN.tex
 results/80Y contributions.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/80Y%20contributions.csv
 results/README.md,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/README.md
 results/cross shell steps.csv,Result table of script 1,https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/results/cross%20shell%20steps.csv
