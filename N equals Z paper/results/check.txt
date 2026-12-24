@@ -61,5 +61,38 @@ ok  SU(4) ratio: 2.4000 against 2.4000
 ok  T(T+1) ratio: 3.0000 against 3.0000
 ok  kappa agreement: 0.0161 against 0.0160
 ok  80Zr mass: -54355.8600 against -54355.9000
-numbers in the English text 718, in the Chinese text 720, different: {'100': 1, '22': 1}
+ok  rate function A=26, relative to the published value: 0.9996 against 1.0000
+ok  rate function A=42, relative to the published value: 0.9996 against 1.0000
+ok  rate function A=46, relative to the published value: 0.9994 against 1.0000
+ok  rate function A=54, relative to the published value: 0.9988 against 1.0000
+ok  rate function A=62, relative to the published value: 0.9982 against 1.0000
+ok  rate function A=74, relative to the published value: 0.9987 against 1.0000
+ok  S 78Y: 2.0076 against 2.0153
+ok  S 82Nb: 1.7509 against 1.7497
+ok  effective B(GT) 42Ti: 1.3133 against 1.3133
+ok  effective B(GT) 62Ge: 0.2481 against 0.2485
+ok  effective B(GT) 74Sr: 1.0300 against 1.0313
+ok  effective B(GT) 67Se: 0.0863 against 0.0872
+ok  half-life mass A=94: strength at this mass: 2.0000 against 2.0000
+ok  half-life mass A=98: strength at this mass: 2.0000 against 2.0000
+ok  95Cd: mirror value against Coulomb displacement energies, arXiv:2604.18287 (keV): -46761.7675 against -46765.0000
+ok  97In: mirror value against Coulomb displacement energies, arXiv:2604.18287 (keV): -47326.4917 against -47336.0000
+ok  99Sn: mirror value against Coulomb displacement energies, arXiv:2604.18287 (keV): -48032.6788 against -48044.0000
+ok  94Ag: d of the 7+ state (keV): 306.1645 against 306.1645
+ok  GT energy of 100Sn: -4.8703 against -4.8703
+ok  100Sn mass from GT energies: -56.5475 against -56.5475
+ok  B(GT) of 100Sn, this work: 4.5547 against 4.5965
+ok  B(GT) of 100Sn, AME2026: 9.3553 against 9.3332
+ok  N=50 gap at Cd: 1.0689 against 1.0689
+ok  N=50 gap at Sn with AME2026: 0.8658 against 0.8658
+ok  GT energy from the endpoint of 2019: -4.9320 against -4.9300
+ok  GT energy from the endpoint of 2012: -4.3120 against -4.3100
+ok  single-particle strength: 17.7778 against 17.8000
+ok  uncertainty of the 74Sr half-life (%): 9.4203 against 9.0000
+ok  uncertainty of the 78Y half-life (%): 9.2593 against 10.0000
+ok  error of S from the 78Y mass (%): 0.1579 against 0.2000
+ok  74Sr over 62Ge: 4.1492 against 4.0000
+ok  missing Fermi strength, 98In: 0.2338 against 0.2500
+ok  nuclei below the limit: 0.0000 against 0.0000
+numbers in the English text 987, in the Chinese text 990, different: {'100': 2, '22': 1}
 PROBLEMS: 0

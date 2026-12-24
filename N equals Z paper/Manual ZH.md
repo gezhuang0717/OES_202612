@@ -19,14 +19,15 @@ cd "N equals Z paper/code"
 pip install -r requirements.txt
 ```
 
-脚本需要相邻的文件夹 `LD2026` 和 `Revision 2026-12-22`，因此要克隆整个仓库。脚本在 Linux 上运行过。在 Windows 上请逐条运行下面六条命令，不用 `run all.sh`。程序 3 按 Linux 路径查找中文字体；在其他系统上可直接编译已生成的 `NZ_ZH.tex`，字体就在 `fonts` 文件夹里。
+脚本需要相邻的文件夹 `LD2026` 和 `Revision 2026-12-22`，因此要克隆整个仓库。脚本在 Linux 上运行过。在 Windows 上请逐条运行下面七条命令，不用 `run all.sh`。程序 3 按 Linux 路径查找中文字体；在其他系统上可直接编译已生成的 `NZ_ZH.tex`，字体就在 `fonts` 文件夹里。
 
 ## 2. 运行
 
 | 命令 | 读取 | 写出 |
 |---|---|---|
 | `python "1 analysis.py"` | AME2026、NUBASE2026、四种质量模型 | `data` 中的全部表格，`results/numbers.json` |
-| `python "2 draw figures.py"` | `data`、`results/numbers.json` | `figures/Fig 1.pdf` 至 `Fig S5.pdf` 及 PNG |
+| `python "1b beta decay.py"` | AME2026、NUBASE2026、程序 1 的结果 | `data` 中的九个表格，`results/numbers beta.json` |
+| `python "2 draw figures.py"` | `data`、`results` | `figures/Fig 1.pdf` 至 `Fig S6.pdf` 及 PNG |
 | `python "3 build manuscript.py"` | `text`、`results`、`figures` | `manuscript` 中的四份论文 |
 | `python "4 check numbers.py"` | 原始 AME2026 表 | `results/check.txt` |
 | `python "5 first look at further ideas.py"` | AME2026 | 两个表 `data/idea ...csv` |
@@ -58,6 +59,17 @@ value(da(28,28))                       # (5312..., ...) keV
 | `rung(z,n)`、`dterm(z)` | 奇–奇核相对于相邻核的能量；T = 0 项 | keV |
 | `mirror(z,n)`、`analog(z)`、`ladder(z)` | 预言质量 | keV |
 | `halflife(z,m)` | 质量为 m 时的超允许衰变半衰期 | ms |
+| `rate(Q,z,a)` | 正电子衰变与电子俘获的速率函数 f；Q 以 keV 为单位，z 为母核质子数 | — |
+
+**由质量和半衰期求强度。** 以 ⁶²Ge 为例，T½ = 73.5 ms，衰变到相似态（⁶²Ga 基态）：
+
+```python
+Q=M26[32,30][0]-M26[31,31][0]          # 9697.6 keV
+S=2*FT/(rate(Q,32,62)*0.0735)          # 2.40；Fermi 强度为 2
+(S-2)/1.2754**2                        # 0.25，有效 B(GT)
+```
+
+结果低于 2（镜像核低于 1）表示质量或半衰期有误。对到激发态的跃迁，从 Q 中减去激发能，并用半衰期除以分支比：B(GT) = KGT·分支比/(f·T½)。
 
 `value(滤波器, MODEL['WS4'])` 给出模型中的同一个量，模型名为 WS4、HFB-27、FRDM-2012 和 BSkG4。
 
@@ -73,12 +85,13 @@ def my_filter(z,n):return {(z+2,n):1,(z,n):-2,(z-2,n):1}
 
 ## 5. 修改图
 
-每幅图是 `2 draw figures.py` 中的一个函数：`f1` 至 `f8` 和 `s1` 至 `s5`。`python "2 draw figures.py" 5 S2` 只重画图 5 和图 S2。
+每幅图是 `2 draw figures.py` 中的一个函数：`f1` 至 `f10` 和 `s1` 至 `s6`。`python "2 draw figures.py" 5 S2` 只重画图 5 和图 S2。
 
 | 要修改 | 位置 |
 |---|---|
 | 颜色、字体、边框、图例 | 开头的 `STYLE` 部分 |
 | 标题、坐标轴名称、范围 | 函数中的 `set_title`、`xlabel=`、`ylabel=`、`xlim=`、`ylim=` |
+| 实测或预言 | `ame(...,True)` 或 `mfc='white'` 给出空心符号。规则：实心为实测，空心为预言、外推或模型 |
 | 幻数线 | `shell(ax,(28,40,56,100))` |
 | 核素标签 | `note(...)` 前面的元组：Z、A 和以点为单位的偏移 |
 | 模型及其颜色 | 字典 `MOD` |
@@ -86,7 +99,7 @@ def my_filter(z,n):return {(z+2,n):1,(z,n):-2,(z-2,n):1}
 
 ## 6. 修改文字
 
-修改 `text` 中的文件。数值写成 `[[da56:2]]`（保留 2 位小数）或 `[[da100:uda100:1]]`（数值和不确定度），名称见 `results/numbers.json`。程序 3 填入数值，因此文字与数据不会不一致。参考文献按引用顺序排列。
+修改 `text` 中的文件。数值写成 `[[da56:2]]`（保留 2 位小数）或 `[[da100:uda100:1]]`（数值和不确定度），名称见 `results/numbers.json` 和 `results/numbers beta.json`。程序 3 填入数值，因此文字与数据不会不一致。参考文献按引用顺序排列。
 
 ## 7. 使用其他质量
 

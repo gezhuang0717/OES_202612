@@ -40,7 +40,7 @@
 
 ![图 5](figures/Fig%205.png)
 
-\(a\) 式 (6) 的 Wigner 系数乘以 $A$。圆点只用实测质量，菱形使用一个由镜像核得到的质量，用线连接的空心符号为质量模型。橙线为 $47$ MeV \[Satula1997\]，色带为 $20\leq A\leq76$ 实测值的平均值和标准差。(b) 偶–偶（圆）和奇–奇（方块）$N=Z$ 核的质子–中子双重差分。空心符号含有一个预言质量。点线 $\kappa/A$ 由 $T(T+1)$ 得到，$\kappa=76$ MeV。竖直虚线标出 $A=28$、40、56 和 100。
+\(a\) 式 (6) 的 Wigner 系数乘以 $A$。圆点只用实测质量，空心菱形使用一个由镜像核得到的质量，用线连接的空心符号为质量模型。橙线为 $47$ MeV \[Satula1997\]，色带为 $20\leq A\leq76$ 实测值的平均值和标准差。(b) 偶–偶（圆）和奇–奇（方块）$N=Z$ 核的质子–中子双重差分。空心符号含有一个预言质量。点线 $\kappa/A$ 由 $T(T+1)$ 得到，$\kappa=76$ MeV。竖直虚线标出 $A=28$、40、56 和 100。
 
 数据：[Wigner coefficient.csv](data/Wigner%20coefficient.csv), [proton-neutron double difference.csv](data/proton-neutron%20double%20difference.csv) · [PDF](figures/Fig%205.pdf) · 函数 `f5()`
 
@@ -48,7 +48,7 @@
 
 ![图 6](figures/Fig%206.png)
 
-\(a\) 奇–奇核相对于 $N-Z$ 相同的相邻偶–偶核平均值的能量：$N=Z$ 处的 $T=1$ 态（圆）和 $T=0$ 态（空心菱形），以及 $N=Z+2$ 处的基态（方块）。曲线和色带为 $152/A$ MeV 以及 $46\leq A\leq82$ 数据的离散。(b) 式 (8) 的 $T=0$ 项 $d$，以 $W$ 为单位。虚线为 SU(4) 的数值 1，点线为文献 \[Satula1997\] 引用的较早估计 0.56，红色柱为新结果。(c) $N=Z$ 处 $T=2$ 态与 $T=1$ 态激发能之比。水平线分别为 $T^2$、$T(T+1)$ 和 $T(T+4)$ 的比值。实心圆两侧的 $T=1$ 态均为实测，空心圆使用 (a) 中的曲线。(a) 和 (c) 中的竖直虚线标出 $A=28$、40 和 56。
+\(a\) 奇–奇核相对于 $N-Z$ 相同的相邻偶–偶核平均值的能量：$N=Z$ 处的 $T=1$ 态（圆）和 $T=0$ 态（菱形），以及 $N=Z+2$ 处的基态（方块）。曲线和色带为 $152/A$ MeV 以及 $46\leq A\leq82$ 数据的离散。(b) 式 (8) 的 $T=0$ 项 $d$，以 $W$ 为单位。虚线为 SU(4) 的数值 1，点线为文献 \[Satula1997\] 引用的较早估计 0.56，红色柱为新结果。$^{94}$Ag 的数值使用 $7^+$ 态 \[Virtanen2026\]，并给出误差棒。(c) $N=Z$ 处 $T=2$ 态与 $T=1$ 态激发能之比。水平线分别为 $T^2$、$T(T+1)$ 和 $T(T+4)$ 的比值。实心圆两侧的 $T=1$ 态均为实测，空心圆使用 (a) 中的曲线。(a) 和 (c) 中的竖直虚线标出 $A=28$、40 和 56。
 
 数据：[isospin rungs.csv](data/isospin%20rungs.csv), [pair staggering at constant N-Z.csv](data/pair%20staggering%20at%20constant%20N-Z.csv), [isospin parameter x.csv](data/isospin%20parameter%20x.csv) · [PDF](figures/Fig%206.pdf) · 函数 `f6()`
 
@@ -56,17 +56,33 @@
 
 ![图 7](figures/Fig%207.png)
 
-\(a\) $T=1$ 三重态的曲率 $c$。圆点为实测值，方块至少含有一个 AME2026 外推值。虚线为对 $A\geq26$ 实测三重态的线性拟合。(b) 奇–奇 $N=Z$ 核的质量相对于本文采用的预言值。三角形分别表示两种方法。阴影区内没有实测质量。(c) 超允许 Fermi 衰变的半衰期：实测值（圆点）、用本文预言质量计算的值（菱形）以及用 AME2026 外推质量计算的值（方块）。(c) 中没有误差棒的符号为计算值，或其不确定度小于符号。
+\(a\) $T=1$ 三重态的曲率 $c$。圆点为实测值，空心方块至少含有一个 AME2026 外推值。虚线为对 $A\geq26$ 实测三重态的线性拟合。(b) 奇–奇 $N=Z$ 核的质量相对于本文采用的预言值。空心三角形分别表示两种方法，空心方块为 AME2026 外推值。阴影区内没有实测质量。(c) 超允许 Fermi 衰变的半衰期：实测值（圆点）、用本文预言质量计算的值（空心菱形）以及用 AME2026 外推质量计算的值（空心方块）。(c) 中没有误差棒的符号为计算值，或其不确定度小于符号。
 
 数据：[triplet curvature.csv](data/triplet%20curvature.csv), [odd-odd N=Z masses.csv](data/odd-odd%20N%3DZ%20masses.csv) · [PDF](figures/Fig%207.pdf) · 函数 `f7()`
 
-## 图 8: 100Sn 的质量与 N = Z 附近的测量现状
+## 图 8: 由质量和半衰期得到的强度
 
 ![图 8](figures/Fig%208.png)
 
-\(a\) $^{100}$Sn 的质量过剩。AME2026 的数值对应文献 \[Hinke2012\] 的 $\beta$ 衰变能。第二个点由文献 \[Lubos2019\] 的衰变能和文献 \[Mougeot2021\] 的 $^{100}$In 质量得到。菱形和色带为由可加性得到的估计，空心符号为质量模型。(b) $N=Z$ 附近的核。绿色标尺为 AME2026 实测质量的不确定度，橙色格为本文由同位旋对称性预言的核，红框标出表 I 中的奇–奇 $N=Z$ 核。
+由质量和半衰期得到的跃迁强度，式 (12)。(a) 母态为 $0^+$、$T=1$ 的奇–奇 $N=Z$ 核。虚线为 Fermi 强度 2。在灰色区域内，实测半衰期长于所假定质量允许的数值。$A\geq86$ 处，同一核的符号为清晰起见左右错开。(b) 超出 Fermi 强度 $S_{\rm F}$ 的部分除以 $g_A^2$。空心符号含有外推质量（$^{70}$Kr，因其子核 $^{70}$Br）或本文由镜像核预言的质量（$A\geq91$）。不确定度大于 0.5 的核未画出。竖直虚线标出 $A=40$ 和 56。
 
-数据：[proton-rich masses from mirror nuclei.csv](data/proton-rich%20masses%20from%20mirror%20nuclei.csv), [odd-odd N=Z masses.csv](data/odd-odd%20N%3DZ%20masses.csv) · [PDF](figures/Fig%208.pdf) · 函数 `f8()`
+数据：[beta strength in half-lives.csv](data/beta%20strength%20in%20half-lives.csv), [masses from half-lives.csv](data/masses%20from%20half-lives.csv) · [PDF](figures/Fig%208.pdf) · 函数 `f8()`
+
+## 图 9: 100Sn 的质量与 N = Z 附近的测量现状
+
+![图 9](figures/Fig%209.png)
+
+\(a\) $^{100}$Sn 的质量过剩。AME2026 的数值对应文献 \[Hinke2012\] 的 $\beta$ 衰变能。第二个点由文献 \[Lubos2019\] 的衰变能和文献 \[Mougeot2021\] 的 $^{100}$In 质量得到。空心菱形为本文由可加性、由 Gamow–Teller 能量得到的估计及二者的平均（色带），下方四个空心符号为质量模型。(b) $N=Z$ 附近的核。绿色标尺为 AME2026 实测质量的不确定度，橙色格为本文由同位旋对称性预言的核，红框标出表 I 中的奇–奇 $N=Z$ 核。
+
+数据：[tin-100.csv](data/tin-100.csv), [proton-rich masses from mirror nuclei.csv](data/proton-rich%20masses%20from%20mirror%20nuclei.csv), [odd-odd N=Z masses.csv](data/odd-odd%20N%3DZ%20masses.csv) · [PDF](figures/Fig%209.pdf) · 函数 `f9()`
+
+## 图 10: 100Sn 附近的 Gamow-Teller 衰变
+
+![图 10](figures/Fig%2010.png)
+
+$^{100}$Sn 附近的 Gamow–Teller 衰变。(a) 从 Ru 到 Sn 的 21 个核按式 (14) 得到的能量，已减去拟合中的库仑部分和奇粒子部分。虚线为拟合。叉号为不使用这五个核时拟合的预言。空心菱形为对 $^{100}$Sn 的预言。左右错开的灰色符号由文献 \[Hinke2012\]（2012）和 \[Lubos2019\]（2019）实测的端点能量得到。(b) 取 $T_{1/2}=1.17$ s 时 $^{100}$Sn 的 $B$(GT) 随其质量的变化（曲线）。水平误差棒为质量的不确定度，竖直误差棒由其导出。色带为文献 \[Gysbers2019\] 的从头计算范围。(c) 偶–偶 $N=50$ 核的单粒子强度与 $B$(GT) 之比。
+
+数据：[Gamow-Teller energies.csv](data/Gamow-Teller%20energies.csv), [tin-100.csv](data/tin-100.csv), [hindrance at N=50.csv](data/hindrance%20at%20N%3D50.csv) · [PDF](figures/Fig%2010.pdf) · 函数 `f10()`
 
 ## 图 S1: 含尖点与不含尖点时的同一批核
 
@@ -80,7 +96,7 @@
 
 ![图 S2](figures/Fig%20S2.png)
 
-\(a\) 实测镜像核对的库仑斜率 $b(A)$ 减去平滑拟合。色带为数据的离散。竖直虚线标出 $A=40$ 和 56，最后一个质子在此进入新的壳层，斜率发生跳变。(b) $N<Z$ 核的 AME2026 质量过剩减去由镜像核得到的数值，误差棒合成了两者的不确定度。实测核在零附近分布。$A=78$ 至 92 的外推核大多低于零，即 AME2026 给出的束缚强于同位旋对称性的预期。
+\(a\) 实测镜像核对的库仑斜率 $b(A)$ 减去平滑拟合。色带为数据的离散。竖直虚线标出 $A=40$ 和 56，最后一个质子在此进入新的壳层，斜率发生跳变。(b) $N<Z$ 核的 AME2026 质量过剩减去由镜像核得到的数值，误差棒合成了两者的不确定度。实测核（实心）在零附近分布。$A=78$ 至 92 的外推核（空心）大多低于零，即 AME2026 给出的束缚强于同位旋对称性的预期。
 
 数据：[mirror slopes.csv](data/mirror%20slopes.csv), [proton-rich masses from mirror nuclei.csv](data/proton-rich%20masses%20from%20mirror%20nuclei.csv) · [PDF](figures/Fig%20S2.pdf) · 函数 `s2()`
 
@@ -107,3 +123,11 @@
 \(a\) 奇–奇核基态相对于相邻偶–偶核的能量 $P$，见式 (7)，从 $N-Z=0$（前）到 6（后）。从 $A=62$ 起，$N=Z$ 处的柱低于相邻核链，因为质子与中子形成 $T=1$ 对。(b) AME2026 和四种质量模型在 $N=Z$ 处的 $\alpha$ 能隙。竖直虚线标出 $A=28$、40、56 和 100。
 
 数据：[pair staggering at constant N-Z.csv](data/pair%20staggering%20at%20constant%20N-Z.csv), [gaps along N=Z.csv](data/gaps%20along%20N%3DZ.csv) · [PDF](figures/Fig%20S5.pdf) · 函数 `s5()`
+
+## 图 S6: Fermi 强度、B(GT) 下限与 N = 50 能隙
+
+![图 S6](figures/Fig%20S6.png)
+
+\(a\) $^{62}$Ge 和 $^{70}$Kr 相似跃迁的 Fermi 强度：已发表的数值（方块） \[Orrigo2021,Vitez2022\] 和用 AME2026 质量得到的数值（圆点）。虚线为预期值 2。空心符号含有外推质量。(b) 与质量和半衰期相容的偶–偶 $N=Z$ 核的最小 Gamow–Teller 强度；若全部强度都位于子核基态，它即为总强度。(c) 能隙 $\ME(Z,50)-2\,\ME(Z,52)+\ME(Z,54)$。虚线为对 $Z=42$–48 的拟合。Sn 处的两个符号只在 $^{100}$Sn 的质量上不同。
+
+数据：[strengths of 62Ge and 70Kr.csv](data/strengths%20of%2062Ge%20and%2070Kr.csv), [smallest Gamow-Teller strength.csv](data/smallest%20Gamow-Teller%20strength.csv), [gap above N=50.csv](data/gap%20above%20N%3D50.csv) · [PDF](figures/Fig%20S6.pdf) · 函数 `s6()`

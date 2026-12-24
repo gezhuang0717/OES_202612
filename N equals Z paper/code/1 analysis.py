@@ -110,7 +110,7 @@ for z in range(30,51):
         n=z-t
         if (n,z) in M26 and (z,n) in A26 and z+n>=59:v=mirror(z,n);k=A26[z,n];Y.append((nm(z,n),z,n,*v,k[0],k[1],'extrapolated' if k[2] else 'measured'))
 save('proton-rich masses from mirror nuclei.csv',Y,['nucleus','Z','N','mirror value','u','AME2026','u_AME2026','type']);yy={r[0]:r for r in Y}
-for k in ('78Zr','82Mo','86Ru','90Pd','94Cd','98Sn'):out['mi'+k],out['umi'+k],out['ma'+k]=yy[k][3],yy[k][4],yy[k][5]
+for k in ('78Zr','82Mo','86Ru','90Pd','94Cd','98Sn','95Cd','97In','99Sn'):out['mi'+k],out['umi'+k],out['ma'+k]=yy[k][3],yy[k][4],yy[k][5]
 me=[r[3]-r[5] for r in Y if r[7]=='measured'];ex=[r[3]-r[5] for r in Y if r[7]!='measured' and r[1]-r[2]==2 and r[1]%2==0];out['mirn'],out['mirrms'],out['mirexlo'],out['mirexhi'],out['mirexn']=len(me),float(np.sqrt(np.mean(np.square(me)))),min(ex),max(ex),len(ex)
 # 7 last proton with last neutron: even-even and odd-odd
 V=[]

@@ -6,9 +6,10 @@ from urllib.parse import quote
 P=Path(__file__).resolve().parents[1]
 T={'1':('Weights and response of the eight filters','八个滤波器的权重与响应','none; the weights are defined in code/masses.py'),'2':('Three gaps at N = Z','N = Z 处的三种能隙','gaps along N=Z.csv'),'3':('Alpha gap: map, walls and chains','α 能隙：分布图、墙图与核链','alpha gap map.csv; gaps along N=Z.csv'),
  '4':('Is a double closure the sum of two?','双闭壳是否等于两部分之和','additivity.csv'),'5':('Wigner coefficient up to 96Cd','直到 96Cd 的 Wigner 系数','Wigner coefficient.csv; proton-neutron double difference.csv'),'6':('Proton-neutron pairs and isospin ladder','质子-中子对与同位旋阶梯','isospin rungs.csv; pair staggering at constant N-Z.csv; isospin parameter x.csv'),
- '7':('Isospin symmetry, predicted masses, half-lives','同位旋对称性、预言质量与半衰期','triplet curvature.csv; odd-odd N=Z masses.csv'),'8':('Mass of 100Sn and what is measured near N = Z','100Sn 的质量与 N = Z 附近的测量现状','proton-rich masses from mirror nuclei.csv; odd-odd N=Z masses.csv'),
+ '7':('Isospin symmetry, predicted masses, half-lives','同位旋对称性、预言质量与半衰期','triplet curvature.csv; odd-odd N=Z masses.csv'),'8':('Strength from a mass and a half-life','由质量和半衰期得到的强度','beta strength in half-lives.csv; masses from half-lives.csv'),
+ '9':('Mass of 100Sn and what is measured near N = Z','100Sn 的质量与 N = Z 附近的测量现状','tin-100.csv; proton-rich masses from mirror nuclei.csv; odd-odd N=Z masses.csv'),'10':('Gamow-Teller decay near 100Sn','100Sn 附近的 Gamow-Teller 衰变','Gamow-Teller energies.csv; tin-100.csv; hindrance at N=50.csv'),
  'S1':('The same nuclei seen with and without the cusp','含尖点与不含尖点时的同一批核','proton-neutron double difference.csv; alpha gap map.csv'),'S2':('Coulomb slope and nuclei with N < Z','库仑斜率与 N < Z 的核','mirror slopes.csv; proton-rich masses from mirror nuclei.csv'),'S3':('Proton capture and alpha separation energy','质子俘获与 α 分离能','capture energies.csv'),
- 'S4':('Alpha gap: models minus AME2026, 3D','α 能隙：模型减 AME2026，三维','alpha gap map.csv'),'S5':('Odd-odd staggering in 3D; alpha gap in the models','奇-奇核能量三维图；各模型的 α 能隙','pair staggering at constant N-Z.csv; gaps along N=Z.csv')}
+ 'S4':('Alpha gap: models minus AME2026, 3D','α 能隙：模型减 AME2026，三维','alpha gap map.csv'),'S5':('Odd-odd staggering in 3D; alpha gap in the models','奇-奇核能量三维图；各模型的 α 能隙','pair staggering at constant N-Z.csv; gaps along N=Z.csv'),'S6':('Fermi strengths, lower limit of B(GT), N = 50 gap','Fermi 强度、B(GT) 下限与 N = 50 能隙','strengths of 62Ge and 70Kr.csv; smallest Gamow-Teller strength.csv; gap above N=50.csv')}
 ln=lambda t,p:f'[{t}]({quote(p)})'
 def captions(L):
     s=(P/f'manuscript/{L}/NZ_{L}.tex').read_text(encoding='utf8');lab={}
@@ -20,7 +21,7 @@ def captions(L):
     aux={e:str(e_) for e,e_ in zip(eq,NUM[L])}
     o={}
     for n,c in lab.items():
-        c=re.sub(r'\\ref\{([^}]+)\}',lambda m:aux.get(m[1]) or ref.get(m[1]) or {'tab:masses':'I','sec:isospin':'VI'}.get(m[1],'?'),c);c=re.sub(r'Refs?\.~\\cite\{(\w+)\}',lambda m:m[1],c);c=re.sub(r'~?\\cite\{([^}]+)\}',lambda m:' ['+m[1]+']',c);assert '?' not in c.replace('??','') or L=='ZH',c
+        c=re.sub(r'\\ref\{([^}]+)\}',lambda m:aux.get(m[1]) or ref.get(m[1]) or {'tab:masses':'I','sec:isospin':'VI','sec:pairs':'V','sec:beta':'VII','sec:sn':'VIII','app:der':'A'}.get(m[1],'?'),c);c=re.sub(r'Refs?\.~\\cite\{(\w+)\}',lambda m:m[1],c);c=re.sub(r'~?\\cite\{([^}]+)\}',lambda m:' ['+m[1]+']',c);assert '?' not in c.replace('??','') or L=='ZH',c
         o[n]=subprocess.run(['pandoc','-f','latex','-t','gfm','--wrap=none'],input=c,capture_output=True,text=True).stdout.strip()
     return o
 def eqnum(L):
@@ -36,7 +37,7 @@ def atlas(L):
     for n,(e,c,d) in T.items():
         o+=[f"## {'图' if zh else 'Fig.'} {n}: {c if zh else e}",'',f"![{'图' if zh else 'Figure'} {n}]({quote(f'figures/Fig {n}.png')})",'',C[n],'',('数据：' if zh else 'Data: ')+(('无；权重在 code/masses.py 中定义' if zh else d) if d.startswith('none') else ', '.join(ln(x,'data/'+x) for x in d.split('; ')))+' · '+ln('PDF',f'figures/Fig {n}.pdf')+(f" · {'函数' if zh else 'function'} `f{n}()`" if n[0]!='S' else f" · {'函数' if zh else 'function'} `s{n[1]}()`"),'']
     (P/f'Figure atlas {L}.md').write_text('\n'.join(o),encoding='utf8')
-D=[('manuscript/','Paper'),('text/','Source text of the paper with placeholders for numbers'),('figures/','Figure'),('data/','Table behind a figure or an idea'),('results/','Numbers quoted in the text; result of the check'),('code/','Program'),('README','Front page'),('Manual','Step-by-step manual'),('Figure atlas','All figures with captions, data and programs'),('Further ideas','More physics near N = Z that can be done next')]
+D=[('manuscript/','Paper'),('text/','Source text of the paper with placeholders for numbers'),('figures/','Figure'),('data/','Table behind a figure or an idea'),('results/','Numbers quoted in the text; result of the check'),('code/','Program'),('README','Front page'),('Manual','Step-by-step manual'),('Figure atlas','All figures with captions, data and programs'),('Further ideas','More physics near N = Z that can be done next'),('Literature','Papers searched and read for the paper')]
 if __name__=='__main__':
     for L in ('EN','ZH'):
         atlas(L)

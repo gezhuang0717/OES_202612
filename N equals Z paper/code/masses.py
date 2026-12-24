@@ -106,16 +106,24 @@ def ld9(z,n):
     a=z+n;I=(n-z)/a
     return -(16.368*a-23.730*a**(2/3)-.7403*z*(z-1)/a**(1/3)-31.876*a*I*I+57.078*a**(2/3)*I*I+55.399*abs(I)*-1+1.408*z*z/a+9.571*a**(1/3))*1e3+z*MH+n*MN
 LD={(z,n):(ld9(z,n),0.) for z in range(2,64) for n in range(2,80)}
-# superallowed Fermi decay: statistical rate function with the point-charge Fermi function at the nuclear radius
-def rate(Q,zd,a):
-    from scipy.special import gamma
-    from scipy.integrate import quad
-    al,me=1/137.035999,510.99895;W0=Q/me-1;g=math.sqrt(1-(al*zd)**2);r=1.2*a**(1/3)/386.159
-    def h(w):
-        p=math.sqrt(w*w-1);y=-al*zd*w/p
-        return 2*(1+g)*(2*p*r)**(2*g-2)*math.exp(math.pi*y)*abs(gamma(g+1j*y))**2/gamma(2*g+1)**2*p*w*(W0-w)**2
-    return quad(h,1+1e-9,W0,limit=200)[0]
+# allowed beta decay: statistical rate function f = f(positron) + f(capture) of a transition with decay energy Q (keV, atomic masses, level energy
+# already subtracted) from the parent (z, a). Point-charge Fermi function at the nuclear radius with the finite-size correction L0, atomic screening
+# after Rose, and capture from the K shell enlarged by 15.5% for the higher shells. It agrees within 0.2% with the values of Hardy and Towner for
+# the superallowed decays of 26mAl, 42Sc, 46V, 54Co, 62Ga and 74Rb (script 4).
+from scipy.integrate import quad
+from scipy.special import gamma,loggamma
+def rate(Q,z,a):
+    al,me=1/137.035999,510.99895;zd=z-1;R_=1.2*a**(1/3)/386.159;g=math.sqrt(1-(al*zd)**2);W0=Q/me-1;Vs=1.13*al**2*zd**(4/3);f=0.
+    if W0>1:
+        def h(w):
+            wt=w+Vs;p=math.sqrt(wt*wt-1);fermi=2*(1+g)*(2*p*R_)**(2*g-2)*math.exp(-math.pi*al*zd*wt/p+2*loggamma(complex(g,-al*zd*wt/p)).real)/gamma(2*g+1)**2
+            return fermi*p*wt*(W0-w)**2*(1+13/60*(al*zd)**2+w*R_*al*zd*(41-26*g)/15/(2*g-1))
+        f=quad(h,1+1e-9,W0,limit=200)[0]
+    ze=al*(z-.3);g=math.sqrt(1-ze**2);q=Q/me-1.05*13.6e-3*zd**2/me
+    return f+(math.pi/2*(2*ze)**(2*g+1)*(1+g)/(2*gamma(2*g+1))*R_**(2*g-2)*q*q*1.155 if q>0 else 0.)
 def QEC(z,m=None):return (M26[z,z][0] if m is None else m)-M26[z-1,z+1][0]
-_K=.5*(116.122*rate(QEC(31),30,62)+64.78*rate(QEC(37),36,74))           # calibrated with 62Ga and 74Rb
-def halflife(z,m):return _K/rate(QEC(z,m),z-1,2*z)
+SUPER={21:(680.72,1.),23:(422.62,1.),25:(283.21,1.),27:(193.27,1.),31:(116.122,.999),37:(64.78,.995)}     # half-life (ms), superallowed branch
+FTS={z:t/br/1e3*rate(QEC(z),z,2*z) for z,(t,br) in SUPER.items()}      # ft values in s
+FT=float(np.mean([FTS[31],FTS[37]]));KGT=6144.5/1.2754**2             # superallowed ft near A=70; B(GT)=KGT/ft
+def halflife(z,m):return FT*1e3/rate(QEC(z,m),z,2*z)
 HALF={39:(54,5),41:(51,5),43:(55,6),45:(29,3),47:(26.2,.9),49:(30.2,.9)}  # ms, NUBASE2026, 0+ states

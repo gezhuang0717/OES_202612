@@ -19,14 +19,15 @@ cd "N equals Z paper/code"
 pip install -r requirements.txt
 ```
 
-The scripts need the neighboring folders `LD2026` and `Revision 2026-12-22`, so clone the whole repository. The scripts were run on Linux. On Windows run the six commands below one by one instead of `run all.sh`. Script 3 looks for the CJK font at a Linux path; on other systems compile the finished `NZ_ZH.tex` directly, its font is in the folder `fonts`.
+The scripts need the neighboring folders `LD2026` and `Revision 2026-12-22`, so clone the whole repository. The scripts were run on Linux. On Windows run the seven commands below one by one instead of `run all.sh`. Script 3 looks for the CJK font at a Linux path; on other systems compile the finished `NZ_ZH.tex` directly, its font is in the folder `fonts`.
 
 ## 2. Run
 
 | Command | Reads | Writes |
 |---|---|---|
 | `python "1 analysis.py"` | AME2026, NUBASE2026, four mass models | all tables in `data`, `results/numbers.json` |
-| `python "2 draw figures.py"` | `data`, `results/numbers.json` | `figures/Fig 1.pdf` to `Fig S5.pdf` and PNG |
+| `python "1b beta decay.py"` | AME2026, NUBASE2026, results of script 1 | nine tables in `data`, `results/numbers beta.json` |
+| `python "2 draw figures.py"` | `data`, `results` | `figures/Fig 1.pdf` to `Fig S6.pdf` and PNG |
 | `python "3 build manuscript.py"` | `text`, `results`, `figures` | the four papers in `manuscript` |
 | `python "4 check numbers.py"` | the raw AME2026 table | `results/check.txt` |
 | `python "5 first look at further ideas.py"` | AME2026 | two tables `data/idea ...csv` |
@@ -58,6 +59,17 @@ By hand: δα = ME(⁶⁰Zn) + ME(⁵²Fe) − 2 ME(⁵⁶Ni).
 | `rung(z,n)`, `dterm(z)` | odd–odd nucleus against its neighbors; T = 0 term | keV |
 | `mirror(z,n)`, `analog(z)`, `ladder(z)` | predicted masses | keV |
 | `halflife(z,m)` | superallowed half-life for the mass m | ms |
+| `rate(Q,z,a)` | rate function f of positron decay and electron capture; Q in keV, z of the parent | — |
+
+**Strength from a mass and a half-life.** Example ⁶²Ge, T½ = 73.5 ms, decay to the analog state (ground state of ⁶²Ga):
+
+```python
+Q=M26[32,30][0]-M26[31,31][0]          # 9697.6 keV
+S=2*FT/(rate(Q,32,62)*0.0735)          # 2.40; the Fermi strength is 2
+(S-2)/1.2754**2                        # 0.25, effective B(GT)
+```
+
+A result below 2 (below 1 for mirror nuclei) means that the mass or the half-life is wrong. For a transition to an excited state subtract its energy from Q and divide the half-life by the branching ratio: B(GT) = KGT·branch/(f·T½).
 
 `value(filter, MODEL['WS4'])` gives the same quantity in a model. The names are WS4, HFB-27, FRDM-2012 and BSkG4.
 
@@ -73,12 +85,13 @@ Test its response to the Wigner cusp before you use it: `value(my_filter(40,40),
 
 ## 5. Change a figure
 
-Every figure is one function in `2 draw figures.py`: `f1` to `f8` and `s1` to `s5`. `python "2 draw figures.py" 5 S2` redraws only Figs. 5 and S2.
+Every figure is one function in `2 draw figures.py`: `f1` to `f10` and `s1` to `s6`. `python "2 draw figures.py" 5 S2` redraws only Figs. 5 and S2.
 
 | To change | Where |
 |---|---|
 | colors, fonts, frame, legend | block `STYLE` at the top |
 | title, axis label, range | `set_title`, `xlabel=`, `ylabel=`, `xlim=`, `ylim=` in the function |
+| measured or predicted | `ame(...,True)` or `mfc='white'` gives an open symbol. Rule: filled = measured, open = predicted, extrapolated or model |
 | magic-number lines | `shell(ax,(28,40,56,100))` |
 | labels of nuclei | the tuples in front of `note(...)`: Z, A and the shift in points |
 | models and their colors | dictionary `MOD` |
@@ -86,7 +99,7 @@ Every figure is one function in `2 draw figures.py`: `f1` to `f8` and `s1` to `s
 
 ## 6. Change the text
 
-Edit the files in `text`. Numbers stand as `[[da56:2]]` (value with 2 decimals) or `[[da100:uda100:1]]` (value and uncertainty). The names are in `results/numbers.json`. Script 3 fills them in, so text and data cannot disagree. References are sorted in the order of citation.
+Edit the files in `text`. Numbers stand as `[[da56:2]]` (value with 2 decimals) or `[[da100:uda100:1]]` (value and uncertainty). The names are in `results/numbers.json` and `results/numbers beta.json`. Script 3 fills them in, so text and data cannot disagree. References are sorted in the order of citation.
 
 ## 7. Use other masses
 

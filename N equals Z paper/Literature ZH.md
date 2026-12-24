@@ -1,0 +1,45 @@
+# 检索和阅读的文献
+
+[首页](README%20ZH.md) · [English](Literature%20EN.md)
+
+本表涉及论文的第二部分：β 衰变、Gamow–Teller 强度、⁹⁴Ag 和 ¹⁰⁰Sn（2026 年 12 月 24 日）。
+
+| 步骤 | 数量 |
+|---|---|
+| 对前若干页作关键词检索的 PDF 和 Word 文件 | 约 15 500 |
+| 其中与 N ≈ Z 核、质量或 β 衰变有关的文献 | 约 1 800 |
+| 因可能改变数值或结论而打开的论文 | 约 25 |
+| 新增参考文献 | 12 |
+
+关键词检索不等于阅读。另有约 11 400 个文件只列出而未检索。申请书、审稿意见和草稿等未发表材料没有使用，也没有引用。
+
+## 改变了论文内容的文献
+
+| 文献 | 用途 | 阅读方式 |
+|---|---|---|
+| [Batist et al. 2010, EPJA 46, 45](https://doi.org/10.1140/epja/i2010-11025-x) | ¹⁰⁰Sn 附近 21 个 Gamow–Teller 重心和强度（图 10） | 所用表格和章节 |
+| [Lubos et al. 2019, PRL 122, 222502](https://doi.org/10.1103/PhysRevLett.122.222502) | ¹⁰⁰Sn 的端点能量、半衰期和能级图 | 所用表格和章节 |
+| [Hinke et al. 2012, Nature 486, 341](https://doi.org/10.1038/nature11116) | AME2026 采用的 ¹⁰⁰Sn 端点能量 | 与此有关的段落 |
+| [Mollaebrahimi et al. 2023, PLB 839, 137833](https://doi.org/10.1016/j.physletb.2023.137833) | 由 N = 50 能隙支持 ¹⁰⁰Sn 束缚较强的论据 | 与此有关的段落 |
+| [Lange et al. 2026, arXiv:2604.18287](https://arxiv.org/abs/2604.18287) | Cd 处的 N = 50 能隙；由库仑能得到的 ⁹⁵Cd、⁹⁷In、⁹⁹Sn 质量 | 与此有关的段落 |
+| [Virtanen et al. 2026, arXiv:2611.34355](https://arxiv.org/abs/2611.34355) | ⁹⁴Ag 的 7⁺ 态实测质量 | 所用表格和章节 |
+| [Faestermann 2024, EPJA 60, 41](https://doi.org/10.1140/epja/s10050-024-01263-0) | 较早把超允许衰变外推到 A = 99 的工作 | 全文的自动摘要；数值已与程序比较 |
+| [Park et al. 2019, PRC 99, 034313](https://doi.org/10.1103/PhysRevC.99.034313) | ⁹⁰Rh、⁹⁴Ag、⁹⁸In 的半衰期 | 与此有关的段落 |
+| [Hardy and Towner 2015, PRC 91, 025501](https://doi.org/10.1103/PhysRevC.91.025501) | 用于检验程序的已发表速率函数 | 全文的自动摘要；数值已与程序比较 |
+| [Vitéz-Sveiczer et al. 2022, PLB 830, 137123](https://doi.org/10.1016/j.physletb.2022.137123) | ⁷⁰Kr 的馈送和强度 | 所用表格和章节 |
+| [Orrigo et al. 2021, PRC 103, 014324](https://doi.org/10.1103/PhysRevC.103.014324) | ⁶²Ge 的馈送和强度 | 所用表格和章节 |
+| [Van Isacker et al. 2023, Symmetry 15, 2001](https://doi.org/10.3390/sym15112001) | A = 58–70 的赝 SU(4) 解释 | 与此有关的段落 |
+| [Fujita et al. 2014, PRL 112, 112502](https://doi.org/10.1103/PhysRevLett.112.112502) | ⁴²Sc 的强度集中于一个低能态；数值取自引用它的后续论文 | 仅文献记录 |
+| [Gysbers et al. 2019, Nat. Phys. 15, 428](https://doi.org/10.1038/s41567-019-0450-7) | ¹⁰⁰Sn 的从头计算范围 | 与此有关的段落 |
+| [Sahoo and Srivastava 2026, PRC 114, 014304](https://doi.org/10.1103/5ykl-ddjx) | 从头计算中没有同位旋标量凝聚 | 摘要 |
+
+## 查看过但不改变结果的新预印本
+
+| 文献 | 主题 | 阅读方式 |
+|---|---|---|
+| [arXiv:2612.33853](https://arxiv.org/abs/2612.33853) | ¹⁰⁴Te 的 α 衰变，核子对与四粒子团 | 摘要 |
+| [arXiv:2612.03223](https://arxiv.org/abs/2612.03223) | rp 过程等待点的弱作用速率 | 摘要 |
+| [arXiv:2609.36876](https://arxiv.org/abs/2609.36876) | 含 Wigner 与镜像关联的质量预言 | 摘要 |
+| [arXiv:2609.15774](https://arxiv.org/abs/2609.15774) | N = Z = 40 附近的集体性，从头计算 | 摘要 |
+| [arXiv:2607.09447](https://arxiv.org/abs/2607.09447) | ⁵⁶Ni、⁶⁰Zn、⁶⁴Ge 的电子俘获速率 | 摘要 |
+| [arXiv:2603.25359](https://arxiv.org/abs/2603.25359) | 四粒子团模型的质子–中子对关联，A = 16–120 | 摘要 |

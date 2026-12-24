@@ -13,7 +13,7 @@ Paper, data, programs and checks.
 | [Figure atlas](Revision%202026-12-22/Figure%20atlas.md) | All 39 figures with captions, data and programs |
 | [Step-by-step guide](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) | From download to every plot |
 | [Book of mass filters](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) | Derivation, meaning and example of every filter |
-| **[New paper: nuclear masses along N = Z](N%20equals%20Z%20paper/README.md)** | Wigner energy, proton–neutron pairs, double magicity, predicted masses, further ideas |
+| **[New paper: nuclear masses along N = Z](N%20equals%20Z%20paper/README.md)** | Wigner energy, proton–neutron pairs, double magicity, predicted masses, β decay, Gamow–Teller strength and mass of ¹⁰⁰Sn |
 | [What changed](Revision%202026-12-22/What%20changed.md) | Changes since 20 December |
 | [Older versions](Older%20versions.md) | Earlier papers, reports, the 100 checked references |
 

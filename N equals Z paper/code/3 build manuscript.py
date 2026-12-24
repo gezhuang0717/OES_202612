@@ -1,14 +1,17 @@
 """Fill the numbers into the texts and make the papers. Run: python "3 build manuscript.py"
-Text: ../text/paper_EN.tex, paper_ZH.tex, supplement_*.tex, references.tex. Numbers: ../results/numbers.json (script 1).
+Text: ../text/paper_EN.tex, paper_ZH.tex, supplement_*.tex, references.tex. Numbers: ../results/numbers.json (script 1) and numbers beta.json (script 1b).
 Placeholders in the text: [[name:2]] a number with 2 decimals, [[name:uncertainty:2]] value and uncertainty, [[Wmod.WS4:0]] an entry of a list.
 Result: ../manuscript/EN/NZ_EN.tex and .pdf, ../manuscript/ZH/NZ_ZH.tex and .pdf (1.2 +- 0.3), and the same with _parentheses (1.2(3)).
 Needs TeX Live with REVTeX 4.2 and xeCJK, fonttools, and the font Noto Serif CJK for the Chinese version."""
 import json,re,shutil,subprocess,sys
 from decimal import Decimal as Dc,ROUND_HALF_UP
 from masses import *
-K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'))
+K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')))
 K['SnAMEk'],K['uSnAMEk'],K['uQa104k']=K['SnAME']*1e3,K['uSnAME']*1e3,K['uQa104']*1e3
-K['SnD']=(K['Sn']-K['SnAME'])/math.hypot(K['uSn'],K['uSnAME']);K['Dm98']=(K['ad98']-K['mh98'])/1e3
+K['SnD']=(K['Sn']-K['SnAME'])/math.hypot(K['uSn'],K['uSnAME']);K['FT']=FT
+for i in (86,98):K[f'Dmb{i}']=(K[f'ad{i}']-K[f'mb{i}'])/1e3
+K['sig98'],K['sig98c']=((K[a]-K['mb98'])/math.hypot(K['u'+a],K['umb98']) for a in ('an98','ad98'));K['ad98m'],K['mb98m']=K['ad98']/1e3,K['mb98']/1e3
+K['sigGT']=(K['G74Sr']-K['G62Ge'])/math.hypot(K['uG74Sr'],K['uG62Ge']);K['drop70']=100*(1-K['G70b']/K['G70old']);K['gtrmsk'],K['btrmsk']=K['gtrms']*1e3,K['btrms']*1e3
 def rnd(x,d):return str(Dc(repr(float(x))).quantize(Dc(1).scaleb(-d),ROUND_HALF_UP))
 def pair(v,u,d,par):
     a,b=rnd(v,d),rnd(u,d)
