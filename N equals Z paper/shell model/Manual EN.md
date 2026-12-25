@@ -202,7 +202,7 @@ python3 "3 analyze and draw.py"              # tables and figures, a few seconds
 | [interactions](interactions) | the interactions made here |
 | [runs](runs) | input, partition and shortened output of every run |
 | [results](results) | one JSON file per run in `results/runs`, tables as CSV |
-| [figures](figures) | figures as PDF and PNG |
+| [../figures](../figures) | Figs. 12, S8 and S9 as PDF and PNG |
 
 ## 9 Your own nucleus or interaction
 
@@ -221,7 +221,7 @@ An interaction from another group: copy its .snt file to `interactions`. Files i
 
 ## 10 Change the figures
 
-All figures come from [script 3](code/3%20analyze%20and%20draw.py). It reads only the saved results. Titles and axis names are the texts after `set_title`, `xlabel` and `ylabel`, colors are at the top (`INK`, `RED`, …), limits are `xlim` and `ylim`, and the quenching factor is `Q2`. Figures are saved as PDF and PNG in `figures`.
+All figures come from [script 3](code/3%20analyze%20and%20draw.py). It reads only the saved results. Titles and axis names are the texts after `set_title`, `xlabel` and `ylabel`, colors are at the top (`INK`, `RED`, …), limits are `xlim` and `ylim`, and the quenching factor is `Q2`. Figures are saved as PDF and PNG in the folder `figures` of the paper (Figs. 12, S8 and S9).
 
 ## 11 Problems and answers
 

@@ -36,7 +36,7 @@ A keyword search is not reading. About 11 400 further files were listed but not 
 | [Savory et al. 2009, PRL 102, 132501](https://doi.org/10.1103/PhysRevLett.102.132501) | Penning-trap mass of ⁷⁰Br, measured on the 9⁺ isomer | passages on this point |
 | [Huang et al. 2023, PRC 108, 034301](https://doi.org/10.1103/PhysRevC.108.034301) | Mass of ⁷⁰Br from Coulomb energies, negative curvature at A = 70 | passages on this point |
 | [Park et al. 2018, PRC 97, 051301](https://doi.org/10.1103/PhysRevC.97.051301) | Decay energies of ⁹¹Pd, ⁹⁵Cd, ⁹⁹Sn | passages on this point |
-| [Hou et al. 2026, arXiv:2602.23776](https://arxiv.org/abs/2602.23776) | Second mass value of ⁹⁶Cd | abstract and passages on this point |
+| [Hou et al., PRC, accepted 19 November 2026](https://doi.org/10.1103/7pdn-qq9q) | Second mass value of ⁹⁶Cd | abstract and passages on this point |
 | [Hardy et al. 1977, PLB 71, 307](https://doi.org/10.1016/0370-2693%2877%2990223-4) | Undetected γ rays in β decay | passages on this point |
 | [Piechaczek et al. 2003, PRC 67, 051305](https://doi.org/10.1103/PhysRevC.67.051305) | Decay energy of ⁷⁴Rb from half-life and branching ratio, as quoted in AME2026 | record only |
 

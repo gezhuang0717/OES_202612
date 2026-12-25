@@ -9,7 +9,7 @@ The paper and the websites must use the same numbers. This folder is the source:
 | igisol.github.io | main at f8dd09a (compared at 5abaf96), all `static/oes` files identical to the main site; differs only in `css/chart-workspace.css` and `data/daily.json` |
 | traps.github.io | main at 0aa09b9 (compared at 9363d6e), all `static/oes` files identical; differs in site-specific js/css (calibration, country-card, decimal-controls, games, independent-panels, lab-calculators, physics, topic-navigation, trap-motion, trap2d, trap3d, workbenches) and `data/daily.json` |
 | users.jyu.fi/~zgexy | `oes/atlas.html` and `CoN_PT/` open. The chart offers all OES filters, delta2n, Delta3 and dVpn with CSV export |
-| JYU updater 49.24 (website_manual/tools) | pinned to commit f9319764, five commits behind main: 6718740f, 7d609075, 8c7bf3c9, 7db0c46a, 93e06d2 |
+| JYU updater 49.24 | pinned to commit f9319764, five commits behind main: 6718740f, 7d609075, 8c7bf3c9, 7db0c46a, 93e06d2 |
 
 80Zr: the site data already use the AME2026 mass excess, -54355.860(1.490) keV. Use only this value. The 2021 value may appear only in the AME input-data list, with its AME flag F.
 

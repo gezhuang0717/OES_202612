@@ -1,0 +1,2311 @@
+OpenMP :  # of threads=  2
+
+random seed is   3229  2707  1879  3251
+&INPUT
+ FN_INT="SDI A0 0.35 A1 0.35.snt                                                                                                                                                                                                                                         ",
+ FN_PTN="100Sn A0 0.35 A1 0.35 t2 daughter.ptn                                                                                                                                                                                                                           ",
+ FN_PTN_INIT="100Sn A0 0.35 A1 0.35 t2 parent.ptn                                                                                                                                                                                                                             ",
+ MTOT=2          ,
+ HW_TYPE=2          ,
+ N_EIGEN=10         ,
+ N_RESTART_VEC=15         ,
+ MAX_LANC_VEC=60         ,
+ MAXITER=1          ,
+ IS_DOUBLE_J=T,
+ FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_LOAD_WAVE="100Sn A0 0.35 A1 0.35 t2 parent.wav                                                                                                                                                                                                                             ",
+ IS_LOAD_SNAPSHOT=F,
+ BETA_CM=  0.0000000000000000     ,
+ EFF_CHARGE=  1.5000000000000000     , 0.50000000000000000     ,
+ GL=  1.0000000000000000     ,  0.0000000000000000     ,
+ GS=  5.5850000000000000     , -3.8260000000000001     ,
+ E1_CHARGE= 2*0.0000000000000000       ,
+ OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
+ MASS=0          ,
+ MODE_LV_HDD=0          ,
+ IS_CALC_TBDM=F,
+ TOL=  9.9999999999999995E-007,
+ NEIG_LOAD_WAVE=1          ,
+ SS_E_RANGE= 2*-100000000.00000000      ,
+ N_BLOCK=0          ,
+ N_LD_RESO=-1         ,
+ SKIP_LD=  0.0000000000000000     ,
+ NV_SHIFT=1          ,
+ NPROCS_REDUCE=1          ,
+ TT_PROJ=-1         ,
+ ADD_RANDINIT=  0.0000000000000000     ,
+ ORBS_RATIO= 36*0          ,
+ IS_MATVECONE_DUMP=F,
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+ IS_H2=F,
+ /
+compile conf. kwf, kdim, kmbit, nmbit =  8  8  8  1
+
+ proton  core 40, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2 0f_7/2 0f_5/2 1p_3/2 1p_1/2
+ neutron core 40, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2 0f_7/2 0f_5/2 1p_3/2 1p_1/2
+
+ model space
+   k,  n,  l,  j, tz,  p, 2n+l
+   1   0   4   9  -1   1   4   p 0g_9/2
+   2   1   2   5  -1   1   4   p 1d_5/2
+   3   0   4   7  -1   1   4   p 0g_7/2
+   4   1   2   3  -1   1   4   p 1d_3/2
+   5   2   0   1  -1   1   4   p 2s_1/2
+   6   0   4   9   1   1   4   n 0g_9/2
+   7   1   2   5   1   1   4   n 1d_5/2
+   8   0   4   7   1   1   4   n 0g_7/2
+   9   1   2   3   1   1   4   n 1d_3/2
+  10   2   0   1   1   1   4   n 2s_1/2
+
+set partition Mtotal=  2  partition_file= 100Sn A0 0.35 A1 0.35 t2 daughter.ptn
+Max 2*J =  44
+
+pn= 1   # of mbits=          13465
+pn= 2   # of mbits=          36643
+
+init_partition  time it took was:     0.102 sec
+
+Memory usage in partition        0.48 MB
+M =   2/2  :  parity = +
+
+N. of valence protons and neutrons =   9 11   mass=100   z,n-core    40   40
+ hbar_omega: set by 45A^(-1/3)-25A^(-2/3) MeV
+hbar_omega =    8.53456 MeV;     b =    2.20436 fm
+ partition distribution based on counted dim.           1
+ partition distribution based on counted dim.           1
+
+loadbalancing cost max/min      184826.00000      184826.00000
+
+ partition distribution algorithm time:   1.0379000013926998E-004
+ max proton  dim. / a partition                   421
+ max neutron dim. / a partition                   670
+
+total # of partitions               1257  = 10** 3.10
+total m-scheme dimension          184826  = 10** 5.27
+ max. # dim. / a partition                 1320
+ max local dim. / proc, average               184826               184826
+
+Memory for one global Lanczos vector:     0.001 GB
+Memory / process is:     0.001 GB x     65 =      0.090 GB
+Total Memory for Lanczos vectors:     0.090 GB
+
+
+initial vec = T(GT)|M=  0/2>
+ load ptn_init= 100Sn A0 0.35 A1 0.35 t2 parent.ptn
+
+wave functions load from 100Sn A0 0.35 A1 0.35 t2 parent.wav # of wf    1
+time I/O      0.000 GB  /      0.000 sec. =      8.91 GB/s
+
+ sum rule   5.1610985892041619     
+
+ load   1-th w.f.  J=  0/2+ M=  0/2  E=   -81.48843
+ sum rule Sum_k B(GT;  0/2+(  1)  =>  2/2+(k)) =   15.48330
+
+  load w.f. finished
+
+max. working area for pn-int.:      0.089GB        1000000
+split partition threshold dim.            335  max. # of split ptn   2
+ # of split partitions        0 /         1257
+init_bp_operator time it took was:     0.007 sec
+
+ max/min # of connected ptns / proc      390719      390719
+
+init_bp_op allocated mem size    0.001456 GB
+
+
+ *** Lanczos start ***
+
+          JJ bn converged    1  0.44E-16
+time diag     0.000 sec
+time re-orth     0.000 sec
+time / thread at rank 0    0     0.18923
+time / thread at rank 0    1     0.18923
+max time / a partition    0   0.00383
+ JJ   operate_time      0.190
+          JJ bn converged    1  0.12E-14
+strength function    1    1   -73.52412    15.48329577 1.0000000
+H  lanczos     1    1     -73.524116 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
+time / thread at rank 0    0     0.83468
+time / thread at rank 0    1     0.83463
+max time / a partition    0   0.01286
+ H    operate_time      0.835
+          JJ bn converged    1  0.10E-14
+strength function    2    1   -73.61218    15.37578447 0.9930563
+strength function    2    2   -60.93019     0.10751130 0.0069437
+H  lanczos     2    2     -73.612176     -60.930190 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
+          JJ bn converged    1  0.16E-14
+strength function    3    1   -73.62895    15.31055196 0.9888432
+strength function    3    2   -65.46384     0.15350015 0.0099139
+strength function    3    3   -54.41036     0.01924365 0.0012429
+H  lanczos     3    3     -73.628950     -65.463837     -54.410358 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
+          JJ bn converged    1  0.13E-14
+strength function    4    1   -73.63066    15.29880999 0.9880849
+strength function    4    2   -66.70683     0.13412526 0.0086626
+strength function    4    3   -61.29589     0.03781585 0.0024424
+strength function    4    4   -53.34233     0.01254466 0.0008102
+H  lanczos     4    4     -73.630658     -66.706827     -61.295889     -53.342328 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
+          JJ bn converged    1  0.21E-14
+strength function    5    1   -73.63110    15.29429969 0.9877936
+strength function    5    2   -68.10683     0.07516001 0.0048543
+strength function    5    3   -64.41092     0.09304216 0.0060092
+strength function    5    4   -56.64731     0.01328005 0.0008577
+strength function    5    5   -52.62830     0.00751386 0.0004853
+H  lanczos     5    5     -73.631097     -68.106829     -64.410920     -56.647313     -52.628296 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
+          JJ bn converged    1  0.20E-14
+strength function    6    1   -73.63118    15.29319586 0.9877223
+strength function    6    2   -68.78260     0.05092540 0.0032891
+strength function    6    3   -65.23822     0.10926769 0.0070571
+strength function    6    4   -60.14525     0.01536604 0.0009924
+strength function    6    5   -54.49118     0.01141015 0.0007369
+strength function    6    6   -51.88881     0.00313063 0.0002022
+H  lanczos     6    6     -73.631178     -68.782603     -65.238224     -60.145249     -54.491178     -51.888812 1000000.000000 1000000.000000 1000000.000000 1000000.000000
+          JJ bn converged    1  0.24E-14
+strength function    7    1   -73.63119    15.29295189 0.9877065
+strength function    7    2   -69.09069     0.03990275 0.0025771
+strength function    7    3   -65.88033     0.09710374 0.0062715
+strength function    7    4   -63.06306     0.03275659 0.0021156
+strength function    7    5   -57.47474     0.00975052 0.0006297
+strength function    7    6   -53.47954     0.00994335 0.0006422
+strength function    7    7   -51.07989     0.00088693 0.0000573
+H  lanczos     7    7     -73.631193     -69.090687     -65.880335     -63.063056     -57.474740     -53.479541     -51.079887 1000000.000000 1000000.000000 1000000.000000
+          JJ bn converged    1  0.52E-14
+strength function    8    1   -73.63119    15.29291545 0.9877041
+strength function    8    2   -69.19737     0.03554029 0.0022954
+strength function    8    3   -66.36260     0.07408721 0.0047850
+strength function    8    4   -64.15711     0.05593736 0.0036128
+strength function    8    5   -59.59138     0.00920735 0.0005947
+strength function    8    6   -55.71263     0.00744730 0.0004810
+strength function    8    7   -53.01491     0.00777431 0.0005021
+strength function    8    8   -50.61869     0.00038650 0.0000250
+H  lanczos     8    8     -73.631195     -69.197369     -66.362601     -64.157107     -59.591378     -55.712628     -53.014907     -50.618692 1000000.000000 1000000.000000
+          JJ bn converged    1  0.20E-13
+strength function    9    1   -73.63119    15.29290791 0.9877037
+strength function    9    2   -69.25733     0.03252294 0.0021005
+strength function    9    3   -66.96974     0.04338410 0.0028020
+strength function    9    4   -65.06032     0.07777384 0.0050231
+strength function    9    5   -62.28663     0.01612693 0.0010416
+strength function    9    6   -57.85766     0.00828408 0.0005350
+strength function    9    7   -54.26747     0.00788600 0.0005093
+strength function    9    8   -52.45792     0.00422987 0.0002732
+strength function    9    9   -50.25886     0.00018010 0.0000116
+H  lanczos     9    9     -73.631195     -69.257335     -66.969737     -65.060321     -62.286633     -57.857655     -54.267466     -52.457917     -50.258863 1000000.000000
+          JJ bn converged    1  0.14E-12
+strength function   10    1   -73.63119    15.29290658 0.9877036
+strength function   10    2   -69.29013     0.03048342 0.0019688
+strength function   10    3   -67.49941     0.02617838 0.0016907
+strength function   10    4   -65.57313     0.08224963 0.0053122
+strength function   10    5   -63.32415     0.02849893 0.0018406
+strength function   10    6   -59.28755     0.00680142 0.0004393
+strength function   10    7   -56.42434     0.00588343 0.0003800
+strength function   10    8   -53.59249     0.00834453 0.0005389
+strength function   10    9   -51.88601     0.00185601 0.0001199
+strength function   10   10   -49.99898     0.00009345 0.0000060
+H  lanczos    10   10     -73.631195     -69.290129     -67.499407     -65.573132     -63.324153     -59.287546     -56.424343     -53.592492     -51.886013     -49.998982
+          JJ bn converged    1  0.69E-12
+strength function   11    1   -73.63119    15.29290630 0.9877036
+strength function   11    2   -69.31354     0.02869022 0.0018530
+strength function   11    3   -67.95889     0.01743081 0.0011258
+strength function   11    4   -66.01572     0.07037936 0.0045455
+strength function   11    5   -64.27315     0.04387872 0.0028339
+strength function   11    6   -61.80133     0.00931300 0.0006015
+strength function   11    7   -58.12988     0.00733947 0.0004740
+strength function   11    8   -55.15088     0.00526907 0.0003403
+strength function   11    9   -53.16270     0.00716513 0.0004628
+strength function   11   10   -51.39328     0.00087301 0.0000564
+strength function   11   11   -49.79314     0.00005067 0.0000033
+H  lanczos    11   11     -73.631195     -69.313545     -67.958888     -66.015720     -64.273146     -61.801331     -58.129884     -55.150882     -53.162704     -51.393282
+          JJ bn converged    1  0.44E-11
+strength function   12    1   -73.63119    15.29290623 0.9877036
+strength function   12    2   -69.34256     0.02587108 0.0016709
+strength function   12    3   -68.47105     0.01277210 0.0008249
+strength function   12    4   -66.60248     0.04451427 0.0028750
+strength function   12    5   -65.09174     0.06522333 0.0042125
+strength function   12    6   -62.91582     0.01955490 0.0012630
+strength function   12    7   -59.27746     0.00557277 0.0003599
+strength function   12    8   -56.94986     0.00533748 0.0003447
+strength function   12    9   -54.23315     0.00626960 0.0004049
+strength function   12   10   -52.74331     0.00479255 0.0003095
+strength function   12   11   -50.98357     0.00045423 0.0000293
+strength function   12   12   -49.61378     0.00002722 0.0000018
+H  lanczos    12   12     -73.631195     -69.342559     -68.471054     -66.602478     -65.091740     -62.915818     -59.277465     -56.949861     -54.233154     -52.743314
+          JJ bn converged    1  0.26E-10
+strength function   13    1   -73.63119    15.29290622 0.9877036
+strength function   13    2   -69.38024     0.02137997 0.0013808
+strength function   13    3   -68.82759     0.01383932 0.0008938
+strength function   13    4   -67.01105     0.03105649 0.0020058
+strength function   13    5   -65.45877     0.07197524 0.0046486
+strength function   13    6   -63.54937     0.02638236 0.0017039
+strength function   13    7   -61.26090     0.00505898 0.0003267
+strength function   13    8   -58.30840     0.00648632 0.0004189
+strength function   13    9   -55.87706     0.00415080 0.0002681
+strength function   13   10   -53.70331     0.00701063 0.0004528
+strength function   13   11   -52.34713     0.00275451 0.0001779
+strength function   13   12   -50.70077     0.00027874 0.0000180
+strength function   13   13   -49.48261     0.00001618 0.0000010
+H  lanczos    13   13     -73.631195     -69.380239     -68.827587     -67.011047     -65.458774     -63.549370     -61.260899     -58.308402     -55.877063     -53.703308
+          JJ bn converged    1  0.18E-09
+strength function   14    1   -73.63119    15.29290622 0.9877036
+strength function   14    2   -69.43228     0.01494317 0.0009651
+strength function   14    3   -69.03532     0.01846378 0.0011925
+strength function   14    4   -67.32350     0.02261360 0.0014605
+strength function   14    5   -65.79473     0.06485940 0.0041890
+strength function   14    6   -64.37088     0.03473524 0.0022434
+strength function   14    7   -62.52792     0.01267054 0.0008183
+strength function   14    8   -59.22921     0.00487468 0.0003148
+strength function   14    9   -57.24133     0.00491255 0.0003173
+strength function   14   10   -54.85739     0.00428995 0.0002771
+strength function   14   11   -53.27196     0.00646073 0.0004173
+strength function   14   12   -51.91333     0.00138061 0.0000892
+strength function   14   13   -50.46542     0.00017526 0.0000113
+strength function   14   14   -49.37647     0.00001004 0.0000006
+H  lanczos    14   14     -73.631195     -69.432283     -69.035320     -67.323504     -65.794726     -64.370880     -62.527921     -59.229213     -57.241334     -54.857390
+          JJ bn converged    1  0.94E-09
+strength function   15    1   -73.63119    15.29290621 0.9877036
+strength function   15    2   -69.49115     0.00914305 0.0005905
+strength function   15    3   -69.14073     0.02308552 0.0014910
+strength function   15    4   -67.61270     0.01587733 0.0010254
+strength function   15    5   -66.21974     0.04605290 0.0029744
+strength function   15    6   -65.01496     0.05241475 0.0033852
+strength function   15    7   -63.15720     0.01967346 0.0012706
+strength function   15    8   -60.94117     0.00337945 0.0002183
+strength function   15    9   -58.46868     0.00579521 0.0003743
+strength function   15   10   -56.40371     0.00382174 0.0002468
+strength function   15   11   -54.23509     0.00524203 0.0003386
+strength function   15   12   -52.93366     0.00501784 0.0003241
+strength function   15   13   -51.53911     0.00076494 0.0000494
+strength function   15   14   -50.27817     0.00011459 0.0000074
+strength function   15   15   -49.29769     0.00000674 0.0000004
+H  lanczos    15   15     -73.631195     -69.491151     -69.140728     -67.612697     -66.219736     -65.014961     -63.157200     -60.941173     -58.468677     -56.403707
+          JJ bn converged    1  0.47E-08
+strength function   16    1   -73.63119    15.29290621 0.9877036
+strength function   16    2   -69.57895     0.00409468 0.0002645
+strength function   16    3   -69.22030     0.02662087 0.0017193
+strength function   16    4   -68.05562     0.00919722 0.0005940
+strength function   16    5   -66.77584     0.03021939 0.0019517
+strength function   16    6   -65.45920     0.06478162 0.0041840
+strength function   16    7   -63.88723     0.02467668 0.0015938
+strength function   16    8   -62.26769     0.00881523 0.0005693
+strength function   16    9   -59.27754     0.00426633 0.0002755
+strength function   16   10   -57.52608     0.00465386 0.0003006
+strength function   16   11   -55.48565     0.00325220 0.0002100
+strength function   16   12   -53.75960     0.00598941 0.0003868
+strength function   16   13   -52.59450     0.00328259 0.0002120
+strength function   16   14   -51.20680     0.00046200 0.0000298
+strength function   16   15   -50.10268     0.00007291 0.0000047
+strength function   16   16   -49.22943     0.00000457 0.0000003
+H  lanczos    16   16     -73.631195     -69.578945     -69.220299     -68.055624     -66.775843     -65.459198     -63.887228     -62.267685     -59.277539     -57.526085
+          JJ bn converged    1  0.24E-07
+strength function   17    1   -73.63119    15.29290621 0.9877036
+strength function   17    2   -69.71778     0.00114002 0.0000736
+strength function   17    3   -69.28646     0.02694869 0.0017405
+strength function   17    4   -68.52710     0.00759405 0.0004905
+strength function   17    5   -67.12994     0.02387603 0.0015421
+strength function   17    6   -65.75020     0.06022283 0.0038895
+strength function   17    7   -64.51592     0.03224939 0.0020829
+strength function   17    8   -62.86932     0.01504010 0.0009714
+strength function   17    9   -60.69436     0.00253650 0.0001638
+strength function   17   10   -58.57381     0.00526946 0.0003403
+strength function   17   11   -56.73925     0.00369460 0.0002386
+strength function   17   12   -54.72616     0.00375633 0.0002426
+strength function   17   13   -53.36261     0.00586933 0.0003791
+strength function   17   14   -52.22715     0.00184725 0.0001193
+strength function   17   15   -50.91558     0.00029769 0.0000192
+strength function   17   16   -49.92770     0.00004431 0.0000029
+strength function   17   17   -49.16366     0.00000299 0.0000002
+H  lanczos    17   17     -73.631195     -69.717785     -69.286462     -68.527097     -67.129943     -65.750201     -64.515916     -62.869317     -60.694359     -58.573813
+          JJ converged   2.000000  0.109256E-07
+strength function   18    1   -73.63119    15.29290621 0.9877036
+strength function   18    2   -69.89552     0.00024251 0.0000157
+strength function   18    3   -69.33944     0.02377282 0.0015354
+strength function   18    4   -68.82334     0.00997849 0.0006445
+strength function   18    5   -67.36220     0.01882965 0.0012161
+strength function   18    6   -66.08522     0.04405579 0.0028454
+strength function   18    7   -65.05461     0.04657434 0.0030080
+strength function   18    8   -63.47964     0.01918511 0.0012391
+strength function   18    9   -62.00677     0.00585039 0.0003779
+strength function   18   10   -59.33377     0.00370662 0.0002394
+strength function   18   11   -57.78624     0.00438437 0.0002832
+strength function   18   12   -56.02317     0.00293357 0.0001895
+strength function   18   13   -54.23503     0.00456146 0.0002946
+strength function   18   14   -53.06325     0.00498861 0.0003222
+strength function   18   15   -51.90120     0.00108689 0.0000702
+strength function   18   16   -50.69420     0.00020915 0.0000135
+strength function   18   17   -49.77385     0.00002788 0.0000018
+strength function   18   18   -49.10170     0.00000192 0.0000001
+H  lanczos    18   18     -73.631195     -69.895515     -69.339442     -68.823344     -67.362204     -66.085224     -65.054606     -63.479635     -62.006770     -59.333768
+          JJ converged   2.000000  0.927228E-07
+strength function   19    1   -73.63119    15.29290621 0.9877036
+strength function   19    2   -70.02101     0.00008616 0.0000056
+strength function   19    3   -69.37173     0.02046322 0.0013216
+strength function   19    4   -68.95124     0.01266523 0.0008180
+strength function   19    5   -67.54072     0.01447881 0.0009351
+strength function   19    6   -66.43124     0.03066490 0.0019805
+strength function   19    7   -65.37539     0.05677311 0.0036667
+strength function   19    8   -63.98728     0.02194755 0.0014175
+strength function   19    9   -62.56142     0.01061546 0.0006856
+strength function   19   10   -60.35611     0.00208353 0.0001346
+strength function   19   11   -58.59117     0.00482265 0.0003115
+strength function   19   12   -56.94318     0.00347096 0.0002242
+strength function   19   13   -55.19320     0.00274370 0.0001772
+strength function   19   14   -53.79826     0.00512523 0.0003310
+strength function   19   15   -52.77368     0.00359745 0.0002323
+strength function   19   16   -51.61384     0.00067726 0.0000437
+strength function   19   17   -50.52773     0.00015392 0.0000099
+strength function   19   18   -49.65494     0.00001916 0.0000012
+strength function   19   19   -49.04794     0.00000125 0.0000001
+H  lanczos    19   19     -73.631195     -70.021012     -69.371726     -68.951237     -67.540722     -66.431236     -65.375392     -63.987284     -62.561417     -60.356109
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000000
+          JJ  lanczos     3    3       2.000000
+          JJ  lanczos     4    4       2.000000
+          JJ converged   2.000000  0.336376E-07
+strength function   20    1   -73.63119    15.29290621 0.9877036
+strength function   20    2   -70.06529     0.00006003 0.0000039
+strength function   20    3   -69.38436     0.01897991 0.0012258
+strength function   20    4   -68.99328     0.01385052 0.0008945
+strength function   20    5   -67.64884     0.01188049 0.0007673
+strength function   20    6   -66.63919     0.02558669 0.0016525
+strength function   20    7   -65.53723     0.05772738 0.0037284
+strength function   20    8   -64.33665     0.02437143 0.0015740
+strength function   20    9   -62.93821     0.01358243 0.0008772
+strength function   20   10   -61.44520     0.00268722 0.0001736
+strength function   20   11   -59.23767     0.00351921 0.0002273
+strength function   20   12   -57.86460     0.00395290 0.0002553
+strength function   20   13   -56.29604     0.00279570 0.0001806
+strength function   20   14   -54.59559     0.00342731 0.0002214
+strength function   20   15   -53.42079     0.00519799 0.0003357
+strength function   20   16   -52.45852     0.00220248 0.0001422
+strength function   20   17   -51.35307     0.00043755 0.0000283
+strength function   20   18   -50.39696     0.00011496 0.0000074
+strength function   20   19   -49.57277     0.00001448 0.0000009
+strength function   20   20   -49.00825     0.00000088 0.0000001
+H  lanczos    20   20     -73.631195     -70.065287     -69.384355     -68.993278     -67.648840     -66.639187     -65.537231     -64.336645     -62.938206     -61.445202
+time diag     0.000 sec
+          JJ  lanczos     1    1       2.000000
+          JJ  lanczos     2    2       2.000000
+          JJ converged   2.000000  0.949669E-08
+strength function   21    1   -73.63119    15.29290621 0.9877036
+strength function   21    2   -70.07835     0.00005383 0.0000035
+strength function   21    3   -69.38893     0.01841015 0.0011890
+strength function   21    4   -69.00861     0.01427785 0.0009221
+strength function   21    5   -67.71789     0.01020469 0.0006591
+strength function   21    6   -66.78283     0.02241414 0.0014476
+strength function   21    7   -65.68791     0.05252552 0.0033924
+strength function   21    8   -64.73193     0.02799551 0.0018081
+strength function   21    9   -63.46324     0.01543955 0.0009972
+strength function   21   10   -62.25937     0.00669523 0.0004324
+strength function   21   11   -60.13670     0.00189674 0.0001225
+strength function   21   12   -58.60800     0.00444750 0.0002872
+strength function   21   13   -57.12150     0.00322615 0.0002084
+strength function   21   14   -55.62121     0.00227086 0.0001467
+strength function   21   15   -54.18878     0.00407606 0.0002633
+strength function   21   16   -53.14291     0.00470469 0.0003039
+strength function   21   17   -52.16191     0.00135427 0.0000875
+strength function   21   18   -51.12050     0.00029938 0.0000193
+strength function   21   19   -50.28451     0.00008508 0.0000055
+strength function   21   20   -49.51605     0.00001168 0.0000008
+strength function   21   21   -48.98159     0.00000069 0.0000000
+H  lanczos    21   21     -73.631195     -70.078350     -69.388933     -69.008611     -67.717893     -66.782826     -65.687912     -64.731932     -63.463236     -62.259367
+          JJ  lanczos     1    1       2.000000
+          JJ converged   2.000000  0.200758E-07
+strength function   22    1   -73.63119    15.29290621 0.9877036
+strength function   22    2   -70.08224     0.00005206 0.0000034
+strength function   22    3   -69.39066     0.01818446 0.0011745
+strength function   22    4   -69.01494     0.01442901 0.0009319
+strength function   22    5   -67.76948     0.00888168 0.0005736
+strength function   22    6   -66.91453     0.01918090 0.0012388
+strength function   22    7   -65.91264     0.03863412 0.0024952
+strength function   22    8   -65.14082     0.03890500 0.0025127
+strength function   22    9   -63.91865     0.01842815 0.0011902
+strength function   22   10   -62.65095     0.01045509 0.0006752
+strength function   22   11   -61.02143     0.00176931 0.0001143
+strength function   22   12   -59.16414     0.00337566 0.0002180
+strength function   22   13   -57.92085     0.00361425 0.0002334
+strength function   22   14   -56.49092     0.00269534 0.0001741
+strength function   22   15   -54.94724     0.00252592 0.0001631
+strength function   22   16   -53.79512     0.00446324 0.0002883
+strength function   22   17   -52.88295     0.00364026 0.0002351
+strength function   22   18   -51.88883     0.00086837 0.0000561
+strength function   22   19   -50.90826     0.00021643 0.0000140
+strength function   22   20   -50.17273     0.00006008 0.0000039
+strength function   22   21   -49.47217     0.00000966 0.0000006
+strength function   22   22   -48.96329     0.00000057 0.0000000
+H  lanczos    22   22     -73.631195     -70.082236     -69.390656     -69.014941     -67.769475     -66.914535     -65.912640     -65.140823     -63.918654     -62.650950
+          JJ  lanczos     1    1       2.000000
+          JJ converged   2.000000  0.756333E-07
+strength function   23    1   -73.63119    15.29290621 0.9877036
+strength function   23    2   -70.08335     0.00005154 0.0000033
+strength function   23    3   -69.39128     0.01809788 0.0011689
+strength function   23    4   -69.01757     0.01447718 0.0009350
+strength function   23    5   -67.80993     0.00776798 0.0005017
+strength function   23    6   -67.04504     0.01577843 0.0010191
+strength function   23    7   -66.17997     0.02691981 0.0017386
+strength function   23    8   -65.37424     0.04937412 0.0031889
+strength function   23    9   -64.21465     0.02047636 0.0013225
+strength function   23   10   -62.97923     0.01210744 0.0007820
+strength function   23   11   -61.83465     0.00322772 0.0002085
+strength function   23   12   -59.93039     0.00182167 0.0001177
+strength function   23   13   -58.59803     0.00412982 0.0002667
+strength function   23   14   -57.24117     0.00298676 0.0001929
+strength function   23   15   -55.90500     0.00213555 0.0001379
+strength function   23   16   -54.47840     0.00324886 0.0002098
+strength function   23   17   -53.44132     0.00464695 0.0003001
+strength function   23   18   -52.59478     0.00236447 0.0001527
+strength function   23   19   -51.62833     0.00056563 0.0000365
+strength function   23   20   -50.71465     0.00016375 0.0000106
+strength function   23   21   -50.04768     0.00003922 0.0000025
+strength function   23   22   -49.43231     0.00000791 0.0000005
+strength function   23   23   -48.94967     0.00000049 0.0000000
+H  lanczos    23   23     -73.631195     -70.083351     -69.391284     -69.017569     -67.809926     -67.045042     -66.179968     -65.374239     -64.214646     -62.979225
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000000
+          JJ  lanczos     3    3       2.000000
+          JJ  lanczos     4    4       2.000000
+          JJ converged   2.000000  0.572334E-07
+strength function   24    1   -73.63119    15.29290621 0.9877036
+strength function   24    2   -70.08364     0.00005141 0.0000033
+strength function   24    3   -69.39149     0.01806847 0.0011670
+strength function   24    4   -69.01855     0.01448929 0.0009358
+strength function   24    5   -67.83845     0.00692866 0.0004475
+strength function   24    6   -67.15464     0.01309830 0.0008460
+strength function   24    7   -66.37349     0.02274363 0.0014689
+strength function   24    8   -65.49725     0.05193211 0.0033541
+strength function   24    9   -64.47632     0.02111483 0.0013637
+strength function   24   10   -63.38918     0.01249816 0.0008072
+strength function   24   11   -62.36069     0.00676097 0.0004367
+strength function   24   12   -60.67455     0.00143355 0.0000926
+strength function   24   13   -59.08522     0.00328963 0.0002125
+strength function   24   14   -57.94771     0.00329153 0.0002126
+strength function   24   15   -56.64210     0.00255929 0.0001653
+strength function   24   16   -55.28969     0.00195635 0.0001264
+strength function   24   17   -54.12848     0.00371440 0.0002399
+strength function   24   18   -53.18689     0.00437880 0.0002828
+strength function   24   19   -52.32806     0.00152647 0.0000986
+strength function   24   20   -51.40552     0.00039102 0.0000253
+strength function   24   21   -50.56289     0.00013033 0.0000084
+strength function   24   22   -49.92078     0.00002558 0.0000017
+strength function   24   23   -49.39427     0.00000634 0.0000004
+strength function   24   24   -48.93955     0.00000044 0.0000000
+H  lanczos    24   24     -73.631195     -70.083637     -69.391488     -69.018549     -67.838446     -67.154636     -66.373494     -65.497254     -64.476318     -63.389179
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000000
+          JJ  lanczos     3    3       2.000000
+          JJ converged   2.000000  0.685569E-07
+strength function   25    1   -73.63119    15.29290621 0.9877036
+strength function   25    2   -70.08371     0.00005137 0.0000033
+strength function   25    3   -69.39155     0.01805904 0.0011664
+strength function   25    4   -69.01889     0.01449155 0.0009359
+strength function   25    5   -67.85693     0.00634886 0.0004100
+strength function   25    6   -67.23587     0.01129203 0.0007293
+strength function   25    7   -66.50121     0.02084462 0.0013463
+strength function   25    8   -65.59735     0.04939044 0.0031899
+strength function   25    9   -64.77570     0.02201556 0.0014219
+strength function   25   10   -63.78551     0.01454220 0.0009392
+strength function   25   11   -62.67735     0.00968931 0.0006258
+strength function   25   12   -61.39882     0.00177919 0.0001149
+strength function   25   13   -59.74690     0.00181155 0.0001170
+strength function   25   14   -58.57449     0.00384771 0.0002485
+strength function   25   15   -57.32258     0.00277492 0.0001792
+strength function   25   16   -56.10053     0.00207646 0.0001341
+strength function   25   17   -54.74626     0.00248703 0.0001606
+strength function   25   18   -53.76130     0.00396149 0.0002559
+strength function   25   19   -52.94572     0.00351405 0.0002270
+strength function   25   20   -52.07661     0.00100448 0.0000649
+strength function   25   21   -51.20550     0.00027981 0.0000181
+strength function   25   22   -50.44366     0.00010461 0.0000068
+strength function   25   23   -49.80350     0.00001801 0.0000012
+strength function   25   24   -49.35488     0.00000486 0.0000003
+strength function   25   25   -48.93158     0.00000039 0.0000000
+H  lanczos    25   25     -73.631195     -70.083707     -69.391551     -69.018894     -67.856931     -67.235870     -66.501211     -65.597351     -64.775702     -63.785508
+          JJ  lanczos     1    1       2.000000
+          JJ converged   2.000000  0.394665E-06
+strength function   26    1   -73.63119    15.29290621 0.9877036
+strength function   26    2   -70.08373     0.00005137 0.0000033
+strength function   26    3   -69.39157     0.01805588 0.0011662
+strength function   26    4   -69.01902     0.01449164 0.0009360
+strength function   26    5   -67.86956     0.00592342 0.0003826
+strength function   26    6   -67.30079     0.00990329 0.0006396
+strength function   26    7   -66.60672     0.01908238 0.0012324
+strength function   26    8   -65.73612     0.03976407 0.0025682
+strength function   26    9   -65.11028     0.02894694 0.0018696
+strength function   26   10   -64.10258     0.01726298 0.0011149
+strength function   26   11   -63.00068     0.01073031 0.0006930
+strength function   26   12   -62.05475     0.00374526 0.0002419
+strength function   26   13   -60.46005     0.00129502 0.0000836
+strength function   26   14   -59.05025     0.00314169 0.0002029
+strength function   26   15   -58.00376     0.00306069 0.0001977
+strength function   26   16   -56.79884     0.00244017 0.0001576
+strength function   26   17   -55.59975     0.00173911 0.0001123
+strength function   26   18   -54.39952     0.00308099 0.0001990
+strength function   26   19   -53.46302     0.00419762 0.0002711
+strength function   26   20   -52.70351     0.00247897 0.0001601
+strength function   26   21   -51.84851     0.00068767 0.0000444
+strength function   26   22   -51.02706     0.00020884 0.0000135
+strength function   26   23   -50.34708     0.00008311 0.0000054
+strength function   26   24   -49.70939     0.00001420 0.0000009
+strength function   26   25   -49.31491     0.00000359 0.0000002
+strength function   26   26   -48.92530     0.00000036 0.0000000
+H  lanczos    26   26     -73.631195     -70.083726     -69.391571     -69.019021     -67.869564     -67.300785     -66.606715     -65.736117     -65.110277     -64.102582
+          JJ  lanczos     1    1       2.000003
+          JJ  lanczos     2    2       2.000003
+          JJ  lanczos     3    3       2.000002
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000001
+          JJ converged   2.000000  0.419164E-06
+strength function   27    1   -73.63119    15.29290621 0.9877036
+strength function   27    2   -70.08373     0.00005136 0.0000033
+strength function   27    3   -69.39158     0.01805460 0.0011661
+strength function   27    4   -69.01908     0.01449132 0.0009359
+strength function   27    5   -67.88077     0.00551251 0.0003560
+strength function   27    6   -67.37092     0.00840839 0.0005431
+strength function   27    7   -66.73512     0.01639513 0.0010589
+strength function   27    8   -65.99073     0.02446457 0.0015801
+strength function   27    9   -65.37091     0.04320054 0.0027901
+strength function   27   10   -64.37778     0.01857600 0.0011997
+strength function   27   11   -63.40193     0.01094705 0.0007070
+strength function   27   12   -62.46776     0.00721240 0.0004658
+strength function   27   13   -61.10636     0.00134812 0.0000871
+strength function   27   14   -59.62802     0.00180642 0.0001167
+strength function   27   15   -58.56322     0.00362207 0.0002339
+strength function   27   16   -57.39514     0.00260606 0.0001683
+strength function   27   17   -56.25955     0.00203078 0.0001312
+strength function   27   18   -55.02406     0.00187571 0.0001211
+strength function   27   19   -54.06017     0.00339735 0.0002194
+strength function   27   20   -53.21054     0.00405858 0.0002621
+strength function   27   21   -52.44331     0.00162478 0.0001049
+strength function   27   22   -51.61771     0.00047132 0.0000304
+strength function   27   23   -50.84398     0.00015844 0.0000102
+strength function   27   24   -50.24662     0.00006142 0.0000040
+strength function   27   25   -49.62766     0.00001183 0.0000008
+strength function   27   26   -49.26863     0.00000245 0.0000002
+strength function   27   27   -48.91941     0.00000033 0.0000000
+H  lanczos    27   27     -73.631195     -70.083731     -69.391579     -69.019079     -67.880770     -67.370920     -66.735121     -65.990728     -65.370906     -64.377782
+          JJ  lanczos     1    1       2.000003
+          JJ  lanczos     2    2       2.000003
+          JJ  lanczos     3    3       2.000002
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000001
+          JJ  lanczos     8    8       2.000000
+          JJ  lanczos     9    9       2.000000
+          JJ  lanczos    10   10       2.000000
+          JJ converged   2.000000  0.137673E-06
+strength function   28    1   -73.63119    15.29290621 0.9877036
+strength function   28    2   -70.08373     0.00005136 0.0000033
+strength function   28    3   -69.39158     0.01805413 0.0011660
+strength function   28    4   -69.01910     0.01449103 0.0009359
+strength function   28    5   -67.89071     0.00511361 0.0003303
+strength function   28    6   -67.44479     0.00693316 0.0004478
+strength function   28    7   -66.87262     0.01363984 0.0008809
+strength function   28    8   -66.21647     0.01972850 0.0012742
+strength function   28    9   -65.48774     0.04807930 0.0031052
+strength function   28   10   -64.60341     0.01856446 0.0011990
+strength function   28   11   -63.71950     0.01237241 0.0007991
+strength function   28   12   -62.71765     0.00919157 0.0005936
+strength function   28   13   -61.68397     0.00197255 0.0001274
+strength function   28   14   -60.25417     0.00121084 0.0000782
+strength function   28   15   -59.00737     0.00301990 0.0001950
+strength function   28   16   -58.04166     0.00283636 0.0001832
+strength function   28   17   -56.92622     0.00231996 0.0001498
+strength function   28   18   -55.82960     0.00169285 0.0001093
+strength function   28   19   -54.63508     0.00245183 0.0001584
+strength function   28   20   -53.74930     0.00358769 0.0002317
+strength function   28   21   -53.00045     0.00342412 0.0002211
+strength function   28   22   -52.21919     0.00112476 0.0000726
+strength function   28   23   -51.42345     0.00034509 0.0000223
+strength function   28   24   -50.68735     0.00012920 0.0000083
+strength function   28   25   -50.14407     0.00004287 0.0000028
+strength function   28   26   -49.56350     0.00001023 0.0000007
+strength function   28   27   -49.21960     0.00000162 0.0000001
+strength function   28   28   -48.91390     0.00000030 0.0000000
+H  lanczos    28   28     -73.631195     -70.083733     -69.391581     -69.019102     -67.890705     -67.444793     -66.872621     -66.216467     -65.487738     -64.603412
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000000
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ converged   2.000000  0.904626E-07
+strength function   29    1   -73.63119    15.29290621 0.9877036
+strength function   29    2   -70.08373     0.00005136 0.0000033
+strength function   29    3   -69.39158     0.01805389 0.0011660
+strength function   29    4   -69.01912     0.01449075 0.0009359
+strength function   29    5   -67.90667     0.00440364 0.0002844
+strength function   29    6   -67.56681     0.00514818 0.0003325
+strength function   29    7   -67.04918     0.01131022 0.0007305
+strength function   29    8   -66.41562     0.01868845 0.0012070
+strength function   29    9   -65.61037     0.04467950 0.0028857
+strength function   29   10   -64.96629     0.02047231 0.0013222
+strength function   29   11   -64.10421     0.01540367 0.0009949
+strength function   29   12   -63.13523     0.00959037 0.0006194
+strength function   29   13   -62.31232     0.00524175 0.0003385
+strength function   29   14   -60.97598     0.00118670 0.0000766
+strength function   29   15   -59.61004     0.00171094 0.0001105
+strength function   29   16   -58.59943     0.00347167 0.0002242
+strength function   29   17   -57.50705     0.00247773 0.0001600
+strength function   29   18   -56.44491     0.00199917 0.0001291
+strength function   29   19   -55.34632     0.00151380 0.0000978
+strength function   29   20   -54.33643     0.00291012 0.0001880
+strength function   29   21   -53.48130     0.00382604 0.0002471
+strength function   29   22   -52.78760     0.00254950 0.0001647
+strength function   29   23   -52.01478     0.00079840 0.0000516
+strength function   29   24   -51.25524     0.00026214 0.0000169
+strength function   29   25   -50.56072     0.00011003 0.0000071
+strength function   29   26   -50.03748     0.00002906 0.0000019
+strength function   29   27   -49.51061     0.00000887 0.0000006
+strength function   29   28   -49.16714     0.00000105 0.0000001
+strength function   29   29   -48.90799     0.00000027 0.0000000
+H  lanczos    29   29     -73.631195     -70.083733     -69.391583     -69.019116     -67.906667     -67.566812     -67.049181     -66.415622     -65.610368     -64.966294
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000000
+          JJ  lanczos     3    3       2.000000
+          JJ converged   2.000000  0.156402E-06
+strength function   30    1   -73.63119    15.29290621 0.9877036
+strength function   30    2   -70.08373     0.00005136 0.0000033
+strength function   30    3   -69.39158     0.01805374 0.0011660
+strength function   30    4   -69.01913     0.01449045 0.0009359
+strength function   30    5   -67.96294     0.00208204 0.0001345
+strength function   30    6   -67.75647     0.00518261 0.0003347
+strength function   30    7   -67.20766     0.01005643 0.0006495
+strength function   30    8   -66.57205     0.01754901 0.0011334
+strength function   30    9   -65.80714     0.02994090 0.0019338
+strength function   30   10   -65.28682     0.03422499 0.0022104
+strength function   30   11   -64.36024     0.01725401 0.0011144
+strength function   30   12   -63.46074     0.01028577 0.0006643
+strength function   30   13   -62.56143     0.00773395 0.0004995
+strength function   30   14   -61.42861     0.00144537 0.0000934
+strength function   30   15   -60.10496     0.00117819 0.0000761
+strength function   30   16   -58.97593     0.00289930 0.0001873
+strength function   30   17   -58.08006     0.00265009 0.0001712
+strength function   30   18   -57.03853     0.00221793 0.0001432
+strength function   30   19   -56.01343     0.00169055 0.0001092
+strength function   30   20   -54.88145     0.00185413 0.0001198
+strength function   30   21   -54.03246     0.00310505 0.0002005
+strength function   30   22   -53.25062     0.00379985 0.0002454
+strength function   30   23   -52.55940     0.00175527 0.0001134
+strength function   30   24   -51.81278     0.00056535 0.0000365
+strength function   30   25   -51.09812     0.00020063 0.0000130
+strength function   30   26   -50.45929     0.00009360 0.0000060
+strength function   30   27   -49.93454     0.00002042 0.0000013
+strength function   30   28   -49.46646     0.00000759 0.0000005
+strength function   30   29   -49.11447     0.00000072 0.0000000
+strength function   30   30   -48.90109     0.00000023 0.0000000
+H  lanczos    30   30     -73.631195     -70.083734     -69.391584     -69.019127     -67.962942     -67.756472     -67.207657     -66.572050     -65.807137     -65.286820
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ  lanczos     6    6       2.000000
+          JJ converged   2.000000  0.698996E-07
+strength function   31    1   -73.63119    15.29290621 0.9877036
+strength function   31    2   -70.08373     0.00005136 0.0000033
+strength function   31    3   -69.39158     0.01805366 0.0011660
+strength function   31    4   -69.01913     0.01449018 0.0009359
+strength function   31    5   -68.10696     0.00027740 0.0000179
+strength function   31    6   -67.83881     0.00611155 0.0003947
+strength function   31    7   -67.28481     0.00918240 0.0005931
+strength function   31    8   -66.66873     0.01603457 0.0010356
+strength function   31    9   -65.98531     0.02136091 0.0013796
+strength function   31   10   -65.41154     0.04283850 0.0027668
+strength function   31   11   -64.52530     0.01713882 0.0011069
+strength function   31   12   -63.70781     0.01109171 0.0007164
+strength function   31   13   -62.79563     0.00860817 0.0005560
+strength function   31   14   -61.99864     0.00256664 0.0001658
+strength function   31   15   -60.78787     0.00101037 0.0000653
+strength function   31   16   -59.55779     0.00165608 0.0001070
+strength function   31   17   -58.61205     0.00331438 0.0002141
+strength function   31   18   -57.58852     0.00233985 0.0001511
+strength function   31   19   -56.59793     0.00193362 0.0001249
+strength function   31   20   -55.60521     0.00141360 0.0000913
+strength function   31   21   -54.56261     0.00238334 0.0001539
+strength function   31   22   -53.75269     0.00326630 0.0002110
+strength function   31   23   -53.05636     0.00334652 0.0002161
+strength function   31   24   -52.35042     0.00124571 0.0000805
+strength function   31   25   -51.62775     0.00041566 0.0000268
+strength function   31   26   -50.95356     0.00015716 0.0000102
+strength function   31   27   -50.37767     0.00007818 0.0000050
+strength function   31   28   -49.84835     0.00001570 0.0000010
+strength function   31   29   -49.43155     0.00000648 0.0000004
+strength function   31   30   -49.06995     0.00000055 0.0000000
+strength function   31   31   -48.89337     0.00000019 0.0000000
+H  lanczos    31   31     -73.631195     -70.083734     -69.391584     -69.019133     -68.106965     -67.838812     -67.284807     -66.668728     -65.985308     -65.411541
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000000
+          JJ  lanczos     3    3       2.000000
+          JJ  lanczos     4    4       2.000000
+          JJ converged   2.000000  0.159458E-06
+strength function   32    1   -73.63119    15.29290621 0.9877036
+strength function   32    2   -70.08373     0.00005136 0.0000033
+strength function   32    3   -69.39158     0.01805361 0.0011660
+strength function   32    4   -69.01914     0.01448994 0.0009358
+strength function   32    5   -68.26361     0.00005469 0.0000035
+strength function   32    6   -67.86190     0.00590019 0.0003811
+strength function   32    7   -67.33832     0.00826255 0.0005336
+strength function   32    8   -66.76389     0.01388414 0.0008967
+strength function   32    9   -66.16869     0.01723467 0.0011131
+strength function   32   10   -65.51381     0.04509315 0.0029124
+strength function   32   11   -64.81682     0.01571110 0.0010147
+strength function   32   12   -64.08975     0.01342686 0.0008672
+strength function   32   13   -63.23251     0.00876162 0.0005659
+strength function   32   14   -62.44515     0.00626994 0.0004049
+strength function   32   15   -61.28071     0.00124694 0.0000805
+strength function   32   16   -60.02174     0.00116047 0.0000750
+strength function   32   17   -58.96675     0.00276756 0.0001787
+strength function   32   18   -58.12999     0.00252303 0.0001630
+strength function   32   19   -57.14523     0.00213717 0.0001380
+strength function   32   20   -56.17675     0.00168590 0.0001089
+strength function   32   21   -55.14698     0.00142819 0.0000922
+strength function   32   22   -54.28274     0.00273331 0.0001765
+strength function   32   23   -53.49792     0.00350300 0.0002262
+strength function   32   24   -52.85759     0.00258985 0.0001673
+strength function   32   25   -52.15225     0.00089873 0.0000580
+strength function   32   26   -51.45243     0.00031456 0.0000203
+strength function   32   27   -50.80901     0.00012634 0.0000082
+strength function   32   28   -50.29757     0.00006185 0.0000040
+strength function   32   29   -49.77166     0.00001277 0.0000008
+strength function   32   30   -49.40034     0.00000543 0.0000004
+strength function   32   31   -49.03276     0.00000047 0.0000000
+strength function   32   32   -48.88408     0.00000015 0.0000000
+H  lanczos    32   32     -73.631195     -70.083734     -69.391584     -69.019138     -68.263606     -67.861899     -67.338315     -66.763887     -66.168689     -65.513813
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ converged   2.000001  0.679429E-06
+strength function   33    1   -73.63119    15.29290621 0.9877036
+strength function   33    2   -70.08373     0.00005136 0.0000033
+strength function   33    3   -69.39158     0.01805359 0.0011660
+strength function   33    4   -69.01914     0.01448974 0.0009358
+strength function   33    5   -68.37235     0.00002286 0.0000015
+strength function   33    6   -67.87179     0.00565975 0.0003655
+strength function   33    7   -67.38445     0.00724969 0.0004682
+strength function   33    8   -66.87171     0.01131871 0.0007310
+strength function   33    9   -66.33979     0.01591460 0.0010279
+strength function   33   10   -65.63705     0.03856187 0.0024905
+strength function   33   11   -65.13808     0.02191447 0.0014154
+strength function   33   12   -64.31637     0.01591061 0.0010276
+strength function   33   13   -63.46933     0.00965706 0.0006237
+strength function   33   14   -62.60993     0.00773860 0.0004998
+strength function   33   15   -61.66481     0.00152563 0.0000985
+strength function   33   16   -60.56625     0.00087495 0.0000565
+strength function   33   17   -59.48509     0.00161590 0.0001044
+strength function   33   18   -58.61144     0.00315248 0.0002036
+strength function   33   19   -57.65118     0.00220163 0.0001422
+strength function   33   20   -56.72649     0.00186116 0.0001202
+strength function   33   21   -55.80459     0.00141013 0.0000911
+strength function   33   22   -54.77998     0.00184602 0.0001192
+strength function   33   23   -54.01334     0.00285206 0.0001842
+strength function   33   24   -53.28918     0.00355074 0.0002293
+strength function   33   25   -52.65972     0.00187457 0.0001211
+strength function   33   26   -51.97439     0.00066279 0.0000428
+strength function   33   27   -51.30292     0.00024787 0.0000160
+strength function   33   28   -50.68254     0.00010816 0.0000070
+strength function   33   29   -50.21793     0.00004658 0.0000030
+strength function   33   30   -49.70731     0.00001094 0.0000007
+strength function   33   31   -49.37278     0.00000450 0.0000003
+strength function   33   32   -49.00562     0.00000043 0.0000000
+strength function   33   33   -48.87402     0.00000011 0.0000000
+H  lanczos    33   33     -73.631195     -70.083734     -69.391584     -69.019141     -68.372351     -67.871791     -67.384449     -66.871709     -66.339786     -65.637051
+          JJ  lanczos     1    1       2.000006
+          JJ  lanczos     2    2       2.000005
+          JJ  lanczos     3    3       2.000004
+          JJ  lanczos     4    4       2.000004
+          JJ  lanczos     5    5       2.000002
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000000
+          JJ  lanczos     8    8       2.000000
+          JJ converged   2.000000  0.125428E-06
+strength function   34    1   -73.63119    15.29290621 0.9877036
+strength function   34    2   -70.08373     0.00005136 0.0000033
+strength function   34    3   -69.39158     0.01805358 0.0011660
+strength function   34    4   -69.01914     0.01448960 0.0009358
+strength function   34    5   -68.44480     0.00001386 0.0000009
+strength function   34    6   -67.87852     0.00543421 0.0003510
+strength function   34    7   -67.43725     0.00596109 0.0003850
+strength function   34    8   -66.99893     0.00917226 0.0005924
+strength function   34    9   -66.48160     0.01576542 0.0010182
+strength function   34   10   -65.79206     0.02716793 0.0017547
+strength function   34   11   -65.32345     0.03394091 0.0021921
+strength function   34   12   -64.46834     0.01613285 0.0010420
+strength function   34   13   -63.70459     0.00997020 0.0006439
+strength function   34   14   -62.89836     0.00752901 0.0004863
+strength function   34   15   -62.25086     0.00375468 0.0002425
+strength function   34   16   -61.14364     0.00107994 0.0000697
+strength function   34   17   -59.95301     0.00114918 0.0000742
+strength function   34   18   -58.95732     0.00265908 0.0001717
+strength function   34   19   -58.16995     0.00241266 0.0001558
+strength function   34   20   -57.23446     0.00205706 0.0001329
+strength function   34   21   -56.31961     0.00165458 0.0001069
+strength function   34   22   -55.39276     0.00123448 0.0000797
+strength function   34   23   -54.49349     0.00231704 0.0001496
+strength function   34   24   -53.74775     0.00299752 0.0001936
+strength function   34   25   -53.09970     0.00322391 0.0002082
+strength function   34   26   -52.45920     0.00133913 0.0000865
+strength function   34   27   -51.79991     0.00048814 0.0000315
+strength function   34   28   -51.16585     0.00019645 0.0000127
+strength function   34   29   -50.57476     0.00009605 0.0000062
+strength function   34   30   -50.13428     0.00003358 0.0000022
+strength function   34   31   -49.65042     0.00000964 0.0000006
+strength function   34   32   -49.34621     0.00000365 0.0000002
+strength function   34   33   -48.98596     0.00000042 0.0000000
+strength function   34   34   -48.86354     0.00000008 0.0000000
+H  lanczos    34   34     -73.631195     -70.083734     -69.391584     -69.019142     -68.444795     -67.878518     -67.437245     -66.998933     -66.481605     -65.792060
+          JJ  lanczos     1    1       2.000002
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ converged   2.000000  0.169519E-06
+strength function   35    1   -73.63119    15.29290621 0.9877036
+strength function   35    2   -70.08373     0.00005136 0.0000033
+strength function   35    3   -69.39158     0.01805358 0.0011660
+strength function   35    4   -69.01914     0.01448951 0.0009358
+strength function   35    5   -68.49316     0.00001015 0.0000007
+strength function   35    6   -67.88471     0.00517581 0.0003343
+strength function   35    7   -67.50862     0.00439242 0.0002837
+strength function   35    8   -67.12424     0.00833355 0.0005382
+strength function   35    9   -66.58879     0.01533373 0.0009903
+strength function   35   10   -65.95335     0.01954139 0.0012621
+strength function   35   11   -65.43220     0.04122390 0.0026625
+strength function   35   12   -64.68195     0.01406968 0.0009087
+strength function   35   13   -64.04473     0.01142386 0.0007378
+strength function   35   14   -63.27190     0.00818846 0.0005289
+strength function   35   15   -62.50578     0.00666207 0.0004303
+strength function   35   16   -61.47476     0.00127636 0.0000824
+strength function   35   17   -60.40387     0.00082808 0.0000535
+strength function   35   18   -59.42995     0.00156230 0.0001009
+strength function   35   19   -58.61750     0.00300660 0.0001942
+strength function   35   20   -57.71699     0.00207540 0.0001340
+strength function   35   21   -56.84876     0.00180419 0.0001165
+strength function   35   22   -55.97494     0.00143202 0.0000925
+strength function   35   23   -55.01286     0.00140434 0.0000907
+strength function   35   24   -54.24825     0.00255603 0.0001651
+strength function   35   25   -53.52225     0.00321562 0.0002077
+strength function   35   26   -52.92442     0.00263198 0.0001700
+strength function   35   27   -52.27791     0.00099684 0.0000644
+strength function   35   28   -51.63750     0.00037114 0.0000240
+strength function   35   29   -51.03972     0.00015693 0.0000101
+strength function   35   30   -50.48860     0.00008576 0.0000055
+strength function   35   31   -50.05311     0.00002445 0.0000016
+strength function   35   32   -49.60175     0.00000868 0.0000006
+strength function   35   33   -49.32069     0.00000290 0.0000002
+strength function   35   34   -48.97247     0.00000040 0.0000000
+strength function   35   35   -48.85384     0.00000006 0.0000000
+H  lanczos    35   35     -73.631195     -70.083734     -69.391584     -69.019143     -68.493161     -67.884705     -67.508620     -67.124236     -66.588786     -65.953349
+          JJ  lanczos     1    1       2.000002
+          JJ  lanczos     2    2       2.000002
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000001
+          JJ converged   2.000000  0.456777E-06
+strength function   36    1   -73.63119    15.29290621 0.9877036
+strength function   36    2   -70.08373     0.00005136 0.0000033
+strength function   36    3   -69.39158     0.01805357 0.0011660
+strength function   36    4   -69.01914     0.01448945 0.0009358
+strength function   36    5   -68.52527     0.00000828 0.0000005
+strength function   36    6   -67.89190     0.00481190 0.0003108
+strength function   36    7   -67.60023     0.00313320 0.0002024
+strength function   36    8   -67.21819     0.00825016 0.0005328
+strength function   36    9   -66.67344     0.01419876 0.0009170
+strength function   36   10   -66.10710     0.01566061 0.0010115
+strength function   36   11   -65.52580     0.04178416 0.0026987
+strength function   36   12   -64.97176     0.01442600 0.0009317
+strength function   36   13   -64.27584     0.01447570 0.0009349
+strength function   36   14   -63.47929     0.00910354 0.0005880
+strength function   36   15   -62.66537     0.00749142 0.0004838
+strength function   36   16   -61.93915     0.00175972 0.0001137
+strength function   36   17   -60.98751     0.00089489 0.0000578
+strength function   36   18   -59.88978     0.00113484 0.0000733
+strength function   36   19   -58.94794     0.00256155 0.0001654
+strength function   36   20   -58.20459     0.00231212 0.0001493
+strength function   36   21   -57.31502     0.00197218 0.0001274
+strength function   36   22   -56.45519     0.00160196 0.0001035
+strength function   36   23   -55.61127     0.00118381 0.0000765
+strength function   36   24   -54.70071     0.00182815 0.0001181
+strength function   36   25   -54.00056     0.00262252 0.0001694
+strength function   36   26   -53.32809     0.00330379 0.0002134
+strength function   36   27   -52.74981     0.00198877 0.0001284
+strength function   36   28   -52.11586     0.00076003 0.0000491
+strength function   36   29   -51.49277     0.00029448 0.0000190
+strength function   36   30   -50.92288     0.00012789 0.0000083
+strength function   36   31   -50.41870     0.00007535 0.0000049
+strength function   36   32   -49.98056     0.00001872 0.0000012
+strength function   36   33   -49.56162     0.00000794 0.0000005
+strength function   36   34   -49.29685     0.00000230 0.0000001
+strength function   36   35   -48.96346     0.00000039 0.0000000
+strength function   36   36   -48.84586     0.00000004 0.0000000
+H  lanczos    36   36     -73.631195     -70.083734     -69.391584     -69.019144     -68.525270     -67.891897     -67.600227     -67.218190     -66.673440     -66.107103
+          JJ  lanczos     1    1       2.000004
+          JJ  lanczos     2    2       2.000003
+          JJ  lanczos     3    3       2.000003
+          JJ  lanczos     4    4       2.000002
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000001
+          JJ  lanczos     8    8       2.000001
+          JJ  lanczos     9    9       2.000001
+          JJ  lanczos    10   10       2.000000
+          JJ  lanczos    11   11       2.000000
+          JJ converged   2.000000  0.648548E-07
+strength function   37    1   -73.63119    15.29290621 0.9877036
+strength function   37    2   -70.08373     0.00005136 0.0000033
+strength function   37    3   -69.39158     0.01805357 0.0011660
+strength function   37    4   -69.01914     0.01448941 0.0009358
+strength function   37    5   -68.54640     0.00000721 0.0000005
+strength function   37    6   -67.90222     0.00419546 0.0002710
+strength function   37    7   -67.69475     0.00276134 0.0001783
+strength function   37    8   -67.27940     0.00805437 0.0005202
+strength function   37    9   -66.75052     0.01248748 0.0008065
+strength function   37   10   -66.25029     0.01393827 0.0009002
+strength function   37   11   -65.63515     0.03512465 0.0022686
+strength function   37   12   -65.20064     0.02238090 0.0014455
+strength function   37   13   -64.41654     0.01529669 0.0009879
+strength function   37   14   -63.68941     0.00905276 0.0005847
+strength function   37   15   -62.97340     0.00659479 0.0004259
+strength function   37   16   -62.37044     0.00471715 0.0003047
+strength function   37   17   -61.33185     0.00113240 0.0000731
+strength function   37   18   -60.26786     0.00083441 0.0000539
+strength function   37   19   -59.36496     0.00154137 0.0000996
+strength function   37   20   -58.61090     0.00286690 0.0001852
+strength function   37   21   -57.75962     0.00196333 0.0001268
+strength function   37   22   -56.93762     0.00175118 0.0001131
+strength function   37   23   -56.10203     0.00143182 0.0000925
+strength function   37   24   -55.21854     0.00116116 0.0000750
+strength function   37   25   -54.43393     0.00223946 0.0001446
+strength function   37   26   -53.74278     0.00276607 0.0001786
+strength function   37   27   -53.13810     0.00308310 0.0001991
+strength function   37   28   -52.55506     0.00142027 0.0000917
+strength function   37   29   -51.94774     0.00056408 0.0000364
+strength function   37   30   -51.35089     0.00023507 0.0000152
+strength function   37   31   -50.80308     0.00010605 0.0000068
+strength function   37   32   -50.35114     0.00006321 0.0000041
+strength function   37   33   -49.91176     0.00001482 0.0000010
+strength function   37   34   -49.52591     0.00000726 0.0000005
+strength function   37   35   -49.27306     0.00000180 0.0000001
+strength function   37   36   -48.95691     0.00000038 0.0000000
+strength function   37   37   -48.83930     0.00000004 0.0000000
+H  lanczos    37   37     -73.631195     -70.083734     -69.391584     -69.019144     -68.546397     -67.902221     -67.694750     -67.279402     -66.750519     -66.250288
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000000
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ converged   2.000000  0.106292E-06
+strength function   38    1   -73.63119    15.29290621 0.9877036
+strength function   38    2   -70.08373     0.00005136 0.0000033
+strength function   38    3   -69.39158     0.01805357 0.0011660
+strength function   38    4   -69.01914     0.01448940 0.0009358
+strength function   38    5   -68.55760     0.00000667 0.0000004
+strength function   38    6   -67.91523     0.00336285 0.0002172
+strength function   38    7   -67.75812     0.00314615 0.0002032
+strength function   38    8   -67.31448     0.00771252 0.0004981
+strength function   38    9   -66.81503     0.01080827 0.0006981
+strength function   38   10   -66.35671     0.01349456 0.0008716
+strength function   38   11   -65.74212     0.02705794 0.0017476
+strength function   38   12   -65.32260     0.03114306 0.0020114
+strength function   38   13   -64.54659     0.01411278 0.0009115
+strength function   38   14   -63.94214     0.00926764 0.0005986
+strength function   38   15   -63.25678     0.00743118 0.0004799
+strength function   38   16   -62.53041     0.00663120 0.0004283
+strength function   38   17   -61.62854     0.00122844 0.0000793
+strength function   38   18   -60.76224     0.00070678 0.0000456
+strength function   38   19   -59.79940     0.00112652 0.0000728
+strength function   38   20   -58.91779     0.00251725 0.0001626
+strength function   38   21   -58.21088     0.00217875 0.0001407
+strength function   38   22   -57.36982     0.00187446 0.0001211
+strength function   38   23   -56.56460     0.00153595 0.0000992
+strength function   38   24   -55.77791     0.00119024 0.0000769
+strength function   38   25   -54.89529     0.00142115 0.0000918
+strength function   38   26   -54.20837     0.00239947 0.0001550
+strength function   38   27   -53.53377     0.00298278 0.0001926
+strength function   38   28   -52.97208     0.00261351 0.0001688
+strength function   38   29   -52.37719     0.00106514 0.0000688
+strength function   38   30   -51.78850     0.00042642 0.0000275
+strength function   38   31   -51.22155     0.00019018 0.0000123
+strength function   38   32   -50.69084     0.00009252 0.0000060
+strength function   38   33   -50.28305     0.00005027 0.0000032
+strength function   38   34   -49.84871     0.00001218 0.0000008
+strength function   38   35   -49.49474     0.00000661 0.0000004
+strength function   38   36   -49.25014     0.00000140 0.0000001
+strength function   38   37   -48.95220     0.00000038 0.0000000
+strength function   38   38   -48.83429     0.00000003 0.0000000
+H  lanczos    38   38     -73.631195     -70.083734     -69.391584     -69.019144     -68.557604     -67.915229     -67.758120     -67.314480     -66.815030     -66.356705
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000000
+          JJ  lanczos     6    6       2.000000
+          JJ converged   2.000000  0.266694E-06
+strength function   39    1   -73.63119    15.29290621 0.9877036
+strength function   39    2   -70.08373     0.00005136 0.0000033
+strength function   39    3   -69.39158     0.01805357 0.0011660
+strength function   39    4   -69.01914     0.01448939 0.0009358
+strength function   39    5   -68.56316     0.00000640 0.0000004
+strength function   39    6   -67.92910     0.00254340 0.0001643
+strength function   39    7   -67.79398     0.00373756 0.0002414
+strength function   39    8   -67.33772     0.00733380 0.0004737
+strength function   39    9   -66.87303     0.00930630 0.0006011
+strength function   39   10   -66.44012     0.01337812 0.0008640
+strength function   39   11   -65.84881     0.02070287 0.0013371
+strength function   39   12   -65.40687     0.03701932 0.0023909
+strength function   39   13   -64.73972     0.01155369 0.0007462
+strength function   39   14   -64.18451     0.01185626 0.0007657
+strength function   39   15   -63.45318     0.00839965 0.0005425
+strength function   39   16   -62.69485     0.00693287 0.0004478
+strength function   39   17   -62.10765     0.00208742 0.0001348
+strength function   39   18   -61.19374     0.00097517 0.0000630
+strength function   39   19   -60.15579     0.00086088 0.0000556
+strength function   39   20   -59.29824     0.00155004 0.0001001
+strength function   39   21   -58.59584     0.00273381 0.0001766
+strength function   39   22   -57.78472     0.00186534 0.0001205
+strength function   39   23   -57.00192     0.00169785 0.0001097
+strength function   39   24   -56.20286     0.00140592 0.0000908
+strength function   39   25   -55.39544     0.00104041 0.0000672
+strength function   39   26   -54.60161     0.00185951 0.0001201
+strength function   39   27   -53.95692     0.00243319 0.0001571
+strength function   39   28   -53.33748     0.00307837 0.0001988
+strength function   39   29   -52.80003     0.00199999 0.0001292
+strength function   39   30   -52.21054     0.00081428 0.0000526
+strength function   39   31   -51.63452     0.00033047 0.0000213
+strength function   39   32   -51.09694     0.00015345 0.0000099
+strength function   39   33   -50.58682     0.00008410 0.0000054
+strength function   39   34   -50.20634     0.00003725 0.0000024
+strength function   39   35   -49.78523     0.00001020 0.0000007
+strength function   39   36   -49.46405     0.00000591 0.0000004
+strength function   39   37   -49.22563     0.00000106 0.0000001
+strength function   39   38   -48.94834     0.00000037 0.0000000
+strength function   39   39   -48.83018     0.00000003 0.0000000
+H  lanczos    39   39     -73.631195     -70.083734     -69.391584     -69.019145     -68.563156     -67.929096     -67.793983     -67.337720     -66.873027     -66.440115
+          JJ  lanczos     1    1       2.000003
+          JJ  lanczos     2    2       2.000002
+          JJ  lanczos     3    3       2.000002
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000001
+          JJ  lanczos     8    8       2.000000
+          JJ  lanczos     9    9       2.000000
+          JJ converged   2.000000  0.746260E-07
+strength function   40    1   -73.63119    15.29290621 0.9877036
+strength function   40    2   -70.08373     0.00005136 0.0000033
+strength function   40    3   -69.39158     0.01805357 0.0011660
+strength function   40    4   -69.01914     0.01448939 0.0009358
+strength function   40    5   -68.56555     0.00000628 0.0000004
+strength function   40    6   -67.93989     0.00200617 0.0001296
+strength function   40    7   -67.81166     0.00415312 0.0002682
+strength function   40    8   -67.35370     0.00697969 0.0004508
+strength function   40    9   -66.92346     0.00809708 0.0005230
+strength function   40   10   -66.50594     0.01319781 0.0008524
+strength function   40   11   -65.95276     0.01633960 0.0010553
+strength function   40   12   -65.48050     0.03884836 0.0025091
+strength function   40   13   -64.96444     0.01179677 0.0007619
+strength function   40   14   -64.33424     0.01396551 0.0009020
+strength function   40   15   -63.62368     0.00838651 0.0005416
+strength function   40   16   -62.95943     0.00590936 0.0003817
+strength function   40   17   -62.40028     0.00481504 0.0003110
+strength function   40   18   -61.43434     0.00110624 0.0000714
+strength function   40   19   -60.53992     0.00064040 0.0000414
+strength function   40   20   -59.69677     0.00111527 0.0000720
+strength function   40   21   -58.87942     0.00249276 0.0001610
+strength function   40   22   -58.20286     0.00203684 0.0001316
+strength function   40   23   -57.40891     0.00177716 0.0001148
+strength function   40   24   -56.65252     0.00147618 0.0000953
+strength function   40   25   -55.90375     0.00120737 0.0000780
+strength function   40   26   -55.06755     0.00116174 0.0000750
+strength function   40   27   -54.37152     0.00217288 0.0001403
+strength function   40   28   -53.72443     0.00259256 0.0001674
+strength function   40   29   -53.15930     0.00292412 0.0001889
+strength function   40   30   -52.62160     0.00145922 0.0000942
+strength function   40   31   -52.05466     0.00062149 0.0000401
+strength function   40   32   -51.49481     0.00026516 0.0000171
+strength function   40   33   -50.98156     0.00012508 0.0000081
+strength function   40   34   -50.50109     0.00007734 0.0000050
+strength function   40   35   -50.12658     0.00002703 0.0000017
+strength function   40   36   -49.72355     0.00000880 0.0000006
+strength function   40   37   -49.43332     0.00000514 0.0000003
+strength function   40   38   -49.19897     0.00000078 0.0000001
+strength function   40   39   -48.94501     0.00000036 0.0000000
+strength function   40   40   -48.82676     0.00000002 0.0000000
+H  lanczos    40   40     -73.631195     -70.083734     -69.391584     -69.019145     -68.565545     -67.939890     -67.811658     -67.353700     -66.923464     -66.505935
+time diag     0.000 sec
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000000
+          JJ  lanczos     3    3       2.000000
+          JJ converged   2.000000  0.121807E-06
+strength function   41    1   -73.63119    15.29290621 0.9877036
+strength function   41    2   -70.08373     0.00005136 0.0000033
+strength function   41    3   -69.39158     0.01805357 0.0011660
+strength function   41    4   -69.01914     0.01448939 0.0009358
+strength function   41    5   -68.56656     0.00000623 0.0000004
+strength function   41    6   -67.94717     0.00169733 0.0001096
+strength function   41    7   -67.82091     0.00438850 0.0002834
+strength function   41    8   -67.36609     0.00663655 0.0004286
+strength function   41    9   -66.97081     0.00707275 0.0004568
+strength function   41   10   -66.56530     0.01277360 0.0008250
+strength function   41   11   -66.06211     0.01330186 0.0008591
+strength function   41   12   -65.56388     0.03583314 0.0023143
+strength function   41   13   -65.15624     0.01712056 0.0011057
+strength function   41   14   -64.44975     0.01406811 0.0009086
+strength function   41   15   -63.84146     0.00792992 0.0005122
+strength function   41   16   -63.23218     0.00664926 0.0004294
+strength function   41   17   -62.54966     0.00649248 0.0004193
+strength function   41   18   -61.79255     0.00116526 0.0000753
+strength function   41   19   -61.03668     0.00077538 0.0000501
+strength function   41   20   -60.06880     0.00087616 0.0000566
+strength function   41   21   -59.24912     0.00154773 0.0001000
+strength function   41   22   -58.58816     0.00261703 0.0001690
+strength function   41   23   -57.81458     0.00177893 0.0001149
+strength function   41   24   -57.06635     0.00164825 0.0001065
+strength function   41   25   -56.30568     0.00136238 0.0000880
+strength function   41   26   -55.56867     0.00099212 0.0000641
+strength function   41   27   -54.78140     0.00146437 0.0000946
+strength function   41   28   -54.15962     0.00224909 0.0001453
+strength function   41   29   -53.53281     0.00279135 0.0001803
+strength function   41   30   -53.00413     0.00254796 0.0001646
+strength function   41   31   -52.45462     0.00110589 0.0000714
+strength function   41   32   -51.90843     0.00047704 0.0000308
+strength function   41   33   -51.37078     0.00021809 0.0000141
+strength function   41   34   -50.87642     0.00010444 0.0000067
+strength function   41   35   -50.43319     0.00006978 0.0000045
+strength function   41   36   -50.05363     0.00002048 0.0000013
+strength function   41   37   -49.66847     0.00000792 0.0000005
+strength function   41   38   -49.40335     0.00000436 0.0000003
+strength function   41   39   -49.17039     0.00000056 0.0000000
+strength function   41   40   -48.94200     0.00000035 0.0000000
+strength function   41   41   -48.82391     0.00000002 0.0000000
+H  lanczos    41   41     -73.631195     -70.083734     -69.391584     -69.019145     -68.566561     -67.947170     -67.820906     -67.366095     -66.970810     -66.565302
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ converged   2.000000  0.230930E-06
+strength function   42    1   -73.63119    15.29290621 0.9877036
+strength function   42    2   -70.08373     0.00005136 0.0000033
+strength function   42    3   -69.39158     0.01805357 0.0011660
+strength function   42    4   -69.01914     0.01448938 0.0009358
+strength function   42    5   -68.56701     0.00000621 0.0000004
+strength function   42    6   -67.95204     0.00151226 0.0000977
+strength function   42    7   -67.82641     0.00452237 0.0002921
+strength function   42    8   -67.37745     0.00625669 0.0004041
+strength function   42    9   -67.02163     0.00611524 0.0003950
+strength function   42   10   -66.62848     0.01195834 0.0007723
+strength function   42   11   -66.18231     0.01148067 0.0007415
+strength function   42   12   -65.66688     0.02867300 0.0018519
+strength function   42   13   -65.29410     0.02610321 0.0016859
+strength function   42   14   -64.59353     0.01202668 0.0007768
+strength function   42   15   -64.09142     0.00938765 0.0006063
+strength function   42   16   -63.43052     0.00778955 0.0005031
+strength function   42   17   -62.72115     0.00636415 0.0004110
+strength function   42   18   -62.21305     0.00250697 0.0001619
+strength function   42   19   -61.31439     0.00101062 0.0000653
+strength function   42   20   -60.39412     0.00065137 0.0000421
+strength function   42   21   -59.61614     0.00110097 0.0000711
+strength function   42   22   -58.85289     0.00244897 0.0001582
+strength function   42   23   -58.20457     0.00192404 0.0001243
+strength function   42   24   -57.45155     0.00169032 0.0001092
+strength function   42   25   -56.73630     0.00143432 0.0000926
+strength function   42   26   -56.01341     0.00122266 0.0000790
+strength function   42   27   -55.23285     0.00099657 0.0000644
+strength function   42   28   -54.52761     0.00185845 0.0001200
+strength function   42   29   -53.92620     0.00226664 0.0001464
+strength function   42   30   -53.35149     0.00287557 0.0001857
+strength function   42   31   -52.84859     0.00201816 0.0001303
+strength function   42   32   -52.29925     0.00086361 0.0000558
+strength function   42   33   -51.76680     0.00037107 0.0000240
+strength function   42   34   -51.25527     0.00018027 0.0000116
+strength function   42   35   -50.77704     0.00008971 0.0000058
+strength function   42   36   -50.37454     0.00006078 0.0000039
+strength function   42   37   -49.99048     0.00001635 0.0000011
+strength function   42   38   -49.62262     0.00000737 0.0000005
+strength function   42   39   -49.37549     0.00000365 0.0000002
+strength function   42   40   -49.14094     0.00000041 0.0000000
+strength function   42   41   -48.93916     0.00000034 0.0000000
+strength function   42   42   -48.82149     0.00000002 0.0000000
+H  lanczos    42   42     -73.631195     -70.083734     -69.391584     -69.019145     -68.567011     -67.952043     -67.826409     -67.377454     -67.021631     -66.628479
+          JJ  lanczos     1    1       2.000003
+          JJ  lanczos     2    2       2.000002
+          JJ  lanczos     3    3       2.000002
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000001
+          JJ  lanczos     8    8       2.000000
+          JJ  lanczos     9    9       2.000000
+          JJ converged   2.000000  0.115124E-06
+strength function   43    1   -73.63119    15.29290621 0.9877036
+strength function   43    2   -70.08373     0.00005136 0.0000033
+strength function   43    3   -69.39158     0.01805357 0.0011660
+strength function   43    4   -69.01914     0.01448938 0.0009358
+strength function   43    5   -68.56719     0.00000620 0.0000004
+strength function   43    6   -67.95495     0.00140895 0.0000910
+strength function   43    7   -67.82958     0.00459129 0.0002965
+strength function   43    8   -67.38775     0.00585310 0.0003780
+strength function   43    9   -67.07194     0.00535532 0.0003459
+strength function   43   10   -66.68919     0.01092692 0.0007057
+strength function   43   11   -66.28432     0.01101694 0.0007115
+strength function   43   12   -65.76129     0.02262560 0.0014613
+strength function   43   13   -65.37606     0.03261371 0.0021064
+strength function   43   14   -64.76134     0.00988437 0.0006384
+strength function   43   15   -64.25347     0.01195529 0.0007721
+strength function   43   16   -63.57382     0.00791537 0.0005112
+strength function   43   17   -62.94652     0.00538655 0.0003479
+strength function   43   18   -62.42206     0.00486315 0.0003141
+strength function   43   19   -61.53770     0.00103177 0.0000666
+strength function   43   20   -60.81502     0.00057982 0.0000374
+strength function   43   21   -59.96696     0.00088858 0.0000574
+strength function   43   22   -59.18600     0.00157793 0.0001019
+strength function   43   23   -58.56807     0.00248250 0.0001603
+strength function   43   24   -57.82799     0.00169512 0.0001095
+strength function   43   25   -57.11341     0.00158977 0.0001027
+strength function   43   26   -56.39316     0.00130439 0.0000842
+strength function   43   27   -55.70889     0.00099092 0.0000640
+strength function   43   28   -54.94329     0.00118596 0.0000766
+strength function   43   29   -54.31770     0.00208832 0.0001349
+strength function   43   30   -53.71009     0.00243850 0.0001575
+strength function   43   31   -53.18006     0.00277165 0.0001790
+strength function   43   32   -52.68198     0.00149590 0.0000966
+strength function   43   33   -52.15028     0.00067326 0.0000435
+strength function   43   34   -51.62947     0.00029527 0.0000191
+strength function   43   35   -51.14358     0.00014844 0.0000096
+strength function   43   36   -50.68116     0.00007983 0.0000052
+strength function   43   37   -50.31717     0.00005037 0.0000033
+strength function   43   38   -49.93505     0.00001351 0.0000009
+strength function   43   39   -49.58570     0.00000696 0.0000004
+strength function   43   40   -49.35100     0.00000306 0.0000002
+strength function   43   41   -49.11276     0.00000032 0.0000000
+strength function   43   42   -48.93644     0.00000032 0.0000000
+strength function   43   43   -48.81947     0.00000002 0.0000000
+H  lanczos    43   43     -73.631195     -70.083734     -69.391584     -69.019145     -68.567193     -67.954946     -67.829578     -67.387749     -67.071938     -66.689189
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ converged   2.000000  0.125006E-06
+strength function   44    1   -73.63119    15.29290621 0.9877036
+strength function   44    2   -70.08373     0.00005136 0.0000033
+strength function   44    3   -69.39158     0.01805357 0.0011660
+strength function   44    4   -69.01914     0.01448938 0.0009358
+strength function   44    5   -68.56727     0.00000619 0.0000004
+strength function   44    6   -67.95669     0.00134869 0.0000871
+strength function   44    7   -67.83152     0.00462720 0.0002989
+strength function   44    8   -67.39777     0.00540657 0.0003492
+strength function   44    9   -67.12087     0.00482853 0.0003119
+strength function   44   10   -66.74517     0.00988409 0.0006384
+strength function   44   11   -66.36419     0.01114182 0.0007196
+strength function   44   12   -65.84622     0.01825083 0.0011787
+strength function   44   13   -65.44013     0.03571550 0.0023067
+strength function   44   14   -64.94228     0.00985734 0.0006366
+strength function   44   15   -64.36873     0.01327428 0.0008573
+strength function   44   16   -63.75326     0.00723096 0.0004670
+strength function   44   17   -63.20261     0.00588730 0.0003802
+strength function   44   18   -62.56579     0.00627874 0.0004055
+strength function   44   19   -61.93511     0.00118599 0.0000766
+strength function   44   20   -61.19583     0.00086790 0.0000561
+strength function   44   21   -60.28194     0.00068114 0.0000440
+strength function   44   22   -59.54224     0.00109706 0.0000709
+strength function   44   23   -58.82587     0.00241603 0.0001560
+strength function   44   24   -58.19928     0.00182167 0.0001177
+strength function   44   25   -57.48176     0.00161471 0.0001043
+strength function   44   26   -56.79946     0.00140042 0.0000904
+strength function   44   27   -56.09868     0.00121773 0.0000786
+strength function   44   28   -55.37453     0.00090300 0.0000583
+strength function   44   29   -54.67301     0.00152993 0.0000988
+strength function   44   30   -54.10171     0.00210876 0.0001362
+strength function   44   31   -53.51909     0.00264086 0.0001706
+strength function   44   32   -53.02041     0.00244936 0.0001582
+strength function   44   33   -52.50869     0.00111715 0.0000722
+strength function   44   34   -51.99720     0.00051412 0.0000332
+strength function   44   35   -51.49047     0.00023857 0.0000154
+strength function   44   36   -51.02559     0.00012064 0.0000078
+strength function   44   37   -50.58172     0.00007346 0.0000047
+strength function   44   38   -50.24723     0.00003801 0.0000025
+strength function   44   39   -49.87654     0.00001108 0.0000007
+strength function   44   40   -49.55109     0.00000653 0.0000004
+strength function   44   41   -49.32685     0.00000250 0.0000002
+strength function   44   42   -49.08367     0.00000025 0.0000000
+strength function   44   43   -48.93340     0.00000031 0.0000000
+strength function   44   44   -48.81754     0.00000002 0.0000000
+H  lanczos    44   44     -73.631195     -70.083734     -69.391584     -69.019145     -68.567270     -67.956690     -67.831519     -67.397773     -67.120867     -66.745169
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000000
+          JJ converged   2.000000  0.175379E-06
+strength function   45    1   -73.63119    15.29290621 0.9877036
+strength function   45    2   -70.08373     0.00005136 0.0000033
+strength function   45    3   -69.39158     0.01805357 0.0011660
+strength function   45    4   -69.01914     0.01448938 0.0009358
+strength function   45    5   -68.56730     0.00000619 0.0000004
+strength function   45    6   -67.95776     0.00131199 0.0000847
+strength function   45    7   -67.83277     0.00464581 0.0003001
+strength function   45    8   -67.40829     0.00489018 0.0003158
+strength function   45    9   -67.16776     0.00454159 0.0002933
+strength function   45   10   -66.79648     0.00889911 0.0005748
+strength function   45   11   -66.42994     0.01131654 0.0007309
+strength function   45   12   -65.93400     0.01463627 0.0009453
+strength function   45   13   -65.51099     0.03499219 0.0022600
+strength function   45   14   -65.12122     0.01342591 0.0008671
+strength function   45   15   -64.48579     0.01263242 0.0008159
+strength function   45   16   -63.98739     0.00744597 0.0004809
+strength function   45   17   -63.40054     0.00717456 0.0004634
+strength function   45   18   -62.73219     0.00591507 0.0003820
+strength function   45   19   -62.26695     0.00277417 0.0001792
+strength function   45   20   -61.39767     0.00099452 0.0000642
+strength function   45   21   -60.62254     0.00052218 0.0000337
+strength function   45   22   -59.87164     0.00088961 0.0000575
+strength function   45   23   -59.12867     0.00161356 0.0001042
+strength function   45   24   -58.54764     0.00235025 0.0001518
+strength function   45   25   -57.83823     0.00161940 0.0001046
+strength function   45   26   -57.15440     0.00153190 0.0000989
+strength function   45   27   -56.47255     0.00124918 0.0000807
+strength function   45   28   -55.82319     0.00101211 0.0000654
+strength function   45   29   -55.08599     0.00100846 0.0000651
+strength function   45   30   -54.45177     0.00186727 0.0001206
+strength function   45   31   -53.88144     0.00214897 0.0001388
+strength function   45   32   -53.34609     0.00271539 0.0001754
+strength function   45   33   -52.87085     0.00197514 0.0001276
+strength function   45   34   -52.35366     0.00087927 0.0000568
+strength function   45   35   -51.85362     0.00039927 0.0000258
+strength function   45   36   -51.36384     0.00019786 0.0000128
+strength function   45   37   -50.91157     0.00010001 0.0000065
+strength function   45   38   -50.49087     0.00006893 0.0000045
+strength function   45   39   -50.16122     0.00002661 0.0000017
+strength function   45   40   -49.80812     0.00000896 0.0000006
+strength function   45   41   -49.51394     0.00000597 0.0000004
+strength function   45   42   -49.29991     0.00000194 0.0000001
+strength function   45   43   -49.05110     0.00000022 0.0000000
+strength function   45   44   -48.92919     0.00000028 0.0000000
+strength function   45   45   -48.81542     0.00000001 0.0000000
+H  lanczos    45   45     -73.631195     -70.083734     -69.391584     -69.019145     -68.567302     -67.957759     -67.832774     -67.408293     -67.167757     -66.796478
+          JJ  lanczos     1    1       2.000002
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000000
+          JJ converged   2.000000  0.221891E-06
+strength function   46    1   -73.63119    15.29290621 0.9877036
+strength function   46    2   -70.08373     0.00005136 0.0000033
+strength function   46    3   -69.39158     0.01805357 0.0011660
+strength function   46    4   -69.01914     0.01448938 0.0009358
+strength function   46    5   -68.56732     0.00000619 0.0000004
+strength function   46    6   -67.95847     0.00128728 0.0000831
+strength function   46    7   -67.83368     0.00465547 0.0003007
+strength function   46    8   -67.42114     0.00422255 0.0002727
+strength function   46    9   -67.21498     0.00449860 0.0002905
+strength function   46   10   -66.84774     0.00790022 0.0005102
+strength function   46   11   -66.49300     0.01129310 0.0007294
+strength function   46   12   -66.03894     0.01155389 0.0007462
+strength function   46   13   -65.60489     0.02958498 0.0019108
+strength function   46   14   -65.26619     0.02157409 0.0013934
+strength function   46   15   -64.63105     0.01033308 0.0006674
+strength function   46   16   -64.18145     0.00989911 0.0006393
+strength function   46   17   -63.54352     0.00752672 0.0004861
+strength function   46   18   -62.94937     0.00496153 0.0003204
+strength function   46   19   -62.44751     0.00498461 0.0003219
+strength function   46   20   -61.66710     0.00092102 0.0000595
+strength function   46   21   -61.04382     0.00066338 0.0000428
+strength function   46   22   -60.18556     0.00070882 0.0000458
+strength function   46   23   -59.47426     0.00109973 0.0000710
+strength function   46   24   -58.79988     0.00238452 0.0001540
+strength function   46   25   -58.19079     0.00173065 0.0001118
+strength function   46   26   -57.50425     0.00154863 0.0001000
+strength function   46   27   -56.84948     0.00136995 0.0000885
+strength function   46   28   -56.17074     0.00119597 0.0000772
+strength function   46   29   -55.49947     0.00085299 0.0000551
+strength function   46   30   -54.81048     0.00125788 0.0000812
+strength function   46   31   -54.24572     0.00200525 0.0001295
+strength function   46   32   -53.67245     0.00234508 0.0001515
+strength function   46   33   -53.17482     0.00261775 0.0001691
+strength function   46   34   -52.70619     0.00146293 0.0000945
+strength function   46   35   -52.20396     0.00068914 0.0000445
+strength function   46   36   -51.71418     0.00031413 0.0000203
+strength function   46   37   -51.24667     0.00016422 0.0000106
+strength function   46   38   -50.80537     0.00008543 0.0000055
+strength function   46   39   -50.41627     0.00006255 0.0000040
+strength function   46   40   -50.07173     0.00001931 0.0000012
+strength function   46   41   -49.72918     0.00000750 0.0000005
+strength function   46   42   -49.46884     0.00000517 0.0000003
+strength function   46   43   -49.26432     0.00000134 0.0000001
+strength function   46   44   -49.00992     0.00000022 0.0000000
+strength function   46   45   -48.92047     0.00000023 0.0000000
+strength function   46   46   -48.81221     0.00000001 0.0000000
+H  lanczos    46   46     -73.631195     -70.083734     -69.391584     -69.019145     -68.567317     -67.958474     -67.833679     -67.421144     -67.214981     -66.847736
+          JJ  lanczos     1    1       2.000002
+          JJ  lanczos     2    2       2.000002
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000001
+          JJ  lanczos     8    8       2.000000
+          JJ  lanczos     9    9       2.000000
+          JJ converged   2.000000  0.176448E-06
+strength function   47    1   -73.63119    15.29290621 0.9877036
+strength function   47    2   -70.08373     0.00005136 0.0000033
+strength function   47    3   -69.39158     0.01805357 0.0011660
+strength function   47    4   -69.01914     0.01448938 0.0009358
+strength function   47    5   -68.56732     0.00000619 0.0000004
+strength function   47    6   -67.95894     0.00127081 0.0000821
+strength function   47    7   -67.83433     0.00465943 0.0003009
+strength function   47    8   -67.43726     0.00340023 0.0002196
+strength function   47    9   -67.25821     0.00472510 0.0003052
+strength function   47   10   -66.89655     0.00696298 0.0004497
+strength function   47   11   -66.55244     0.01097973 0.0007091
+strength function   47   12   -66.14465     0.00988057 0.0006381
+strength function   47   13   -65.69710     0.02391178 0.0015444
+strength function   47   14   -65.35171     0.02882057 0.0018614
+strength function   47   15   -64.77907     0.00874772 0.0005650
+strength function   47   16   -64.29987     0.01193005 0.0007705
+strength function   47   17   -63.68575     0.00695153 0.0004490
+strength function   47   18   -63.17000     0.00525850 0.0003396
+strength function   47   19   -62.57465     0.00604390 0.0003903
+strength function   47   20   -62.02282     0.00125458 0.0000810
+strength function   47   21   -61.28243     0.00090566 0.0000585
+strength function   47   22   -60.45914     0.00054201 0.0000350
+strength function   47   23   -59.76737     0.00089585 0.0000579
+strength function   47   24   -59.05997     0.00169480 0.0001095
+strength function   47   25   -58.51215     0.00219172 0.0001416
+strength function   47   26   -57.83011     0.00154760 0.0001000
+strength function   47   27   -57.17543     0.00147187 0.0000951
+strength function   47   28   -56.52725     0.00119971 0.0000775
+strength function   47   29   -55.90208     0.00102499 0.0000662
+strength function   47   30   -55.19790     0.00089941 0.0000581
+strength function   47   31   -54.56490     0.00162203 0.0001048
+strength function   47   32   -54.02730     0.00199334 0.0001287
+strength function   47   33   -53.48582     0.00253666 0.0001638
+strength function   47   34   -53.01424     0.00231590 0.0001496
+strength function   47   35   -52.53084     0.00108627 0.0000702
+strength function   47   36   -52.04830     0.00052570 0.0000340
+strength function   47   37   -51.57057     0.00024943 0.0000161
+strength function   47   38   -51.12736     0.00013327 0.0000086
+strength function   47   39   -50.70099     0.00007486 0.0000048
+strength function   47   40   -50.35064     0.00005298 0.0000034
+strength function   47   41   -49.99461     0.00001513 0.0000010
+strength function   47   42   -49.65617     0.00000692 0.0000004
+strength function   47   43   -49.41858     0.00000424 0.0000003
+strength function   47   44   -49.21596     0.00000079 0.0000001
+strength function   47   45   -48.96584     0.00000032 0.0000000
+strength function   47   46   -48.88954     0.00000009 0.0000000
+strength function   47   47   -48.80360     0.00000001 0.0000000
+H  lanczos    47   47     -73.631195     -70.083734     -69.391584     -69.019145     -68.567324     -67.958943     -67.834332     -67.437264     -67.258210     -66.896554
+          JJ  lanczos     1    1       2.000002
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ converged   2.000000  0.173669E-06
+strength function   48    1   -73.63119    15.29290621 0.9877036
+strength function   48    2   -70.08373     0.00005136 0.0000033
+strength function   48    3   -69.39158     0.01805357 0.0011660
+strength function   48    4   -69.01914     0.01448938 0.0009358
+strength function   48    5   -68.56733     0.00000619 0.0000004
+strength function   48    6   -67.95924     0.00126013 0.0000814
+strength function   48    7   -67.83479     0.00465998 0.0003010
+strength function   48    8   -67.45644     0.00254499 0.0001644
+strength function   48    9   -67.29270     0.00510861 0.0003299
+strength function   48   10   -66.94000     0.00616543 0.0003982
+strength function   48   11   -66.60528     0.01046224 0.0006757
+strength function   48   12   -66.23189     0.00941902 0.0006083
+strength function   48   13   -65.77213     0.01994477 0.0012881
+strength function   48   14   -65.40910     0.03266078 0.0021094
+strength function   48   15   -64.92546     0.00858288 0.0005543
+strength function   48   16   -64.39692     0.01249474 0.0008070
+strength function   48   17   -63.87689     0.00629742 0.0004067
+strength function   48   18   -63.36178     0.00646294 0.0004174
+strength function   48   19   -62.73346     0.00553670 0.0003576
+strength function   48   20   -62.30067     0.00292382 0.0001888
+strength function   48   21   -61.47999     0.00092751 0.0000599
+strength function   48   22   -60.85227     0.00049191 0.0000318
+strength function   48   23   -60.09224     0.00072548 0.0000469
+strength function   48   24   -59.41023     0.00110230 0.0000712
+strength function   48   25   -58.77653     0.00234230 0.0001513
+strength function   48   26   -58.18466     0.00164856 0.0001065
+strength function   48   27   -57.52673     0.00148772 0.0000961
+strength function   48   28   -56.89668     0.00134182 0.0000867
+strength function   48   29   -56.24161     0.00116132 0.0000750
+strength function   48   30   -55.61816     0.00083599 0.0000540
+strength function   48   31   -54.94427     0.00105613 0.0000682
+strength function   48   32   -54.37263     0.00186232 0.0001203
+strength function   48   33   -53.82652     0.00207189 0.0001338
+strength function   48   34   -53.32615     0.00258268 0.0001668
+strength function   48   35   -52.87481     0.00189133 0.0001222
+strength function   48   36   -52.38405     0.00087043 0.0000562
+strength function   48   37   -51.91056     0.00041386 0.0000267
+strength function   48   38   -51.44359     0.00020767 0.0000134
+strength function   48   39   -51.01496     0.00010962 0.0000071
+strength function   48   40   -50.60406     0.00006870 0.0000044
+strength function   48   41   -50.28660     0.00004164 0.0000027
+strength function   48   42   -49.93363     0.00001243 0.0000008
+strength function   48   43   -49.60555     0.00000666 0.0000004
+strength function   48   44   -49.37896     0.00000346 0.0000002
+strength function   48   45   -49.16827     0.00000048 0.0000000
+strength function   48   46   -48.94717     0.00000035 0.0000000
+strength function   48   47   -48.83938     0.00000003 0.0000000
+strength function   48   48   -48.75793     0.00000000 0.0000000
+H  lanczos    48   48     -73.631195     -70.083734     -69.391584     -69.019145     -68.567327     -67.959242     -67.834792     -67.456437     -67.292699     -66.940000
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000001
+          JJ converged   2.000001  0.581572E-06
+strength function   49    1   -73.63119    15.29290621 0.9877036
+strength function   49    2   -70.08373     0.00005136 0.0000033
+strength function   49    3   -69.39158     0.01805357 0.0011660
+strength function   49    4   -69.01914     0.01448938 0.0009358
+strength function   49    5   -68.56733     0.00000619 0.0000004
+strength function   49    6   -67.95946     0.00125193 0.0000809
+strength function   49    7   -67.83518     0.00465829 0.0003009
+strength function   49    8   -67.48254     0.00167512 0.0001082
+strength function   49    9   -67.32277     0.00552320 0.0003567
+strength function   49   10   -66.98670     0.00536467 0.0003465
+strength function   49   11   -66.66240     0.00969206 0.0006260
+strength function   49   12   -66.31635     0.00950344 0.0006138
+strength function   49   13   -65.85652     0.01593741 0.0010293
+strength function   49   14   -65.47926     0.03327361 0.0021490
+strength function   49   15   -65.11156     0.01138535 0.0007353
+strength function   49   16   -64.53693     0.01086458 0.0007017
+strength function   49   17   -64.11696     0.00805931 0.0005205
+strength function   49   18   -63.52829     0.00714606 0.0004615
+strength function   49   19   -62.97085     0.00457628 0.0002956
+strength function   49   20   -62.48038     0.00518473 0.0003349
+strength function   49   21   -61.81979     0.00087152 0.0000563
+strength function   49   22   -61.19724     0.00078955 0.0000510
+strength function   49   23   -60.37709     0.00056014 0.0000362
+strength function   49   24   -59.71537     0.00088530 0.0000572
+strength function   49   25   -59.03731     0.00168240 0.0001087
+strength function   49   26   -58.51188     0.00210869 0.0001362
+strength function   49   27   -57.85790     0.00148621 0.0000960
+strength function   49   28   -57.22929     0.00142003 0.0000917
+strength function   49   29   -56.61451     0.00116893 0.0000755
+strength function   49   30   -56.00289     0.00105448 0.0000681
+strength function   49   31   -55.34092     0.00080771 0.0000522
+strength function   49   32   -54.71350     0.00131368 0.0000848
+strength function   49   33   -54.19301     0.00190186 0.0001228
+strength function   49   34   -53.65277     0.00224148 0.0001448
+strength function   49   35   -53.18225     0.00248978 0.0001608
+strength function   49   36   -52.74023     0.00146573 0.0000947
+strength function   49   37   -52.26212     0.00071439 0.0000461
+strength function   49   38   -51.79760     0.00033896 0.0000219
+strength function   49   39   -51.34489     0.00017966 0.0000116
+strength function   49   40   -50.92419     0.00009453 0.0000061
+strength function   49   41   -50.52801     0.00006566 0.0000042
+strength function   49   42   -50.22499     0.00003175 0.0000021
+strength function   49   43   -49.88516     0.00001051 0.0000007
+strength function   49   44   -49.57337     0.00000640 0.0000004
+strength function   49   45   -49.35405     0.00000295 0.0000002
+strength function   49   46   -49.13569     0.00000035 0.0000000
+strength function   49   47   -48.94138     0.00000034 0.0000000
+strength function   49   48   -48.82629     0.00000002 0.0000000
+strength function   49   49   -48.67000     0.00000000 0.0000000
+H  lanczos    49   49     -73.631195     -70.083734     -69.391584     -69.019145     -68.567328     -67.959465     -67.835182     -67.482538     -67.322775     -66.986703
+          JJ  lanczos     1    1       2.000005
+          JJ  lanczos     2    2       2.000004
+          JJ  lanczos     3    3       2.000004
+          JJ  lanczos     4    4       2.000003
+          JJ  lanczos     5    5       2.000002
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000000
+          JJ  lanczos     8    8       2.000000
+          JJ converged   2.000000  0.119086E-06
+strength function   50    1   -73.63119    15.29290621 0.9877036
+strength function   50    2   -70.08373     0.00005136 0.0000033
+strength function   50    3   -69.39158     0.01805357 0.0011660
+strength function   50    4   -69.01914     0.01448938 0.0009358
+strength function   50    5   -68.56733     0.00000619 0.0000004
+strength function   50    6   -67.95967     0.00124423 0.0000804
+strength function   50    7   -67.83560     0.00465353 0.0003006
+strength function   50    8   -67.52435     0.00087554 0.0000565
+strength function   50    9   -67.35149     0.00577519 0.0003730
+strength function   50   10   -67.04696     0.00449994 0.0002906
+strength function   50   11   -66.73298     0.00863308 0.0005576
+strength function   50   12   -66.40621     0.00989566 0.0006391
+strength function   50   13   -65.97067     0.01176790 0.0007600
+strength function   50   14   -65.58532     0.02817615 0.0018198
+strength function   50   15   -65.27395     0.02049065 0.0013234
+strength function   50   16   -64.69786     0.00873910 0.0005644
+strength function   50   17   -64.26471     0.01086455 0.0007017
+strength function   50   18   -63.66932     0.00667330 0.0004310
+strength function   50   19   -63.18160     0.00499709 0.0003227
+strength function   50   20   -62.60399     0.00586277 0.0003787
+strength function   50   21   -62.12807     0.00152997 0.0000988
+strength function   50   22   -61.37200     0.00091260 0.0000589
+strength function   50   23   -60.68900     0.00043839 0.0000283
+strength function   50   24   -60.00975     0.00072992 0.0000471
+strength function   50   25   -59.35644     0.00110194 0.0000712
+strength function   50   26   -58.75877     0.00229107 0.0001480
+strength function   50   27   -58.18432     0.00157994 0.0001020
+strength function   50   28   -57.55161     0.00143373 0.0000926
+strength function   50   29   -56.94327     0.00131614 0.0000850
+strength function   50   30   -56.31352     0.00111784 0.0000722
+strength function   50   31   -55.72857     0.00084651 0.0000547
+strength function   50   32   -55.07198     0.00091284 0.0000590
+strength function   50   33   -54.49424     0.00164682 0.0001064
+strength function   50   34   -53.98326     0.00188463 0.0001217
+strength function   50   35   -53.47690     0.00240836 0.0001555
+strength function   50   36   -53.02985     0.00222990 0.0001440
+strength function   50   37   -52.57896     0.00109163 0.0000705
+strength function   50   38   -52.12470     0.00055739 0.0000360
+strength function   50   39   -51.67606     0.00027188 0.0000176
+strength function   50   40   -51.24746     0.00015208 0.0000098
+strength function   50   41   -50.83858     0.00008238 0.0000053
+strength function   50   42   -50.46376     0.00006231 0.0000040
+strength function   50   43   -50.16039     0.00002392 0.0000015
+strength function   50   44   -49.83836     0.00000888 0.0000006
+strength function   50   45   -49.54788     0.00000608 0.0000004
+strength function   50   46   -49.33575     0.00000255 0.0000002
+strength function   50   47   -49.11284     0.00000029 0.0000000
+strength function   50   48   -48.93845     0.00000033 0.0000000
+strength function   50   49   -48.82255     0.00000002 0.0000000
+strength function   50   50   -48.59434     0.00000000 0.0000000
+H  lanczos    50   50     -73.631195     -70.083734     -69.391584     -69.019145     -68.567329     -67.959667     -67.835595     -67.524352     -67.351485     -67.046962
+          JJ  lanczos     1    1       2.000002
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ converged   2.000000  0.177185E-06
+strength function   51    1   -73.63119    15.29290621 0.9877036
+strength function   51    2   -70.08373     0.00005136 0.0000033
+strength function   51    3   -69.39158     0.01805357 0.0011660
+strength function   51    4   -69.01914     0.01448938 0.0009358
+strength function   51    5   -68.56733     0.00000619 0.0000004
+strength function   51    6   -67.95982     0.00123808 0.0000800
+strength function   51    7   -67.83598     0.00464565 0.0003000
+strength function   51    8   -67.57202     0.00046760 0.0000302
+strength function   51    9   -67.37145     0.00566904 0.0003661
+strength function   51   10   -67.10146     0.00397410 0.0002567
+strength function   51   11   -66.78934     0.00783990 0.0005063
+strength function   51   12   -66.46855     0.01016355 0.0006564
+strength function   51   13   -66.06134     0.00981883 0.0006342
+strength function   51   14   -65.66256     0.02406094 0.0015540
+strength function   51   15   -65.34154     0.02666006 0.0017219
+strength function   51   16   -64.80494     0.00798679 0.0005158
+strength function   51   17   -64.33949     0.01183620 0.0007644
+strength function   51   18   -63.80157     0.00594091 0.0003837
+strength function   51   19   -63.33059     0.00586584 0.0003788
+strength function   51   20   -62.73811     0.00518187 0.0003347
+strength function   51   21   -62.33214     0.00309303 0.0001998
+strength function   51   22   -61.57967     0.00081360 0.0000525
+strength function   51   23   -61.04472     0.00057238 0.0000370
+strength function   51   24   -60.27505     0.00058975 0.0000381
+strength function   51   25   -59.64077     0.00088464 0.0000571
+strength function   51   26   -58.99416     0.00172294 0.0001113
+strength function   51   27   -58.49184     0.00198353 0.0001281
+strength function   51   28   -57.86552     0.00142038 0.0000917
+strength function   51   29   -57.26439     0.00136203 0.0000880
+strength function   51   30   -56.67923     0.00114229 0.0000738
+strength function   51   31   -56.08107     0.00105771 0.0000683
+strength function   51   32   -55.46410     0.00075629 0.0000488
+strength function   51   33   -54.84807     0.00108754 0.0000702
+strength function   51   34   -54.32373     0.00180626 0.0001167
+strength function   51   35   -53.80278     0.00198337 0.0001281
+strength function   51   36   -53.32935     0.00245807 0.0001588
+strength function   51   37   -52.89862     0.00187178 0.0001209
+strength function   51   38   -52.43466     0.00088228 0.0000570
+strength function   51   39   -51.98899     0.00044041 0.0000284
+strength function   51   40   -51.55076     0.00022206 0.0000143
+strength function   51   41   -51.14552     0.00012557 0.0000081
+strength function   51   42   -50.75307     0.00007223 0.0000047
+strength function   51   43   -50.40772     0.00005695 0.0000037
+strength function   51   44   -50.09616     0.00001860 0.0000012
+strength function   51   45   -49.79026     0.00000752 0.0000005
+strength function   51   46   -49.52483     0.00000568 0.0000004
+strength function   51   47   -49.32068     0.00000222 0.0000001
+strength function   51   48   -49.09608     0.00000025 0.0000000
+strength function   51   49   -48.93659     0.00000032 0.0000000
+strength function   51   50   -48.82084     0.00000002 0.0000000
+strength function   51   51   -48.54441     0.00000000 0.0000000
+H  lanczos    51   51     -73.631195     -70.083734     -69.391584     -69.019145     -68.567329     -67.959823     -67.835980     -67.572016     -67.371447     -67.101455
+          JJ  lanczos     1    1       2.000002
+          JJ  lanczos     2    2       2.000002
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000001
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000000
+          JJ converged   2.000000  0.308858E-06
+strength function   52    1   -73.63119    15.29290621 0.9877036
+strength function   52    2   -70.08373     0.00005136 0.0000033
+strength function   52    3   -69.39158     0.01805357 0.0011660
+strength function   52    4   -69.01914     0.01448938 0.0009358
+strength function   52    5   -68.56733     0.00000619 0.0000004
+strength function   52    6   -67.95995     0.00123309 0.0000796
+strength function   52    7   -67.83635     0.00463430 0.0002993
+strength function   52    8   -67.61705     0.00029938 0.0000193
+strength function   52    9   -67.38517     0.00538040 0.0003475
+strength function   52   10   -67.14483     0.00374295 0.0002417
+strength function   52   11   -66.83086     0.00724758 0.0004681
+strength function   52   12   -66.51367     0.01016914 0.0006568
+strength function   52   13   -66.13288     0.00891715 0.0005759
+strength function   52   14   -65.72281     0.02093812 0.0013523
+strength function   52   15   -65.38886     0.03014040 0.0019466
+strength function   52   16   -64.92589     0.00768349 0.0004962
+strength function   52   17   -64.43607     0.01135072 0.0007331
+strength function   52   18   -64.01785     0.00605311 0.0003909
+strength function   52   19   -63.50179     0.00665490 0.0004298
+strength function   52   20   -62.98137     0.00418617 0.0002704
+strength function   52   21   -62.50819     0.00524939 0.0003390
+strength function   52   22   -61.94941     0.00093057 0.0000601
+strength function   52   23   -61.29701     0.00085342 0.0000551
+strength function   52   24   -60.57941     0.00043599 0.0000282
+strength function   52   25   -59.94912     0.00072440 0.0000468
+strength function   52   26   -59.32191     0.00109007 0.0000704
+strength function   52   27   -58.75189     0.00223353 0.0001443
+strength function   52   28   -58.19661     0.00153018 0.0000988
+strength function   52   29   -57.58534     0.00138636 0.0000895
+strength function   52   30   -56.99649     0.00129193 0.0000834
+strength function   52   31   -56.39539     0.00106818 0.0000690
+strength function   52   32   -55.83953     0.00087824 0.0000567
+strength function   52   33   -55.20784     0.00079862 0.0000516
+strength function   52   34   -54.63326     0.00135628 0.0000876
+strength function   52   35   -54.14870     0.00178983 0.0001156
+strength function   52   36   -53.64110     0.00213242 0.0001377
+strength function   52   37   -53.19531     0.00237401 0.0001533
+strength function   52   38   -52.77665     0.00148600 0.0000960
+strength function   52   39   -52.31918     0.00074120 0.0000479
+strength function   52   40   -51.87713     0.00036536 0.0000236
+strength function   52   41   -51.44369     0.00019241 0.0000124
+strength function   52   42   -51.04805     0.00010583 0.0000068
+strength function   52   43   -50.66878     0.00006523 0.0000042
+strength function   52   44   -50.35501     0.00004939 0.0000032
+strength function   52   45   -50.03554     0.00001516 0.0000010
+strength function   52   46   -49.73925     0.00000652 0.0000004
+strength function   52   47   -49.50061     0.00000517 0.0000003
+strength function   52   48   -49.30615     0.00000191 0.0000001
+strength function   52   49   -49.08224     0.00000023 0.0000000
+strength function   52   50   -48.93518     0.00000031 0.0000000
+strength function   52   51   -48.81980     0.00000002 0.0000000
+strength function   52   52   -48.51327     0.00000000 0.0000000
+H  lanczos    52   52     -73.631195     -70.083734     -69.391584     -69.019145     -68.567329     -67.959945     -67.836349     -67.617052     -67.385174     -67.144828
+          JJ  lanczos     1    1       2.000003
+          JJ  lanczos     2    2       2.000003
+          JJ  lanczos     3    3       2.000002
+          JJ  lanczos     4    4       2.000002
+          JJ  lanczos     5    5       2.000002
+          JJ  lanczos     6    6       2.000001
+          JJ  lanczos     7    7       2.000001
+          JJ  lanczos     8    8       2.000001
+          JJ  lanczos     9    9       2.000000
+          JJ converged   2.000000  0.193726E-06
+strength function   53    1   -73.63119    15.29290621 0.9877036
+strength function   53    2   -70.08373     0.00005136 0.0000033
+strength function   53    3   -69.39158     0.01805357 0.0011660
+strength function   53    4   -69.01914     0.01448938 0.0009358
+strength function   53    5   -68.56733     0.00000619 0.0000004
+strength function   53    6   -67.96004     0.00122925 0.0000794
+strength function   53    7   -67.83669     0.00461989 0.0002984
+strength function   53    8   -67.65359     0.00023526 0.0000152
+strength function   53    9   -67.39503     0.00505062 0.0003262
+strength function   53   10   -67.17806     0.00366734 0.0002369
+strength function   53   11   -66.86362     0.00671768 0.0004339
+strength function   53   12   -66.55252     0.00991655 0.0006405
+strength function   53   13   -66.20016     0.00837356 0.0005408
+strength function   53   14   -65.78828     0.01740360 0.0011240
+strength function   53   15   -65.44825     0.03119020 0.0020144
+strength function   53   16   -65.10189     0.00945303 0.0006105
+strength function   53   17   -64.59324     0.00902812 0.0005831
+strength function   53   18   -64.21140     0.00916390 0.0005919
+strength function   53   19   -63.64185     0.00647920 0.0004185
+strength function   53   20   -63.17491     0.00469384 0.0003032
+strength function   53   21   -62.61957     0.00564715 0.0003647
+strength function   53   22   -62.18538     0.00173368 0.0001120
+strength function   53   23   -61.44535     0.00086012 0.0000556
+strength function   53   24   -60.88598     0.00043305 0.0000280
+strength function   53   25   -60.19141     0.00060869 0.0000393
+strength function   53   26   -59.58012     0.00088142 0.0000569
+strength function   53   27   -58.96231     0.00174163 0.0001125
+strength function   53   28   -58.47964     0.00187792 0.0001213
+strength function   53   29   -57.88072     0.00135715 0.0000877
+strength function   53   30   -57.30601     0.00130684 0.0000844
+strength function   53   31   -56.74643     0.00112845 0.0000729
+strength function   53   32   -56.16057     0.00104683 0.0000676
+strength function   53   33   -55.58781     0.00073776 0.0000476
+strength function   53   34   -54.98266     0.00092102 0.0000595
+strength function   53   35   -54.44957     0.00162600 0.0001050
+strength function   53   36   -53.96319     0.00178024 0.0001150
+strength function   53   37   -53.48640     0.00226817 0.0001465
+strength function   53   38   -53.06189     0.00216878 0.0001401
+strength function   53   39   -52.64399     0.00113492 0.0000733
+strength function   53   40   -52.21057     0.00060762 0.0000392
+strength function   53   41   -51.78148     0.00030625 0.0000198
+strength function   53   42   -51.36032     0.00017099 0.0000110
+strength function   53   43   -50.96924     0.00009322 0.0000060
+strength function   53   44   -50.59839     0.00006190 0.0000040
+strength function   53   45   -50.30759     0.00004139 0.0000027
+strength function   53   46   -49.98650     0.00001305 0.0000008
+strength function   53   47   -49.69319     0.00000601 0.0000004
+strength function   53   48   -49.47594     0.00000462 0.0000003
+strength function   53   49   -49.29198     0.00000161 0.0000001
+strength function   53   50   -49.07095     0.00000021 0.0000000
+strength function   53   51   -48.93408     0.00000031 0.0000000
+strength function   53   52   -48.81915     0.00000002 0.0000000
+strength function   53   53   -48.49587     0.00000000 0.0000000
+H  lanczos    53   53     -73.631195     -70.083734     -69.391584     -69.019145     -68.567329     -67.960035     -67.836691     -67.653591     -67.395033     -67.178060
+          JJ  lanczos     1    1       2.000002
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000000
+          JJ  lanczos     5    5       2.000000
+          JJ  lanczos     6    6       2.000000
+          JJ converged   2.000000  0.127690E-06
+strength function   54    1   -73.63119    15.29290621 0.9877036
+strength function   54    2   -70.08373     0.00005136 0.0000033
+strength function   54    3   -69.39158     0.01805357 0.0011660
+strength function   54    4   -69.01914     0.01448938 0.0009358
+strength function   54    5   -68.56733     0.00000619 0.0000004
+strength function   54    6   -67.96009     0.00122662 0.0000792
+strength function   54    7   -67.83697     0.00460482 0.0002974
+strength function   54    8   -67.67915     0.00021391 0.0000138
+strength function   54    9   -67.40218     0.00474867 0.0003067
+strength function   54   10   -67.20277     0.00365757 0.0002362
+strength function   54   11   -66.89098     0.00620456 0.0004007
+strength function   54   12   -66.58969     0.00941473 0.0006081
+strength function   54   13   -66.26729     0.00806010 0.0005206
+strength function   54   14   -65.86698     0.01353430 0.0008741
+strength function   54   15   -65.53028     0.02806005 0.0018123
+strength function   54   16   -65.24469     0.01634116 0.0010554
+strength function   54   17   -64.71443     0.00797648 0.0005152
+strength function   54   18   -64.29611     0.01093914 0.0007065
+strength function   54   19   -63.75228     0.00583403 0.0003768
+strength function   54   20   -63.30800     0.00540477 0.0003491
+strength function   54   21   -62.74841     0.00480120 0.0003101
+strength function   54   22   -62.36697     0.00331161 0.0002139
+strength function   54   23   -61.70982     0.00069364 0.0000448
+strength function   54   24   -61.19436     0.00070452 0.0000455
+strength function   54   25   -60.47023     0.00045216 0.0000292
+strength function   54   26   -59.88076     0.00071673 0.0000463
+strength function   54   27   -59.28150     0.00108299 0.0000699
+strength function   54   28   -58.74121     0.00217630 0.0001406
+strength function   54   29   -58.20312     0.00147838 0.0000955
+strength function   54   30   -57.61265     0.00134017 0.0000866
+strength function   54   31   -57.04346     0.00125972 0.0000814
+strength function   54   32   -56.47306     0.00102045 0.0000659
+strength function   54   33   -55.93632     0.00090968 0.0000588
+strength function   54   34   -55.33815     0.00071953 0.0000465
+strength function   54   35   -54.77332     0.00110436 0.0000713
+strength function   54   36   -54.28940     0.00172676 0.0001115
+strength function   54   37   -53.79501     0.00188185 0.0001215
+strength function   54   38   -53.34588     0.00233043 0.0001505
+strength function   54   39   -52.93535     0.00187392 0.0001210
+strength function   54   40   -52.50402     0.00090299 0.0000583
+strength function   54   41   -52.08970     0.00048062 0.0000310
+strength function   54   42   -51.68049     0.00025030 0.0000162
+strength function   54   43   -51.28310     0.00014902 0.0000096
+strength function   54   44   -50.90174     0.00008324 0.0000054
+strength function   54   45   -50.54159     0.00006005 0.0000039
+strength function   54   46   -50.26435     0.00003413 0.0000022
+strength function   54   47   -49.94851     0.00001158 0.0000007
+strength function   54   48   -49.65714     0.00000583 0.0000004
+strength function   54   49   -49.45285     0.00000412 0.0000003
+strength function   54   50   -49.27849     0.00000135 0.0000001
+strength function   54   51   -49.06200     0.00000019 0.0000000
+strength function   54   52   -48.93325     0.00000030 0.0000000
+strength function   54   53   -48.81873     0.00000002 0.0000000
+strength function   54   54   -48.48684     0.00000000 0.0000000
+H  lanczos    54   54     -73.631195     -70.083734     -69.391584     -69.019145     -68.567329     -67.960095     -67.836972     -67.679146     -67.402181     -67.202771
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ  lanczos     4    4       2.000001
+          JJ  lanczos     5    5       2.000000
+          JJ  lanczos     6    6       2.000000
+          JJ  lanczos     7    7       2.000000
+          JJ converged   2.000000  0.173011E-06
+strength function   55    1   -73.63119    15.29290621 0.9877036
+strength function   55    2   -70.08373     0.00005136 0.0000033
+strength function   55    3   -69.39158     0.01805357 0.0011660
+strength function   55    4   -69.01914     0.01448938 0.0009358
+strength function   55    5   -68.56733     0.00000619 0.0000004
+strength function   55    6   -67.96014     0.00122462 0.0000791
+strength function   55    7   -67.83723     0.00458817 0.0002963
+strength function   55    8   -67.69930     0.00020813 0.0000134
+strength function   55    9   -67.40879     0.00442444 0.0002858
+strength function   55   10   -67.22596     0.00367159 0.0002371
+strength function   55   11   -66.92189     0.00554651 0.0003582
+strength function   55   12   -66.63782     0.00851695 0.0005501
+strength function   55   13   -66.34728     0.00807605 0.0005216
+strength function   55   14   -65.96734     0.01024878 0.0006619
+strength function   55   15   -65.62179     0.02398997 0.0015494
+strength function   55   16   -65.32752     0.02407240 0.0015547
+strength function   55   17   -64.82191     0.00733440 0.0004737
+strength function   55   18   -64.37641     0.01127572 0.0007283
+strength function   55   19   -63.94122     0.00509893 0.0003293
+strength function   55   20   -63.48448     0.00617192 0.0003986
+strength function   55   21   -63.00179     0.00386282 0.0002495
+strength function   55   22   -62.53787     0.00529841 0.0003422
+strength function   55   23   -62.05216     0.00109507 0.0000707
+strength function   55   24   -61.37382     0.00085704 0.0000554
+strength function   55   25   -60.77421     0.00038745 0.0000250
+strength function   55   26   -60.13351     0.00061591 0.0000398
+strength function   55   27   -59.54023     0.00087522 0.0000565
+strength function   55   28   -58.94478     0.00173440 0.0001120
+strength function   55   29   -58.47799     0.00180555 0.0001166
+strength function   55   30   -57.90312     0.00130362 0.0000842
+strength function   55   31   -57.35046     0.00126245 0.0000815
+strength function   55   32   -56.80937     0.00112617 0.0000727
+strength function   55   33   -56.23601     0.00102219 0.0000660
+strength function   55   34   -55.69906     0.00074778 0.0000483
+strength function   55   35   -55.10692     0.00080338 0.0000519
+strength function   55   36   -54.57371     0.00137873 0.0000890
+strength function   55   37   -54.11630     0.00168740 0.0001090
+strength function   55   38   -53.63770     0.00202566 0.0001308
+strength function   55   39   -53.21326     0.00227312 0.0001468
+strength function   55   40   -52.81426     0.00151841 0.0000981
+strength function   55   41   -52.37733     0.00076357 0.0000493
+strength function   55   42   -51.96208     0.00038978 0.0000252
+strength function   55   43   -51.56084     0.00020431 0.0000132
+strength function   55   44   -51.19038     0.00012322 0.0000080
+strength function   55   45   -50.82741     0.00007272 0.0000047
+strength function   55   46   -50.48660     0.00005772 0.0000037
+strength function   55   47   -50.21682     0.00002706 0.0000017
+strength function   55   48   -49.91332     0.00001024 0.0000007
+strength function   55   49   -49.62700     0.00000577 0.0000004
+strength function   55   50   -49.43027     0.00000368 0.0000002
+strength function   55   51   -49.26436     0.00000111 0.0000001
+strength function   55   52   -49.05415     0.00000018 0.0000000
+strength function   55   53   -48.93256     0.00000030 0.0000000
+strength function   55   54   -48.81844     0.00000002 0.0000000
+strength function   55   55   -48.48182     0.00000000 0.0000000
+H  lanczos    55   55     -73.631195     -70.083734     -69.391584     -69.019145     -68.567329     -67.960139     -67.837226     -67.699300     -67.408795     -67.225958
+          JJ  lanczos     1    1       2.000001
+          JJ  lanczos     2    2       2.000001
+          JJ  lanczos     3    3       2.000001
+          JJ converged   2.000001  0.500073E-06
+strength function   56    1   -73.63119    15.29290621 0.9877036
+strength function   56    2   -70.08373     0.00005136 0.0000033
+strength function   56    3   -69.39158     0.01805357 0.0011660
+strength function   56    4   -69.01914     0.01448938 0.0009358
+strength function   56    5   -68.56733     0.00000619 0.0000004
+strength function   56    6   -67.96017     0.00122297 0.0000790
+strength function   56    7   -67.83748     0.00456814 0.0002950
+strength function   56    8   -67.71705     0.00021123 0.0000136
+strength function   56    9   -67.41652     0.00399964 0.0002583
+strength function   56   10   -67.25266     0.00371074 0.0002397
+strength function   56   11   -66.96611     0.00459220 0.0002966
+strength function   56   12   -66.70614     0.00738662 0.0004771
+strength function   56   13   -66.43089     0.00870163 0.0005620
+strength function   56   14   -66.06527     0.00869250 0.0005614
+strength function   56   15   -65.69610     0.02091763 0.0013510
+strength function   56   16   -65.38248     0.02855430 0.0018442
+strength function   56   17   -64.95739     0.00696080 0.0004496
+strength function   56   18   -64.50737     0.00941340 0.0006080
+strength function   56   19   -64.15929     0.00742848 0.0004798
+strength function   56   20   -63.62535     0.00627190 0.0004051
+strength function   56   21   -63.17644     0.00449614 0.0002904
+strength function   56   22   -62.63707     0.00543035 0.0003507
+strength function   56   23   -62.23506     0.00196951 0.0001272
+strength function   56   24   -61.53426     0.00075177 0.0000486
+strength function   56   25   -61.06177     0.00051483 0.0000333
+strength function   56   26   -60.37071     0.00047859 0.0000309
+strength function   56   27   -59.80983     0.00071072 0.0000459
+strength function   56   28   -59.23747     0.00108280 0.0000699
+strength function   56   29   -58.72740     0.00211859 0.0001368
+strength function   56   30   -58.20427     0.00142704 0.0000922
+strength function   56   31   -57.63311     0.00129703 0.0000838
+strength function   56   32   -57.08293     0.00122303 0.0000790
+strength function   56   33   -56.54124     0.00098341 0.0000635
+strength function   56   34   -56.01636     0.00092942 0.0000600
+strength function   56   35   -55.45291     0.00067665 0.0000437
+strength function   56   36   -54.89615     0.00093953 0.0000607
+strength function   56   37   -54.40311     0.00160594 0.0001037
+strength function   56   38   -53.93603     0.00169984 0.0001098
+strength function   56   39   -53.48518     0.00215912 0.0001394
+strength function   56   40   -53.08038     0.00209523 0.0001353
+strength function   56   41   -52.68604     0.00116155 0.0000750
+strength function   56   42   -52.26665     0.00063938 0.0000413
+strength function   56   43   -51.85287     0.00032934 0.0000213
+strength function   56   44   -51.44828     0.00017963 0.0000116
+strength function   56   45   -51.08394     0.00010205 0.0000066
+strength function   56   46   -50.73663     0.00006291 0.0000041
+strength function   56   47   -50.42533     0.00005333 0.0000034
+strength function   56   48   -50.15495     0.00002014 0.0000013
+strength function   56   49   -49.87225     0.00000870 0.0000006
+strength function   56   50   -49.59786     0.00000570 0.0000004
+strength function   56   51   -49.40584     0.00000325 0.0000002
+strength function   56   52   -49.24706     0.00000086 0.0000001
+strength function   56   53   -49.04612     0.00000017 0.0000000
+strength function   56   54   -48.93188     0.00000029 0.0000000
+strength function   56   55   -48.81820     0.00000002 0.0000000
+strength function   56   56   -48.47877     0.00000000 0.0000000
+H  lanczos    56   56     -73.631195     -70.083734     -69.391584     -69.019145     -68.567330     -67.960174     -67.837483     -67.717049     -67.416523     -67.252665
+          JJ  lanczos     1    1       2.000005
+          JJ  lanczos     2    2       2.000003
+          JJ  lanczos     3    3       2.000003
+          JJ  lanczos     4    4       2.000003
+          JJ  lanczos     5    5       2.000002
+          JJ  lanczos     6    2       2.000002
+          JJ  lanczos     7    3       2.000002
+          JJ  lanczos     8    4       2.000001
+          JJ  lanczos     9    5       2.000001
+          JJ  lanczos    10    2       2.000001
+          JJ  lanczos    11    3       2.000001
+          JJ  lanczos    12    4       2.000001
+          JJ  lanczos    13    5       2.000001
+          JJ converged   2.000001  0.578581E-06
+strength function   57    1   -73.63119    15.29290621 0.9877036
+strength function   57    2   -70.08373     0.00005136 0.0000033
+strength function   57    3   -69.39158     0.01805357 0.0011660
+strength function   57    4   -69.01914     0.01448938 0.0009358
+strength function   57    5   -68.56733     0.00000619 0.0000004
+strength function   57    6   -67.96020     0.00122159 0.0000789
+strength function   57    7   -67.83775     0.00454359 0.0002935
+strength function   57    8   -67.73297     0.00022192 0.0000143
+strength function   57    9   -67.42701     0.00338214 0.0002184
+strength function   57   10   -67.28492     0.00383021 0.0002474
+strength function   57   11   -67.02499     0.00365080 0.0002358
+strength function   57   12   -66.77311     0.00685442 0.0004427
+strength function   57   13   -66.48972     0.00928584 0.0005997
+strength function   57   14   -66.13678     0.00810359 0.0005234
+strength function   57   15   -65.75463     0.01805166 0.0011659
+strength function   57   16   -65.43407     0.02972472 0.0019198
+strength function   57   17   -65.10790     0.00857602 0.0005539
+strength function   57   18   -64.63796     0.00799279 0.0005162
+strength function   57   19   -64.26127     0.00991541 0.0006404
+strength function   57   20   -63.72373     0.00575295 0.0003716
+strength function   57   21   -63.29764     0.00508943 0.0003287
+strength function   57   22   -62.76939     0.00435231 0.0002811
+strength function   57   23   -62.40886     0.00362409 0.0002341
+strength function   57   24   -61.85185     0.00067315 0.0000435
+strength function   57   25   -61.29771     0.00079291 0.0000512
+strength function   57   26   -60.66426     0.00037054 0.0000239
+strength function   57   27   -60.07383     0.00061839 0.0000399
+strength function   57   28   -59.49925     0.00087097 0.0000563
+strength function   57   29   -58.92518     0.00173731 0.0001122
+strength function   57   30   -58.47234     0.00173024 0.0001117
+strength function   57   31   -57.91998     0.00125269 0.0000809
+strength function   57   32   -57.38767     0.00122236 0.0000789
+strength function   57   33   -56.86200     0.00112140 0.0000724
+strength function   57   34   -56.30521     0.00098493 0.0000636
+strength function   57   35   -55.79643     0.00077032 0.0000498
+strength function   57   36   -55.22451     0.00071412 0.0000461
+strength function   57   37   -54.70001     0.00113653 0.0000734
+strength function   57   38   -54.25003     0.00164882 0.0001065
+strength function   57   39   -53.77886     0.00180638 0.0001167
+strength function   57   40   -53.35127     0.00222463 0.0001437
+strength function   57   41   -52.95833     0.00184383 0.0001191
+strength function   57   42   -52.55399     0.00091250 0.0000589
+strength function   57   43   -52.15906     0.00051560 0.0000333
+strength function   57   44   -51.76150     0.00027727 0.0000179
+strength function   57   45   -51.36579     0.00016259 0.0000105
+strength function   57   46   -50.99822     0.00009077 0.0000059
+strength function   57   47   -50.65238     0.00005852 0.0000038
+strength function   57   48   -50.36617     0.00004692 0.0000030
+strength function   57   49   -50.08413     0.00001536 0.0000010
+strength function   57   50   -49.82116     0.00000707 0.0000005
+strength function   57   51   -49.56800     0.00000553 0.0000004
+strength function   57   52   -49.37926     0.00000285 0.0000002
+strength function   57   53   -49.22399     0.00000062 0.0000000
+strength function   57   54   -49.03691     0.00000016 0.0000000
+strength function   57   55   -48.93115     0.00000029 0.0000000
+strength function   57   56   -48.81799     0.00000002 0.0000000
+strength function   57   57   -48.47684     0.00000000 0.0000000
+H  lanczos    57   57     -73.631195     -70.083734     -69.391584     -69.019145     -68.567330     -67.960202     -67.837747     -67.732973     -67.427010     -67.284920
+          JJ  lanczos     1    1       2.000004
+          JJ  lanczos     2    2       2.000003
+          JJ  lanczos     3    3       2.000003
+          JJ  lanczos     4    4       2.000003
+          JJ  lanczos     5    2       2.000002
+          JJ  lanczos     6    3       2.000002
+          JJ  lanczos     7    4       2.000002
+          JJ  lanczos     8    2       2.000001
+          JJ  lanczos     9    3       2.000001
+          JJ  lanczos    10    4       2.000001
+          JJ converged   2.000001  0.970457E-06
+strength function   58    1   -73.63119    15.29290621 0.9877036
+strength function   58    2   -70.08373     0.00005136 0.0000033
+strength function   58    3   -69.39158     0.01805357 0.0011660
+strength function   58    4   -69.01914     0.01448938 0.0009358
+strength function   58    5   -68.56733     0.00000619 0.0000004
+strength function   58    6   -67.96022     0.00122047 0.0000788
+strength function   58    7   -67.83802     0.00451343 0.0002915
+strength function   58    8   -67.74718     0.00024025 0.0000155
+strength function   58    9   -67.44265     0.00250409 0.0001617
+strength function   58   10   -67.31964     0.00415240 0.0002682
+strength function   58   11   -67.08152     0.00322821 0.0002085
+strength function   58   12   -66.81791     0.00665100 0.0004296
+strength function   58   13   -66.52761     0.00940531 0.0006074
+strength function   58   14   -66.19239     0.00772144 0.0004987
+strength function   58   15   -65.81330     0.01487490 0.0009607
+strength function   58   16   -65.49962     0.02736297 0.0017673
+strength function   58   17   -65.23172     0.01406750 0.0009086
+strength function   58   18   -64.73872     0.00733909 0.0004740
+strength function   58   19   -64.33013     0.01085703 0.0007012
+strength function   58   20   -63.86996     0.00473201 0.0003056
+strength function   58   21   -63.45994     0.00566994 0.0003662
+strength function   58   22   -63.00968     0.00358083 0.0002313
+strength function   58   23   -62.55833     0.00525382 0.0003393
+strength function   58   24   -62.11682     0.00126042 0.0000814
+strength function   58   25   -61.43882     0.00080815 0.0000522
+strength function   58   26   -60.93811     0.00040550 0.0000262
+strength function   58   27   -60.29228     0.00050288 0.0000325
+strength function   58   28   -59.74920     0.00070665 0.0000456
+strength function   58   29   -59.20046     0.00107970 0.0000697
+strength function   58   30   -58.71735     0.00205792 0.0001329
+strength function   58   31   -58.20984     0.00138221 0.0000893
+strength function   58   32   -57.65702     0.00125421 0.0000810
+strength function   58   33   -57.12662     0.00118158 0.0000763
+strength function   58   34   -56.61312     0.00095836 0.0000619
+strength function   58   35   -56.09592     0.00093839 0.0000606
+strength function   58   36   -55.56809     0.00066056 0.0000427
+strength function   58   37   -55.01909     0.00081276 0.0000525
+strength function   58   38   -54.52228     0.00139199 0.0000899
+strength function   58   39   -54.08695     0.00159398 0.0001029
+strength function   58   40   -53.63497     0.00192717 0.0001245
+strength function   58   41   -53.23008     0.00217857 0.0001407
+strength function   58   42   -52.84834     0.00154226 0.0000996
+strength function   58   43   -52.43430     0.00077530 0.0000501
+strength function   58   44   -52.04767     0.00041529 0.0000268
+strength function   58   45   -51.67047     0.00022807 0.0000147
+strength function   58   46   -51.29815     0.00014412 0.0000093
+strength function   58   47   -50.93620     0.00008274 0.0000053
+strength function   58   48   -50.59262     0.00005724 0.0000037
+strength function   58   49   -50.32103     0.00004065 0.0000026
+strength function   58   50   -50.02783     0.00001317 0.0000009
+strength function   58   51   -49.76958     0.00000597 0.0000004
+strength function   58   52   -49.54009     0.00000523 0.0000003
+strength function   58   53   -49.35456     0.00000249 0.0000002
+strength function   58   54   -49.19575     0.00000042 0.0000000
+strength function   58   55   -49.02608     0.00000015 0.0000000
+strength function   58   56   -48.93032     0.00000028 0.0000000
+strength function   58   57   -48.81780     0.00000002 0.0000000
+strength function   58   58   -48.47567     0.00000000 0.0000000
+H  lanczos    58   58     -73.631195     -70.083734     -69.391584     -69.019145     -68.567330     -67.960224     -67.838022     -67.747179     -67.442647     -67.319644
+          JJ  lanczos     1    1       2.000008
+          JJ  lanczos     2    2       2.000007
+          JJ  lanczos     3    3       2.000006
+          JJ  lanczos     4    2       2.000005
+          JJ  lanczos     5    3       2.000004
+          JJ  lanczos     6    2       2.000004
+          JJ  lanczos     7    3       2.000004
+          JJ  lanczos     8    2       2.000003
+          JJ  lanczos     9    3       2.000003
+          JJ  lanczos    10    2       2.000003
+          JJ  lanczos    11    3       2.000003
+          JJ  lanczos    12    2       2.000003
+          JJ  lanczos    13    3       2.000002
+          JJ  lanczos    14    2       2.000002
+          JJ  lanczos    15    3       2.000002
+          JJ  lanczos    16    2       2.000002
+          JJ  lanczos    17    3       2.000002
+          JJ  lanczos    18    2       2.000002
+          JJ  lanczos    19    3       2.000002
+          JJ  lanczos    20    2       2.000002
+          JJ converged   2.000001  0.146303E-05
+strength function   59    1   -73.63119    15.29290621 0.9877036
+strength function   59    2   -70.08373     0.00005136 0.0000033
+strength function   59    3   -69.39158     0.01805357 0.0011660
+strength function   59    4   -69.01914     0.01448938 0.0009358
+strength function   59    5   -68.56733     0.00000619 0.0000004
+strength function   59    6   -67.96024     0.00121952 0.0000788
+strength function   59    7   -67.83832     0.00447446 0.0002890
+strength function   59    8   -67.76025     0.00026836 0.0000173
+strength function   59    9   -67.46656     0.00150374 0.0000971
+strength function   59   10   -67.34990     0.00463795 0.0002995
+strength function   59   11   -67.12487     0.00316180 0.0002042
+strength function   59   12   -66.84841     0.00639898 0.0004133
+strength function   59   13   -66.55917     0.00916765 0.0005921
+strength function   59   14   -66.24930     0.00731863 0.0004727
+strength function   59   15   -65.89009     0.01125999 0.0007272
+strength function   59   16   -65.58524     0.02333440 0.0015071
+strength function   59   17   -65.31702     0.02174899 0.0014047
+strength function   59   18   -64.84605     0.00665415 0.0004298
+strength function   59   19   -64.42935     0.00993395 0.0006416
+strength function   59   20   -64.09250     0.00562443 0.0003633
+strength function   59   21   -63.60814     0.00603303 0.0003896
+strength function   59   22   -63.17697     0.00430817 0.0002782
+strength function   59   23   -62.65407     0.00517872 0.0003345
+strength function   59   24   -62.28049     0.00221242 0.0001429
+strength function   59   25   -61.65413     0.00060998 0.0000394
+strength function   59   26   -61.20658     0.00065198 0.0000421
+strength function   59   27   -60.56707     0.00037045 0.0000239
+strength function   59   28   -60.01971     0.00061254 0.0000396
+strength function   59   29   -59.46556     0.00086248 0.0000557
+strength function   59   30   -58.91151     0.00172669 0.0001115
+strength function   59   31   -58.47183     0.00166883 0.0001078
+strength function   59   32   -57.94062     0.00120708 0.0000780
+strength function   59   33   -57.42580     0.00118961 0.0000768
+strength function   59   34   -56.91252     0.00111627 0.0000721
+strength function   59   35   -56.37543     0.00094195 0.0000608
+strength function   59   36   -55.88750     0.00079988 0.0000517
+strength function   59   37   -55.34147     0.00065005 0.0000420
+strength function   59   38   -54.82575     0.00095216 0.0000615
+strength function   59   39   -54.36767     0.00156453 0.0001010
+strength function   59   40   -53.91993     0.00162110 0.0001047
+strength function   59   41   -53.49236     0.00204605 0.0001321
+strength function   59   42   -53.10623     0.00202860 0.0001310
+strength function   59   43   -52.73332     0.00120991 0.0000781
+strength function   59   44   -52.32765     0.00066960 0.0000432
+strength function   59   45   -51.93731     0.00034972 0.0000226
+strength function   59   46   -51.56687     0.00018840 0.0000122
+strength function   59   47   -51.22378     0.00012140 0.0000078
+strength function   59   48   -50.87925     0.00007414 0.0000048
+strength function   59   49   -50.54621     0.00005603 0.0000036
+strength function   59   50   -50.28518     0.00003503 0.0000023
+strength function   59   51   -49.98916     0.00001198 0.0000008
+strength function   59   52   -49.72787     0.00000548 0.0000004
+strength function   59   53   -49.51657     0.00000489 0.0000003
+strength function   59   54   -49.33514     0.00000220 0.0000001
+strength function   59   55   -49.16711     0.00000030 0.0000000
+strength function   59   56   -49.01366     0.00000014 0.0000000
+strength function   59   57   -48.92934     0.00000027 0.0000000
+strength function   59   58   -48.81764     0.00000002 0.0000000
+strength function   59   59   -48.47497     0.00000000 0.0000000
+H  lanczos    59   59     -73.631195     -70.083734     -69.391584     -69.019145     -68.567330     -67.960242     -67.838325     -67.760250     -67.466556     -67.349900
+
+***********************************************************
+*****    H NOT converged in Lanczos method  *****
+*****      1   60                        *****
+************************************************************
+
+time restart     0.010
+lanczos eigenvalues     1  -73.631195
+lanczos eigenvalues     2  -70.083734
+lanczos eigenvalues     3  -69.391584
+lanczos eigenvalues     4  -69.019145
+lanczos eigenvalues     5  -68.567330
+lanczos eigenvalues     6  -67.960242
+lanczos eigenvalues     7  -67.838325
+lanczos eigenvalues     8  -67.760250
+lanczos eigenvalues     9  -67.466556
+lanczos eigenvalues    10  -67.349900
+
+total time it took was:   107.151 sec.      0.030 hours
+
+
+    summary of time, total =     0:01:47
+
+                       time,    ncall, time/ncall,   ratio 
+          total     107.151         1   107.15091   1.0000
+    pre-process       0.150         1     0.15026   0.0014
+        operate     106.089       361     0.29388   0.9901
+     re-orthog.       0.639       360     0.00177   0.0060
+  thick-restart       0.047        78     0.00060   0.0004
+   diag tri-mat       0.020       419     0.00005   0.0002
+           misc       0.206                         0.0019
+
+           tmp        0.835         1     0.83481   0.0078
+
+
+ maximum num of allocated lanczos vec.          63
+ present num of allocated lanczos vec.          10
+
+
+    summary of time, total =     0:01:47
+
+                       time,    ncall, time/ncall,   ratio 
+          total     107.151         2    53.57554   1.0000
+    pre-process       0.150         1     0.15026   0.0014
+        operate     106.089       361     0.29388   0.9901
+     re-orthog.       0.639       360     0.00177   0.0060
+  thick-restart       0.047        78     0.00060   0.0004
+   diag tri-mat       0.020       419     0.00005   0.0002
+           misc       0.206                         0.0019
+
+           tmp        0.835         1     0.83481   0.0078
+

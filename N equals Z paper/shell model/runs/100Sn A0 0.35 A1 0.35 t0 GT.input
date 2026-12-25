@@ -1,0 +1,20 @@
+&input
+  beta_cm = 0.0
+  eff_charge = 1.5, 0.5
+  gl = 1.0, 0.0
+  gs = 5.585, -3.826
+  hw_type = 2
+  max_lanc_vec = 60
+  maxiter = 1
+  mode_lv_hdd = 0
+  n_block = 0
+  n_restart_vec = 15
+  is_double_j = .true.
+  mtot = 2
+  n_eigen = 10
+  fn_int = "SDI A0 0.35 A1 0.35.snt"
+  fn_ptn = "100Sn A0 0.35 A1 0.35 t0 daughter.ptn"
+  fn_ptn_init = "100Sn A0 0.35 A1 0.35 t0 parent.ptn"
+  fn_load_wave = "100Sn A0 0.35 A1 0.35 t0 parent.wav"
+  op_type_init = "GT"
+&end

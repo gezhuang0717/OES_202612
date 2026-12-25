@@ -36,7 +36,7 @@
 | [Savory et al. 2009, PRL 102, 132501](https://doi.org/10.1103/PhysRevLett.102.132501) | ⁷⁰Br 的彭宁阱质量，由 9⁺ 同质异能态测得 | 与此有关的段落 |
 | [Huang et al. 2023, PRC 108, 034301](https://doi.org/10.1103/PhysRevC.108.034301) | 由库仑能得到的 ⁷⁰Br 质量，A = 70 处的负曲率 | 与此有关的段落 |
 | [Park et al. 2018, PRC 97, 051301](https://doi.org/10.1103/PhysRevC.97.051301) | ⁹¹Pd、⁹⁵Cd、⁹⁹Sn 的衰变能 | 与此有关的段落 |
-| [Hou et al. 2026, arXiv:2602.23776](https://arxiv.org/abs/2602.23776) | ⁹⁶Cd 的另一质量值 | 摘要和与此有关的段落 |
+| [Hou 等，PRC，2026 年 11 月 19 日接收](https://doi.org/10.1103/7pdn-qq9q) | ⁹⁶Cd 的另一质量值 | 摘要和与此有关的段落 |
 | [Hardy et al. 1977, PLB 71, 307](https://doi.org/10.1016/0370-2693%2877%2990223-4) | β 衰变中未探测到的 γ 射线 | 与此有关的段落 |
 | [Piechaczek et al. 2003, PRC 67, 051305](https://doi.org/10.1103/PhysRevC.67.051305) | 由半衰期和分支比导出的 ⁷⁴Rb 衰变能，按 AME2026 的引用 | 仅文献记录 |
 

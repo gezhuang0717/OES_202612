@@ -14,7 +14,7 @@
 ```
 git clone https://github.com/gezhuang0717/OES_202612.git
 cd OES_202612
-git checkout claude/revision-2026-12-22
+git checkout claude/nz-paper-2026-12-25   # 该分支合并到 main 后不需要这一行
 cd "N equals Z paper/code"
 pip install -r requirements.txt
 ```
@@ -25,10 +25,10 @@ pip install -r requirements.txt
 
 | 命令 | 读取 | 写出 |
 |---|---|---|
-| `python "1 analysis.py"` | AME2026、NUBASE2026、四种质量模型 | `data` 中的全部表格，`results/numbers.json` |
+| `python "1 analysis.py"` | AME2026、NUBASE2026、`inputs/mass models.csv`（14 种模型） | `data` 中的全部表格，`results/numbers.json` |
 | `python "1b beta decay.py"` | AME2026、NUBASE2026、程序 1 的结果 | `data` 中的九个表格，`results/numbers beta.json` |
 | `python "1c decay data in AME2026.py"` | `inputs/decay energies in AME2026.csv`、程序 1 和 1b 的结果 | `data` 中的四个表格，`results/numbers decay.json` |
-| `python "2 draw figures.py"` | `data`、`results` | `figures/Fig 1.pdf` 至 `Fig S6.pdf` 及 PNG |
+| `python "2 draw figures.py"` | `data`、`results` | `figures/Fig 1` 至 `Fig 11`、`Fig S1` 至 `Fig S7`，PDF 和 PNG |
 | `python "3 build manuscript.py"` | `text`、`results`、`figures` | `manuscript` 中的四份论文 |
 | `python "4 check numbers.py"` | 原始 AME2026 表 | `results/check.txt` |
 | `python "5 first look at further ideas.py"` | AME2026 | 两个表 `data/idea ...csv` |
@@ -72,7 +72,7 @@ S=2*FT/(rate(Q,32,62)*0.0735)          # 2.40；Fermi 强度为 2
 
 结果低于 2（镜像核低于 1）表示质量或半衰期有误。对到激发态的跃迁，从 Q 中减去激发能，并用半衰期除以分支比：B(GT) = KGT·分支比/(f·T½)。
 
-`value(滤波器, MODEL['WS4'])` 给出模型中的同一个量，模型名为 WS4、HFB-27、FRDM-2012 和 BSkG4。
+`value(滤波器, MODEL['WS4'])` 给出模型中的同一个量，`MODEL` 含有图中画出的六种模型：WS4、HFB-27、FRDM-2012、BSkG4、HFB-D1M 和 KTUY05；`MODEL_ALL` 含有全部 14 种。添加模型时，在 `inputs/mass models.csv` 中加一列（质量过剩，keV），并把名称加入 `masses.py` 的 `MODEL_ALL`；若要画出，再加入 `MODEL` 和程序 2 的 `MOD`。
 
 ### AME2026 采用了哪些衰变能？
 
@@ -101,7 +101,7 @@ def my_filter(z,n):return {(z+2,n):1,(z,n):-2,(z-2,n):1}
 
 ## 5. 修改图
 
-每幅图是 `2 draw figures.py` 中的一个函数：`f1` 至 `f11` 和 `s1` 至 `s6`。`python "2 draw figures.py" 5 S2` 只重画图 5 和图 S2。
+每幅图是 `2 draw figures.py` 中的一个函数：`f1` 至 `f11` 和 `s1` 至 `s7`。图 12、S8 和 S9 由 [shell model/code/3 analyze and draw.py](shell%20model/code/3%20analyze%20and%20draw.py) 绘制。`python "2 draw figures.py" 5 S2` 只重画图 5 和图 S2。
 
 | 要修改 | 位置 |
 |---|---|
@@ -111,6 +111,7 @@ def my_filter(z,n):return {(z+2,n):1,(z,n):-2,(z-2,n):1}
 | 幻数线 | `shell(ax,(28,40,56,100))` |
 | 核素标签 | `note(...)` 前面的元组：Z、A 和以点为单位的偏移 |
 | 模型及其颜色 | 字典 `MOD` |
+| 三维墙面 | 函数 `walls`：从后向前绘制，后面的线不会穿过前面的墙；`view=(24,-62)` 为视线方向，`LITE` 为颜色 |
 | 图注 | `text/paper_EN.tex` 和 `text/paper_ZH.tex`，然后运行程序 3 |
 
 ## 6. 修改文字

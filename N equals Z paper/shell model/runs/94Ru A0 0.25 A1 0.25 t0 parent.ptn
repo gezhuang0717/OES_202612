@@ -1,0 +1,13 @@
+# particle-hole truncation orbit(s) : min., max.
+#      [2, 3, 4, 5, 7, 8, 9, 10] :  0 0
+# partition file of SDI A0 0.25 A1 0.25.snt  Z=4  N=10  parity=1
+ 4 10 1
+# num. of  proton partition, neutron partition
+ 1 1
+# proton partition
+     1     4  0  0  0  0
+# neutron partition
+     1    10  0  0  0  0
+# partition of proton and neutron
+1
+    1     1

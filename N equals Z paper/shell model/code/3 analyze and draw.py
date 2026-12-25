@@ -1,6 +1,6 @@
 """Tables and figures from the saved shell-model runs. Run: python3 "3 analyze and draw.py"   (a few seconds, KSHELL is not needed)
 Reads ../results/runs/*.json (script 2), the half-lives and masses of ../../data/beta strength in half-lives.csv and the measured B(GT) of ../../data.
-Writes ../results/*.csv, ../../results/numbers shell model.json (numbers for the text) and the figures ../figures/Fig SM*.pdf/.png."""
+Writes ../results/*.csv, ../../results/numbers shell model.json (numbers for the text) and Figs. 12, S8 and S9 in ../../figures."""
 import json,sys,math,re,pathlib
 import numpy as np,pandas as pd
 sys.dont_write_bytecode=True;H=pathlib.Path(__file__).resolve().parent.parent;N=H.parent;sys.path.insert(0,str(N/'code'))
@@ -10,11 +10,12 @@ INK,RED,BLU,ORA,TEA,VIO,GRY='#20262b','#c1121f','#1f63b5','#e08a00','#1b8a77','#
 mpl.rcParams.update({'font.size':8,'axes.titlesize':8.5,'axes.titlelocation':'left','legend.frameon':False,'legend.fontsize':6.6,'xtick.direction':'in','ytick.direction':'in','xtick.top':True,'ytick.right':True,'xtick.labelsize':7,'ytick.labelsize':7,'axes.linewidth':.8,'savefig.bbox':'tight','savefig.pad_inches':.03,'pdf.fonttype':42,'mathtext.fontset':'dejavusans'})
 Q2=.74**2                                                                  # quenching of the squared matrix element, Martinez-Pinedo et al. 1996
 R={f.stem:json.loads(f.read_text()) for f in (H/'results/runs').glob('*.json') if f.stem!='checks'}
+for r in R.values():
+    if 'analog' in r:r['states']=[(e+r['E']-r['analog'],b) for e,b in r['states']]              # energies relative to the analog state in the same space
 sup=lambda n:(lambda m:f'$^{{{m[1]}}}${m[2]}')(re.match(r'(\d+)(\w+)',n));out={}
 def save(n,rows,cols):pd.DataFrame(rows,columns=cols).to_csv(H/'results'/n,index=False,encoding='utf-8-sig',float_format='%.5f')
 def fig(f,n):
-    (H/'figures').mkdir(exist_ok=True)
-    for x in ('pdf','png'):f.savefig(H/'figures'/f'Fig {n}.{x}',dpi=220)
+    for x in ('pdf','png'):f.savefig(N/'figures'/f'Fig {n}.{x}',dpi=220)
     plt.close(f);print('Fig',n)
 # ---------------------------------------------------------------- A  T_z = -1: effective B(GT) from mass and half-life against KSHELL
 X=pd.read_csv(N/'data/beta strength in half-lives.csv',encoding='utf-8-sig');X=X[(X.Tz==-1)].drop_duplicates('nucleus').set_index('nucleus')
@@ -54,7 +55,7 @@ if len(c):
     for k,s in (('2012','AME2026 (beta decay 2012)'),('2019','beta decay 2019'),('me','mean of the two mass estimates')):
         q=tin.loc[s];out['sB'+k]=(q['B(GT)']-out['BSn'])/math.hypot(q['u-'],out['uBSn'])
 out={k:float(v) for k,v in out.items()};(N/'results/numbers shell model.json').write_text(json.dumps(out,indent=1));print(json.dumps(out,indent=0))
-# ---------------------------------------------------------------- figure SM1 (Fig. 12 of the paper)
+# ---------------------------------------------------------------- Fig. 12
 f,ax=plt.subplots(1,3,figsize=(7.2,2.8),gridspec_kw=dict(width_ratios=[1.15,1.1,1],wspace=.33));a=ax[0];x=np.arange(len(last))
 a.errorbar(x,last.x,[last.um,last.up],fmt='o',color=INK,ms=4.8,elinewidth=.9,capsize=1.6,zorder=5,label='mass and half-life');open_=[n for n in last.index if n=='70Kr']
 for n in open_:i=list(last.index).index(n);a.plot(i,last.x[n],'o',color=INK,mfc='white',ms=4.8,zorder=6)
@@ -71,15 +72,15 @@ c=ax[2];rows=[('2012',tin.loc['AME2026 (beta decay 2012)'],INK,'o',INK),('2019',
 for i,(n,q,co,mk,fc) in enumerate(rows):c.errorbar(i,q['B(GT)'],[[q['u-']],[q['u+']]],fmt=mk,color=co,mfc=fc,ms=5,elinewidth=1,capsize=1.8)
 if 'BSn' in out:c.errorbar(3,out['BSn'],out['uBSn'],fmt='s',color=RED,mfc='white',ms=5,elinewidth=1,capsize=1.8);c.axhspan(out['BSn']-out['uBSn'],out['BSn']+out['uBSn'],color='#f8dfe0',lw=0,zorder=0)
 c.axhspan(5.2,7.,color='#fbe6cf',lw=0,zorder=0);c.text(3.42,6.1,'ab initio',ha='right',va='center',fontsize=6.5,color='#a65b05');c.set_xticks(range(4),['decay\n2012','decay\n2019','mass of\nthis work','ratio to\n'+sup('98Cd')]);c.set(xlim=(-.5,3.5),ylim=(0,14),ylabel=r'$B$(GT) of '+sup('100Sn'));c.set_title(r'(c) Four values for '+sup('100Sn'));c.tick_params(axis='x',length=0)
-fig(f,'SM1')
-# ---------------------------------------------------------------- figure SM2: strength functions of all T_z = -1 nuclei; figure SM3: convergence
+fig(f,'12')
+# ---------------------------------------------------------------- Fig. S8: strength functions of all T_z = -1 nuclei; Fig. S9: convergence
 L=list(last.index);f,ax=plt.subplots(2,(len(L)+1)//2,figsize=(7.2,3.9),sharex=True,gridspec_kw=dict(wspace=.28,hspace=.24));ax=ax.ravel()
 for i,n in enumerate(L):
     s=np.array(R[last.run[n]]['states']);q=X.loc[n,'Q_EC (MeV)'];a=ax[i];a.vlines(s[:,0],0,Q2*s[:,1],color=BLU if last.inter[n]=='kb3g.snt' else ORA,lw=1.4);a.axvspan(q,14,color='#eceef0',lw=0,zorder=0);a.axvline(0,color=INK,lw=.7,ls=(0,(4,2)));a.set(xlim=(-1,13));a.set_ylim(0,max(.05,1.18*Q2*s[:,1].max()));a.set_title(f'({"abcdefgh"[i]}) '+sup(n),pad=3)
 for a in ax[len(L):]:a.axis('off')
 for a in ax[(len(L)+1)//2:]:a.set_xlabel('Energy above analog state (MeV)',fontsize=6.6)
 for a in ax[::(len(L)+1)//2]:a.set_ylabel(r'$q^2B$(GT)')
-fig(f,'SM2')
+fig(f,'S8')
 f,ax=plt.subplots(1,2,figsize=(7.2,2.7),gridspec_kw=dict(wspace=.26));a=ax[0]
 for n,co,mk in (('50Fe',BLU,'o'),('54Ni',TEA,'s'),('58Zn',VIO,'^')):
     g=T[T.n==n];t=[int(k[-1]) for k in g.run]
@@ -88,4 +89,4 @@ a.set(xlim=(1.6,4.9),ylim=(0,1.),xlabel='Particles allowed above $f_{7/2}$ in th
 b=ax[1];g=P[P.strength=='total B(GT)'];lab=sorted({(p.A0,p.A1) for p in g.itertuples()})
 for t,co,mk,dx in ((0,GRY,'o',-.08),(2,RED,'D',.08)):
     q=g[g.t==t];b.plot([lab.index((p.A0,p.A1))+dx for p in q.itertuples()],q['ratio 100Sn / 98Cd'],mk,color=co,mfc='white',ms=5,label=f'up to {t} particles above $g_{{9/2}}$')
-b.set_xticks(range(len(lab)),[f'{x:.2f}\n{y:.2f}' for x,y in lab]);b.set(ylim=(1.1,1.45),xlim=(-.5,len(lab)-.5),xlabel='$A_0$ (upper) and $A_1$ (lower) in MeV',ylabel=r'$B$('+sup('100Sn')+r')/$B$('+sup('98Cd')+')');b.legend(loc='upper right');b.set_title('(b) Dependence on the interaction');fig(f,'SM3')
+b.set_xticks(range(len(lab)),[f'{x:.2f}\n{y:.2f}' for x,y in lab]);b.set(ylim=(1.1,1.45),xlim=(-.5,len(lab)-.5),xlabel='$A_0$ (upper) and $A_1$ (lower) in MeV',ylabel=r'$B$('+sup('100Sn')+r')/$B$('+sup('98Cd')+')');b.legend(loc='upper right');b.set_title('(b) Dependence on the interaction');fig(f,'S9')

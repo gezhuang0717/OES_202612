@@ -23,6 +23,19 @@ for n,Z in (('96Pd',46),('94Ru',44)):R[f'{n} A0 0.25 A1 0.25 t0']=dict(inter=sd(
 R['100Sn A0 0.25 A1 0.25 t3']=dict(inter=sd(.25,.25),core=(40,40),Z=50,N=50,trunc=(S,0,3),trunc_d=(S,0,4),iterations=50)
 R['54Ni t3']=dict(kb,Z=28,N=26,trunc=(P,0,3),trunc_d=(P,0,4),iterations=60);R['50Fe t3']=dict(kb,Z=26,N=24,trunc=(P,0,3),trunc_d=(P,0,4),iterations=60);R['58Zn t4']=dict(kb,Z=30,N=28,trunc=(P,0,4),trunc_d=(P,0,5),iterations=60)
 R['70Kr g2']=dict(ju,Z=36,N=34,trunc=(G,0,2),iterations=60)
+def analog(n,k):
+    """Energy of the analog state (lowest J = 0 state) in the daughter, in the same truncated space as the 1+ states. Needed for truncated spaces:
+    the daughter has room for one more excited particle than the parent, so the energy of the parent itself is too high."""
+    z,m=k['core'];partition(n+' analog.ptn',k['inter'],k['Z']-1-z,k['N']+1-m,'+',k.get('trunc_d') or k.get('trunc'));s,t=kshell(n+' analog',fn_int=k['inter'],fn_ptn=n+' analog.ptn')
+    e=levels(s)[0];return dict(analog=e[0],analog_T=e[2],analog_seconds=round(t))
+def shorten():
+    """Keep the useful lines of the KSHELL output: input, dimension, states, sum rule, last iteration of the strength function."""
+    for f in RUNS.glob('*.log'):
+        t=f.read_text().split('\n')
+        if t and t[0].startswith('# shortened'):continue
+        s=[l for l in t if l.lstrip().startswith('strength function')];last=s[-1].split()[2] if s else None
+        k=[l for l in t if re.search(r'fn_|FN_|total m-scheme|<H>|<JJ>|<TT>|<[pn] Nj>|sum rule|Norm :|MTOT|N_EIGEN|MAX_LANC|MAXITER|OP_TYPE|TRUNC|elapsed|total =',l,re.I) or l in s and l.split()[2]==last]
+        f.write_text('# shortened by "2 run KSHELL.py"\n'+'\n'.join(k)+'\n')
 def checks():
     """Isospin and SU(4) tests of the interaction made here, and the Ikeda sum rule."""
     o={}
@@ -40,3 +53,9 @@ if __name__=='__main__':
         if want and n not in want or not want and f.exists():continue
         k=dict({'iterations':100},**k);r=gamow_teller(n,k.pop('inter'),k.pop('core'),k.pop('Z'),k.pop('N'),**k);r['input']={a:str(b) for a,b in R[n].items()};f.write_text(json.dumps(r,indent=1))
         print(n,'dimensions',r['dims'],'seconds',r['seconds'],'total B(GT)',round(r['total'],3),flush=True)
+    for n,k in R.items():                                                            # second pass: analog states
+        f=OUT/(n+'.json')
+        if k['N']!=k['Z']-2 or not k.get('trunc_d') or not f.exists() or want and n not in want:continue
+        r=json.loads(f.read_text())
+        if 'analog' not in r:r.update(analog(n,k));f.write_text(json.dumps(r,indent=1));print(n,'analog state',r['analog']-r['E'],'MeV relative to the parent, T =',r['analog_T']/2,flush=True)
+    shorten()
