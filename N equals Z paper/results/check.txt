@@ -19,14 +19,14 @@ ok  d2n A=68: 4.4676 against 4.4676
 ok  d2p A=68: 5.4508 against 5.4508
 ok  d2n A=72: 4.2282 against 4.2282
 ok  d2p A=72: 4.9824 against 4.9824
-ok  Xi 16O: 0.0864 against 0.0864
-ok  Xi 28Si: 0.3454 against 0.3454
-ok  Xi 40Ca: 2.7101 against 2.7101
-ok  Xi 48Ca: 0.3173 against 0.3173
-ok  Xi 56Ni: 0.2548 against 0.2548
-ok  Xi 34Si: 2.5137 against 2.5137
-ok  Xi 208Pb: -0.0615 against -0.0615
-ok  Xi 100Sn: 0.8142 against 0.8142
+ok  remainder 16O: 0.0864 against 0.0864
+ok  remainder 28Si: 0.3454 against 0.3454
+ok  remainder 40Ca: 2.7101 against 2.7101
+ok  remainder 48Ca: 0.3173 against 0.3173
+ok  remainder 56Ni: 0.2548 against 0.2548
+ok  remainder 34Si: 2.5137 against 2.5137
+ok  remainder 208Pb: -0.0615 against -0.0615
+ok  remainder 100Sn: 0.8142 against 0.8142
 ok  A*W A=56: 60.6960 against 60.6960
 ok  A*W A=76: 48.5031 against 48.5031
 ok  mean A*W 20-76: 46.6467 against 46.6467
@@ -45,8 +45,22 @@ ok  Coulomb slope against a uniform sphere, A=86: -11.8248 against -12.8830
 ok  Coulomb slope against a uniform sphere, A=90: -12.2506 against -13.3171
 ok  Coulomb slope against a uniform sphere, A=94: -12.6702 against -13.7447
 ok  Coulomb slope against a uniform sphere, A=98: -13.0839 against -14.1662
-ok  100Sn from additivity: -56.5221 against -56.5221
-ok  126Pd from additivity: -50.6138 against -50.6138
+ok  100Sn, same remainder: -56.5221 against -56.5221
+ok  100Sn, same ratio to the ridges: -56.7664 against -56.7664
+ok  100Sn, mean of the three estimates: -56.7053 against -56.7053
+ok  gain above the liquid drop from the two estimates of 100Sn: 1.0616 against 1.0616
+ok  cusp left in the remainder, A=16: -1.7362 against -1.7362
+ok  cusp left in the remainder, A=28: -0.2887 against -0.2887
+ok  cusp left in the remainder, A=56: -0.0347 against -0.0347
+ok  mean A*W 60-96 in HFB-27: 10.5373 against 10.5373
+ok  mean A*W 60-96 in BSkG4: 16.6455 against 16.6455
+ok  mean A*W 60-96 in KTUY05: 53.3695 against 53.3695
+ok  mean A*W 60-96 in HFB-D1M: 5.9225 against 5.9225
+ok  ladder, largest deviation from 3 (%): 6.3667 against 6.4000
+ok  ladder, mean ratio: 3.0946 against 3.0946
+ok  E(T=1) at 64Ge (keV): 2242.7688 against 2242.7690
+ok  T=2 state of 56Ni (keV): 9944.0000 against 9944.0000
+ok  126Pd from additivity: -50.7303 against -50.7303
 ok  S2p after 64Ge: 2.2449 against 2.2449
 ok  S_alpha 84Mo: 2.2059 against 2.2059
 ok  4W at 56Ni: 3.3571 against 3.4000
@@ -59,8 +73,10 @@ ok  56Ni over 80Zr: 16.6679 against 17.0000
 ok  A*W with 78Zr to 100 keV: 2.0000 against 2.0000
 ok  SU(4) ratio: 2.4000 against 2.4000
 ok  T(T+1) ratio: 3.0000 against 3.0000
-ok  kappa agreement: 0.0161 against 0.0160
+ok  kappa agreement: 0.0272 against 0.0300
 ok  80Zr mass: -54355.8600 against -54355.9000
+ok  92Pd mass: -54645.2320 against -54645.0000
+ok  its uncertainty: 25.2420 against 25.0000
 ok  rate function A=26, relative to the published value: 0.9996 against 1.0000
 ok  rate function A=42, relative to the published value: 0.9996 against 1.0000
 ok  rate function A=46, relative to the published value: 0.9994 against 1.0000
@@ -81,7 +97,7 @@ ok  99Sn: mirror value against Coulomb displacement energies, arXiv:2604.18287 (
 ok  94Ag: d of the 7+ state (keV): 306.1645 against 306.1645
 ok  GT energy of 100Sn: -4.8703 against -4.8703
 ok  100Sn mass from GT energies: -56.5475 against -56.5475
-ok  B(GT) of 100Sn, this work: 4.5547 against 4.5965
+ok  B(GT) of 100Sn, this work: 4.7397 against 4.7893
 ok  B(GT) of 100Sn, AME2026: 9.3553 against 9.3332
 ok  N=50 gap at Cd: 1.0689 against 1.0689
 ok  N=50 gap at Sn with AME2026: 0.8658 against 0.8658
@@ -118,10 +134,10 @@ ok  70Br: trap value, standard deviations: 5.0036 against 5.0036
 ok  strength of 70Br with the trap mass: 1.5335 against 1.5335
 ok  strength of 70Br with the adopted mass: 1.9924 against 1.9924
 ok  Q of 70Br from the trap mass in the table (keV): 10503.0000 against 10503.2520
-ok  alpha gap 96Cd with the mass of this work: 0.1757 against 0.1757
-ok  alpha gap 100Sn with the mass of this work: 8.4847 against 8.4847
-ok  A*W 100Sn with the mass of this work: 41.4976 against 41.4976
-ok  Xi 100Sn with the mass of this work: 0.2074 against 0.2074
+ok  alpha gap 96Cd with the mass of this work: 0.1401 against 0.1401
+ok  alpha gap 100Sn with the mass of this work: 8.5203 against 8.5203
+ok  A*W 100Sn with the mass of this work: 42.8348 against 42.8348
+ok  remainder 100Sn with the mass of this work: 0.2431 against 0.2431
 ok  100Sn: weighted decay energy (MeV): 7.4869 against 7.4869
 ok  100Sn: enlarged uncertainty (MeV): 0.3046 against 0.3046
 ok  curvature of the A=70 triplet with the trap mass (keV): -199.3650 against -199.3650
@@ -131,5 +147,5 @@ ok  data of AME2026: 15384.0000 against 15384.0000
 ok  labels B and C: 778.0000 against 778.0000
 ok  96Cd, two measurements (keV): 132.2722 against 132.2722
 ok  influence of the 74Rb decay energy on the ft value (%): 0.0200 against 0.0000
-numbers in the English text 1147, in the Chinese text 1150, different: {'100': 2, '22': 1}
+numbers in the English text 1294, in the Chinese text 1297, different: {'100': 2, '22': 1}
 PROBLEMS: 0

@@ -1,0 +1,8 @@
+{
+ "SU(4) limit, 2p 2n in degenerate orbits: total B(GT), expected 0": 0.0,
+ "lowest J=0 energy of 2n and of 1p1n (T=1), expected equal": [
+  6.0,
+  6.0
+ ],
+ "42Ti in the full pf shell: total B(GT), expected 3(Z-N) = 6": 6.0
+}

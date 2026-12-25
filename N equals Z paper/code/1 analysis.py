@@ -28,16 +28,20 @@ save('alpha gap map.csv',[(nm(z,n),z,n,*value(da(z,n)),*[row(da(z,n),t=MODEL[m])
 # 3 additivity
 MAG=[(8,8),(14,14),(20,20),(20,28),(28,28),(50,50),(82,126)];X=[]
 for z,n in MAG+[(40,40),(28,40),(14,20),(40,50)]:
-    X.append((nm(z,n) if z<57 else '208Pb',z,n,*value(da(z,n)),*value(da(z,n+2)),*value(da(z-2,n)),*value(xi(z,n)),*[row(xi(z,n),t=MODEL[m])[0] for m in MODEL]))
-save('additivity.csv',X,['nucleus','Z','N','d_alpha','u','proton ridge','u_p','neutron ridge','u_n','Xi','u_Xi',*MODEL])
+    X.append((nm(z,n) if z<57 else '208Pb',z,n,*value(da(z,n)),*value(da(z,n+2)),*value(da(z-2,n)),*value(rem(z,n)),*[row(rem(z,n),t=MODEL[m])[0] for m in MODEL],value(rem(z,n),LD)[0]))
+save('additivity.csv',X,['nucleus','Z','N','d_alpha','u','proton ridge','u_p','neutron ridge','u_n','R_alpha','u_R',*MODEL,'liquid drop'])
 x={r[0]:r for r in X};five=np.array([x[k][9] for k in ('16O','28Si','48Ca','56Ni','208Pb')])
-for k in x:out['xi'+k],out['uxi'+k]=x[k][9]/1e3,x[k][10]/1e3
-out['xim'],out['xis'],out['ximax']=five.mean()/1e3,five.std(ddof=1)/1e3,abs(five).max()/1e3
-k=xi(50,82);w=k[46,80];rest={i:v for i,v in k.items() if i!=(46,80)};v,u=value(rest)      # 132Sn: only 126Pd is missing
-out['Pd126k'],out['uPd126k']=(out['xim']*1e3-v)/w,math.hypot(u,out['xis']*1e3*math.sqrt(1.2));out['Pd126ext'],out['uPd126ext']=A26[46,80][:2]
-out['xi132ext'],out['uxi132ext']=(v+w*A26[46,80][0])/1e3,math.hypot(u,A26[46,80][1])/1e3
+for k in x:out['rem'+k],out['urem'+k]=x[k][9]/1e3,x[k][10]/1e3
+out['remm'],out['rems'],out['remmax']=five.mean()/1e3,five.std(ddof=1)/1e3,abs(five).max()/1e3
+fld=np.array([value(rem(*k),LD)[0] for k in FIVE]);out['remldlo'],out['remldhi'],out['gain'],out['ugain']=fld.max()/1e3,fld.min()/1e3,(five-fld).mean()/1e3,(five-fld).std(ddof=1)/1e3
+for a,k in ((16,(8,8)),(28,(14,14)),(56,(28,28))):out[f'cusp{a}']=value(rem(*k),{i:(47e3/sum(i)*abs(i[1]-i[0]),0) for i in rem(*k)})[0]/1e3
+out['remld100'],out['remld80']=value(rem(50,50),LD)[0]/1e3,value(rem(40,40),LD)[0]/1e3
+k=rem(50,82);w=k[46,80];rest={i:v for i,v in k.items() if i!=(46,80)};v,u=value(rest)      # 132Sn: only 126Pd is missing
+q=five/np.array([x[k][3] for k in ('16O','28Si','48Ca','56Ni','208Pb')]);e3,s3=expected(value(da(50,82))[0]*(1-q.mean()),50,82);out['Pd126k'],out['uPd126k']=(e3.mean()-v)/w,math.sqrt(u*u+s3**2+np.ptp(e3)**2/4);out['rem132']=[i/1e3 for i in e3];out['Pd126ext'],out['uPd126ext']=A26[46,80][:2]
+out['rem132ext'],out['urem132ext']=(v+w*A26[46,80][0])/1e3,math.hypot(u,A26[46,80][1])/1e3
 ridge=x['100Sn'][5]+x['100Sn'][7];out['ridge100']=ridge/1e3;out['ridge56']=(x['56Ni'][5]+x['56Ni'][7])/1e3
-m=out['Qa104']*1e3+MA+M26[48,48][0]-ridge-five.mean();u=math.sqrt(five.var(ddof=1)*(1+1/5)+(out['uQa104']*1e3)**2+M26[48,48][1]**2+value(da(50,52))[1]**2+value(da(48,50))[1]**2)
+e3,s3=expected(ridge,50,50);m3=out['Qa104']*1e3+MA+M26[48,48][0]-ridge-e3;m=m3.mean();out['Sn1'],out['Sn2'],out['Sn3']=m3/1e3;out['rem100a'],out['rem100b'],out['rem100c']=e3/1e3;out['rem132c']=out['rem132'][2];out['rexp']=e3.mean()/1e3;out['urexp']=math.hypot(s3,np.ptp(e3)/2)/1e3
+u=math.sqrt(s3**2+np.ptp(e3)**2/4+(out['uQa104']*1e3)**2+M26[48,48][1]**2+value(da(50,52))[1]**2+value(da(48,50))[1]**2)
 out['Sn'],out['uSn']=m/1e3,u/1e3;out['SnAME'],out['uSnAME']=M26[50,50][0]/1e3,M26[50,50][1]/1e3;out['SnM']={k:MODEL[k][50,50][0]/1e3 for k in MODEL}
 # 4 Wigner coefficient
 Wd=[]
@@ -48,7 +52,7 @@ w={r[1]:r for r in Wd};s1=np.array([w[a][4] for a in range(20,80,4)]);s2=np.arra
 out['W1'],out['W1s'],out['W2'],out['W2s'],out['W2u']=s1.mean(),s1.std(ddof=1),s2.mean(),s2.std(ddof=1),math.sqrt(sum(w[a][5]**2 for a in range(80,100,4)))/5
 out['W2corr']=2*np.mean([b(2*z-2)[1]*.25*2*z/1e3 for z in range(40,50,2)])            # all five slopes wrong by the same amount
 a=np.arange(20,100,4);y=np.log([w[i][2]/1e3 for i in a]);p=np.polyfit(np.log(a),y,1);rg=np.random.default_rng(1);bs=[np.polyfit(np.log(a[i]),y[i],1)[0] for i in rg.integers(0,len(a),(20000,len(a)))]
-out['Wpow'],out['Wpowlo'],out['Wpowhi']=-p[0],*np.percentile([-q for q in bs],[2.5,97.5]);out['Wmod']={m:float(np.mean([w[i][7+j] for i in range(60,100,4)])) for j,m in enumerate(MODEL)}
+out['Wpow'],out['Wpowlo'],out['Wpowhi']=-p[0],*np.percentile([-q for q in bs],[2.5,97.5]);out['Wmod']={m:float(np.mean([w[i][7+j] for i in range(60,100,4)])) for j,m in enumerate(MODEL)};out['Wmodall']={m:float(np.mean([value(W(i//2),t)[0]*i/1e3 for i in range(60,100,4)])) for m,t in MODEL_ALL.items()}
 for i in (56,76,80,84,88,92,96,100):out[f'W{i}A'],out[f'uW{i}A']=w[i][4],w[i][5]
 out['Wexp6096']=float(np.mean([w[i][4] for i in range(60,100,4)]))
 # 5 isospin rungs and the d term
@@ -72,8 +76,16 @@ for z in range(14,50,2):
     r1=[value(rung(q,q))[0]+T1[q] for q in (z-1,z+1) if q in T1 and value(rung(q,q))]
     if (z-2,z+2) not in M26 or (z,z) not in M26:continue
     e1=np.mean(r1) if len(r1)==2 else LAW[0]/a;bb,cc=(b(a)[0] if a>=40 else np.interp(a,B[:,0],B[:,2])),c(a)[0]
-    e2=M26[z-2,z+2][0]-2*bb-4*cc-M26[z,z][0];r=e2/e1;TX.append((nm(z,z),a,e1,e2,r,(4-r)/(r-2),e2*a/6e3,'measured' if len(r1)==2 else 'law'))
-save('isospin parameter x.csv',TX,['nucleus','A','E(T=1)-E(T=0)','E(T=2)-E(T=0)','ratio','x','A*E2/6 (MeV)','T=1 rung'])
+    old=M26[z-2,z+2][0]-2*bb-4*cc-M26[z,z][0];e2,u2=(T2[a],0.) if a in T2 else (M26[z-2,z+2][0]-2*bb-4*cc*CQM-M26[z,z][0],4*cc*CQS);u1=0. if len(r1)==2 else LAW[1]/a
+    r=e2/e1;ur=r*math.hypot(u2/e2,u1/e1);TX.append((nm(z,z),a,e1,e2,r,(4-r)/(r-2),e2*a/6e3,'measured' if len(r1)==2 else 'law','measured' if a in T2 else 'analog nucleus',ur,old-e2,u2))
+save('isospin parameter x.csv',TX,['nucleus','A','E(T=1)-E(T=0)','E(T=2)-E(T=0)','ratio','x','A*E2/6 (MeV)','T=1 rung','T=2 state','u(ratio)','triplet curvature minus this (keV)','u(E2)'])
+OD=[]                                                          # odd A: ratio of the excitation energies of T=5/2 and T=3/2
+for a in range(61,96,2):
+    z0=(a-1)//2;k=[(z0-t,a-z0+t) for t in (0,1,2)]
+    if any(i not in M26 for i in k):continue
+    e=[M26[k[j]][0]-M26[k[0]][0]-j*b(a)[0]-c(a)[0]*((j+.5)**2-.25) for j in (1,2)];OD.append((e[1]/e[0],e[0]*a/3e3))
+OD=np.array(OD);out['oddn'],out['oddr'],out['oddrs'],out['oddk'],out['oddks']=len(OD),OD[:,0].mean(),OD[:,0].std(ddof=1),OD[:,1].mean(),OD[:,1].std(ddof=1)
+out['cq'],out['ucq']=CQM,CQS;out['t2old']=float(np.mean([abs(r[10]) for r in TX if 44<=r[1]<=60]));q=[r[6] for r in TX if 60<=r[1]<=96];out['kap2s']=float(np.std(q,ddof=1));q=[r[4] for r in TX if 60<=r[1]<=96];out['ratm'],out['ratlo'],out['rathi']=float(np.mean(q)),min(q),max(q);out['uratsys']=float(np.mean([r[9] for r in TX if 64<=r[1]<=96]))
 xx=[r[5] for r in TX if 60<=r[1]<=96];out['xmed'],out['xlo'],out['xhi']=float(np.median(xx)),min(xx),max(xx)
 # 6 isospin symmetry and predicted masses
 C=[]
@@ -81,7 +93,7 @@ for z in range(5,50,2):
     if all(k in A26 for k in ((z-1,z+1),(z,z),(z+1,z-1))) and (z in T1):
         t=[A26[k] for k in ((z-1,z+1),(z+1,z-1),(z,z))];e=any(q[2] for q in t);v=triplet(z,{k:v[:2] for k,v in A26.items()});C.append((nm(z,z),2*z,*v,'extrapolated' if e else 'measured'))
 save('triplet curvature.csv',C,['nucleus','A','c','u','input']);cc={r[1]:r for r in C}
-for i in (74,86,90,94,98):out[f'c{i}'],out[f'uc{i}']=cc[i][2],cc[i][3]
+for i in (74,82,86,90,94,98):out[f'c{i}'],out[f'uc{i}']=cc[i][2],cc[i][3]
 mc=[r[2] for r in C if r[4]=='measured'];out['cn'],out['clo'],out['chi']=len(mc),min(mc),max(mc);out['cfit98']=c(98)[0];out['crms']=CRMS;out['brms']=BRMS
 # blind test: only data up to A = 67 are used, and the heavier measured nuclei are predicted
 h=B[(B[:,0]>=20)&(B[:,0]<=67)];h4=h[h[:,0]>=40];u23=lambda a:a**(2/3);zz=lambda a:(a-1)/a**(1/3)
@@ -138,6 +150,17 @@ for z in range(28,50,2):
 save('capture energies.csv',E,['waiting point','A','Sp(Z+1,N)','u','input','S2p(Z+2,N)','u2','input2','S_alpha','u_alpha']);ee={r[1]:r for r in E}
 for i in (64,68,72,76,80,84):out[f'sp{i}'],out[f'usp{i}'],out[f's2p{i}'],out[f'us2p{i}']=ee[i][2]/1e3,ee[i][3]/1e3,ee[i][5]/1e3,ee[i][6]/1e3
 out['sa84'],out['usa84']=ee[84][8]/1e3,ee[84][9]/1e3
+# 10 shape of the cusp: A * dVpn along N-Z, mean of Z=30-46, and the part above N-Z=4 and 6
+H=[];shape=lambda t,k:float(np.mean([value(dV(z,z+k),t)[0]*(2*z+k)/1e3 for z in range(30,48,2)]))
+for n_,t in (('AME2026',MIR),*MODEL_ALL.items()):
+    v=[shape(t,k) for k in (0,2,4,6)];g0=(v[2]+v[3])/2;H.append((n_,*v,v[0]-g0,v[1]-g0,v[0]-g0+2*(v[1]-g0)))
+save('shape of the cusp.csv',H,['source','N-Z=0','N-Z=2','N-Z=4','N-Z=6','excess at 0','excess at 2','total excess (0, +2, -2)']);h={r[0]:r for r in H};out['cs0'],out['cs2'],out['cst']=h['AME2026'][5:8];out['cst_']={k:h[k][7] for k in MODEL_ALL};out['cs0_']={k:h[k][5] for k in MODEL_ALL}
+# 11 all models: masses and filters
+Z_=[]
+for n_,t in MODEL_ALL.items():
+    k=[i for i in M26 if 28<=i[0]<=50 and 0<=i[1]-i[0]<=4 and i in t];e=[i for i in k if i[0]==i[1] and i[0]%2==0];a=[i for i in range(30,50,2)]
+    Z_.append((n_,float(np.sqrt(np.mean([(t[i][0]-M26[i][0])**2 for i in k])))/1e3,float(np.mean([t[i][0]-M26[i][0] for i in e]))/1e3,float(np.sqrt(np.mean([(value(da(z,z),t)[0]-value(da(z,z))[0])**2 for z in a])))/1e3,out['Wmodall'][n_],h[n_][7]/h['AME2026'][7],float(np.mean([value(rem(*i),t)[0] for i in FIVE[1:]]))/1e3,t[50,50][0]/1e3,'yes' if n_ in MODEL else 'no'))
+save('all mass models.csv',Z_,['model','rms mass (MeV)','mean deviation at N=Z (MeV)','rms alpha gap (MeV)','A*W (MeV)','total cusp relative to AME2026','mean remainder (MeV)','mass excess of 100Sn (MeV)','newest version'])
 (P/'results/numbers.json').write_text(json.dumps(out,indent=1,default=float),encoding='utf8')
-for k in ('da40','da56','da80','da100','uda100','da100diag','damid','bump','d2nmin','pn56','rms','xim','xis','ximax','xi100Sn','uxi100Sn','Sn','uSn','W1','W1s','W2','W2s','W2corr','Wpow','Wpowlo','Wpowhi','Wmod','Wexp6096','law','laws','dWn','dWm','dWlo','dWhi','pairgain','pglo','pghi','xmed','xlo','xhi','clo','chi','testn','testrms','testmax','brms','crms','mirn','mirrms','mirexlo','mirexhi'):print(k,out[k] if isinstance(out[k],dict) else round(out[k],3))
+for k in ('da40','da56','da80','da100','uda100','da100diag','damid','bump','d2nmin','pn56','rms','remm','rems','remmax','rem100Sn','urem100Sn','Sn','uSn','W1','W1s','W2','W2s','W2corr','Wpow','Wpowlo','Wpowhi','Wmod','Wexp6096','law','laws','dWn','dWm','dWlo','dWhi','pairgain','pglo','pghi','xmed','xlo','xhi','clo','chi','testn','testrms','testmax','brms','crms','mirn','mirrms','mirexlo','mirexhi'):print(k,out[k] if isinstance(out[k],dict) else round(out[k],3))
 print(pd.DataFrame(F)[[0,2,3,4,5,6,7,8,9,12,13,14]].round(0).to_string());print(pd.DataFrame(V).round(0).to_string());print(pd.DataFrame(E).round(0).to_string());print(pd.DataFrame(TX).round(2).to_string())

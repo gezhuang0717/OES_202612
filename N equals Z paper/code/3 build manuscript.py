@@ -30,11 +30,18 @@ def table2(zh,par):
     for r in t.itertuples():d=1 if r.u>1000 else 2;a=r.Z+r.N;R.append(f"$^{{{a}}}${EL[r.Z]} & {r.label} & ${pair(r._4/1e3,r.u/1e3,d,par)}$ & ${pair(r._7/1e3,r.u_AME2026/1e3,2,par)}$ & ${pair(r._9/1e3,r._10/1e3,2,par)}$")
     h=('Nuclide','label','measured','AME2026','this work') if not zh else ('核素','标记','实测','AME2026','本文')
     return '\\begin{tabular}{lcccc}\\toprule\n'+' & '.join(h)+'\\\\\\midrule\n'+'\\\\\n'.join(R)+'\\\\\\bottomrule\n\\end{tabular}'
+def table3(zh,par):
+    al='$\\alpha$ decay' if not zh else '$\\alpha$ 衰变';be='$\\beta$ decay' if not zh else '$\\beta$ 衰变';pr='private' if not zh else '私人通信';tr='trap' if not zh else '离子阱';mr='MR-TOF';sr='storage ring' if not zh else '储存环';R=[]
+    for z,n,m_,r in ((32,30,sr,'Wang2023'),(34,32,sr,'Wang2023'),(36,34,sr,'Wang2023'),(38,36,mr,'Hockenbery2025'),(38,38,mr,'Hockenbery2025'),(40,40,tr,pr),(42,42,mr,'Kimura2025'),(44,44,mr,'Kimura2025'),(46,46,mr,'Hou2026'),(47,48,tr,'Ge2024'),(48,48,mr,'Lange2026'),(49,51,mr,'Mougeot2021,Nies2023'),(50,50,be,'Hinke2012'),(50,51,tr,'Ireland2026'),(52,52,al,'Auranen2018')):
+        v,u=M26[z,n];d=1 if u<2 else 0;R.append(f"$^{{{z+n}}}${EL[z]} & ${pair(v,u,d,par)}$ & {m_} & "+(r if r==pr else f"\\cite{{{r}}}"))
+    h=('Nuclide','mass excess','method','Ref.') if not zh else ('核素','质量过剩','方法','文献')
+    return '\\begin{tabular}{lccc}\\toprule\n'+' & '.join(h)+'\\\\\\midrule\n'+'\\\\\n'.join(R)+'\\\\\\bottomrule\n\\end{tabular}'
 def fill(t,zh,par):
     def f(m):
         q=m[1].split(':')
         if q==['TABLE1']:return table(zh,par)
         if q==['TABLE2']:return table2(zh,par)
+        if q==['TABLE3']:return table3(zh,par)
         g=lambda k:K[k] if '.' not in k else K[k.split('.')[0]][k.split('.',1)[1]]
         return rnd(g(q[0]),int(q[1])) if len(q)==2 else pair(g(q[0]),g(q[1]),int(q[2]),par)
     t=re.sub(r'\[\[(.+?)\]\]',f,t)
@@ -58,7 +65,7 @@ PRE=r'''\documentclass[prc,reprint,superscriptaddress,amsmath,amssymb,floatfix,n
 \author{@AUTHOR@}
 \email{zhuang.z.ge@jyu.fi}
 \affiliation{Department of Physics, University of Jyv\"askyl\"a, P.O.\ Box 35, FI-40014 Jyv\"askyl\"a, Finland}
-\date{24 December 2026}
+\date{25 December 2026}
 '''
 ZHF=r'''\usepackage{xeCJK}
 \setCJKmainfont[Path=fonts/,BoldFont=NZPaperSC-Bold.otf,ItalicFont=NZPaperSC-Regular.otf,BoldItalicFont=NZPaperSC-Bold.otf]{NZPaperSC-Regular.otf}
@@ -73,7 +80,7 @@ def build(L,par):
     h=PRE.replace('@FONT@',ZHF if zh else '\\usepackage[T1]{fontenc}\n\\usepackage{lmodern}\n').replace('@ZH@',ZHN if zh else '').replace('@AUTHOR@','葛壮 (Zhuang~Ge)' if zh else 'Zhuang~Ge')
     h=h.replace('@TITLE@','沿 $N=Z$ 的原子核质量：\\\\用质量滤波器分离 Wigner 能、质子--中子对关联与双幻性' if zh else 'Nuclear masses along $N=Z$:\\\\Wigner energy, proton--neutron pairing and double magicity separated by mass filters')
     h=h.replace('@PDF@','沿 N=Z 的原子核质量：用质量滤波器分离 Wigner 能、质子-中子对关联与双幻性' if zh else 'Nuclear masses along N=Z: Wigner energy, proton-neutron pairing and double magicity separated by mass filters')
-    if zh:h='% !TEX TS-program = XeLaTeX\n% !TEX encoding = UTF-8 Unicode\n'+h.replace('\\date{24 December 2026}','\\date{2026 年 12 月 24 日}')
+    if zh:h='% !TEX TS-program = XeLaTeX\n% !TEX encoding = UTF-8 Unicode\n'+h.replace('\\date{25 December 2026}','\\date{2026 年 12 月 25 日}')
     body=fill(rd(f'paper_{L}.tex'),zh,par);bib=rd('references.tex');it=dict(re.findall(r'(?m)^\\bibitem\{(.+?)\}(.*)$',bib));o=[]          # references in the order of citation
     for c in re.findall(r'\\cite\{(.+?)\}',body):o+=[k for k in c.split(',') if k not in o]
     assert set(o)==set(it),set(o)^set(it);bib='\\begin{thebibliography}{99}\n'+'\n'.join('\\bibitem{'+k+'}'+it[k] for k in o)+'\n\\end{thebibliography}\n'

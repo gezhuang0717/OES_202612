@@ -54,7 +54,7 @@ value(da(28,28))                       # (5312..., ...) keV
 |---|---|---|
 | `d2n(z,n)`、`d2p(z,n)` | 双中子能隙、双质子能隙 | keV |
 | `da(z,n)` | α 能隙，不含 Wigner 尖点 | keV |
-| `xi(z,n)` | 双闭壳的剩余量 | keV |
+| `rem(z,n)` | 双闭壳的剩余量 | keV |
 | `dV(z,n)`、`dV1(z,n)` | 双重差分 δVpn，偶–偶核与奇–奇核 | keV |
 | `W(z)` | N = Z 处的 Wigner 系数 | keV |
 | `rung(z,n)`、`dterm(z)` | 奇–奇核相对于相邻核的能量；T = 0 项 | keV |

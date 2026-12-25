@@ -61,13 +61,13 @@ out.update(an70=o.analog,uan70=o.u_analog,la70=o.ladder,ula70=o.u_ladder,ad70=o.
 out['Sleb'],out['Sced']=(2*FT/(rate(v-d,35,70)*HB) for v in (LEB[0],A26[35,35][0]));out['Dleb']=(LEB[0]-o.adopted)/math.hypot(LEB[1],o.u_adopted);out['Dced']=(A26[35,35][0]-o.adopted)/math.hypot(A26[35,35][1],o.u_adopted)
 # what rests on 100Sn, the only even-even N=Z nucleus whose mass comes from a beta-decay endpoint
 T=dict(M26);T[50,50]=(PB['mcomb']*1e3,PB['umcomb']*1e3);L=[]
-for name,k in (('alpha gap 96Cd',da(48,48)),('alpha gap 100Sn',da(50,50)),('Wigner coefficient x A, 100Sn',filt((100,W(50)))),('remainder Xi, 100Sn',xi(50,50))):
+for name,k in (('alpha gap 96Cd',da(48,48)),('alpha gap 100Sn',da(50,50)),('Wigner coefficient x A, 100Sn',filt((100,W(50)))),('remainder R, 100Sn',rem(50,50))):
     base=dict(MIR);alt=dict(MIR);alt[50,50]=T[50,50];
     a=value(k,base);b_=sum(w*alt[i][0] for i,w in k.items())
     if (52,52) in k:b_+=k[52,52]*(T[50,50][0]-M26[50,50][0])                # the mass of 104Te follows that of 100Sn through its alpha decay
     L.append((name,a[0]/1e3,a[1]/1e3,b_/1e3))
 pd.DataFrame(L,columns=['quantity','with AME2026 (MeV)','u','with the mass from filters (MeV)']).round(3).to_csv(P/'data/what depends on 100Sn.csv',index=False,encoding='utf-8-sig')
-out['da96A'],out['uda96A'],out['da96F']=L[0][1:];out['da100F']=L[1][3];out['W100F']=L[2][3];out['xi100F']=L[3][3]
+out['da96A'],out['uda96A'],out['da96F']=L[0][1:];out['da100F']=L[1][3];out['W100F']=L[2][3];out['rem100F']=L[3][3]
 # second conflict: 96Cd, multi-reflection spectrometer of ISOLTRAP (adopted) against that at RIKEN (label B), Table I: 96Cd-96Pd = 22162(17) micro-u against 22020(30)
 sh=(22162-22020)*.93149410;out['sh96'],out['Sn96']=sh,PR['Sn']+sh/1e3;out['d94b']=PB['d94']-sh/2;out['W96s']=96*sh/1e3*W(48)[48,48]
 # curvature of the A=70 triplet with either mass

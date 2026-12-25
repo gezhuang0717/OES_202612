@@ -32,7 +32,7 @@ Data: [alpha gap map.csv](data/alpha%20gap%20map.csv), [gaps along N=Z.csv](data
 
 ![Figure 4](figures/Fig%204.png)
 
-\(a\) $\alpha$ gap of doubly magic nuclei against the sum of the proton and neutron ridges next to them. The dashed line marks equality and the band $\pm0.35$ MeV. (b) Remainder $\Xi$ of Eq. (5) in AME2026 (filled circles) and in four mass models (open symbols). The dashed line and the band have the same meaning as in (a). $^{80}$Zr is shown for comparison. Where no error bar is visible it is smaller than the symbol.
+\(a\) $\alpha$ gap of doubly magic nuclei against the sum of the proton and neutron ridges next to them. The dashed line marks equality and the band $\pm0.35$ MeV. (b) Remainder $R_\alpha$ of Eq. (5) in AME2026 (filled circles) and in four mass models (open symbols). The dashed line and the band have the same meaning as in (a). $^{80}$Zr is shown for comparison. Where no error bar is visible it is smaller than the symbol.
 
 Data: [additivity.csv](data/additivity.csv) · [PDF](figures/Fig%204.pdf) · function `f4()`
 

@@ -19,7 +19,7 @@ D=lambda z,n:al(z+2,n+2)-al(z,n)
 for a in (16,28,40,56,60,72,76,80,84,92,100):chk(f'alpha gap A={a}',D(a//2,a//2)/1e3,K[f'da{a}'],2e-3)
 for a in (56,60,64,68,72):z=a//2;chk(f'd2n A={a}',(S2n(z,z)-S2n(z,z+2))/1e3,K[f'dn{a}'],2e-3);chk(f'd2p A={a}',(S2p(z,z)-S2p(z+2,z))/1e3,K[f'dp{a}'],2e-3)
 X=lambda z,n:(D(z,n)-D(z,n+2)-D(z-2,n))/1e3
-for n,z,k in (('16O',8,8),('28Si',14,14),('40Ca',20,20),('48Ca',20,28),('56Ni',28,28),('34Si',14,20),('208Pb',82,126),('100Sn',50,50)):chk('Xi '+n,X(z,k),K['xi'+n],2e-3)
+for n,z,k in (('16O',8,8),('28Si',14,14),('40Ca',20,20),('48Ca',20,28),('56Ni',28,28),('34Si',14,20),('208Pb',82,126),('100Sn',50,50)):chk('remainder '+n,X(z,k),K['rem'+n],2e-3)
 V=lambda z,n:(B[z,n]-B[z,n-2]-B[z-2,n]+B[z-2,n-2])/4
 for a in (56,76):z=a//2;chk(f'A*W A={a}',(V(z,z)-(V(z-2,z)+V(z,z+2))/2)*a/1e3,K[f'W{a}A'],2e-2)
 t=[(V(z,z)-(V(z-2,z)+V(z,z+2))/2)*2*z/1e3 for z in range(10,39,2)];chk('mean A*W 20-76',sum(t)/len(t),K['W1'],2e-2)
@@ -30,10 +30,23 @@ for a in (86,90,94):z=a//2;chk(f'rung value A={a}',(m[z-1,z-1]+m[z+1,z+1])/2+K['
 b=lambda a:(m[a//2-1,a//2+1]-K[f'an{a}'])                                  # b + c used for the analog masses
 for a in (86,90,94,98):
     e=(-1.44*.6*(2*((a/2)-.5))/(1.2*a**(1/3))+.782)*1e3;chk(f'Coulomb slope against a uniform sphere, A={a}',b(a)/1e3,e/1e3-.0+.2,1.3)
-chk('100Sn from additivity',(al(52,52)+2424.91587+m[48,48]-D(50,52)-D(48,50))/1e3-K['xim'],K['Sn'],2e-3)
-chk('126Pd from additivity',(al(52,84)-al(50,82)-(al(52,86)-al(50,84))-(m[50,84]-2*m[48,82]))/1e3-K['xim'],K['Pd126k']/1e3,2e-3)
+rid=lambda z,n:(D(z,n+2)+D(z-2,n))/1e3
+F5=((8,8),(14,14),(20,28),(28,28),(82,126));s0=(al(52,52)+2424.91587+m[48,48])/1e3-rid(50,50)
+chk('100Sn, same remainder',s0-K['remm'],K['Sn1'],2e-3);chk('100Sn, same ratio to the ridges',s0-rid(50,50)*sum(X(*i)/rid(*i) for i in F5)/5,K['Sn3'],3e-3);chk('100Sn, mean of the three estimates',(K['Sn1']+K['Sn2']+K['Sn3'])/3,K['Sn'],1e-3)
+chk('gain above the liquid drop from the two estimates of 100Sn',K['remm']+K['Sn1']-K['Sn2']-K['remld100'],K['gain'],3e-3)
+w47=lambda a:47/a
+for n,a in (('16',16),('28',28),('56',56)):chk(f'cusp left in the remainder, A={a}',-2*(w47(a+6)+w47(a-2)-2*w47(a+2))-2*(w47(a+2)+w47(a-6)-2*w47(a-2)),K['cusp'+n],3e-3)
+import csv as _c
+MT=list(_c.DictReader(open(P/'inputs/mass models.csv')));MM={n:{(int(r['Z']),int(r['N'])):float(r[n]) for r in MT if r[n]} for n in ('HFB-27','BSkG4','KTUY05','HFB-D1M')}
+for n,t_ in MM.items():
+    v4=lambda z,k:(t_[z,k-2]+t_[z-2,k]-t_[z,k]-t_[z-2,k-2])/4
+    chk('mean A*W 60-96 in '+n,sum((v4(z,z)-(v4(z-2,z)+v4(z,z+2))/2)*2*z/1e3 for z in range(30,50,2))/10,K['Wmod'][n],.02)
+TB={int(r['A']):r for r in _c.DictReader(open(P/'data/isospin parameter x.csv',encoding='utf-8-sig'))}
+rt=[float(TB[a]['ratio']) for a in range(60,97,4)];chk('ladder, largest deviation from 3 (%)',100*max(abs(x/3-1) for x in rt),6.4,.5);chk('ladder, mean ratio',sum(rt)/10,K['ratm'],2e-3)
+e1=[(m[z,z]-(m[z-1,z-1]+m[z+1,z+1])/2) for z in (31,33)];chk('E(T=1) at 64Ge (keV)',sum(e1)/2,float(TB[64]['E(T=1)-E(T=0)']),.6);chk('T=2 state of 56Ni (keV)',float(TB[56]['E(T=2)-E(T=0)']),9944,.5)
+chk('126Pd from additivity',(al(52,84)-al(50,82)-(al(52,86)-al(50,84))-(m[50,84]-2*m[48,82]))/1e3-sum(K['rem132'])/3,K['Pd126k']/1e3,2e-3)
 chk('S2p after 64Ge',S2p(34,32)/1e3,K['s2p64'],2e-3);chk('S_alpha 84Mo',-al(42,42)/1e3,K['sa84'],2e-3)
-for n,a,v,q in (('4W at 56Ni',4*47/56,3.4,.05),('4W at 80Zr',4*47/80,2.4,.06),('alpha gap 208Pb',D(82,126)/1e3,8.4,.05),('alpha gap 42Ca',D(20,22)/1e3,-1.75,.006),('W from T(T+1)',76/2,38,.1),('share of 47',38/47,.8,.02),('56Ni over 80Zr',K['da56']/K['da80'],17,.5),('A*W with 78Zr to 100 keV',.25*.1*80,2.,.01),('SU(4) ratio',12/5,2.4,1e-9),('T(T+1) ratio',6/2,3,1e-9),('kappa agreement',abs(K['kap1']/K['kap2']-1),.016,.005),('80Zr mass',m[40,40],-54355.9,.05)):chk(n,a,v,q)
+for n,a,v,q in (('4W at 56Ni',4*47/56,3.4,.05),('4W at 80Zr',4*47/80,2.4,.06),('alpha gap 208Pb',D(82,126)/1e3,8.4,.05),('alpha gap 42Ca',D(20,22)/1e3,-1.75,.006),('W from T(T+1)',76/2,38,.1),('share of 47',38/47,.8,.02),('56Ni over 80Zr',K['da56']/K['da80'],17,.5),('A*W with 78Zr to 100 keV',.25*.1*80,2.,.01),('SU(4) ratio',12/5,2.4,1e-9),('T(T+1) ratio',6/2,3,1e-9),('kappa agreement',abs(K['kap1']/K['kap2']-1),.03,.005),('80Zr mass',m[40,40],-54355.9,.05),('92Pd mass',m[46,46],-54645,.6),('its uncertainty',u[46,46],25,.6)):chk(n,a,v,q)
 # beta decay: second implementation of the rate function (Simpson sum over the momentum), compared with Hardy and Towner, Phys. Rev. C 91, 025501 (2015)
 import cmath,math
 import numpy as np
@@ -80,7 +93,7 @@ v=[(raw26(z,z)-nb(z)-(pp(z-2)+pp(z))/2)/1e3 for z in (43,45,47,49)];chk('replace
 v=[((pp(z-2)+pp(z))/2-(K[f'ad{2*z}']-nb(z)))/1e3 for z in (43,45,47,49)];chk('predictions below N=Z+2, lowest (MeV)',min(v),K['prlo'],2e-3);chk('predictions below N=Z+2, highest (MeV)',max(v),K['prhi'],2e-3)
 chk('70Br from its even-even neighbors (keV)',nb(35)+K['law']/70*1e3,K['la70'],3);chk('70Br: trap value, standard deviations',(-51425.6-K['ad70'])/math.hypot(14.9,K['uad70']),K['Dleb'],.01)
 hb=[2*FT/(ratef(x-m[34,36],35,70)*.0789) for x in (-51425.6,raw26(35,35))];chk('strength of 70Br with the trap mass',hb[0],K['Sleb'],.01);chk('strength of 70Br with the adopted mass',hb[1],K['Sced'],.01);chk('Q of 70Br from the trap mass in the table (keV)',E.get(('70Br','x'),(10503,))[0],-51425.6-m[34,36],2)
-chk('alpha gap 96Cd with the mass of this work',(m[46,46]+K['mcomb']*1e3-2*m[48,48])/1e3,K['da96F'],2e-3);dm=K['mcomb']*1e3-m[50,50];chk('alpha gap 100Sn with the mass of this work',D(50,50)/1e3-dm/1e3,K['da100F'],2e-3);chk('A*W 100Sn with the mass of this work',K['W100A']-37.5*dm/1e3,K['W100F'],2e-2);chk('Xi 100Sn with the mass of this work',(D(50,50)-D(50,52)-D(48,50)-dm)/1e3,K['xi100F'],2e-3)
+chk('alpha gap 96Cd with the mass of this work',(m[46,46]+K['mcomb']*1e3-2*m[48,48])/1e3,K['da96F'],2e-3);dm=K['mcomb']*1e3-m[50,50];chk('alpha gap 100Sn with the mass of this work',D(50,50)/1e3-dm/1e3,K['da100F'],2e-3);chk('A*W 100Sn with the mass of this work',K['W100A']-37.5*dm/1e3,K['W100F'],2e-2);chk('remainder 100Sn with the mass of this work',(D(50,50)-D(50,52)-D(48,50)-dm)/1e3,K['rem100F'],2e-3)
 q1,q2=E['100Sn','12Hi07'],E['100Sn','19Lu08'];qm=(q1[0]/q1[1]**2+q2[0]/q2[1]**2)/(q1[1]**-2+q2[1]**-2);chk('100Sn: weighted decay energy (MeV)',qm/1e3,K['qSn'],1e-3);chk('100Sn: enlarged uncertainty (MeV)',abs(q1[0]-q2[0])/math.hypot(q1[1],q2[1])*(q1[1]**-2+q2[1]**-2)**-.5/1e3,K['uqSn'],1e-3)
 chk('curvature of the A=70 triplet with the trap mass (keV)',(m[34,36]+m[36,34])/2+51425.6,K['c70t'],.1);chk('and with the adopted mass (keV)',(m[34,36]+m[36,34])/2-raw26(35,35),K['c70a'],.1)
 for n,a,v,q in (('rejected data',620+158+188+60,1026,0),('data of AME2026',6410+6780+1168+1026,15384,0),('labels B and C',620+158,778,0),('96Cd, two measurements (keV)',(22162-22020)*.9314941,K['sh96'],.1),('influence of the 74Rb decay energy on the ft value (%)',500*.17/.83*2.03/10416,.0,.1)):chk(n,a,v,q)

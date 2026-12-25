@@ -1,5 +1,6 @@
 """Masses, filters and predictions for nuclei near N = Z. All other scripts import this file.
-AME2026 and AME2020 are read from ../../LD2026/input, the four mass models from ../../Revision 2026-12-22/inputs/model_masses.csv.
+AME2026 and AME2020 are read from ../../LD2026/input, 14 mass models from ../inputs/mass models.csv (sources beside it).
+MODEL holds the newest version of each of six model families (drawn in the figures), MODEL_ALL all 14.
 80Zr is taken from AME2026 only. Extrapolated values (marked # in the tables) are never used as data; they appear only where the text tests them.
 A filter is a dictionary {(Z, N): weight}. It acts on mass excesses in keV. A new filter needs one line; everything else (value,
 uncertainty, models, response to the Wigner cusp) follows from the weights."""
@@ -17,8 +18,9 @@ def table(name):
     return o
 A26,A20=table('mass_1.mas26'),table('mass_1.mas20')
 M26={k:v[:2] for k,v in A26.items() if not v[2]};M20={k:v[:2] for k,v in A20.items() if not v[2]}
-_m=pd.read_csv(R/'Revision 2026-12-22/inputs/model_masses.csv').set_index(['Z','N'])
-MODEL={k:{i:(float(v),0.) for i,v in _m[k].dropna().items()} for k in _m}
+_m=pd.read_csv(P/'inputs/mass models.csv').set_index(['Z','N'])
+MODEL_ALL={k:{i:(float(v),0.) for i,v in _m[k].dropna().items()} for k in _m}
+MODEL={k:MODEL_ALL[k] for k in ('WS4','HFB-27','FRDM-2012','BSkG4','HFB-D1M','KTUY05')}
 # lowest T=1 (0+) and T=0 states of odd-odd N=Z nuclei, NUBASE2026, excitation energies in keV
 T1,T0={},{}
 def _nubase():
@@ -41,7 +43,7 @@ def filt(*terms):
 def d2n(z,n):return {(z,n+2):1,(z,n-2):1,(z,n):-2}             # two-neutron gap
 def d2p(z,n):return {(z+2,n):1,(z-2,n):1,(z,n):-2}             # two-proton gap
 def da(z,n):return {(z+2,n+2):1,(z-2,n-2):1,(z,n):-2}          # alpha gap, constant N-Z: Q_alpha(Z+2,N+2) - Q_alpha(Z,N)
-def xi(z,n):return filt((1,da(z,n)),(-1,da(z,n+2)),(-1,da(z-2,n)))   # non-additive part of a doubly closed shell
+def rem(z,n):return filt((1,da(z,n)),(-1,da(z,n+2)),(-1,da(z-2,n)))   # non-additive part of a doubly closed shell
 def dV(z,n):return {(z,n):-.25,(z,n-2):.25,(z-2,n):.25,(z-2,n-2):-.25}   # even-even double difference
 def dV1(z,n):return {(z,n):-1.,(z,n-1):1.,(z-1,n):1.,(z-1,n-1):-1.}      # last proton with last neutron, odd-odd nuclei
 def W(z):return filt((1,dV(z,z)),(-.5,dV(z-2,z)),(-.5,dV(z,z+2)))        # Wigner coefficient, Satula et al.
@@ -87,6 +89,10 @@ def triplet(z,t=M26):
 CT=np.array([(2*z,*triplet(z)) for z in sorted(T1) if triplet(z) and z>=13])
 _c=np.polyfit(CT[:,0],CT[:,1],1);CRMS=float(np.std(CT[:,1]-np.polyval(_c,CT[:,0]),ddof=2))
 def c(a):return np.polyval(_c,a),CRMS
+# Coulomb curvature of the T=2 quintets. It is smaller than that of the T=1 triplets. Excitation energies (keV) of the T=2, 0+ states of even-even N=Z nuclei: NUBASE2026
+T2={28:15227.,32:12047.84,36:10852.2,40:11988.,44:9338.,48:8760.,52:8557.,56:9944.,60:7367.}
+def _q(a):z=a//2;return (M26[z-2,z+2][0]-2*b(a)[0]-M26[z,z][0]-T2[a])/4
+CQ=np.array([_q(a)/c(a)[0] for a in range(40,64,4)]);CQM,CQS=float(CQ.mean()),float(CQ.std(ddof=1))     # ratio to the triplet curvature, A=40-60
 def mirror(z,n):
     """Mass excess of a nucleus with N < Z from its measured mirror partner."""
     t=z-n;m=M26[n,z];x=b(z+n);return m[0]-t*x[0],math.hypot(m[1],t*x[1])
@@ -105,7 +111,12 @@ for _z in range(40,52,2):
 def ld9(z,n):
     a=z+n;I=(n-z)/a
     return -(16.368*a-23.730*a**(2/3)-.7403*z*(z-1)/a**(1/3)-31.876*a*I*I+57.078*a**(2/3)*I*I+55.399*abs(I)*-1+1.408*z*z/a+9.571*a**(1/3))*1e3+z*MH+n*MN
-LD={(z,n):(ld9(z,n),0.) for z in range(2,64) for n in range(2,80)}
+LD={(z,n):(ld9(z,n),0.) for z in range(2,90) for n in range(2,134)}
+FIVE=[(8,8),(14,14),(20,28),(28,28),(82,126)]                    # double closures used for the estimate of 100Sn and 126Pd
+def expected(ridges,z,n):
+    """Remainder expected at a double closure (keV) from the five others, in three ways: the same remainder, the same gain above the liquid drop, the same ratio to the two ridges."""
+    r=np.array([value(rem(*k))[0] for k in FIVE]);l=np.array([value(rem(*k),LD)[0] for k in FIVE]);s=np.array([value(da(*k))[0] for k in FIVE])-r
+    return np.array([r.mean(),(r-l).mean()+value(rem(z,n),LD)[0],(r/s).mean()*ridges]),float(r.std(ddof=1))*math.sqrt(1+1/len(r))
 # allowed beta decay: statistical rate function f = f(positron) + f(capture) of a transition with decay energy Q (keV, atomic masses, level energy
 # already subtracted) from the parent (z, a). Point-charge Fermi function at the nuclear radius with the finite-size correction L0, atomic screening
 # after Rose, and capture from the K shell enlarged by 15.5% for the higher shells. It agrees within 0.2% with the values of Hardy and Towner for

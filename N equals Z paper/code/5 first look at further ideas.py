@@ -1,6 +1,6 @@
 """First look at two further ideas that are NOT in the paper. Run: python "5 first look at further ideas.py"
 A  Odd-A nuclei: the isospin ladder T = 1/2, 3/2, 5/2 as an independent test of T(T+1).
-B  Remainder Xi (is a double closure the sum of its parts?) at every crossing of two shell closures with measured masses.
+B  Remainder R (is a double closure the sum of its parts?) at every crossing of two shell closures with measured masses.
 Tables: ../data/idea A odd-A isospin ladder.csv and ../data/idea B additivity of all crossings.csv"""
 from masses import *
 r=[]
@@ -17,6 +17,6 @@ print('expected ratio: T^2 3.00, T(T+1) 2.67, T(T+4) 2.33');print(D.to_string())
 S=[]
 for z in (8,14,20,28,40,50,82):
     for n in (8,14,20,28,32,34,40,50,56,82,126):
-        v=value(xi(z,n))
+        v=value(rem(z,n))
         if v:g=value(da(z,n));S.append((f'{z+n}{EL[z] if z<len(EL) else "Pb"}',z,n,round(g[0]/1e3,2),round(v[0]/1e3,2),round(v[1]/1e3,2)))
-S=pd.DataFrame(S,columns=['nucleus','Z','N','alpha gap (MeV)','Xi (MeV)','u']);S.to_csv(P/'data/idea B additivity of all crossings.csv',index=False,encoding='utf-8-sig');print(S.to_string())
+S=pd.DataFrame(S,columns=['nucleus','Z','N','alpha gap (MeV)','R (MeV)','u']);S.to_csv(P/'data/idea B additivity of all crossings.csv',index=False,encoding='utf-8-sig');print(S.to_string())

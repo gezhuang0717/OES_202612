@@ -54,7 +54,7 @@ By hand: δα = ME(⁶⁰Zn) + ME(⁵²Fe) − 2 ME(⁵⁶Ni).
 |---|---|---|
 | `d2n(z,n)`, `d2p(z,n)` | two-neutron and two-proton gap | keV |
 | `da(z,n)` | α gap, no Wigner cusp | keV |
-| `xi(z,n)` | remainder of a double closure | keV |
+| `rem(z,n)` | remainder of a double closure | keV |
 | `dV(z,n)`, `dV1(z,n)` | double difference δVpn, even–even and odd–odd | keV |
 | `W(z)` | Wigner coefficient at N = Z | keV |
 | `rung(z,n)`, `dterm(z)` | odd–odd nucleus against its neighbors; T = 0 term | keV |

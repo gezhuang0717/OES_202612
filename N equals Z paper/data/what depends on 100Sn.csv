@@ -1,5 +1,5 @@
 ﻿quantity,with AME2026 (MeV),u,with the mass from filters (MeV)
-alpha gap 96Cd,-0.431,0.249,0.176
-alpha gap 100Sn,9.092,0.544,8.485
-"Wigner coefficient x A, 100Sn",64.254,10.545,41.498
-"remainder Xi, 100Sn",0.814,0.545,0.207
+alpha gap 96Cd,-0.431,0.249,0.14
+alpha gap 100Sn,9.092,0.544,8.52
+"Wigner coefficient x A, 100Sn",64.254,10.545,42.835
+"remainder R, 100Sn",0.814,0.545,0.243
