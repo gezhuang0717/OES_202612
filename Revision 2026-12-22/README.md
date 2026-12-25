@@ -34,7 +34,7 @@ Everything for the paper is in this folder: the manuscripts, every figure with i
 Download, install the packages, and go to the code folder (details for Windows, macOS and Linux are in the step-by-step guide):
 
 ```
-git clone --depth 1 --branch claude/revision-2026-12-22 https://github.com/gezhuang0717/OES_202612.git
+git clone --depth 1 https://github.com/gezhuang0717/OES_202612.git
 cd OES_202612
 pip install -r "Revision 2026-12-22/code/requirements.txt"
 cd "Revision 2026-12-22/code"

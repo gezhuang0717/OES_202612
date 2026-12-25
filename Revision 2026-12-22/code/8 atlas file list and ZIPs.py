@@ -7,7 +7,7 @@ import csv,re,subprocess,zipfile
 from pathlib import Path
 from urllib.parse import quote
 B=Path(__file__).resolve().parents[1];PRE=B/'figure previews';PRE.mkdir(exist_ok=True)
-WEB='https://github.com/gezhuang0717/OES_202612/blob/claude/revision-2026-12-22/Revision%202026-12-22/'
+WEB='https://github.com/gezhuang0717/OES_202612/blob/main/Revision%202026-12-22/'
 S2,S3,S7='code/2 plot 3D examples.py','code/3 plot figures 6 8 and S15.py','code/7 plot published cases.py'
 S9='code/9 draw other main figures.sh'
 ORIGIN={'fig1_kernels':'analysis/scripts/make_figures.py','fig2_maps_neutron':'Literature/axes/figures.py','figB_comparison':'Literature/axes/figures.py','figC_chains':'analysis/scripts/make_figures_v6.py','figC_models':'Literature/plots/redraw.py','figF6_pn':'Literature/plots/redraw.py',

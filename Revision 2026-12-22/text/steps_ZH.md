@@ -50,7 +50,7 @@ sudo apt install texlive-lang-chinese texlive-latex-extra
 在工作文件夹中打开终端（Windows 用 *Git Bash*）。
 
 ```
-git clone --depth 1 --branch claude/revision-2026-12-22 \
+git clone --depth 1 \
   https://github.com/gezhuang0717/OES_202612.git
 cd OES_202612
 ```

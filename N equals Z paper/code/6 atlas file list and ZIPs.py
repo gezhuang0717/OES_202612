@@ -57,6 +57,6 @@ if __name__=='__main__':
         w=csv.writer(h);w.writerow(['File','What it is','Size (kB)','Link'])
         for f in F:
             r=f.relative_to(P).as_posix();m=re.fullmatch(r'(?:figures|manuscript/../figures)/Fig[ _](\w+)\.\w+',r);t=next(b for a,b in D if r.startswith(a))
-            w.writerow([r,f'Figure {m[1]}: {T[m[1]][0]}' if m else t,round(f.stat().st_size/1024,1),'https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/'+quote('N equals Z paper/'+r)])
+            w.writerow([r,f'Figure {m[1]}: {T[m[1]][0]}' if m else t,round(f.stat().st_size/1024,1),'https://github.com/gezhuang0717/OES_202612/blob/main/'+quote('N equals Z paper/'+r)])
     bad=[(f.name,u) for f in [*P.glob('*.md'),*(P/'shell model').glob('*.md')] for u in re.findall(r'\]\(([^)#]+)\)',f.read_text(encoding='utf8')) if not u.startswith('http') and not (f.parent/re.sub('%20',' ',__import__('urllib.parse').parse.unquote(u))).exists()]
     print(len(F),'files listed; broken links:',bad)

@@ -34,7 +34,7 @@
 下载仓库、安装软件包并进入代码文件夹（Windows、macOS 和 Linux 的详细步骤见逐步复现指南）：
 
 ```
-git clone --depth 1 --branch claude/revision-2026-12-22 https://github.com/gezhuang0717/OES_202612.git
+git clone --depth 1 https://github.com/gezhuang0717/OES_202612.git
 cd OES_202612
 pip install -r "Revision 2026-12-22/code/requirements.txt"
 cd "Revision 2026-12-22/code"
