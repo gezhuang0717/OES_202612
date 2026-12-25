@@ -1,0 +1,20 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="gxpf1a.snt                                                                                                                                                                                                                                                      ",
+ FN_PTN="62Ge t6 gx parent.ptn                                                                                                                                                                                                                                           ",
+ FN_PTN_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ MTOT=0          ,
+ N_EIGEN=1          ,
+ MAX_LANC_VEC=200        ,
+ MAXITER=300        ,
+ FN_SAVE_WAVE="62Ge t6 gx parent.wav                                                                                                                                                                                                                                           ",
+ FN_LOAD_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ OP_TYPE_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  0  partition_file= 62Ge t6 gx parent.ptn
+total m-scheme dimension            4206  = 10** 3.62
+    summary of time, total =     0:00:00
+   1  <H>:  -274.24569  <JJ>:    -0.00000  J:  0/2  prty  1
+                        <TT>:     2.00000  T:  2/2
+ <p Nj>  8.000  2.790  0.697  0.513
+ <n Nj>  8.000  1.672  0.093  0.235
+    summary of time, total =     0:00:00

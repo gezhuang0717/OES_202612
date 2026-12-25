@@ -96,9 +96,9 @@ Data: [decay energies against masses.csv](data/decay%20energies%20against%20mass
 
 ![Figure 12](figures/Fig%2012.png)
 
-Gamow–Teller strength in the shell model. (a) Effective $B$(GT) of nuclei with $T_z=-1$ from mass and half-life (circles, as in Fig. 8(b)) and calculated with the interactions KB3G (squares) and JUN45 (diamonds). The same quenching factor $q=0.74$ is used for all. (b) Calculated strength functions of $^{100}$Sn and $^{98}$Cd without quenching, drawn with a width of 0.3 MeV. The energy is counted from the $1^+$ state with the largest strength. (c) $B$(GT) of $^{100}$Sn from the endpoints of Hinke2012 (2012) and \[Lubos2019\] (2019), from the mass of this work, and from the measured strength of $^{98}$Cd multiplied by the calculated ratio (square and lower band). The upper band is the ab initio range of Gysbers2019.
+Gamow–Teller strength in the shell model. (a) Effective $B$(GT) of nuclei with $T_z=-1$. Circles: from mass and half-life, as in Fig. 8(b). Open symbols: calculated with KB3G (squares), JUN45 (diamonds) and GXPF1A (triangles), with the quenching factor $q=0.744$. Red bars and boxes: mean of the calculations and its total uncertainty (Appendix A). (b) Calculated strength functions of $^{100}$Sn and $^{98}$Cd without quenching, drawn with a width of 0.3 MeV. The energy is counted from the $1^+$ state with the largest strength. (c) The curve gives the $B$(GT) of $^{100}$Sn that belongs to each decay energy at the measured half-life. Vertical lines and bands: decay energies with $1\sigma$ uncertainty from Hinke2012 (2012, solid) and \[Lubos2019\] (2019, dashed) and from the mass of this work (dotted). Horizontal line and band: measured strength of $^{98}$Cd multiplied by the calculated ratio, with $1\sigma$ uncertainty. The square marks the decay energy that belongs to it.
 
-Data: [Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [ratio of tin-100 to cadmium-98.csv](shell%20model/results/ratio%20of%20tin-100%20to%20cadmium-98.csv), [strength functions.csv](shell%20model/results/strength%20functions.csv), [tin-100.csv](data/tin-100.csv) · [PDF](figures/Fig%2012.pdf) · [program](shell%20model/code/3%20analyze%20and%20draw.py)
+Data: [theory with uncertainties.csv](shell%20model/results/theory%20with%20uncertainties.csv), [Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [ratio of tin-100 to cadmium-98.csv](shell%20model/results/ratio%20of%20tin-100%20to%20cadmium-98.csv), [strength functions.csv](shell%20model/results/strength%20functions.csv), [tin-100.csv](data/tin-100.csv) · [PDF](figures/Fig%2012.pdf) · [program](shell%20model/code/3%20analyze%20and%20draw.py)
 
 ## Fig. S1: The same nuclei seen with and without the cusp
 
@@ -160,14 +160,14 @@ Data: [shape of the cusp.csv](data/shape%20of%20the%20cusp.csv), [all mass model
 
 ![Figure S8](figures/Fig%20S8.png)
 
-Calculated Gamow–Teller strength functions of the nuclei with $T_z=-1$, multiplied by $q^2=0.74^2$. Blue: KB3G. Orange: JUN45. Each line is one Lanczos state. Only the lowest states are converged; the higher ones represent the distribution. The dashed line at zero is the analog state. The gray range lies above the decay energy to the analog state and cannot be reached by $\beta$ decay.
+Calculated Gamow–Teller strength functions of the nuclei with $T_z=-1$, multiplied by $q^2=0.744^2$. Blue: KB3G. Orange: JUN45. Each line is one Lanczos state. Only the lowest states are converged; the higher ones represent the distribution. The dashed line at zero is the analog state. The gray range lies above the decay energy to the analog state and cannot be reached by $\beta$ decay.
 
 Data: [strength functions.csv](shell%20model/results/strength%20functions.csv) · [PDF](figures/Fig%20S8.pdf) · [program](shell%20model/code/3%20analyze%20and%20draw.py)
 
-## Fig. S9: Shell model: truncation and interaction
+## Fig. S9: Shell model: uncertainties
 
 ![Figure S9](figures/Fig%20S9.png)
 
-\(a\) Effective $B$(GT) calculated with KB3G for different truncations (open symbols), and the values from mass and half-life (filled symbols at the right). (b) Calculated ratio of the total strengths of $^{100}$Sn and $^{98}$Cd for four strengths of the surface delta interaction, without excitations from $g_{9/2}$ in the parent (circles) and with up to two (diamonds).
+Uncertainty of the shell-model calculations. (a)–(d) Effective $B$(GT) for different truncations with KB3G (squares), GXPF1A (triangles) and JUN45 (diamond). Their error bars contain the quenching factor and the $1\sigma$ uncertainty of the decay energy. Red: mean and total uncertainty. Black line and gray band: value from mass and half-life with $1\sigma$ uncertainty, which includes the decay energy. In (d) six particles correspond to a closed $f_{7/2}$ shell and seven to at most one hole. (e) Calculated ratio of the strengths of $^{100}$Sn and $^{98}$Cd for four strengths of the surface delta interaction, for the total strength (diamonds) and for the main group within 1.5 MeV (circles). Red line and band: mean and uncertainty used in the text. Dashed line: filled shells.
 
-Data: [Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [N=50 strengths.csv](shell%20model/results/N%3D50%20strengths.csv) · [PDF](figures/Fig%20S9.pdf) · [program](shell%20model/code/3%20analyze%20and%20draw.py)
+Data: [theory with uncertainties.csv](shell%20model/results/theory%20with%20uncertainties.csv), [Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [N=50 strengths.csv](shell%20model/results/N%3D50%20strengths.csv) · [PDF](figures/Fig%20S9.pdf) · [program](shell%20model/code/3%20analyze%20and%20draw.py)

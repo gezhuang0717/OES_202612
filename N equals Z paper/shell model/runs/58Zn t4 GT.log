@@ -1,78 +1,77 @@
-OpenMP :  # of threads=  2
-
-random seed is   3229  2707  1879  3251
-&INPUT
+# shortened by "2 run KSHELL.py"
  FN_INT="kb3g.snt                                                                                                                                                                                                                                                        ",
  FN_PTN="58Zn t4 daughter.ptn                                                                                                                                                                                                                                            ",
  FN_PTN_INIT="58Zn t4 parent.ptn                                                                                                                                                                                                                                              ",
  MTOT=2          ,
- HW_TYPE=2          ,
  N_EIGEN=10         ,
- N_RESTART_VEC=15         ,
  MAX_LANC_VEC=60         ,
  MAXITER=1          ,
- IS_DOUBLE_J=T,
  FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
  FN_LOAD_WAVE="58Zn t4 parent.wav                                                                                                                                                                                                                                              ",
- IS_LOAD_SNAPSHOT=F,
- BETA_CM=  0.0000000000000000     ,
- EFF_CHARGE=  1.5000000000000000     , 0.50000000000000000     ,
- GL=  1.0000000000000000     ,  0.0000000000000000     ,
- GS=  5.5850000000000000     , -3.8260000000000001     ,
- E1_CHARGE= 2*0.0000000000000000       ,
  OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
- MASS=0          ,
- MODE_LV_HDD=0          ,
- IS_CALC_TBDM=F,
- TOL=  9.9999999999999995E-007,
- NEIG_LOAD_WAVE=1          ,
- SS_E_RANGE= 2*-100000000.00000000      ,
- N_BLOCK=0          ,
- N_LD_RESO=-1         ,
- SKIP_LD=  0.0000000000000000     ,
- NV_SHIFT=1          ,
- NPROCS_REDUCE=1          ,
- TT_PROJ=-1         ,
- ADD_RANDINIT=  0.0000000000000000     ,
- ORBS_RATIO= 36*0          ,
- IS_MATVECONE_DUMP=F,
  FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
- IS_H2=F,
- /
-compile conf. kwf, kdim, kmbit, nmbit =  8  8  8  1
-
- proton  core 20, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2
- neutron core 20, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2
-
- model space
-   k,  n,  l,  j, tz,  p, 2n+l
-   1   0   3   7  -1  -1   3   p 0f_7/2
-   2   1   1   3  -1  -1   3   p 1p_3/2
-   3   0   3   5  -1  -1   3   p 0f_5/2
-   4   1   1   1  -1  -1   3   p 1p_1/2
-   5   0   3   7   1  -1   3   n 0f_7/2
-   6   1   1   3   1  -1   3   n 1p_3/2
-   7   0   3   5   1  -1   3   n 0f_5/2
-   8   1   1   1   1  -1   3   n 1p_1/2
-
 set partition Mtotal=  2  partition_file= 58Zn t4 daughter.ptn
-Max 2*J =  38
-
-pn= 1   # of mbits=          20678
-pn= 2   # of mbits=          20678
-
-init_partition  time it took was:     0.077 sec
-
-Memory usage in partition        0.51 MB
-M =   2/2  :  parity = +
-
-N. of valence protons and neutrons =   9  9   mass= 58   z,n-core    20   20
-TBME mass dependence (mass/  42)^ -0.33333330
- hbar_omega: set by 45A^(-1/3)-25A^(-2/3) MeV
-hbar_omega =    9.95679 MeV;     b =    2.04086 fm
- partition distribution based on counted dim.           1
- partition distribution based on counted dim.           1
-
-loadbalancing cost max/min      620973.00000      620973.00000
-
- partition distribution algorithm time:   1.3486400075635174E-004
+total m-scheme dimension          620973  = 10** 5.79
+ sum rule   4.9394447225742120     
+ sum rule Sum_k B(GT;  0/2+(  1)  =>  2/2+(k)) =   14.81833
+strength function   59    1  -230.48031     0.51255701 0.0345894
+strength function   59    2  -229.74478     0.89051647 0.0600956
+strength function   59    3  -228.31148     0.00118629 0.0000801
+strength function   59    4  -228.17076     0.00015496 0.0000105
+strength function   59    5  -228.11005     0.00006912 0.0000047
+strength function   59    6  -226.85439     0.03889412 0.0026247
+strength function   59    7  -226.69542     0.00271473 0.0001832
+strength function   59    8  -224.98428     0.04823002 0.0032548
+strength function   59    9  -224.52660     0.39443748 0.0266182
+strength function   59   10  -223.94400     0.24583205 0.0165897
+strength function   59   11  -223.49872     0.61581441 0.0415576
+strength function   59   12  -223.16237     0.73592565 0.0496632
+strength function   59   13  -222.68530     0.49165143 0.0331786
+strength function   59   14  -221.83429     0.81543916 0.0550291
+strength function   59   15  -221.27613     3.05128094 0.2059125
+strength function   59   16  -220.76130     2.80216478 0.1891012
+strength function   59   17  -220.19496     1.47143327 0.0992982
+strength function   59   18  -219.37958     1.06032478 0.0715549
+strength function   59   19  -218.61186     0.62045951 0.0418711
+strength function   59   20  -217.77409     0.43226001 0.0291706
+strength function   59   21  -216.98442     0.15966514 0.0107748
+strength function   59   22  -216.01610     0.10505730 0.0070897
+strength function   59   23  -215.01476     0.06493460 0.0043820
+strength function   59   24  -214.02321     0.05568560 0.0037579
+strength function   59   25  -213.03068     0.04093357 0.0027624
+strength function   59   26  -212.02081     0.03242084 0.0021879
+strength function   59   27  -210.99533     0.01938617 0.0013083
+strength function   59   28  -209.89716     0.01371561 0.0009256
+strength function   59   29  -208.78446     0.01030155 0.0006952
+strength function   59   30  -207.71167     0.00890945 0.0006012
+strength function   59   31  -206.58632     0.00806832 0.0005445
+strength function   59   32  -205.48334     0.00823222 0.0005555
+strength function   59   33  -204.42491     0.00855789 0.0005775
+strength function   59   34  -203.36401     0.00925150 0.0006243
+strength function   59   35  -202.36499     0.00851177 0.0005744
+strength function   59   36  -201.36698     0.00832162 0.0005616
+strength function   59   37  -200.35997     0.00656771 0.0004432
+strength function   59   38  -199.40058     0.00569134 0.0003841
+strength function   59   39  -198.46546     0.00421171 0.0002842
+strength function   59   40  -197.50895     0.00309107 0.0002086
+strength function   59   41  -196.62606     0.00220361 0.0001487
+strength function   59   42  -195.75501     0.00159910 0.0001079
+strength function   59   43  -194.97331     0.00085179 0.0000575
+strength function   59   44  -194.06645     0.00044986 0.0000304
+strength function   59   45  -193.37230     0.00023810 0.0000161
+strength function   59   46  -192.61429     0.00005635 0.0000038
+strength function   59   47  -191.77748     0.00004858 0.0000033
+strength function   59   48  -191.08480     0.00001607 0.0000011
+strength function   59   49  -190.54787     0.00000518 0.0000003
+strength function   59   50  -189.82946     0.00000246 0.0000002
+strength function   59   51  -189.40406     0.00000189 0.0000001
+strength function   59   52  -188.34172     0.00000000 0.0000000
+strength function   59   53  -187.61401     0.00000000 0.0000000
+strength function   59   54  -187.08623     0.00000000 0.0000000
+strength function   59   55  -186.68327     0.00000000 0.0000000
+strength function   59   56  -186.41344     0.00000000 0.0000000
+strength function   59   57  -186.03540     0.00000000 0.0000000
+strength function   59   58  -185.86011     0.00000000 0.0000000
+strength function   59   59  -184.37105     0.00000000 0.0000000
+    summary of time, total =     0:02:05
+    summary of time, total =     0:02:05

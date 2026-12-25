@@ -99,5 +99,6 @@ Order of the scripts: 1, 1b, 1c, 2, shell model/code/3, 3, 4, 5, 6. The function
 - The decay energy of ⁷⁴Rb in AME2026 is itself derived from its half-life.
 - `code/4 build manuscript.py` of the mass-filter paper restores an old Chinese font. Run `make Chinese font subset.py` afterwards, as `run all.sh` does.
 - Shell model: in a truncated space the analog state must be calculated in the space of the daughter, otherwise ⁵⁸Zn is wrong by a factor of four.
+- Shell model: do not use `jj44pna.snt` for N ≈ Z nuclei; its proton and neutron parts differ and isospin is not conserved.
 - The website file for HFB-17 contains HFB-24. Do not use it.
 - Crossref refuses many requests in a row. Wait a minute and try again.

@@ -10,7 +10,7 @@ State: 25 December 2026 (Helsinki). Branch: [claude/nz-paper-2026-12-25](https:/
 |---|---|---|
 | Mass-filter paper (arXiv:2612.31895), revised | finished, waits for the author | [PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [中文](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [changes since arXiv](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [front page](Revision%202026-12-22/README.md) |
 | Book of mass filters and step-by-step guide | finished | [book](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) · [guide](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) |
-| N = Z paper | complete draft: 12 + 9 figures, 12 sections, 67 references; [shell-model part](N%20equals%20Z%20paper/shell%20model/README.md) | [PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) · [中文](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) · [figures](N%20equals%20Z%20paper/Figure%20atlas%20EN.md) · [front page](N%20equals%20Z%20paper/README.md) |
+| N = Z paper | complete draft: 12 + 9 figures, 12 sections, 68 references; [shell-model part](N%20equals%20Z%20paper/shell%20model/README.md) | [PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) · [中文](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) · [figures](N%20equals%20Z%20paper/Figure%20atlas%20EN.md) · [front page](N%20equals%20Z%20paper/README.md) |
 | Website: 18 new 3D examples | described, not started | [brief](Revision%202026-12-22/Website%20brief.md) |
 
 ## Main results of the N = Z paper
@@ -25,7 +25,7 @@ State: 25 December 2026 (Helsinki). Branch: [claude/nz-paper-2026-12-25](https:/
 | ⁸⁶Tc and ⁹⁸In live too long for these masses; cause unknown | VII | [CSV](N%20equals%20Z%20paper/data/masses%20from%20half-lives.csv) |
 | ¹⁰⁰Sn: −56.58 ± 0.11 MeV, B(GT) = 4.8 ± 0.7 | VIII | [CSV](N%20equals%20Z%20paper/data/tin-100.csv) |
 | Rejected decay energies of ⁹⁰Rh, ⁹⁴Ag, ⁹⁸In agree with isospin symmetry | IX | [CSV](N%20equals%20Z%20paper/data/decay%20energies%20not%20used%20by%20AME2026.csv) |
-| Shell model: strengths of ⁴⁶Cr, ⁵⁰Fe, ⁵⁴Ni within 11%; ¹⁰⁰Sn B(GT) = 3.9 ± 0.4 | X | [CSV](N%20equals%20Z%20paper/shell%20model/results/Tz%3D-1%20effective%20strength.csv) |
+| Shell model: strengths of ⁴⁶Cr, ⁵⁰Fe, ⁵⁴Ni within 16% and 2σ, theory with uncertainties; the small strength of ⁶²Ge comes mostly from excitations of ⁵⁶Ni; ¹⁰⁰Sn B(GT) = 3.9 ± 0.4 | X | [CSV](N%20equals%20Z%20paper/shell%20model/results/Tz%3D-1%20effective%20strength.csv) |
 
 ## Decisions for the author
 
@@ -38,7 +38,7 @@ State: 25 December 2026 (Helsinki). Branch: [claude/nz-paper-2026-12-25](https:/
 
 **A. BSkG5.** The newest mass model of the BSkG family (Phys. Lett. B 879, 140590, https://doi.org/10.1016/j.physletb.2026.140590) is published, but its table was not obtainable here. With the table from the supplement of the paper: add a column to [mass models.csv](N%20equals%20Z%20paper/inputs/mass%20models.csv), replace BSkG4 in `MODEL` of `masses.py` and in `MOD` of script 2.
 
-**B. Shell model, larger spaces.** The [first results](N%20equals%20Z%20paper/shell%20model/README.md) exist. Next: f7/2 together with p3/2, f5/2, p1/2, g9/2 for ⁶²Ge and ⁶⁶Se (cluster needed); a realistic interaction for ¹⁰⁰Sn from NuHamil and imsrg++. Still open: binding energies with and without T = 0 pairing, passed through the filters of the paper (does the T = 0 term vanish at ⁵⁸Cu and ⁷⁸Y?).
+**B. Shell model, larger spaces.** The [first results](N%20equals%20Z%20paper/shell%20model/README.md) exist. Next: two holes in f7/2 for ⁶²Ge (GXPF1A, `62Ge t8 gx`) and one for ⁶⁶Se, then g9/2 in addition (cluster needed); a realistic interaction for ¹⁰⁰Sn from NuHamil and imsrg++. Still open: binding energies with and without T = 0 pairing, passed through the filters of the paper (does the T = 0 term vanish at ⁵⁸Cu and ⁷⁸Y?).
 
 **E. Website data.** The file for HFB-17 on the website holds the values of HFB-24 (99.8% of the measured nuclei agree within 15 keV). It is not used here. The table on the website should be replaced or removed.
 
@@ -72,6 +72,7 @@ Newest first. Times are Helsinki time.
 | Date | What was done | Commit |
 |---|---|---|
 | 25 Dec | N = Z paper: the 16 suggested corrections checked, new symbols, six newest mass models and a comparison of 14, measured T = 2 states, three estimates for ¹⁰⁰Sn, sources of the masses, shell-model calculations with KSHELL and their manuals. Both papers: 3D figures drawn from the back to the front | this branch |
+| 25 Dec, later | Shell model with uncertainties: second interaction (GXPF1A) for every nucleus, larger spaces, ⁶²Ge with a hole in f7/2, Q_EC bands for ¹⁰⁰Sn; Figs. 12 and S9 redrawn; label "this work"; 166 checks, 0 problems | this branch |
 | 24 Dec, 22:50 | AGENTS.md, handoff in English and Chinese, links on the front pages | 8f2db3a |
 | 24 Dec, 22:42 | N = Z paper: decay energies used or rejected by AME2026, results without decay data (Sec. IX, Fig. 11, Table II); 133 checks | 9cecb12 |
 | 24 Dec, 18:42 | N = Z paper: β decay, Gamow–Teller strength, ⁹⁴Ag, ¹⁰⁰Sn; open symbols for predicted values | 4258397 |

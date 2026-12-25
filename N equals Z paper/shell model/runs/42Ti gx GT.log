@@ -1,0 +1,27 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="gxpf1a.snt                                                                                                                                                                                                                                                      ",
+ FN_PTN="42Ti gx daughter.ptn                                                                                                                                                                                                                                            ",
+ FN_PTN_INIT="42Ti gx parent.ptn                                                                                                                                                                                                                                              ",
+ MTOT=2          ,
+ N_EIGEN=10         ,
+ MAX_LANC_VEC=100        ,
+ MAXITER=1          ,
+ FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_LOAD_WAVE="42Ti gx parent.wav                                                                                                                                                                                                                                              ",
+ OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  2  partition_file= 42Ti gx daughter.ptn
+total m-scheme dimension              56  = 10** 1.75
+ sum rule   1.9999999999999982     
+ sum rule Sum_k B(GT;  0/2+(  1)  =>  2/2+(k)) =    6.00000
+strength function    9    1   -19.60782     4.27950224 0.7132504
+strength function    9    2   -15.52468     0.08973761 0.0149563
+strength function    9    3   -12.52249     0.19143625 0.0319060
+strength function    9    4   -11.31439     0.09234490 0.0153908
+strength function    9    5   -10.09932     1.28147056 0.2135784
+strength function    9    6    -9.51454     0.05800899 0.0096682
+strength function    9    7    -8.54950     0.00711570 0.0011859
+strength function    9    8    -6.73201     0.00022978 0.0000383
+strength function    9    9    -3.53683     0.00015396 0.0000257
+    summary of time, total =     0:00:00
+    summary of time, total =     0:00:00

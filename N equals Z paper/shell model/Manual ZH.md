@@ -121,7 +121,7 @@ python3 -c "from shell_model import *; print(gamow_teller('42Ti test','kb3g.snt'
 1 1 1 1  0  -1.92      a b c d J  <ab;J|V|cd;J>（MeV）
 ```
 
-本文使用的相互作用：KB3G（pf 壳，https://doi.org/10.1016/S0375-9474(01)00967-8 ）、JUN45（f5/2 p g9/2 壳，https://doi.org/10.1103/PhysRevC.80.064323 ），以及为 g9/2 d5/2 g7/2 d3/2 s1/2 自制的表面 δ 相互作用。
+本文使用的相互作用：KB3G（pf 壳，https://doi.org/10.1016/S0375-9474(01)00967-8 ）、GXPF1A（pf 壳，https://doi.org/10.1140/epjad/i2005-06-032-2 ）、JUN45（f5/2 p g9/2 壳，https://doi.org/10.1103/PhysRevC.80.064323 ），以及为 g9/2 d5/2 g7/2 d3/2 s1/2 自制的表面 δ 相互作用。
 
 ## 5 准备输入
 
@@ -144,13 +144,15 @@ python3 $KSHELL_DIR/bin/gen_partition.py kb3g.snt out.ptn 10 8 +
 
 **运行前先看规模：** `python3 $KSHELL_DIR/bin/count_dim.py kb3g.snt out.ptn`，看 `dim. 0`（2M = 0）一行。内存 = 维数 × 4 字节 × max_lanc_vec。
 
-| 维数 | 内存（100 个矢量） | 100 次迭代的时间（2 个处理器） |
+| 维数 | 内存（100 个矢量） | 60 次迭代的时间（2 个处理器） |
 |---:|---:|---:|
-| 10⁵ | 0.04 GB | 1.5 分钟 |
-| 10⁶ | 0.4 GB | 5 分钟 |
-| 3 × 10⁶ | 1.2 GB | 10 分钟 |
-| 6 × 10⁶ | 2.5 GB | 1.5 小时 |
+| 10⁵ | 0.04 GB | 不到 1 分钟 |
+| 10⁶ | 0.4 GB | 2–4 分钟 |
+| 2 × 10⁶ | 0.8 GB | 3–8 分钟 |
+| 6 × 10⁶ | 2.5 GB | 15 分钟 |
 | 10⁸ | 40 GB | 小型计算机无法完成，需要计算集群 |
+
+以上时间是一次只运行一个计算时测得的。在两个处理器上同时运行两个计算会慢许多倍。
 
 **.input 文件中的设置**
 
@@ -185,14 +187,16 @@ $KSHELL_DIR/bin/kshell.exe parent.input > parent.log
 - **强度函数：** `strength function  迭代次数  态  能量  B(GT)  份额`。只用迭代次数最大的那些行。
 - **相对于相似态的能量：** 1⁺ 态的能量减去母核的能量。相互作用保持同位旋，因此子核中相似态的能量等于母核的能量。这只在两者使用同一空间时成立。截断空间中子核多允许一个激发，相似态必须在子核空间中计算：取 `mtot = 0` 求最低的 J = 0 态（脚本 2 的函数 `analog`）。若省略这一步，⁵⁸Zn 的结果会差四倍。
 - **半衰期：** 每个态的衰变率为 q² g_A² B(GT) f(Q−E) / 6144.5 s。速率函数 f 为 [../code/masses.py](../code/masses.py) 中的 `rate(Q, Z, A)`。[脚本 3](code/3%20analyze%20and%20draw.py) 完成这一步，给出可与质量和半衰期直接比较的有效 B(GT)。
-- **阻滞：** 由于价空间有限，计算强度大于实测值。pf 壳通常取 q = 0.74，q² = 0.55（https://doi.org/10.1103/PhysRevC.53.R2602 ）。
+- **阻滞：** 由于价空间有限，计算强度大于实测值。pf 壳取 q = 0.744 ± 0.015，q² = 0.55（https://doi.org/10.1103/PhysRevC.53.R2602 ）。
+- **计算的不确定度：** 脚本 3 把四部分平方相加：两种相互作用在同一空间中差别的一半（KB3G 或 JUN45 与 GXPF1A 比较）、最后一步放宽截断引起的变化、q² 的 4%，以及衰变能改变 1σ 引起的变化。结果见 `results/theory with uncertainties.csv` 和图 S9。这些都是估计值。要增加第二种相互作用，可复制 `R` 中的一行，并在名称末尾加 ` gx`。
+- **先检验相互作用：** 对 N ≈ Z 的核，质子部分与中子部分必须相同。`jj44pna.snt` 中两者不同（f5/2 为 −14.9 和 −9.2 MeV），得到的 ⁶²Ge 的 1⁺ 态高出 6 MeV。
 
 ## 8 重复论文中的结果
 
 ```sh
 export KSHELL_DIR=~/kshell
 cd "N equals Z paper/shell model/code"
-python3 "2 run KSHELL.py"                    # 运行所有尚无结果的计算（约 1 小时）
+python3 "2 run KSHELL.py"                    # 运行所有尚无结果的计算（约 2 小时）
 python3 "2 run KSHELL.py" "42Ti" "62Ge"      # 只运行这些，即使已有结果
 python3 "3 analyze and draw.py"              # 表格和图，几秒钟，不需要 KSHELL
 ```
@@ -222,7 +226,7 @@ R['56Cu t3']=dict(inter='gxpf1a.snt',core=(20,20),Z=29,N=27,trunc=(P,0,3),trunc_
 
 ## 10 修改图
 
-所有图都由[脚本 3](code/3%20analyze%20and%20draw.py) 绘制，它只读取已保存的结果。标题和轴名是 `set_title`、`xlabel`、`ylabel` 后面的文字；颜色在文件开头（`INK`、`RED` 等）；范围为 `xlim` 和 `ylim`；阻滞因子为 `Q2`。图以 PDF 和 PNG 存入论文的 `figures` 文件夹（图 12、S8 和 S9）。
+所有图都由[脚本 3](code/3%20analyze%20and%20draw.py) 绘制，它只读取已保存的结果。标题和轴名是 `set_title`、`xlabel`、`ylabel` 后面的文字；颜色在文件开头（`INK`、`RED` 等）；范围为 `xlim` 和 `ylim`；阻滞因子及其不确定度为 `Q1` 和 `uQ1`。图以 PDF 和 PNG 存入论文的 `figures` 文件夹（图 12、S8 和 S9）。
 
 ## 11 问题与解决办法
 

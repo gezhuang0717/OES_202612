@@ -1,5 +1,5 @@
 """All shell-model runs of the paper. Run:  export KSHELL_DIR=~/kshell; python3 "2 run KSHELL.py" [names]
-Without names every run that has no result yet is made (about 1 hour on 2 processors); with names only these, e.g. "42Ti" "100Sn A0.25 A1.25 t2".
+Without names every run that has no result yet is made (about 2 hours on 2 processors); with names only these, e.g. "42Ti" "100Sn A0.25 A1.25 t2".
 Input files, partitions and KSHELL output go to ../runs, one result file per run to ../results/runs/<name>.json. Nothing has to be typed by hand."""
 import json
 from shell_model import *
@@ -22,10 +22,19 @@ for a,b in SETS:
 for n,Z in (('96Pd',46),('94Ru',44)):R[f'{n} A0 0.25 A1 0.25 t0']=dict(inter=sd(.25,.25),core=(40,40),Z=Z,N=50,trunc=(S,0,0),trunc_d=(S,0,1),iterations=80)
 # smaller spaces, to see how the result depends on the truncation (Fig. S9)
 R['54Ni t1']=dict(kb,Z=28,N=26,trunc=(P,0,1),trunc_d=(P,0,2));R['50Fe t1']=dict(kb,Z=26,N=24,trunc=(P,0,1),trunc_d=(P,0,2));R['58Zn t2']=dict(kb,Z=30,N=28,trunc=(P,0,2),trunc_d=(P,0,3))
-# larger spaces, not part of the paper: about 1 to 3 hours each on 2 processors. Give the name to run one, e.g. python3 "2 run KSHELL.py" "58Zn t4"
-BIG={}
-BIG['58Zn t4']=dict(kb,Z=30,N=28,trunc=(P,0,4),trunc_d=(P,0,5),iterations=60);BIG['54Ni t3']=dict(kb,Z=28,N=26,trunc=(P,0,3),trunc_d=(P,0,4),iterations=60);BIG['50Fe t3']=dict(kb,Z=26,N=24,trunc=(P,0,3),trunc_d=(P,0,4),iterations=60)
-BIG['70Kr g2']=dict(ju,Z=36,N=34,trunc=(G,0,2),iterations=60);BIG['100Sn A0 0.25 A1 0.25 t3']=dict(inter=sd(.25,.25),core=(40,40),Z=50,N=50,trunc=(S,0,3),trunc_d=(S,0,4),iterations=50)
+for t,d in ((3,4),):
+    R[f'54Ni t{t}']=dict(kb,Z=28,N=26,trunc=(P,0,t),trunc_d=(P,0,d),iterations=60);R[f'50Fe t{t}']=dict(kb,Z=26,N=24,trunc=(P,0,t),trunc_d=(P,0,d),iterations=60)
+R['58Zn t4']=dict(kb,Z=30,N=28,trunc=(P,0,4),trunc_d=(P,0,5),iterations=60);R['58Zn t5']=dict(kb,Z=30,N=28,trunc=(P,0,5),trunc_d=(P,0,6),iterations=60)
+# a second interaction for every nucleus: the difference is part of the uncertainty
+gx=dict(inter='gxpf1a.snt',core=(20,20))
+R['42Ti gx']=dict(gx,Z=22,N=20);R['46Cr gx']=dict(gx,Z=24,N=22)
+R['58Zn t4 gx']=dict(R['58Zn t4'],**gx);R['54Ni t3 gx']=dict(R['54Ni t3'],**gx);R['50Fe t3 gx']=dict(R['50Fe t3'],**gx)
+# 62Ge and 66Se: pf shell with GXPF1A and holes in f7/2, which JUN45 does not have. The parents have 6 and 10 particles above f7/2, so t6 (t10) means a closed f7/2 shell.
+# jj44pna.snt is not used: it has separate, unequal proton and neutron parts, isospin is not conserved and the 1+ states lie 6 MeV too high.
+for t in (6,7):R[f'62Ge t{t} gx']=dict(gx,Z=32,N=30,trunc=(P,0,t),trunc_d=(P,0,t+1),iterations=60)
+R['66Se t10 gx']=dict(gx,Z=34,N=32,trunc=(P,0,10),trunc_d=(P,0,11),iterations=60)
+# larger spaces, not part of the paper. Give the name to run one, e.g. python3 "2 run KSHELL.py" "70Kr g2"
+BIG={'70Kr g2':dict(ju,Z=36,N=34,trunc=(G,0,2),iterations=60),'100Sn A0 0.25 A1 0.25 t3':dict(inter=sd(.25,.25),core=(40,40),Z=50,N=50,trunc=(S,0,3),trunc_d=(S,0,4),iterations=50)}
 def analog(n,k):
     """Energy of the analog state (lowest J = 0 state) in the daughter, in the same truncated space as the 1+ states. Needed for truncated spaces:
     the daughter has room for one more excited particle than the parent, so the energy of the parent itself is too high."""

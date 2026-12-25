@@ -1,0 +1,77 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="kb3g.snt                                                                                                                                                                                                                                                        ",
+ FN_PTN="54Ni t3 daughter.ptn                                                                                                                                                                                                                                            ",
+ FN_PTN_INIT="54Ni t3 parent.ptn                                                                                                                                                                                                                                              ",
+ MTOT=2          ,
+ N_EIGEN=10         ,
+ MAX_LANC_VEC=60         ,
+ MAXITER=1          ,
+ FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_LOAD_WAVE="54Ni t3 parent.wav                                                                                                                                                                                                                                              ",
+ OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  2  partition_file= 54Ni t3 daughter.ptn
+total m-scheme dimension         1980956  = 10** 6.30
+ sum rule   4.3572632155188860     
+ sum rule Sum_k B(GT;  0/2+(  1)  =>  2/2+(k)) =   13.07179
+strength function   59    1  -177.60320     0.92519931 0.0707783
+strength function   59    2  -175.07282     0.01328285 0.0010161
+strength function   59    3  -174.34749     0.01475199 0.0011285
+strength function   59    4  -173.42732     0.07628150 0.0058356
+strength function   59    5  -173.02205     0.45523374 0.0348257
+strength function   59    6  -172.78429     0.33562245 0.0256753
+strength function   59    7  -172.34712     0.38227720 0.0292444
+strength function   59    8  -172.03220     0.03724768 0.0028495
+strength function   59    9  -171.26924     1.00158726 0.0766220
+strength function   59   10  -170.85710     0.62762878 0.0480140
+strength function   59   11  -170.28526     1.01182729 0.0774054
+strength function   59   12  -169.47861     1.54606820 0.1182752
+strength function   59   13  -168.99196     3.20390369 0.2451006
+strength function   59   14  -168.27083     0.92869447 0.0710457
+strength function   59   15  -167.48683     0.99008941 0.0757425
+strength function   59   16  -166.71223     0.59224149 0.0453068
+strength function   59   17  -165.70026     0.26500718 0.0202732
+strength function   59   18  -164.76934     0.24243022 0.0185461
+strength function   59   19  -163.74826     0.12441621 0.0095179
+strength function   59   20  -162.63044     0.08705360 0.0066597
+strength function   59   21  -161.50488     0.05327356 0.0040755
+strength function   59   22  -160.40149     0.03452663 0.0026413
+strength function   59   23  -159.16017     0.02160967 0.0016532
+strength function   59   24  -157.84843     0.01268903 0.0009707
+strength function   59   25  -156.57354     0.01035798 0.0007924
+strength function   59   26  -155.26347     0.00861681 0.0006592
+strength function   59   27  -153.89109     0.00713072 0.0005455
+strength function   59   28  -152.54543     0.00736172 0.0005632
+strength function   59   29  -151.23017     0.00747554 0.0005719
+strength function   59   30  -149.90714     0.00702297 0.0005373
+strength function   59   31  -148.58327     0.00692782 0.0005300
+strength function   59   32  -147.29149     0.00689366 0.0005274
+strength function   59   33  -145.99142     0.00613595 0.0004694
+strength function   59   34  -144.71187     0.00541515 0.0004143
+strength function   59   35  -143.47565     0.00454414 0.0003476
+strength function   59   36  -142.21278     0.00353931 0.0002708
+strength function   59   37  -141.00489     0.00280207 0.0002144
+strength function   59   38  -139.80864     0.00191916 0.0001468
+strength function   59   39  -138.66249     0.00135456 0.0001036
+strength function   59   40  -137.53735     0.00071286 0.0000545
+strength function   59   41  -136.42607     0.00039019 0.0000298
+strength function   59   42  -135.35837     0.00015368 0.0000118
+strength function   59   43  -134.22738     0.00005036 0.0000039
+strength function   59   44  -133.24472     0.00002065 0.0000016
+strength function   59   45  -132.19552     0.00000986 0.0000008
+strength function   59   46  -131.19897     0.00000651 0.0000005
+strength function   59   47  -130.38140     0.00000145 0.0000001
+strength function   59   48  -129.93933     0.00000080 0.0000001
+strength function   59   49  -128.07745     0.00000235 0.0000002
+strength function   59   50  -126.98197     0.00000000 0.0000000
+strength function   59   51  -125.77625     0.00000000 0.0000000
+strength function   59   52  -124.83396     0.00000000 0.0000000
+strength function   59   53  -124.30006     0.00000000 0.0000000
+strength function   59   54  -123.49887     0.00000000 0.0000000
+strength function   59   55  -123.15998     0.00000000 0.0000000
+strength function   59   56  -122.90274     0.00000000 0.0000000
+strength function   59   57  -122.39114     0.00000000 0.0000000
+strength function   59   58  -121.95514     0.00000000 0.0000000
+strength function   59   59  -121.70854     0.00000000 0.0000000
+    summary of time, total =     0:03:31
+    summary of time, total =     0:03:31

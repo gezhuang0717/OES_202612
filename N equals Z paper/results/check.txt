@@ -110,15 +110,22 @@ ok  error of S from the 78Y mass (%): 0.1579 against 0.2000
 ok  74Sr over 62Ge: 4.1492 against 4.0000
 ok  missing Fermi strength, 98In: 0.2338 against 0.2500
 ok  nuclei below the limit: 0.0000 against 0.0000
-ok  shell model, effective B(GT) 46Cr: 0.3895 against 0.3895
-ok  shell model, effective B(GT) 50Fe: 0.3734 against 0.3734
-ok  shell model, effective B(GT) 54Ni: 0.3580 against 0.3580
-ok  shell model, effective B(GT) 58Zn: 0.5129 against 0.5129
-ok  shell model, effective B(GT) 62Ge: 1.0791 against 1.0791
-ok  shell model, effective B(GT) 66Se: 0.7587 against 0.7587
+ok  shell model, effective B(GT) 46Cr: 0.3937 against 0.3937
+ok  shell model, effective B(GT) 50Fe t3: 0.3640 against 0.3640
+ok  shell model, effective B(GT) 54Ni t3: 0.3061 against 0.3061
+ok  shell model, effective B(GT) 58Zn t5: 0.5529 against 0.5529
+ok  shell model, effective B(GT) 62Ge: 1.0908 against 1.0908
+ok  shell model, effective B(GT) 66Se g2: 0.7669 against 0.7670
+ok  shell model, effective B(GT) 42Ti gx: 2.1457 against 2.1457
+ok  shell model, effective B(GT) 46Cr gx: 0.4237 against 0.4237
+ok  shell model, effective B(GT) 50Fe t3 gx: 0.3889 against 0.3889
+ok  shell model, effective B(GT) 54Ni t3 gx: 0.3029 against 0.3029
+ok  shell model, effective B(GT) 58Zn t4 gx: 0.5324 against 0.5324
+ok  shell model, effective B(GT) 62Ge t7 gx: 0.3293 against 0.3293
+ok  shell model, effective B(GT) 66Se t10 gx: 0.6348 against 0.6348
 ok  ratio 100Sn / 98Cd: 1.3472 against 1.3472
 ok  B(GT) of 100Sn from the ratio: 3.9069 against 3.9069
-ok  62Ge, calculated over measured, called fourfold: 4.3415 against 4.0000
+ok  62Ge, calculated over measured, called fourfold: 4.3886 against 4.0000
 ok  calculated strength of 98Cd, called 12: 11.9666 against 12.0000
 ok  median deviation of decay energies A<76: -0.9560 against -0.9560
 ok  too low by 2 sigma A<76: 10.0000 against 10.0000
@@ -157,5 +164,5 @@ ok  data of AME2026: 15384.0000 against 15384.0000
 ok  labels B and C: 778.0000 against 778.0000
 ok  96Cd, two measurements (keV): 132.2722 against 132.2722
 ok  influence of the 74Rb decay energy on the ft value (%): 0.0200 against 0.0000
-numbers in the English text 1453, in the Chinese text 1456, different: {'100': 2, '22': 1}
+numbers in the English text 1478, in the Chinese text 1481, different: {'100': 2, '22': 1}
 PROBLEMS: 0

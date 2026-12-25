@@ -121,7 +121,7 @@ Structure of an .snt file (first lines of KB3G):
 1 1 1 1  0  -1.92      a b c d J  <ab;J|V|cd;J> (MeV)
 ```
 
-Interactions used here: KB3G (pf shell, https://doi.org/10.1016/S0375-9474(01)00967-8), JUN45 (f5/2 p g9/2 shell, https://doi.org/10.1103/PhysRevC.80.064323) and a surface delta interaction made by us for g9/2 d5/2 g7/2 d3/2 s1/2.
+Interactions used here: KB3G (pf shell, https://doi.org/10.1016/S0375-9474(01)00967-8), GXPF1A (pf shell, https://doi.org/10.1140/epjad/i2005-06-032-2), JUN45 (f5/2 p g9/2 shell, https://doi.org/10.1103/PhysRevC.80.064323) and a surface delta interaction made by us for g9/2 d5/2 g7/2 d3/2 s1/2.
 
 ## 5 Prepare the inputs
 
@@ -144,13 +144,15 @@ python3 $KSHELL_DIR/bin/gen_partition.py kb3g.snt out.ptn 10 8 +
 
 **Size before the run:** `python3 $KSHELL_DIR/bin/count_dim.py kb3g.snt out.ptn`. Look at the row `dim. 0` (2M = 0). Memory is dimension × 4 bytes × max_lanc_vec.
 
-| Dimension | Memory, 100 vectors | Time for 100 iterations, 2 processors |
+| Dimension | Memory, 100 vectors | Time for 60 iterations, 2 processors |
 |---:|---:|---:|
-| 10⁵ | 0.04 GB | 1.5 min |
-| 10⁶ | 0.4 GB | 5 min |
-| 3 × 10⁶ | 1.2 GB | 10 min |
-| 6 × 10⁶ | 2.5 GB | 1.5 hours |
+| 10⁵ | 0.04 GB | below 1 min |
+| 10⁶ | 0.4 GB | 2–4 min |
+| 2 × 10⁶ | 0.8 GB | 3–8 min |
+| 6 × 10⁶ | 2.5 GB | 15 min |
 | 10⁸ | 40 GB | not possible on a small computer; cluster |
+
+These times were measured with one run at a time. Two runs at once on two processors take many times longer.
 
 **Settings in the .input file**
 
@@ -185,14 +187,16 @@ A long run in the background: `nohup $KSHELL_DIR/bin/kshell.exe parent.input > p
 - **Strength function:** lines `strength function  iteration  state  energy  B(GT)  part`. Use only the lines with the largest iteration number.
 - **Energy relative to the analog state:** energy of the 1⁺ state minus the energy of the parent. The interaction conserves isospin, so the analog state in the daughter has the same energy as the parent. This holds only if both use the same space. In a truncated space the daughter has one more excitation, and the analog state must be calculated there: lowest J = 0 state with `mtot = 0` (function `analog` in script 2). Without this step the result for ⁵⁸Zn is wrong by a factor of four.
 - **Half-life:** each state decays with the rate q² g_A² B(GT) f(Q−E) / 6144.5 s. The rate function f is `rate(Q, Z, A)` in [../code/masses.py](../code/masses.py). [Script 3](code/3%20analyze%20and%20draw.py) does this and gives the effective B(GT) that can be compared directly with mass and half-life.
-- **Quenching:** calculated strengths are larger than measured ones, because the valence space is finite. For the pf shell q = 0.74, q² = 0.55 is the usual value (https://doi.org/10.1103/PhysRevC.53.R2602).
+- **Quenching:** calculated strengths are larger than measured ones, because the valence space is finite. For the pf shell q = 0.744 ± 0.015, q² = 0.55 (https://doi.org/10.1103/PhysRevC.53.R2602).
+- **Uncertainty of the calculation:** script 3 adds four parts in quadrature: half the difference of two interactions in the same space (KB3G or JUN45 against GXPF1A), the change in the last truncation step, 4% for q², and the change when the decay energy varies by 1σ. The result is `results/theory with uncertainties.csv` and Fig. S9. The parts are estimates. To add a second interaction, copy a line in `R` and give the name the ending ` gx`.
+- **Test an interaction first:** proton and neutron parts must be equal for N ≈ Z nuclei. In `jj44pna.snt` they differ (f5/2 at −14.9 and −9.2 MeV), and the 1⁺ states of ⁶²Ge come out 6 MeV too high.
 
 ## 8 Repeat the results of the paper
 
 ```sh
 export KSHELL_DIR=~/kshell
 cd "N equals Z paper/shell model/code"
-python3 "2 run KSHELL.py"                    # all runs that have no result yet (about 1 hour)
+python3 "2 run KSHELL.py"                    # all runs that have no result yet (about 2 hours)
 python3 "2 run KSHELL.py" "42Ti" "62Ge"      # only these, also if they exist
 python3 "3 analyze and draw.py"              # tables and figures, a few seconds, KSHELL not needed
 ```
@@ -222,7 +226,7 @@ An interaction from another group: copy its .snt file to `interactions`. Files i
 
 ## 10 Change the figures
 
-All figures come from [script 3](code/3%20analyze%20and%20draw.py). It reads only the saved results. Titles and axis names are the texts after `set_title`, `xlabel` and `ylabel`, colors are at the top (`INK`, `RED`, …), limits are `xlim` and `ylim`, and the quenching factor is `Q2`. Figures are saved as PDF and PNG in the folder `figures` of the paper (Figs. 12, S8 and S9).
+All figures come from [script 3](code/3%20analyze%20and%20draw.py). It reads only the saved results. Titles and axis names are the texts after `set_title`, `xlabel` and `ylabel`, colors are at the top (`INK`, `RED`, …), limits are `xlim` and `ylim`, and the quenching factor and its uncertainty are `Q1` and `uQ1`. Figures are saved as PDF and PNG in the folder `figures` of the paper (Figs. 12, S8 and S9).
 
 ## 11 Problems and answers
 

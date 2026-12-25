@@ -1,0 +1,20 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="kb3g.snt                                                                                                                                                                                                                                                        ",
+ FN_PTN="54Ni t3 analog.ptn                                                                                                                                                                                                                                              ",
+ FN_PTN_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ MTOT=0          ,
+ N_EIGEN=1          ,
+ MAX_LANC_VEC=200        ,
+ MAXITER=300        ,
+ FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_LOAD_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ OP_TYPE_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  0  partition_file= 54Ni t3 analog.ptn
+total m-scheme dimension         2013564  = 10** 6.30
+    summary of time, total =     0:01:38
+   1  <H>:  -178.41469  <JJ>:    -0.00000  J:  0/2  prty  1
+                        <TT>:     2.00000  T:  2/2
+ <p Nj>  6.596  0.106  0.265  0.033
+ <n Nj>  6.596  0.106  0.265  0.033
+    summary of time, total =     0:01:39

@@ -1,0 +1,117 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="gxpf1a.snt                                                                                                                                                                                                                                                      ",
+ FN_PTN="46Cr gx daughter.ptn                                                                                                                                                                                                                                            ",
+ FN_PTN_INIT="46Cr gx parent.ptn                                                                                                                                                                                                                                              ",
+ MTOT=2          ,
+ N_EIGEN=10         ,
+ MAX_LANC_VEC=100        ,
+ MAXITER=1          ,
+ FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_LOAD_WAVE="46Cr gx parent.wav                                                                                                                                                                                                                                              ",
+ OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  2  partition_file= 46Cr gx daughter.ptn
+total m-scheme dimension          118283  = 10** 5.07
+ sum rule   2.5375398833799752     
+ sum rule Sum_k B(GT;  0/2+(  1)  =>  2/2+(k)) =    7.61262
+strength function   99    1   -70.41983     0.59546143 0.0782203
+strength function   99    2   -69.17676     0.04512815 0.0059281
+strength function   99    3   -67.79202     2.09666629 0.2754198
+strength function   99    4   -67.24502     0.32381474 0.0425366
+strength function   99    5   -66.52034     0.16498600 0.0216727
+strength function   99    6   -66.21333     0.05932092 0.0077924
+strength function   99    7   -65.99178     0.08361884 0.0109842
+strength function   99    8   -65.64589     0.05447081 0.0071553
+strength function   99    9   -65.64490     0.00154520 0.0002030
+strength function   99   10   -65.30007     0.06059885 0.0079603
+strength function   99   11   -64.91533     0.14258828 0.0187305
+strength function   99   12   -64.68791     0.11427367 0.0150111
+strength function   99   13   -64.44878     0.08658996 0.0113745
+strength function   99   14   -64.11436     0.00292993 0.0003849
+strength function   99   15   -63.82802     0.14741687 0.0193648
+strength function   99   16   -63.32956     0.10350772 0.0135969
+strength function   99   17   -62.85405     0.24337797 0.0319703
+strength function   99   18   -62.77561     1.01003353 0.1326788
+strength function   99   19   -62.21217     0.22008614 0.0289107
+strength function   99   20   -61.84476     0.15370313 0.0201906
+strength function   99   21   -61.36021     0.11242207 0.0147679
+strength function   99   22   -60.88156     0.13047144 0.0171388
+strength function   99   23   -60.45490     0.22110307 0.0290443
+strength function   99   24   -60.02040     0.16502652 0.0216780
+strength function   99   25   -59.36663     0.55065527 0.0723345
+strength function   99   26   -59.01600     0.20844461 0.0273815
+strength function   99   27   -58.35660     0.07507579 0.0098620
+strength function   99   28   -57.82630     0.15673527 0.0205889
+strength function   99   29   -57.25212     0.05460084 0.0071724
+strength function   99   30   -56.55046     0.05617166 0.0073788
+strength function   99   31   -56.00487     0.05826536 0.0076538
+strength function   99   32   -55.35661     0.02554743 0.0033559
+strength function   99   33   -54.73998     0.02322930 0.0030514
+strength function   99   34   -54.09152     0.01533167 0.0020140
+strength function   99   35   -53.29456     0.01076230 0.0014137
+strength function   99   36   -52.60666     0.00825913 0.0010849
+strength function   99   37   -51.87994     0.00525561 0.0006904
+strength function   99   38   -51.10683     0.00543996 0.0007146
+strength function   99   39   -50.35077     0.00452991 0.0005951
+strength function   99   40   -49.63138     0.00452957 0.0005950
+strength function   99   41   -48.90614     0.00316056 0.0004152
+strength function   99   42   -48.15595     0.00185419 0.0002436
+strength function   99   43   -47.34184     0.00155906 0.0002048
+strength function   99   44   -46.55273     0.00090339 0.0001187
+strength function   99   45   -45.77998     0.00085039 0.0001117
+strength function   99   46   -44.93884     0.00066325 0.0000871
+strength function   99   47   -44.19711     0.00051033 0.0000670
+strength function   99   48   -43.34616     0.00034003 0.0000447
+strength function   99   49   -42.56079     0.00025398 0.0000334
+strength function   99   50   -41.72286     0.00017392 0.0000228
+strength function   99   51   -40.92233     0.00013404 0.0000176
+strength function   99   52   -40.10969     0.00007568 0.0000099
+strength function   99   53   -39.26196     0.00004850 0.0000064
+strength function   99   54   -38.41568     0.00003762 0.0000049
+strength function   99   55   -37.63138     0.00002668 0.0000035
+strength function   99   56   -36.78828     0.00001938 0.0000025
+strength function   99   57   -35.98427     0.00001029 0.0000014
+strength function   99   58   -35.14721     0.00000747 0.0000010
+strength function   99   59   -34.32262     0.00000512 0.0000007
+strength function   99   60   -33.50680     0.00000401 0.0000005
+strength function   99   61   -32.76268     0.00000244 0.0000003
+strength function   99   62   -31.93338     0.00000155 0.0000002
+strength function   99   63   -31.16233     0.00000097 0.0000001
+strength function   99   64   -30.35389     0.00000048 0.0000001
+strength function   99   65   -29.53600     0.00000038 0.0000001
+strength function   99   66   -28.79418     0.00000024 0.0000000
+strength function   99   67   -27.99388     0.00000016 0.0000000
+strength function   99   68   -27.23808     0.00000011 0.0000000
+strength function   99   69   -26.56316     0.00000009 0.0000000
+strength function   99   70   -25.85480     0.00000005 0.0000000
+strength function   99   71   -25.12131     0.00000003 0.0000000
+strength function   99   72   -24.40236     0.00000002 0.0000000
+strength function   99   73   -23.69747     0.00000001 0.0000000
+strength function   99   74   -23.04925     0.00000001 0.0000000
+strength function   99   75   -22.37755     0.00000001 0.0000000
+strength function   99   76   -21.74403     0.00000000 0.0000000
+strength function   99   77   -21.07162     0.00000000 0.0000000
+strength function   99   78   -20.50909     0.00000000 0.0000000
+strength function   99   79   -20.02092     0.00000000 0.0000000
+strength function   99   80   -19.43222     0.00000000 0.0000000
+strength function   99   81   -18.92047     0.00000000 0.0000000
+strength function   99   82   -18.30192     0.00000000 0.0000000
+strength function   99   83   -17.81878     0.00000000 0.0000000
+strength function   99   84   -17.34144     0.00000000 0.0000000
+strength function   99   85   -16.98256     0.00000000 0.0000000
+strength function   99   86   -16.52289     0.00000000 0.0000000
+strength function   99   87   -16.33758     0.00000000 0.0000000
+strength function   99   88   -15.88095     0.00000000 0.0000000
+strength function   99   89   -15.43992     0.00000000 0.0000000
+strength function   99   90   -15.20021     0.00000000 0.0000000
+strength function   99   91   -14.91915     0.00000000 0.0000000
+strength function   99   92   -14.69592     0.00000000 0.0000000
+strength function   99   93   -14.64261     0.00000000 0.0000000
+strength function   99   94   -14.41158     0.00000000 0.0000000
+strength function   99   95   -14.30406     0.00000000 0.0000000
+strength function   99   96   -13.93649     0.00000000 0.0000000
+strength function   99   97   -13.67648     0.00000000 0.0000000
+strength function   99   98   -13.38812     0.00000000 0.0000000
+strength function   99   99   -13.20350     0.00000000 0.0000000
+    summary of time, total =     0:00:38
+    summary of time, total =     0:00:38

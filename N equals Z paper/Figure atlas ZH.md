@@ -96,9 +96,9 @@ AME2026 中的衰变能。(a) $|N-Z|\leq4$ 的核：实测 $\beta^+$ 衰变能�
 
 ![图 12](figures/Fig%2012.png)
 
-壳模型中的 Gamow–Teller 强度。(a) $T_z=-1$ 核的有效 $B$(GT)：由质量和半衰期得到的数值（圆点，与图 8(b) 相同），以及用 KB3G（方块）和 JUN45（菱形）相互作用计算的数值，全部采用同一阻滞因子 $q=0.74$。(b) 计算得到的 $^{100}$Sn 和 $^{98}$Cd 强度函数，未计入阻滞，以 0.3 MeV 的宽度画出，能量从强度最大的 $1^+$ 态算起。(c) $^{100}$Sn 的 $B$(GT)：由文献 \[Hinke2012\]（2012）和 \[Lubos2019\]（2019）的端点能量、由本文的质量，以及由 $^{98}$Cd 的实测强度乘以计算比值得到的数值（方块与下方色带）。上方色带为文献 \[Gysbers2019\] 的从头计算范围。
+壳模型中的 Gamow–Teller 强度。(a) $T_z=-1$ 核的有效 $B$(GT)。圆点：由质量和半衰期得到的数值，与图 8(b) 相同。空心符号：用 KB3G（方块）、JUN45（菱形）和 GXPF1A（三角）计算的数值，阻滞因子 $q=0.744$。红线和红色方框：计算的平均值及其总不确定度（附录 A）。(b) 计算得到的 $^{100}$Sn 和 $^{98}$Cd 强度函数，未计入阻滞，以 0.3 MeV 的宽度画出，能量从强度最大的 $1^+$ 态算起。(c) 曲线为在实测半衰期下每个衰变能所对应的 $^{100}$Sn 的 $B$(GT)。竖线与竖直色带：文献 \[Hinke2012\]（2012，实线）和 \[Lubos2019\]（2019，虚线）以及本文质量（点线）给出的衰变能及其 $1\sigma$ 不确定度。水平线与色带：$^{98}$Cd 的实测强度乘以计算比值，带 $1\sigma$ 不确定度；方块标出与之对应的衰变能。
 
-数据：[Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [ratio of tin-100 to cadmium-98.csv](shell%20model/results/ratio%20of%20tin-100%20to%20cadmium-98.csv), [strength functions.csv](shell%20model/results/strength%20functions.csv), [tin-100.csv](data/tin-100.csv) · [PDF](figures/Fig%2012.pdf) · [程序](shell%20model/code/3%20analyze%20and%20draw.py)
+数据：[theory with uncertainties.csv](shell%20model/results/theory%20with%20uncertainties.csv), [Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [ratio of tin-100 to cadmium-98.csv](shell%20model/results/ratio%20of%20tin-100%20to%20cadmium-98.csv), [strength functions.csv](shell%20model/results/strength%20functions.csv), [tin-100.csv](data/tin-100.csv) · [PDF](figures/Fig%2012.pdf) · [程序](shell%20model/code/3%20analyze%20and%20draw.py)
 
 ## 图 S1: 含尖点与不含尖点时的同一批核
 
@@ -160,14 +160,14 @@ AME2026 中的衰变能。(a) $|N-Z|\leq4$ 的核：实测 $\beta^+$ 衰变能�
 
 ![图 S8](figures/Fig%20S8.png)
 
-计算得到的 $T_z=-1$ 核的 Gamow–Teller 强度函数，已乘以 $q^2=0.74^2$。蓝色：KB3G；橙色：JUN45。每条线为一个 Lanczos 态，只有最低的几个态已经收敛，较高的态代表强度分布。零处的虚线为相似态。灰色区高于到相似态的衰变能，$\beta$ 衰变不能到达。
+计算得到的 $T_z=-1$ 核的 Gamow–Teller 强度函数，已乘以 $q^2=0.744^2$。蓝色：KB3G；橙色：JUN45。每条线为一个 Lanczos 态，只有最低的几个态已经收敛，较高的态代表强度分布。零处的虚线为相似态。灰色区高于到相似态的衰变能，$\beta$ 衰变不能到达。
 
 数据：[strength functions.csv](shell%20model/results/strength%20functions.csv) · [PDF](figures/Fig%20S8.pdf) · [程序](shell%20model/code/3%20analyze%20and%20draw.py)
 
-## 图 S9: 壳模型：截断与相互作用
+## 图 S9: 壳模型：不确定度
 
 ![图 S9](figures/Fig%20S9.png)
 
-\(a\) 用 KB3G 在不同截断下计算的有效 $B$(GT)（空心符号），以及由质量和半衰期得到的数值（右侧实心符号）。(b) 对四组表面 $\delta$ 相互作用强度计算的 $^{100}$Sn 与 $^{98}$Cd 总强度之比：母核中不允许从 $g_{9/2}$ 激发（圆）和最多激发两个粒子（菱形）。
+壳模型计算的不确定度。(a)–(d) 用 KB3G（方块）、GXPF1A（三角）和 JUN45（菱形）在不同截断下计算的有效 $B$(GT)，其误差棒包括阻滞因子和衰变能的 $1\sigma$ 不确定度。红色：平均值和总不确定度。黑线与灰色带：由质量和半衰期得到的数值及其 $1\sigma$ 不确定度，其中包括衰变能的贡献。(d) 中六个粒子对应封闭的 $f_{7/2}$ 壳，七个粒子对应最多一个空穴。(e) 对四组表面 $\delta$ 相互作用强度计算的 $^{100}$Sn 与 $^{98}$Cd 强度之比：总强度（菱形）和 1.5 MeV 以内的主要部分（圆）。红线与红色带：正文采用的平均值和不确定度。虚线：满壳。
 
-数据：[Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [N=50 strengths.csv](shell%20model/results/N%3D50%20strengths.csv) · [PDF](figures/Fig%20S9.pdf) · [程序](shell%20model/code/3%20analyze%20and%20draw.py)
+数据：[theory with uncertainties.csv](shell%20model/results/theory%20with%20uncertainties.csv), [Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [N=50 strengths.csv](shell%20model/results/N%3D50%20strengths.csv) · [PDF](figures/Fig%20S9.pdf) · [程序](shell%20model/code/3%20analyze%20and%20draw.py)

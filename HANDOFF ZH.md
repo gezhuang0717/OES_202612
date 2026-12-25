@@ -10,7 +10,7 @@
 |---|---|---|
 | 质量滤波器论文（arXiv:2612.31895）修订版 | 已完成，等待作者决定 | [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [英文 PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [相对 arXiv 版的修改](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [首页](Revision%202026-12-22/README%20ZH.md) |
 | 质量滤波器手册与逐步指南 | 已完成 | [手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) · [指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) |
-| N = Z 论文 | 完整初稿：12 + 9 幅图，12 节，67 篇参考文献；[壳模型部分](N%20equals%20Z%20paper/shell%20model/README%20ZH.md) | [中文 PDF](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) · [英文 PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) · [图集](N%20equals%20Z%20paper/Figure%20atlas%20ZH.md) · [首页](N%20equals%20Z%20paper/README%20ZH.md) |
+| N = Z 论文 | 完整初稿：12 + 9 幅图，12 节，68 篇参考文献；[壳模型部分](N%20equals%20Z%20paper/shell%20model/README%20ZH.md) | [中文 PDF](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) · [英文 PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) · [图集](N%20equals%20Z%20paper/Figure%20atlas%20ZH.md) · [首页](N%20equals%20Z%20paper/README%20ZH.md) |
 | 网站：18 个新的三维示例 | 已写好说明，尚未开始 | [说明](Revision%202026-12-22/Website%20brief.md) |
 
 ## N = Z 论文的主要结果
@@ -25,7 +25,7 @@
 | 对这些质量而言，⁸⁶Tc 和 ⁹⁸In 的半衰期过长，原因不明 | VII | [CSV](N%20equals%20Z%20paper/data/masses%20from%20half-lives.csv) |
 | ¹⁰⁰Sn：−56.58 ± 0.11 MeV，B(GT) = 4.8 ± 0.7 | VIII | [CSV](N%20equals%20Z%20paper/data/tin-100.csv) |
 | 被舍弃的 ⁹⁰Rh、⁹⁴Ag、⁹⁸In 衰变能与同位旋对称性一致 | IX | [CSV](N%20equals%20Z%20paper/data/decay%20energies%20not%20used%20by%20AME2026.csv) |
-| 壳模型：⁴⁶Cr、⁵⁰Fe、⁵⁴Ni 的强度相差不超过 11%；¹⁰⁰Sn 的 B(GT) = 3.9 ± 0.4 | X | [CSV](N%20equals%20Z%20paper/shell%20model/results/Tz%3D-1%20effective%20strength.csv) |
+| 壳模型：⁴⁶Cr、⁵⁰Fe、⁵⁴Ni 的强度相差不超过 16% 和 2σ，理论值带不确定度；⁶²Ge 的小强度主要来自 ⁵⁶Ni 的激发；¹⁰⁰Sn 的 B(GT) = 3.9 ± 0.4 | X | [CSV](N%20equals%20Z%20paper/shell%20model/results/Tz%3D-1%20effective%20strength.csv) |
 
 ## 需要作者决定的事项
 
@@ -38,7 +38,7 @@
 
 **A. BSkG5。** BSkG 系列最新的质量模型已发表（Phys. Lett. B 879, 140590，https://doi.org/10.1016/j.physletb.2026.140590 ），但这里无法取得数据表。拿到论文补充材料中的表后：在 [mass models.csv](N%20equals%20Z%20paper/inputs/mass%20models.csv) 中加一列，并在 `masses.py` 的 `MODEL` 和程序 2 的 `MOD` 中取代 BSkG4。
 
-**B. 壳模型，更大的空间。** 已有[第一批结果](N%20equals%20Z%20paper/shell%20model/README%20ZH.md)。下一步：对 ⁶²Ge 和 ⁶⁶Se，把 f7/2 与 p3/2、f5/2、p1/2、g9/2 放在一起（需要计算集群）；对 ¹⁰⁰Sn，用 NuHamil 和 imsrg++ 得到现实相互作用。尚未做：分别在有和没有 T = 0 对关联时计算结合能，再代入论文的滤波器（T = 0 项是否在 ⁵⁸Cu 和 ⁷⁸Y 处消失？）。
+**B. 壳模型，更大的空间。** 已有[第一批结果](N%20equals%20Z%20paper/shell%20model/README%20ZH.md)。下一步：对 ⁶²Ge 允许 f7/2 中有两个空穴（GXPF1A，`62Ge t8 gx`），对 ⁶⁶Se 允许一个，然后再加入 g9/2（需要计算集群）；对 ¹⁰⁰Sn，用 NuHamil 和 imsrg++ 得到现实相互作用。尚未做：分别在有和没有 T = 0 对关联时计算结合能，再代入论文的滤波器（T = 0 项是否在 ⁵⁸Cu 和 ⁷⁸Y 处消失？）。
 
 **E. 网站数据。** 网站上 HFB-17 的文件实际上是 HFB-24 的数值（99.8% 的已测核相差不到 15 keV），本文没有使用。网站上的该表应更换或删除。
 
@@ -72,6 +72,7 @@
 | 日期 | 完成的工作 | 提交 |
 |---|---|---|
 | 12 月 25 日 | N = Z 论文：核对所列的 16 条建议，更换符号，采用六个系列的最新质量模型并比较 14 种模型，使用实测 T = 2 态，对 ¹⁰⁰Sn 作三种估计，列出质量的来源，用 KSHELL 作壳模型计算并编写手册。两篇论文：三维图改为从后向前绘制 | 本分支 |
+| 12 月 25 日（稍后） | 带不确定度的壳模型：每个核都用第二种相互作用（GXPF1A）计算，空间更大，⁶²Ge 允许 f7/2 中有一个空穴，¹⁰⁰Sn 图中加入 Q_EC 误差带；重画图 12 和 S9；标注改为“this work”；166 项检查，0 个问题 | 本分支 |
 | 12 月 24 日 22:50 | AGENTS.md、中英文交接说明、首页链接 | 8f2db3a |
 | 12 月 24 日 22:42 | N = Z 论文：AME2026 采用或舍弃的衰变能、不使用衰变数据的结果（第 IX 节、图 11、表 II）；133 项检查 | 9cecb12 |
 | 12 月 24 日 18:42 | N = Z 论文：β 衰变、Gamow–Teller 强度、⁹⁴Ag、¹⁰⁰Sn；预言值改用空心符号 | 4258397 |

@@ -1,0 +1,20 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="gxpf1a.snt                                                                                                                                                                                                                                                      ",
+ FN_PTN="50Fe t3 gx parent.ptn                                                                                                                                                                                                                                           ",
+ FN_PTN_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ MTOT=0          ,
+ N_EIGEN=1          ,
+ MAX_LANC_VEC=200        ,
+ MAXITER=300        ,
+ FN_SAVE_WAVE="50Fe t3 gx parent.wav                                                                                                                                                                                                                                           ",
+ FN_LOAD_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ OP_TYPE_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  0  partition_file= 50Fe t3 gx parent.ptn
+total m-scheme dimension          457596  = 10** 5.66
+    summary of time, total =     0:00:13
+   1  <H>:  -122.45182  <JJ>:    -0.00000  J:  0/2  prty  1
+                        <TT>:     2.00000  T:  2/2
+ <p Nj>  5.625  0.203  0.145  0.026
+ <n Nj>  3.736  0.165  0.085  0.013
+    summary of time, total =     0:00:13

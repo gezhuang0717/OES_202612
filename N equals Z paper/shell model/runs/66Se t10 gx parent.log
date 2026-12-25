@@ -1,0 +1,20 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="gxpf1a.snt                                                                                                                                                                                                                                                      ",
+ FN_PTN="66Se t10 gx parent.ptn                                                                                                                                                                                                                                          ",
+ FN_PTN_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ MTOT=0          ,
+ N_EIGEN=1          ,
+ MAX_LANC_VEC=200        ,
+ MAXITER=300        ,
+ FN_SAVE_WAVE="66Se t10 gx parent.wav                                                                                                                                                                                                                                          ",
+ FN_LOAD_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ OP_TYPE_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  0  partition_file= 66Se t10 gx parent.ptn
+total m-scheme dimension           51630  = 10** 4.71
+    summary of time, total =     0:00:04
+   1  <H>:  -324.12182  <JJ>:    -0.00000  J:  0/2  prty  1
+                        <TT>:     2.00000  T:  2/2
+ <p Nj>  8.000  3.641  0.732  1.628
+ <n Nj>  8.000  3.498  0.152  0.350
+    summary of time, total =     0:00:05

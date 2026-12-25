@@ -1,0 +1,77 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="gxpf1a.snt                                                                                                                                                                                                                                                      ",
+ FN_PTN="62Ge t7 gx daughter.ptn                                                                                                                                                                                                                                         ",
+ FN_PTN_INIT="62Ge t7 gx parent.ptn                                                                                                                                                                                                                                           ",
+ MTOT=2          ,
+ N_EIGEN=10         ,
+ MAX_LANC_VEC=60         ,
+ MAXITER=1          ,
+ FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_LOAD_WAVE="62Ge t7 gx parent.wav                                                                                                                                                                                                                                           ",
+ OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  2  partition_file= 62Ge t7 gx daughter.ptn
+total m-scheme dimension         2285982  = 10** 6.36
+ sum rule   5.5214848298566706     
+ sum rule Sum_k B(GT;  0/2+(  1)  =>  2/2+(k)) =   16.56445
+strength function   59    1  -276.52663     0.00501021 0.0003025
+strength function   59    2  -276.18264     0.44683037 0.0269753
+strength function   59    3  -275.67708     0.02627668 0.0015863
+strength function   59    4  -275.48449     0.26121419 0.0157696
+strength function   59    5  -274.96395     0.11483691 0.0069327
+strength function   59    6  -274.58966     0.04654752 0.0028101
+strength function   59    7  -274.03092     0.06288206 0.0037962
+strength function   59    8  -273.61844     0.08919870 0.0053849
+strength function   59    9  -273.05004     0.10984287 0.0066312
+strength function   59   10  -272.47530     0.12062902 0.0072824
+strength function   59   11  -271.73425     0.17094650 0.0103201
+strength function   59   12  -271.03771     0.26746430 0.0161469
+strength function   59   13  -270.27172     0.50113162 0.0302534
+strength function   59   14  -269.50896     0.56534630 0.0341301
+strength function   59   15  -268.63370     0.86448016 0.0521889
+strength function   59   16  -267.66035     0.95028433 0.0573689
+strength function   59   17  -266.75010     2.06298439 0.1245429
+strength function   59   18  -265.92315     2.93644950 0.1772741
+strength function   59   19  -264.91132     2.07591119 0.1253232
+strength function   59   20  -263.97199     1.67960480 0.1013981
+strength function   59   21  -262.93352     1.23263245 0.0744143
+strength function   59   22  -261.85998     0.70697282 0.0426801
+strength function   59   23  -260.71619     0.45021077 0.0271793
+strength function   59   24  -259.51341     0.23767835 0.0143487
+strength function   59   25  -258.27529     0.16691330 0.0100766
+strength function   59   26  -257.00292     0.11973424 0.0072284
+strength function   59   27  -255.72800     0.09241174 0.0055789
+strength function   59   28  -254.48424     0.07458268 0.0045026
+strength function   59   29  -253.22556     0.05195625 0.0031366
+strength function   59   30  -251.95305     0.03166186 0.0019114
+strength function   59   31  -250.66348     0.01781918 0.0010757
+strength function   59   32  -249.34128     0.00970054 0.0005856
+strength function   59   33  -248.00678     0.00562950 0.0003399
+strength function   59   34  -246.66697     0.00335103 0.0002023
+strength function   59   35  -245.34356     0.00198808 0.0001200
+strength function   59   36  -244.00428     0.00123140 0.0000743
+strength function   59   37  -242.69471     0.00081268 0.0000491
+strength function   59   38  -241.44393     0.00055078 0.0000333
+strength function   59   39  -240.19088     0.00031804 0.0000192
+strength function   59   40  -238.96194     0.00019047 0.0000115
+strength function   59   41  -237.78430     0.00010964 0.0000066
+strength function   59   42  -236.60609     0.00005643 0.0000034
+strength function   59   43  -235.49510     0.00003178 0.0000019
+strength function   59   44  -234.29309     0.00001630 0.0000010
+strength function   59   45  -233.30544     0.00001248 0.0000008
+strength function   59   46  -232.50943     0.00000645 0.0000004
+strength function   59   47  -231.39783     0.00000252 0.0000002
+strength function   59   48  -230.68547     0.00000082 0.0000000
+strength function   59   49  -229.81511     0.00000017 0.0000000
+strength function   59   50  -228.77048     0.00000008 0.0000000
+strength function   59   51  -228.49051     0.00000003 0.0000000
+strength function   59   52  -227.05619     0.00000000 0.0000000
+strength function   59   53  -225.98971     0.00000000 0.0000000
+strength function   59   54  -225.46740     0.00000000 0.0000000
+strength function   59   55  -225.12105     0.00000000 0.0000000
+strength function   59   56  -224.58768     0.00000000 0.0000000
+strength function   59   57  -224.08455     0.00000000 0.0000000
+strength function   59   58  -223.68724     0.00000000 0.0000000
+strength function   59   59  -223.36712     0.00000000 0.0000000
+    summary of time, total =     0:07:45
+    summary of time, total =     0:07:45
