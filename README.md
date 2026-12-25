@@ -4,6 +4,19 @@
 
 Paper, data, programs and checks.
 
+## Versions, newest first
+
+| Date | Version | Papers | Everything in it | State |
+|---|---|---|---|---|
+| **25 Dec 2026** | **N = Z paper, draft 2** | [English PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) · [中文 PDF](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) | [front page](N%20equals%20Z%20paper/README.md) · [file list](N%20equals%20Z%20paper/File%20list.csv) · [figure atlas](N%20equals%20Z%20paper/Figure%20atlas%20EN.md) · [shell model with KSHELL](N%20equals%20Z%20paper/shell%20model/README.md) · [manual](N%20equals%20Z%20paper/Manual%20EN.md) · [further ideas](N%20equals%20Z%20paper/Further%20ideas%20EN.md) | **current**, 12 + 9 figures, 68 references, 166 checks pass |
+| **25 Dec 2026** | **Mass-filter paper, revision of 22 Dec, updated** | [English PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [marked changes against arXiv](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) | [front page](Revision%202026-12-22/README.md) · [file list](Revision%202026-12-22/File%20list.csv) · [figure atlas](Revision%202026-12-22/Figure%20atlas.md) · [book of mass filters](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) · [step by step](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) · [what changed](Revision%202026-12-22/What%20changed.md) | **current**, 48 figures; 3D figures redrawn 25 Dec |
+| 20 Dec 2026 | Submission as sent to arXiv ([2612.31895](https://arxiv.org/abs/2612.31895)) | [English PDF](downloads/submission/20261220_all_figures/OES_EN.pdf) · [中文 PDF](downloads/submission/20261220_all_figures/OES_ZH.pdf) | [package and checks](downloads/submission/20261220_all_figures/README.md) · [reports and fact checks](review/20261220_bilingual/README.md) · [Submission folder](Submission) | frozen |
+| 19 Dec 2026 | Reference check, 100 references | — | [Literature](Literature/evidence/full_text/README.md) · [citation checks](Literature/evidence/full_text/claim_audit.csv) | frozen |
+| 17–19 Dec 2026 | V4 to V4.5 | in each folder | [V4](V4) · [V4_1_full](V4_1_full) · [V4_2_full](V4_2_full) · [V4_3_full](V4_3_full) · [V44](V44) · [V45](V45) · [older versions](Older%20versions.md) | frozen |
+| 17 Dec 2026 | Original files from Google Drive | — | [history](history) · [DRIVE_INVENTORY.csv](DRIVE_INVENTORY.csv) | frozen |
+
+Every version keeps its own README, file list and figure atlas. The dated log of all changes is in the [handoff](HANDOFF.md#log); the Git history gives every file at every date.
+
 ## Start here
 
 | Open | What it is |

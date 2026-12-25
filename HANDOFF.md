@@ -73,6 +73,7 @@ Newest first. Times are Helsinki time.
 |---|---|---|
 | 25 Dec | N = Z paper: the 16 suggested corrections checked, new symbols, six newest mass models and a comparison of 14, measured T = 2 states, three estimates for ¹⁰⁰Sn, sources of the masses, shell-model calculations with KSHELL and their manuals. Both papers: 3D figures drawn from the back to the front | this branch |
 | 25 Dec, later | Shell model with uncertainties: second interaction (GXPF1A) for every nucleus, larger spaces, ⁶²Ge with a hole in f7/2, Q_EC bands for ¹⁰⁰Sn; Figs. 12 and S9 redrawn; label "this work"; 166 checks, 0 problems | this branch |
+| 25 Dec, evening | Front pages: table of all versions, newest first, with PDFs, file lists and atlases (EN, ZH) | this branch |
 | 24 Dec, 22:50 | AGENTS.md, handoff in English and Chinese, links on the front pages | 8f2db3a |
 | 24 Dec, 22:42 | N = Z paper: decay energies used or rejected by AME2026, results without decay data (Sec. IX, Fig. 11, Table II); 133 checks | 9cecb12 |
 | 24 Dec, 18:42 | N = Z paper: β decay, Gamow–Teller strength, ⁹⁴Ag, ¹⁰⁰Sn; open symbols for predicted values | 4258397 |

@@ -4,6 +4,19 @@
 
 论文、数据、程序和检验。
 
+## 版本，最新在前
+
+| 日期 | 版本 | 论文 | 包含内容 | 状态 |
+|---|---|---|---|---|
+| **2026 年 12 月 25 日** | **N = Z 论文，第二稿** | [中文 PDF](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) · [English PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) | [首页](N%20equals%20Z%20paper/README%20ZH.md) · [文件清单](N%20equals%20Z%20paper/File%20list.csv) · [图集](N%20equals%20Z%20paper/Figure%20atlas%20ZH.md) · [KSHELL 壳模型](N%20equals%20Z%20paper/shell%20model/README%20ZH.md) · [手册](N%20equals%20Z%20paper/Manual%20ZH.md) · [更多想法](N%20equals%20Z%20paper/Further%20ideas%20ZH.md) | **当前版本**，12 + 9 幅图，68 篇文献，166 项检查通过 |
+| **2026 年 12 月 25 日** | **质量滤波量论文，12 月 22 日修订版，已更新** | [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [English PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [与 arXiv 版的差异](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) | [首页](Revision%202026-12-22/README%20ZH.md) · [文件清单](Revision%202026-12-22/File%20list.csv) · [图集](Revision%202026-12-22/Figure%20atlas.md) · [质量滤波量手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) · [逐步指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) · [修改清单](Revision%202026-12-22/What%20changed.md) | **当前版本**，48 幅图；三维图于 12 月 25 日重绘 |
+| 2026 年 12 月 20 日 | 投稿版，已发 arXiv（[2612.31895](https://arxiv.org/abs/2612.31895)） | [中文 PDF](downloads/submission/20261220_all_figures/OES_ZH.pdf) · [English PDF](downloads/submission/20261220_all_figures/OES_EN.pdf) | [投稿包与核查](downloads/submission/20261220_all_figures/README.md) · [报告与事实核查](review/20261220_bilingual/README.md) · [Submission 文件夹](Submission) | 冻结 |
+| 2026 年 12 月 19 日 | 100 篇文献核查 | — | [Literature](Literature/evidence/full_text/README.md) · [引文核查](Literature/evidence/full_text/claim_audit.csv) | 冻结 |
+| 2026 年 12 月 17–19 日 | V4 至 V4.5 | 见各文件夹 | [V4](V4) · [V4_1_full](V4_1_full) · [V4_2_full](V4_2_full) · [V4_3_full](V4_3_full) · [V44](V44) · [V45](V45) · [早期版本](Older%20versions.md) | 冻结 |
+| 2026 年 12 月 17 日 | Google Drive 原始文件 | — | [history](history) · [DRIVE_INVENTORY.csv](DRIVE_INVENTORY.csv) | 冻结 |
+
+每个版本都有自己的 README、文件清单和图集。全部修改的日志见[交接说明](HANDOFF%20ZH.md)；Git 历史保存每个日期的每个文件。
+
 ## 从这里开始
 
 | 打开 | 内容 |
