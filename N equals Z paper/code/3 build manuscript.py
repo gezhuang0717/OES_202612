@@ -6,7 +6,7 @@ Needs TeX Live with REVTeX 4.2 and xeCJK, fonttools, and the font Noto Serif CJK
 import json,re,shutil,subprocess,sys
 from decimal import Decimal as Dc,ROUND_HALF_UP
 from masses import *
-K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers decay.json').read_text(encoding='utf8')))
+K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers decay.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers shell model.json').read_text(encoding='utf8')))
 K['SnAMEk'],K['uSnAMEk'],K['uQa104k']=K['SnAME']*1e3,K['uSnAME']*1e3,K['uQa104']*1e3
 K['SnD']=(K['Sn']-K['SnAME'])/math.hypot(K['uSn'],K['uSnAME']);K['FT']=FT
 for i in (86,98):K[f'Dmb{i}']=(K[f'ad{i}']-K[f'mb{i}'])/1e3

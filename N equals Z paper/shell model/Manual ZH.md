@@ -146,10 +146,11 @@ python3 $KSHELL_DIR/bin/gen_partition.py kb3g.snt out.ptn 10 8 +
 
 | 维数 | 内存（100 个矢量） | 100 次迭代的时间（2 个处理器） |
 |---:|---:|---:|
-| 10⁵ | 0.04 GB | 1 分钟 |
-| 10⁶ | 0.4 GB | 3–4 分钟 |
-| 10⁷ | 4 GB | 约 40 分钟 |
-| 10⁸ | 40 GB | 需要计算集群 |
+| 10⁵ | 0.04 GB | 1.5 分钟 |
+| 10⁶ | 0.4 GB | 5 分钟 |
+| 3 × 10⁶ | 1.2 GB | 10 分钟 |
+| 6 × 10⁶ | 2.5 GB | 1.5 小时 |
+| 10⁸ | 40 GB | 小型计算机无法完成，需要计算集群 |
 
 **.input 文件中的设置**
 
@@ -182,7 +183,7 @@ $KSHELL_DIR/bin/kshell.exe parent.input > parent.log
 - **占据数：** `<p Nj>` 和 `<n Nj>`，按轨道次序排列。
 - **总强度：** `sum rule Sum_k B(GT…)`，即 \|⟨στ⟩\|²，不含阻滞因子，也不含 g_A²。
 - **强度函数：** `strength function  迭代次数  态  能量  B(GT)  份额`。只用迭代次数最大的那些行。
-- **相对于相似态的能量：** 1⁺ 态的能量减去母核的能量。相互作用保持同位旋，因此子核中相似态的能量等于母核的能量。
+- **相对于相似态的能量：** 1⁺ 态的能量减去母核的能量。相互作用保持同位旋，因此子核中相似态的能量等于母核的能量。这只在两者使用同一空间时成立。截断空间中子核多允许一个激发，相似态必须在子核空间中计算：取 `mtot = 0` 求最低的 J = 0 态（脚本 2 的函数 `analog`）。若省略这一步，⁵⁸Zn 的结果会差四倍。
 - **半衰期：** 每个态的衰变率为 q² g_A² B(GT) f(Q−E) / 6144.5 s。速率函数 f 为 [../code/masses.py](../code/masses.py) 中的 `rate(Q, Z, A)`。[脚本 3](code/3%20analyze%20and%20draw.py) 完成这一步，给出可与质量和半衰期直接比较的有效 B(GT)。
 - **阻滞：** 由于价空间有限，计算强度大于实测值。pf 壳通常取 q = 0.74，q² = 0.55（https://doi.org/10.1103/PhysRevC.53.R2602 ）。
 
@@ -191,7 +192,7 @@ $KSHELL_DIR/bin/kshell.exe parent.input > parent.log
 ```sh
 export KSHELL_DIR=~/kshell
 cd "N equals Z paper/shell model/code"
-python3 "2 run KSHELL.py"                    # 运行所有尚无结果的计算
+python3 "2 run KSHELL.py"                    # 运行所有尚无结果的计算（约 1 小时）
 python3 "2 run KSHELL.py" "42Ti" "62Ge"      # 只运行这些，即使已有结果
 python3 "3 analyze and draw.py"              # 表格和图，几秒钟，不需要 KSHELL
 ```

@@ -1,0 +1,73 @@
+# particle-hole truncation orbit(s) : min., max.
+#      [2, 3, 4, 6, 7, 8] :  0 3
+# partition file of kb3g.snt  Z=9  N=9  parity=1
+ 9 9 1
+# num. of  proton partition, neutron partition
+ 9 9
+# proton partition
+     1     7  0  0  2
+     2     7  0  1  1
+     3     7  0  2  0
+     4     7  1  0  1
+     5     7  1  1  0
+     6     7  2  0  0
+     7     8  0  0  1
+     8     8  0  1  0
+     9     8  1  0  0
+# neutron partition
+     1     7  0  0  2
+     2     7  0  1  1
+     3     7  0  2  0
+     4     7  1  0  1
+     5     7  1  1  0
+     6     7  2  0  0
+     7     8  0  0  1
+     8     8  0  1  0
+     9     8  1  0  0
+# partition of proton and neutron
+45
+    1     7
+    1     8
+    1     9
+    2     7
+    2     8
+    2     9
+    3     7
+    3     8
+    3     9
+    4     7
+    4     8
+    4     9
+    5     7
+    5     8
+    5     9
+    6     7
+    6     8
+    6     9
+    7     1
+    7     2
+    7     3
+    7     4
+    7     5
+    7     6
+    7     7
+    7     8
+    7     9
+    8     1
+    8     2
+    8     3
+    8     4
+    8     5
+    8     6
+    8     7
+    8     8
+    8     9
+    9     1
+    9     2
+    9     3
+    9     4
+    9     5
+    9     6
+    9     7
+    9     8
+    9     9

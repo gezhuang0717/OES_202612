@@ -32,7 +32,7 @@ Data: [alpha gap map.csv](data/alpha%20gap%20map.csv), [gaps along N=Z.csv](data
 
 ![Figure 4](figures/Fig%204.png)
 
-\(a\) $\alpha$ gap of doubly magic nuclei against the sum of the proton and neutron ridges next to them. The dashed line marks equality and the band $\pm0.35$ MeV. (b) Remainder $R_\alpha$ of Eq. (5) in AME2026 (filled circles) and in four mass models (open symbols). The dashed line and the band have the same meaning as in (a). $^{80}$Zr is shown for comparison. Where no error bar is visible it is smaller than the symbol.
+\(a\) $\alpha$ gap of doubly magic nuclei against the sum of the proton and neutron ridges next to them. The dashed line marks equality and the band $\pm0.35$ MeV. (b) Remainder $R_\alpha$ of Eq. (5) in AME2026 (filled circles) and in six mass models (open symbols). The dashed line and the band have the same meaning as in (a). Red bars show a smooth liquid drop, the value without shell closures. The distance from the red bar to the circle is the binding gained by the double closure. The model tables start at $Z=8$ and do not contain all neighbors of $^{16}$O, and HFB-D1M lacks a neighbor of $^{100}$Sn. $^{80}$Zr is shown for comparison. Where no error bar is visible it is smaller than the symbol.
 
 Data: [additivity.csv](data/additivity.csv) · [PDF](figures/Fig%204.pdf) · function `f4()`
 
@@ -48,7 +48,7 @@ Data: [Wigner coefficient.csv](data/Wigner%20coefficient.csv), [proton-neutron d
 
 ![Figure 6](figures/Fig%206.png)
 
-\(a\) Energy of odd–odd nuclei above the mean of their even–even neighbors with the same $N-Z$: $T=1$ states (circles) and $T=0$ states (diamonds) at $N=Z$, and ground states at $N=Z+2$ (squares). The curve and the band show $152/A$ MeV and the scatter of the data for $46\leq A\leq82$. (b) The $T=0$ term $d$ of Eq. (8) in units of $W$. The dashed line is the SU(4) value 1 and the dotted line the earlier estimate 0.56 quoted in Satula1997. Red bars are new. The value of $^{94}$Ag uses the $7^+$ state \[Virtanen2026\]; its error bar is shown. (c) Ratio of the excitation energies of the $T=2$ and $T=1$ states at $N=Z$. Horizontal lines are the ratios for $T^2$, $T(T+1)$ and $T(T+4)$. Filled circles use measured $T=1$ states on both sides, open circles use the curve in (a). Vertical dashed lines in (a) and (c) mark $A=28$, 40 and 56.
+\(a\) Energy of odd–odd nuclei above the mean of their even–even neighbors with the same $N-Z$: $T=1$ states (circles) and $T=0$ states (diamonds) at $N=Z$, and ground states at $N=Z+2$ (squares). The curve and the band show $152/A$ MeV and the scatter of the data for $46\leq A\leq82$. (b) The $T=0$ term $d$ of Eq. (8) in units of $W$. The dashed line is the SU(4) value 1 and the dotted line the earlier estimate 0.56 quoted in Satula1997. Red bars are new. The value of $^{94}$Ag uses the $7^+$ state \[Virtanen2026\]; its error bar is shown. (c) Ratio of the excitation energies of the $T=2$ and $T=1$ states at $N=Z$. Horizontal lines are the ratios for $T^2$, $T(T+1)$ and $T(T+4)$. Filled circles use measured energies only. Open circles use a $T=2$ energy derived from the analog nucleus and, for $A\geq68$ except $A=76$ and 80, the curve in (a) for $T=1$. Their error bars are mainly common to all points. Vertical dashed lines in (a) and (c) mark $A=28$, 40 and 56.
 
 Data: [isospin rungs.csv](data/isospin%20rungs.csv), [pair staggering at constant N-Z.csv](data/pair%20staggering%20at%20constant%20N-Z.csv), [isospin parameter x.csv](data/isospin%20parameter%20x.csv) · [PDF](figures/Fig%206.pdf) · function `f6()`
 
@@ -64,7 +64,7 @@ Data: [triplet curvature.csv](data/triplet%20curvature.csv), [odd-odd N=Z masses
 
 ![Figure 8](figures/Fig%208.png)
 
-Transition strength obtained from a mass and a half-life, Eq. (12). (a) Odd–odd $N=Z$ nuclei with a $0^+$, $T=1$ parent state. The dashed line is the Fermi strength 2. In the gray range the measured half-life is longer than the assumed mass allows. At $A\geq86$ the symbols of each nucleus are shifted sideways for clarity. (b) Strength in excess of the Fermi strength $S_{\rm F}$, divided by $g_A^2$. Open symbols contain an extrapolated mass ($^{70}$Kr, because of its daughter $^{70}$Br) or a mass predicted here from the mirror nucleus ($A\geq91$). Nuclei with uncertainties above 0.5 are omitted. Vertical dashed lines mark $A=40$ and 56.
+Transition strength obtained from a mass and a half-life, Eq. (12). (a) Odd–odd $N=Z$ nuclei with a $0^+$, $T=1$ parent state. The dashed line is the Fermi strength 2. In the gray range the measured half-life is longer than the assumed mass allows. At $A\geq86$ the symbols of each nucleus are shifted sideways for clarity. (b) Strength in excess of the Fermi strength $B_{\rm F}$, divided by $g_A^2$. Open symbols contain an extrapolated mass ($^{70}$Kr, because of its daughter $^{70}$Br) or a mass predicted here from the mirror nucleus ($A\geq91$). Nuclei with uncertainties above 0.5 are omitted. Vertical dashed lines mark $A=40$ and 56.
 
 Data: [beta strength in half-lives.csv](data/beta%20strength%20in%20half-lives.csv), [masses from half-lives.csv](data/masses%20from%20half-lives.csv) · [PDF](figures/Fig%208.pdf) · function `f8()`
 
@@ -72,7 +72,7 @@ Data: [beta strength in half-lives.csv](data/beta%20strength%20in%20half-lives.c
 
 ![Figure 9](figures/Fig%209.png)
 
-\(a\) Mass excess of $^{100}$Sn. The value of AME2026 corresponds to the $\beta$-decay energy of Hinke2012. The second point follows from the decay energy of Lubos2019 and the $^{100}$In mass of Mougeot2021. Open diamonds are the estimates of this work from additivity, from Gamow–Teller energies and their mean (band). The lower four open symbols are mass models. (b) Nuclei near $N=Z$. The green scale gives the uncertainty of measured AME2026 masses. Orange cells are predicted here from isospin symmetry, and the red frames mark the odd–odd $N=Z$ nuclei of Table I.
+\(a\) Mass excess of $^{100}$Sn. The value of AME2026 corresponds to the $\beta$-decay energy of Hinke2012. The second point follows from the decay energy of Lubos2019 and the $^{100}$In mass of Mougeot2021. Open diamonds are the estimates of this work from the comparison with other double closures, from Gamow–Teller energies and their mean (band). The lower six open symbols are mass models. (b) Nuclei near $N=Z$. The green scale gives the uncertainty of measured AME2026 masses. Orange cells are predicted here from isospin symmetry, and the red frames mark the odd–odd $N=Z$ nuclei of Table I.
 
 Data: [tin-100.csv](data/tin-100.csv), [proton-rich masses from mirror nuclei.csv](data/proton-rich%20masses%20from%20mirror%20nuclei.csv), [odd-odd N=Z masses.csv](data/odd-odd%20N%3DZ%20masses.csv) · [PDF](figures/Fig%209.pdf) · function `f9()`
 
@@ -88,9 +88,17 @@ Data: [Gamow-Teller energies.csv](data/Gamow-Teller%20energies.csv), [tin-100.cs
 
 ![Figure 11](figures/Fig%2011.png)
 
-Decay energies in AME2026. (a) Measured $\beta^+$ and electron-capture energies minus the energies from adopted masses, for nuclei with $|N-Z|\leq4$. The labels B, C, D and F are explained in the text. In the gray range the measured energies are systematically too low. Values replaced by the same group and values with uncertainties above 0.7 MeV are omitted. (b) Decay energies of Park2019 and \[Lubos2019\] (circles and diamonds) and the values adopted in AME2026 (squares), relative to the energies from measured masses (left) or from the masses predicted here (middle and right). The band is the weighted mean of the five nuclei on the left. (c) Energy of odd–odd nuclei above the mean of their even–even neighbors with the same $N-Z$. Circles are measured $T=1$ states at $N=Z$. Squares joined by lines are ground states at $N=Z+2$, averaged over $A\pm2$. The dashed curve is $152/A$ MeV. (d) Mass of $^{70}$Br. The dashed line is the largest mass allowed by the half-life, where the strength $S$ of Eq. (12) equals 2. Open symbols contain an estimated or predicted mass.
+Decay energies in AME2026. (a) Measured $\beta^+$ and electron-capture energies minus the energies from adopted masses, for nuclei with $|N-Z|\leq4$. The labels B, C, D and F are explained in the text. In the gray range the measured energies are systematically too low. Values replaced by the same group and values with uncertainties above 0.7 MeV are omitted. (b) Decay energies of Park2019 and \[Lubos2019\] (circles and diamonds) and the values adopted in AME2026 (squares), relative to the energies from measured masses (left) or from the masses predicted here (middle and right). The band is the weighted mean of the five nuclei on the left. (c) Energy of odd–odd nuclei above the mean of their even–even neighbors with the same $N-Z$. Circles are measured $T=1$ states at $N=Z$. Squares joined by lines are ground states at $N=Z+2$, averaged over $A\pm2$. The dashed curve is $152/A$ MeV. (d) Mass of $^{70}$Br. The dashed line is the largest mass allowed by the half-life, where the strength $B_{\rm eff}$ of Eq. (12) equals 2. Open symbols contain an estimated or predicted mass.
 
 Data: [decay energies against masses.csv](data/decay%20energies%20against%20masses.csv), [decay energies not used by AME2026.csv](data/decay%20energies%20not%20used%20by%20AME2026.csv), [trend values against pairs.csv](data/trend%20values%20against%20pairs.csv), [what depends on 100Sn.csv](data/what%20depends%20on%20100Sn.csv) · [PDF](figures/Fig%2011.pdf) · function `f11()`
+
+## Fig. 12: Gamow-Teller strength in the shell model
+
+![Figure 12](figures/Fig%2012.png)
+
+Gamow–Teller strength in the shell model. (a) Effective $B$(GT) of nuclei with $T_z=-1$ from mass and half-life (circles, as in Fig. 8(b)) and calculated with the interactions KB3G (squares) and JUN45 (diamonds). The same quenching factor $q=0.74$ is used for all. (b) Calculated strength functions of $^{100}$Sn and $^{98}$Cd without quenching, drawn with a width of 0.3 MeV. The energy is counted from the $1^+$ state with the largest strength. (c) $B$(GT) of $^{100}$Sn from the endpoints of Hinke2012 (2012) and \[Lubos2019\] (2019), from the mass of this work, and from the measured strength of $^{98}$Cd multiplied by the calculated ratio (square and lower band). The upper band is the ab initio range of Gysbers2019.
+
+Data: [Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [ratio of tin-100 to cadmium-98.csv](shell%20model/results/ratio%20of%20tin-100%20to%20cadmium-98.csv), [strength functions.csv](shell%20model/results/strength%20functions.csv), [tin-100.csv](data/tin-100.csv) · [PDF](figures/Fig%2012.pdf) · [program](shell%20model/code/3%20analyze%20and%20draw.py)
 
 ## Fig. S1: The same nuclei seen with and without the cusp
 
@@ -120,7 +128,7 @@ Data: [capture energies.csv](data/capture%20energies.csv) · [PDF](figures/Fig%2
 
 ![Figure S4](figures/Fig%20S4.png)
 
-Deviation of the $\alpha$ gap in four mass models from AME2026, in MeV, for chains with $N-Z=0$ (red) to 8 (violet). Gray lines mark zero. Values beyond $\pm3$ MeV are drawn at the limit. The rms value of each panel refers to all nuclei shown.
+Deviation of the $\alpha$ gap in six mass models from AME2026, in MeV, for chains with $N-Z=0$ (red) to 8 (violet). Gray lines mark zero. Values beyond $\pm3$ MeV are drawn at the limit. The rms value of each panel refers to all nuclei shown.
 
 Data: [alpha gap map.csv](data/alpha%20gap%20map.csv) · [PDF](figures/Fig%20S4.pdf) · function `s4()`
 
@@ -128,7 +136,7 @@ Data: [alpha gap map.csv](data/alpha%20gap%20map.csv) · [PDF](figures/Fig%20S4.
 
 ![Figure S5](figures/Fig%20S5.png)
 
-\(a\) Energy $P$ of odd–odd ground states above their even–even neighbors, Eq. (7), for $N-Z=0$ (front) to 6 (back). At $N=Z$ the bars fall below those of the neighboring chain from $A=62$ on, because the proton and the neutron form a $T=1$ pair. (b) $\alpha$ gap at $N=Z$ in AME2026 and in the four mass models. Vertical dashed lines mark $A=28$, 40, 56 and 100.
+\(a\) Energy $P$ of odd–odd ground states above their even–even neighbors, Eq. (7), for $N-Z=0$ (front) to 6 (back). At $N=Z$ the bars fall below those of the neighboring chain from $A=62$ on, because the proton and the neutron form a $T=1$ pair. (b) $\alpha$ gap at $N=Z$ in AME2026 and in six mass models. Vertical dashed lines mark $A=28$, 40, 56 and 100.
 
 Data: [pair staggering at constant N-Z.csv](data/pair%20staggering%20at%20constant%20N-Z.csv), [gaps along N=Z.csv](data/gaps%20along%20N%3DZ.csv) · [PDF](figures/Fig%20S5.pdf) · function `s5()`
 
@@ -139,3 +147,27 @@ Data: [pair staggering at constant N-Z.csv](data/pair%20staggering%20at%20consta
 \(a\) Fermi strength of the analog transitions of $^{62}$Ge and $^{70}$Kr: published values (squares) \[Orrigo2021,Vitez2022\] and values with AME2026 masses (circles). The dashed line is the expected value 2. Open symbols contain an extrapolated mass. (b) Smallest Gamow–Teller strength of even–even $N=Z$ nuclei that is compatible with mass and half-life. It would be the total strength if all of it lay at the daughter ground state. (c) Gap $\ME(Z,50)-2\,\ME(Z,52)+\ME(Z,54)$. The dashed line is a fit to $Z=42$–48. The two symbols at Sn differ only in the mass of $^{100}$Sn.
 
 Data: [strengths of 62Ge and 70Kr.csv](data/strengths%20of%2062Ge%20and%2070Kr.csv), [smallest Gamow-Teller strength.csv](data/smallest%20Gamow-Teller%20strength.csv), [gap above N=50.csv](data/gap%20above%20N%3D50.csv) · [PDF](figures/Fig%20S6.pdf) · function `s6()`
+
+## Fig. S7: Shape of the Wigner cusp; 14 mass models
+
+![Figure S7](figures/Fig%20S7.png)
+
+\(a\) Double difference $\delta V_{pn}$ of even–even nuclei multiplied by $A$, as a function of $N-Z$. Each point is the mean of the nuclei with $Z=30$–46. Filled circles are AME2026 values. The values for $N<Z$ (open circles) are the mirror images of those for $N>Z$, because the proton-rich masses are not measured. Open symbols are mass models. (b) Fourteen mass models, ordered by the rms deviation from all measured masses with $Z,N\geq8$. The columns are the rms deviation (MeV), the mean deviation at $N=Z$ (model minus experiment, MeV), the rms deviation of $\delta_\alpha$ at $N=Z$ (MeV), the Wigner coefficient $A\,W$ (MeV, mean for $A=60$–96, data 46), the total strength of the cusp relative to AME2026 (1 means complete), and the mass excess of $^{100}$Sn (MeV, this work $-56.6$). Darker cells lie farther from the data. Asterisks mark the six models drawn in the figures.
+
+Data: [shape of the cusp.csv](data/shape%20of%20the%20cusp.csv), [all mass models.csv](data/all%20mass%20models.csv) · [PDF](figures/Fig%20S7.pdf) · function `s7()`
+
+## Fig. S8: Calculated strength functions, T_z = -1
+
+![Figure S8](figures/Fig%20S8.png)
+
+Calculated Gamow–Teller strength functions of the nuclei with $T_z=-1$, multiplied by $q^2=0.74^2$. Blue: KB3G. Orange: JUN45. Each line is one Lanczos state. Only the lowest states are converged; the higher ones represent the distribution. The dashed line at zero is the analog state. The gray range lies above the decay energy to the analog state and cannot be reached by $\beta$ decay.
+
+Data: [strength functions.csv](shell%20model/results/strength%20functions.csv) · [PDF](figures/Fig%20S8.pdf) · [program](shell%20model/code/3%20analyze%20and%20draw.py)
+
+## Fig. S9: Shell model: truncation and interaction
+
+![Figure S9](figures/Fig%20S9.png)
+
+\(a\) Effective $B$(GT) calculated with KB3G for different truncations (open symbols), and the values from mass and half-life (filled symbols at the right). (b) Calculated ratio of the total strengths of $^{100}$Sn and $^{98}$Cd for four strengths of the surface delta interaction, without excitations from $g_{9/2}$ in the parent (circles) and with up to two (diamonds).
+
+Data: [Tz=-1 effective strength.csv](shell%20model/results/Tz%3D-1%20effective%20strength.csv), [N=50 strengths.csv](shell%20model/results/N%3D50%20strengths.csv) · [PDF](figures/Fig%20S9.pdf) · [program](shell%20model/code/3%20analyze%20and%20draw.py)

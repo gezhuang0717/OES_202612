@@ -13,6 +13,16 @@
 
 关键词检索不等于阅读。另有约 11 400 个文件只列出而未检索。申请书、审稿意见和草稿等未发表材料没有使用，也没有引用。
 
+## 2026 年 12 月 25 日新增
+
+| 论文 | 用途 | 阅读方式 |
+|---|---|---|
+| [Hou 等，PRC，已接收](https://doi.org/10.1103/7pdn-qq9q)（[arXiv](https://arxiv.org/abs/2602.23776)） | ⁹²Pd 的首个直接质量；⁹⁶Cd | 摘要、有关段落、文献记录 |
+| [Ge 等 2024](https://doi.org/10.1103/PhysRevLett.133.132503)、[Hockenbery 等 2025](https://doi.org/10.1103/PhysRevC.111.014327)、[Nies 等 2023](https://doi.org/10.1103/PhysRevLett.131.022502)、[Weber 等 2008](https://doi.org/10.1103/PhysRevC.78.054310)、[Vilén 等 2019](https://doi.org/10.1103/PhysRevC.100.054333)、[Ireland 等 2026](https://arxiv.org/abs/2510.11815) | AME2026 中质量的来源（表 III） | 文献记录；归属取自 AME2026 第一部分表 I |
+| [Nies 等 2025，PRC 111, 014315](https://doi.org/10.1103/PhysRevC.111.014315) | 由 ¹⁰³Sn 提示的 ¹⁰¹Sn 修正；此前引用时第一作者有误 | 摘要 |
+| [Shimizu 等 2019](https://doi.org/10.1016/j.cpc.2019.06.011)、[Poves 等 2001](https://doi.org/10.1016/S0375-9474(01)00967-8)、[Honma 等 2009](https://doi.org/10.1103/PhysRevC.80.064323)、[Martínez-Pinedo 等 1996](https://doi.org/10.1103/PhysRevC.53.R2602) | 壳模型程序、相互作用、阻滞因子 | 文献记录；相互作用取自程序自带文件 |
+| [Goriely 等 2009](https://doi.org/10.1103/PhysRevLett.102.242501)、[Koura 等 2005](https://doi.org/10.1143/PTP.113.305)、[Grams 等 2026](https://doi.org/10.1016/j.physletb.2026.140590) | 质量模型 HFB-D1M、KTUY05、BSkG5 | 文献记录 |
+
 ## 改变了论文内容的文献
 
 | 文献 | 用途 | 阅读方式 |

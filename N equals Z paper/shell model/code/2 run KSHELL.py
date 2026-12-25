@@ -1,5 +1,5 @@
 """All shell-model runs of the paper. Run:  export KSHELL_DIR=~/kshell; python3 "2 run KSHELL.py" [names]
-Without names every run that has no result yet is made (about 2 hours on 2 processors); with names only these, e.g. "42Ti" "100Sn A0.25 A1.25 t2".
+Without names every run that has no result yet is made (about 1 hour on 2 processors); with names only these, e.g. "42Ti" "100Sn A0.25 A1.25 t2".
 Input files, partitions and KSHELL output go to ../runs, one result file per run to ../results/runs/<name>.json. Nothing has to be typed by hand."""
 import json
 from shell_model import *
@@ -20,9 +20,12 @@ for a,b in SETS:
     for t in (0,2):
         for n,Z in (('100Sn',50),('98Cd',48)):R[f'{n} A0 {a:.2f} A1 {b:.2f} t{t}']=dict(inter=sd(a,b),core=(40,40),Z=Z,N=50,trunc=(S,0,t),trunc_d=(S,0,t+1),iterations=60)
 for n,Z in (('96Pd',46),('94Ru',44)):R[f'{n} A0 0.25 A1 0.25 t0']=dict(inter=sd(.25,.25),core=(40,40),Z=Z,N=50,trunc=(S,0,0),trunc_d=(S,0,1),iterations=80)
-R['100Sn A0 0.25 A1 0.25 t3']=dict(inter=sd(.25,.25),core=(40,40),Z=50,N=50,trunc=(S,0,3),trunc_d=(S,0,4),iterations=50)
-R['54Ni t3']=dict(kb,Z=28,N=26,trunc=(P,0,3),trunc_d=(P,0,4),iterations=60);R['50Fe t3']=dict(kb,Z=26,N=24,trunc=(P,0,3),trunc_d=(P,0,4),iterations=60);R['58Zn t4']=dict(kb,Z=30,N=28,trunc=(P,0,4),trunc_d=(P,0,5),iterations=60)
-R['70Kr g2']=dict(ju,Z=36,N=34,trunc=(G,0,2),iterations=60)
+# smaller spaces, to see how the result depends on the truncation (Fig. S9)
+R['54Ni t1']=dict(kb,Z=28,N=26,trunc=(P,0,1),trunc_d=(P,0,2));R['50Fe t1']=dict(kb,Z=26,N=24,trunc=(P,0,1),trunc_d=(P,0,2));R['58Zn t2']=dict(kb,Z=30,N=28,trunc=(P,0,2),trunc_d=(P,0,3))
+# larger spaces, not part of the paper: about 1 to 3 hours each on 2 processors. Give the name to run one, e.g. python3 "2 run KSHELL.py" "58Zn t4"
+BIG={}
+BIG['58Zn t4']=dict(kb,Z=30,N=28,trunc=(P,0,4),trunc_d=(P,0,5),iterations=60);BIG['54Ni t3']=dict(kb,Z=28,N=26,trunc=(P,0,3),trunc_d=(P,0,4),iterations=60);BIG['50Fe t3']=dict(kb,Z=26,N=24,trunc=(P,0,3),trunc_d=(P,0,4),iterations=60)
+BIG['70Kr g2']=dict(ju,Z=36,N=34,trunc=(G,0,2),iterations=60);BIG['100Sn A0 0.25 A1 0.25 t3']=dict(inter=sd(.25,.25),core=(40,40),Z=50,N=50,trunc=(S,0,3),trunc_d=(S,0,4),iterations=50)
 def analog(n,k):
     """Energy of the analog state (lowest J = 0 state) in the daughter, in the same truncated space as the 1+ states. Needed for truncated spaces:
     the daughter has room for one more excited particle than the parent, so the energy of the parent itself is too high."""
@@ -45,7 +48,7 @@ def checks():
     o['lowest J=0 energy of 2n and of 1p1n (T=1), expected equal']=[q[0][0],q[1][0]]
     r=gamow_teller('test 42Ti','kb3g.snt',(20,20),22,20,iterations=40);o['42Ti in the full pf shell: total B(GT), expected 3(Z-N) = 6']=r['total'];return o
 if __name__=='__main__':
-    want=sys.argv[1:];RUNS.mkdir(exist_ok=True)
+    want=sys.argv[1:];R.update({n:k for n,k in BIG.items() if n in want});RUNS.mkdir(exist_ok=True)
     for a,b in SETS:write_sdi(sd(a,b),a,b)
     if not (OUT/'checks.json').exists():(OUT/'checks.json').write_text(json.dumps(checks(),indent=1))
     for n,k in R.items():

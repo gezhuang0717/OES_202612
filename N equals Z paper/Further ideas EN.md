@@ -8,8 +8,8 @@ Sixteen ideas that go beyond the paper or follow from it. "Known now" gives only
 
 | Idea | Known now | Next step |
 |---|---|---|
-| **1. Isospin ladder in odd nuclei.** T = 1/2, 3/2 and 5/2 test the T(T+1) law with data that the paper does not use. | 18 nuclei with A = 61–95: E(5/2)/E(3/2) = 2.58, scatter 0.16. Expected: 3.00 for T², 2.67 for T(T+1), 2.33 for SU(4). Strength 77 ± 8 MeV, as in the paper (76 MeV). [Table](data/idea%20A%20odd-A%20isospin%20ladder.csv) | Remove the alternation between odd Z and odd N, then add a short section |
-| **2. Repair the models.** HFB-27 and BSkG4 give A·W = 11 and 17 MeV instead of 46 MeV. | Models and data are compared at N = Z only; how far the missing cusp extends in N − Z is not yet studied | Add the missing Wigner term and compare masses, drip line and r- and rp-process input before and after |
+| **1. Isospin ladder in odd nuclei.** Now in the paper (Sec. V). T = 1/2, 3/2 and 5/2 test the T(T+1) law with data that the paper does not use. | 18 nuclei with A = 61–95: E(5/2)/E(3/2) = 2.58, scatter 0.16. Expected: 3.00 for T², 2.67 for T(T+1), 2.33 for SU(4). Strength 77 ± 8 MeV, as in the paper (76 MeV). [Table](data/idea%20A%20odd-A%20isospin%20ladder.csv) | Remove the alternation between odd Z and odd N, then add a short section |
+| **2. Repair the models.** HFB-27 and BSkG4 give A·W = 11 and 17 MeV instead of 46 MeV. | Now in the paper (Sec. IV, Fig. S7): their cusp has the full strength but is smeared over \|N − Z\| ≤ 2 | Replace the damped Wigner term by a sharp one and compare masses, drip line and r- and rp-process input before and after |
 | **3. Capture rates in x-ray bursts.** | 24 masses from ⁶⁸Br to ⁹⁸Sn predicted from mirror nuclei. S2p(⁸⁰Zr) = 0.6 ± 0.2 MeV | Run a reaction network with the predicted masses and with the AME2026 extrapolations |
 | **4. Coulomb energy and charge radii.** | The Coulomb slope jumps at A = 40 and 56 (Fig. S2) | Compare the jumps with measured charge radii |
 | **5. Shape and symmetry energy.** | The strength of T(T+1) stays constant from A = 60 to 96 although the shapes change | Compare with 2⁺ energies and B(E2) values |
@@ -19,13 +19,13 @@ Sixteen ideas that go beyond the paper or follow from it. "Known now" gives only
 
 | Idea | Known now | Measurement |
 |---|---|---|
-| **6. ¹³²Sn as a test for ¹⁰⁰Sn.** Do closures at Z = 50 add up? | One mass is missing. Additivity requires −50.6 ± 0.2 MeV for ¹²⁶Pd; AME2026 extrapolates −51.5 ± 0.4 MeV | Mass of ¹²⁶Pd to 200 keV |
+| **6. ¹³²Sn as a test for ¹⁰⁰Sn.** Do closures at Z = 50 add up? | One mass is missing. Additivity requires −50.7 ± 0.3 MeV for ¹²⁶Pd; AME2026 extrapolates −51.5 ± 0.4 MeV | Mass of ¹²⁶Pd to 200 keV |
 | **7. The usual gaps of ⁸⁰Zr.** | With mirror masses δ2n = 4.3 ± 0.2 MeV and δ2p = 5.2 ± 0.2 MeV; about 2.4 MeV of each comes from the Wigner energy. ⁵⁶Ni has 8.3 and 9.3 MeV | Masses of ⁷⁸Zr and ⁸²Mo |
 | **8. Superallowed decays above A = 80.** Now in the paper (Sec. VII). | ⁸⁶Tc and ⁹⁸In live longer (55 and 30 ms) than calculated (37 and 23 ms). The masses of ⁷⁸Y and ⁸²Nb allow 0.2% precision, their half-lives only 10% | Mass of ⁹⁸In: −54.6 MeV from isospin symmetry or −55.3 MeV from the half-life. Half-life of ⁸⁶Tc to 5%, of ⁷⁸Y and ⁸²Nb below 1% |
 | **9. Aligned T = 0 pairs in the g9/2 shell.** | ⁹⁴Ag: d/W = 0.61 ± 0.09 from the measured 7⁺ mass | Energies of the T = 0 states in ⁸⁶Tc, ⁹⁰Rh and ⁹⁸In, resolved with phase imaging |
 | **10. α decay toward ¹⁰⁰Sn.** | Qα(¹⁰⁴Te) = 5.20 ± 0.08 MeV gives the α gap of ¹⁰⁰Sn | A more precise α energy of ¹⁰⁴Te and a direct mass of ¹⁰⁰Sn |
 | **12. Gamow–Teller strength toward Z = 38.** | Effective B(GT) for T_z = −1: ⁶²Ge 0.25 ± 0.03, ⁶⁶Se 0.49 ± 0.15, ⁷⁰Kr 0.36 ± 0.11, ⁷⁴Sr 1.03 ± 0.24 | Decay branches and half-life of ⁷⁴Sr to 3%; new mass of ⁷⁰Br, whose Penning-trap value AME2026 rejects |
-| **13. Strength of ¹⁰⁰Sn.** | B(GT) = 4.6 ± 0.6 with the mass from filters, 9.3 (+3.5 −2.5) with AME2026 | Direct mass of ¹⁰⁰Sn to 100 keV fixes B(GT) to about 14% |
+| **13. Strength of ¹⁰⁰Sn.** | B(GT) = 4.8 ± 0.7 with the mass from filters, 9.3 (+3.5 −2.5) with AME2026 | Direct mass of ¹⁰⁰Sn to 100 keV fixes B(GT) to about 14% |
 
 ## Needs theory
 

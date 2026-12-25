@@ -1,0 +1,78 @@
+OpenMP :  # of threads=  2
+
+random seed is   3229  2707  1879  3251
+&INPUT
+ FN_INT="kb3g.snt                                                                                                                                                                                                                                                        ",
+ FN_PTN="58Zn t4 daughter.ptn                                                                                                                                                                                                                                            ",
+ FN_PTN_INIT="58Zn t4 parent.ptn                                                                                                                                                                                                                                              ",
+ MTOT=2          ,
+ HW_TYPE=2          ,
+ N_EIGEN=10         ,
+ N_RESTART_VEC=15         ,
+ MAX_LANC_VEC=60         ,
+ MAXITER=1          ,
+ IS_DOUBLE_J=T,
+ FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_LOAD_WAVE="58Zn t4 parent.wav                                                                                                                                                                                                                                              ",
+ IS_LOAD_SNAPSHOT=F,
+ BETA_CM=  0.0000000000000000     ,
+ EFF_CHARGE=  1.5000000000000000     , 0.50000000000000000     ,
+ GL=  1.0000000000000000     ,  0.0000000000000000     ,
+ GS=  5.5850000000000000     , -3.8260000000000001     ,
+ E1_CHARGE= 2*0.0000000000000000       ,
+ OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
+ MASS=0          ,
+ MODE_LV_HDD=0          ,
+ IS_CALC_TBDM=F,
+ TOL=  9.9999999999999995E-007,
+ NEIG_LOAD_WAVE=1          ,
+ SS_E_RANGE= 2*-100000000.00000000      ,
+ N_BLOCK=0          ,
+ N_LD_RESO=-1         ,
+ SKIP_LD=  0.0000000000000000     ,
+ NV_SHIFT=1          ,
+ NPROCS_REDUCE=1          ,
+ TT_PROJ=-1         ,
+ ADD_RANDINIT=  0.0000000000000000     ,
+ ORBS_RATIO= 36*0          ,
+ IS_MATVECONE_DUMP=F,
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+ IS_H2=F,
+ /
+compile conf. kwf, kdim, kmbit, nmbit =  8  8  8  1
+
+ proton  core 20, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2
+ neutron core 20, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2
+
+ model space
+   k,  n,  l,  j, tz,  p, 2n+l
+   1   0   3   7  -1  -1   3   p 0f_7/2
+   2   1   1   3  -1  -1   3   p 1p_3/2
+   3   0   3   5  -1  -1   3   p 0f_5/2
+   4   1   1   1  -1  -1   3   p 1p_1/2
+   5   0   3   7   1  -1   3   n 0f_7/2
+   6   1   1   3   1  -1   3   n 1p_3/2
+   7   0   3   5   1  -1   3   n 0f_5/2
+   8   1   1   1   1  -1   3   n 1p_1/2
+
+set partition Mtotal=  2  partition_file= 58Zn t4 daughter.ptn
+Max 2*J =  38
+
+pn= 1   # of mbits=          20678
+pn= 2   # of mbits=          20678
+
+init_partition  time it took was:     0.077 sec
+
+Memory usage in partition        0.51 MB
+M =   2/2  :  parity = +
+
+N. of valence protons and neutrons =   9  9   mass= 58   z,n-core    20   20
+TBME mass dependence (mass/  42)^ -0.33333330
+ hbar_omega: set by 45A^(-1/3)-25A^(-2/3) MeV
+hbar_omega =    9.95679 MeV;     b =    2.04086 fm
+ partition distribution based on counted dim.           1
+ partition distribution based on counted dim.           1
+
+loadbalancing cost max/min      620973.00000      620973.00000
+
+ partition distribution algorithm time:   1.3486400075635174E-004

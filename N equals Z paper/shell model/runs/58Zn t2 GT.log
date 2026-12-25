@@ -1,0 +1,60 @@
+# shortened by "2 run KSHELL.py"
+ FN_INT="kb3g.snt                                                                                                                                                                                                                                                        ",
+ FN_PTN="58Zn t2 daughter.ptn                                                                                                                                                                                                                                            ",
+ FN_PTN_INIT="58Zn t2 parent.ptn                                                                                                                                                                                                                                              ",
+ MTOT=2          ,
+ N_EIGEN=10         ,
+ MAX_LANC_VEC=100        ,
+ MAXITER=1          ,
+ FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ FN_LOAD_WAVE="58Zn t2 parent.wav                                                                                                                                                                                                                                              ",
+ OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+set partition Mtotal=  2  partition_file= 58Zn t2 daughter.ptn
+total m-scheme dimension            1429  = 10** 3.16
+ sum rule   6.0718368600881165     
+ sum rule Sum_k B(GT;  0/2+(  1)  =>  2/2+(k)) =   18.21551
+strength function   42    1  -227.63474     0.61569092 0.0338004
+strength function   42    2  -226.86135     1.39291761 0.0764688
+strength function   42    3  -225.65212     0.00493410 0.0002709
+strength function   42    4  -225.37915     0.00000054 0.0000000
+strength function   42    5  -225.07163     0.00053438 0.0000293
+strength function   42    6  -223.84300     0.05819432 0.0031948
+strength function   42    7  -223.61890     0.00341431 0.0001874
+strength function   42    8  -221.15857     0.11283664 0.0061945
+strength function   42    9  -220.47715     0.38802540 0.0213019
+strength function   42   10  -220.09819     0.11713865 0.0064307
+strength function   42   11  -219.83222     0.11905181 0.0065357
+strength function   42   12  -219.61158     0.67533807 0.0370749
+strength function   42   13  -219.42625     0.34992701 0.0192104
+strength function   42   14  -219.21453     0.39220710 0.0215315
+strength function   42   15  -218.94552     0.36317519 0.0199377
+strength function   42   16  -218.71292     0.09321790 0.0051175
+strength function   42   17  -218.27229     0.29116526 0.0159845
+strength function   42   18  -217.98435     0.89905744 0.0493567
+strength function   42   19  -217.66319     1.12865411 0.0619612
+strength function   42   20  -217.34546     2.09123657 0.1148053
+strength function   42   21  -217.05075     2.55617378 0.1403295
+strength function   42   22  -216.70942     1.37316997 0.0753847
+strength function   42   23  -216.38616     0.97702191 0.0536368
+strength function   42   24  -216.05994     1.27191408 0.0698259
+strength function   42   25  -215.64557     0.80181034 0.0440180
+strength function   42   26  -215.21716     0.47213313 0.0259193
+strength function   42   27  -214.95011     0.46201252 0.0253637
+strength function   42   28  -214.52855     0.53103297 0.0291528
+strength function   42   29  -214.27396     0.11779949 0.0064670
+strength function   42   30  -213.99782     0.39030620 0.0214271
+strength function   42   31  -213.70856     0.10343423 0.0056784
+strength function   42   32  -213.44170     0.02220986 0.0012193
+strength function   42   33  -213.09708     0.00726686 0.0003989
+strength function   42   34  -212.93422     0.00804056 0.0004414
+strength function   42   35  -212.68180     0.00699413 0.0003840
+strength function   42   36  -212.38789     0.00985050 0.0005408
+strength function   42   37  -212.24787     0.00191818 0.0001053
+strength function   42   38  -211.75813     0.00171700 0.0000943
+strength function   42   39  -211.58862     0.00144212 0.0000792
+strength function   42   40  -211.22868     0.00011259 0.0000062
+strength function   42   41  -211.21201     0.00114970 0.0000631
+strength function   42   42  -209.87864     0.00128313 0.0000704
+    summary of time, total =     0:00:00
+    summary of time, total =     0:00:00

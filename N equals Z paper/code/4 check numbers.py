@@ -3,7 +3,7 @@ decay energies instead of weights). It also checks the numbers written by hand i
 Run: python "4 check numbers.py"      Result: ../results/check.txt"""
 import json,re
 from pathlib import Path
-P=Path(__file__).resolve().parents[1];R=P.parent;K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers decay.json').read_text(encoding='utf8')));L=[];bad=0
+P=Path(__file__).resolve().parents[1];R=P.parent;K=json.loads((P/'results/numbers.json').read_text(encoding='utf8'));K.update(json.loads((P/'results/numbers beta.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers decay.json').read_text(encoding='utf8')));K.update(json.loads((P/'results/numbers shell model.json').read_text(encoding='utf8')));L=[];bad=0
 def chk(name,a,b,tol):
     global bad
     ok=abs(a-b)<=tol;bad+=not ok;L.append(f"{'ok ' if ok else 'BAD'} {name}: {a:.4f} against {b:.4f}")
@@ -67,6 +67,14 @@ g=[(int(r['Z']),int(r['N']),float(r['E_X (MeV)'])) for r in csv.DictReader(open(
 chk('GT energy of 100Sn',e0,-K['egt'],2e-3);chk('100Sn mass from GT energies',m[49,51]/1e3+2.76-e0,K['mgt'],2e-3);bg=lambda M:6144.5/1.2754**2/(ratef(M*1e3-m[49,51]-2760,50,100)*1.17);chk('B(GT) of 100Sn, this work',bg(K['mcomb']),K['BC'],.06);chk('B(GT) of 100Sn, AME2026',bg(m[50,50]/1e3),K['BA'],.15)
 gg=lambda z:(m[z,50]-2*m[z,52]+m[z,54])/1e3;chk('N=50 gap at Cd',gg(48),K['gapCd'],2e-3);chk('N=50 gap at Sn with AME2026',gg(50),K['gapA'],2e-3)
 for n,a,v,q in (('GT energy from the endpoint of 2019',-(3.91+1.022),-4.93,.006),('GT energy from the endpoint of 2012',-(3.29+1.022),-4.31,.006),('single-particle strength',160/9,17.8,.03),('uncertainty of the 74Sr half-life (%)',100*2.6/27.6,9,.5),('uncertainty of the 78Y half-life (%)',100*5/54,10,1),('error of S from the 78Y mass (%)',100*K['utb78']/K['tb78'],.2,.05),('74Sr over 62Ge',K['G74Sr']/K['G62Ge'],4,.3),('missing Fermi strength, 98In',1-K['SW98']/2,.25,.05),('nuclei below the limit',K['Sbelow'],0,.1)):chk(n,a,v,q)
+# shell model: effective strength from the saved runs with the second rate function
+import glob as _g
+for n,z,a,f,ei in (('46Cr',24,46,'46Cr',0),('50Fe',26,50,'50Fe t2',0),('54Ni',28,54,'54Ni t2',0),('58Zn',30,58,'58Zn t3',202.99),('62Ge',32,62,'62Ge',0),('66Se',34,66,'66Se g2',0)):
+    r=json.loads((P/f'shell model/results/runs/{f}.json').read_text());d=r['E']-r.get('analog',r['E']);q=m[z,a-z]-m[z-1,a-z+1]-ei;v=.74**2*sum(b*ratef(q-1e3*(e+d),z,a) for e,b in r['states'] if q-1e3*(e+d)>1100)/ratef(q,z,a);chk('shell model, effective B(GT) '+n,v,K['sm'+n],.012)
+w=[]
+for x,y in ((.25,.25),(.35,.35),(.25,.40),(.40,.25)):
+    s=[json.loads((P/f'shell model/results/runs/{n} A0 {x:.2f} A1 {y:.2f} t2.json').read_text())['states'] for n in ('100Sn','98Cd')];t=[sum(b for _,b in i) for i in s];g=[sum(b for e,b in i if abs(e-max(i,key=lambda j:j[1])[0])<1.5) for i in s];w+=[t[0]/t[1],g[0]/g[1]]
+chk('ratio 100Sn / 98Cd',sum(w)/8,K['ratSn'],2e-3);chk('B(GT) of 100Sn from the ratio',2.9*sum(w)/8,K['BSn'],5e-3);chk('62Ge, calculated over measured, called fourfold',K['sm62Ge']/K['G62Ge'],4,.5);chk('calculated strength of 98Cd, called 12',K['sm98'],12,.3)
 # decay energies in AME2026: read the table again, take only ground-state decays between nuclei with measured masses
 sym=[l.split() for l in ['n H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe']][0]
 I=list(csv.DictReader(open(P/'inputs/decay energies in AME2026.csv',encoding='utf-8-sig')));E={}

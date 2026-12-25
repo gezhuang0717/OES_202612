@@ -1,1 +1,17 @@
 ﻿A0,A1,t,strength,ratio 100Sn / 98Cd,B(GT) of 100Sn from the ratio
+0.25000,0.25000,0,total B(GT),1.25000,3.62500
+0.25000,0.25000,0,B(GT) within 1.5 MeV of the main peak,1.27643,3.70165
+0.25000,0.25000,2,total B(GT),1.30218,3.77632
+0.25000,0.25000,2,B(GT) within 1.5 MeV of the main peak,1.32385,3.83917
+0.25000,0.40000,0,total B(GT),1.25000,3.62500
+0.25000,0.40000,0,B(GT) within 1.5 MeV of the main peak,1.27702,3.70336
+0.25000,0.40000,2,total B(GT),1.29690,3.76101
+0.25000,0.40000,2,B(GT) within 1.5 MeV of the main peak,1.34616,3.90387
+0.35000,0.35000,0,total B(GT),1.25000,3.62500
+0.35000,0.35000,0,B(GT) within 1.5 MeV of the main peak,1.29136,3.74495
+0.35000,0.35000,2,total B(GT),1.30885,3.79567
+0.35000,0.35000,2,B(GT) within 1.5 MeV of the main peak,1.42921,4.14470
+0.40000,0.25000,0,total B(GT),1.25000,3.62500
+0.40000,0.25000,0,B(GT) within 1.5 MeV of the main peak,1.30046,3.77134
+0.40000,0.25000,2,total B(GT),1.31759,3.82102
+0.40000,0.25000,2,B(GT) within 1.5 MeV of the main peak,1.45285,4.21327

@@ -1,0 +1,17 @@
+&input
+  beta_cm = 0.0
+  eff_charge = 1.5, 0.5
+  gl = 1.0, 0.0
+  gs = 5.585, -3.826
+  hw_type = 2
+  max_lanc_vec = 200
+  maxiter = 300
+  mode_lv_hdd = 0
+  n_block = 0
+  n_restart_vec = 15
+  is_double_j = .true.
+  mtot = 0
+  n_eigen = 1
+  fn_int = "kb3g.snt"
+  fn_ptn = "58Zn t3 analog.ptn"
+&end

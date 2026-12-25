@@ -13,6 +13,16 @@ This list covers the second part of the paper: β decay, Gamow–Teller strength
 
 A keyword search is not reading. About 11 400 further files were listed but not searched. Unpublished material, such as proposals, referee reports and drafts, was not used and is not quoted.
 
+## Added on 25 December 2026
+
+| Paper | Used for | How it was read |
+|---|---|---|
+| [Hou et al., PRC, accepted](https://doi.org/10.1103/7pdn-qq9q) ([arXiv](https://arxiv.org/abs/2602.23776)) | first direct mass of ⁹²Pd; ⁹⁶Cd | abstract, passages, record |
+| [Ge et al. 2024](https://doi.org/10.1103/PhysRevLett.133.132503), [Hockenbery et al. 2025](https://doi.org/10.1103/PhysRevC.111.014327), [Nies et al. 2023](https://doi.org/10.1103/PhysRevLett.131.022502), [Weber et al. 2008](https://doi.org/10.1103/PhysRevC.78.054310), [Vilén et al. 2019](https://doi.org/10.1103/PhysRevC.100.054333), [Ireland et al. 2026](https://arxiv.org/abs/2510.11815) | sources of masses in AME2026 (Table III) | record; assignment from Table I of AME2026 Part I |
+| [Nies et al. 2025, PRC 111, 014315](https://doi.org/10.1103/PhysRevC.111.014315) | revision of ¹⁰¹Sn suggested by ¹⁰³Sn; earlier cited under a wrong first author | abstract |
+| [Shimizu et al. 2019](https://doi.org/10.1016/j.cpc.2019.06.011), [Poves et al. 2001](https://doi.org/10.1016/S0375-9474(01)00967-8), [Honma et al. 2009](https://doi.org/10.1103/PhysRevC.80.064323), [Martínez-Pinedo et al. 1996](https://doi.org/10.1103/PhysRevC.53.R2602) | shell-model code, interactions, quenching | record; interactions from the files of the code |
+| [Goriely et al. 2009](https://doi.org/10.1103/PhysRevLett.102.242501), [Koura et al. 2005](https://doi.org/10.1143/PTP.113.305), [Grams et al. 2026](https://doi.org/10.1016/j.physletb.2026.140590) | mass models HFB-D1M, KTUY05, BSkG5 | record |
+
 ## Papers that changed the paper
 
 | Paper | Used for | How it was read |

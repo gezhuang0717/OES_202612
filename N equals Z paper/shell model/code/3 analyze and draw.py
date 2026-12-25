@@ -7,10 +7,11 @@ sys.dont_write_bytecode=True;H=pathlib.Path(__file__).resolve().parent.parent;N=
 from masses import rate
 import matplotlib as mpl;mpl.use('Agg');import matplotlib.pyplot as plt
 INK,RED,BLU,ORA,TEA,VIO,GRY='#20262b','#c1121f','#1f63b5','#e08a00','#1b8a77','#7b2d8b','#8b9298'
-mpl.rcParams.update({'font.size':8,'axes.titlesize':8.5,'axes.titlelocation':'left','legend.frameon':False,'legend.fontsize':6.6,'xtick.direction':'in','ytick.direction':'in','xtick.top':True,'ytick.right':True,'xtick.labelsize':7,'ytick.labelsize':7,'axes.linewidth':.8,'savefig.bbox':'tight','savefig.pad_inches':.03,'pdf.fonttype':42,'mathtext.fontset':'dejavusans'})
+mpl.rcParams.update({'font.family':'DejaVu Sans','font.size':7.6,'axes.titlesize':8,'axes.titlelocation':'left','legend.frameon':False,'legend.fontsize':6.2,'xtick.direction':'in','ytick.direction':'in','xtick.top':True,'ytick.right':True,'xtick.labelsize':7,'ytick.labelsize':7,'axes.linewidth':.8,'savefig.bbox':'tight','savefig.pad_inches':.03,'pdf.fonttype':42,'mathtext.fontset':'dejavusans'})
 Q2=.74**2                                                                  # quenching of the squared matrix element, Martinez-Pinedo et al. 1996
 R={f.stem:json.loads(f.read_text()) for f in (H/'results/runs').glob('*.json') if f.stem!='checks'}
 for r in R.values():
+    if not r['states'] and r['total']:r['states']=[(0.,r['total'])]                                        # the whole strength lies in one state (closed shell)
     if 'analog' in r:r['states']=[(e+r['E']-r['analog'],b) for e,b in r['states']]              # energies relative to the analog state in the same space
 sup=lambda n:(lambda m:f'$^{{{m[1]}}}${m[2]}')(re.match(r'(\d+)(\w+)',n));out={}
 def save(n,rows,cols):pd.DataFrame(rows,columns=cols).to_csv(H/'results'/n,index=False,encoding='utf-8-sig',float_format='%.5f')
@@ -54,6 +55,10 @@ if len(c):
     r,u=float(c.mean()),float(c.std(ddof=1)) if len(c)>1 else .1;u=max(u,float(np.ptp(c))/2);out.update(ratSn=r,uratSn=u,BSn=r*bcd,uBSn=math.hypot(u*bcd,r*ucd),ratlo=float(c.min()),rathiSn=float(c.max()))
     for k,s in (('2012','AME2026 (beta decay 2012)'),('2019','beta decay 2019'),('me','mean of the two mass estimates')):
         q=tin.loc[s];out['sB'+k]=(q['B(GT)']-out['BSn'])/math.hypot(q['u-'],out['uBSn'])
+q=last.q/last.x
+if {'46Cr','50Fe','54Ni'}<=set(q.index):out['smdev']=100*max(abs(q[n]-1) for n in ('46Cr','50Fe','54Ni'))
+if '62Ge' in q.index:out['smf62']=q['62Ge']
+z=S[(S.nucleus=='100Sn')&(S.t==2)];out['smfrac']=100*float((z.iloc[:,7]/z['total B(GT)']).mean());out['sm98']=float(S[(S.nucleus=='98Cd')&(S.t==2)]['total B(GT)'].mean());out['smit']=min(r['iterations'] for k,r in R.items() if ' t2' in k or ' g2' in k or ' t3' in k)
 out={k:float(v) for k,v in out.items()};(N/'results/numbers shell model.json').write_text(json.dumps(out,indent=1));print(json.dumps(out,indent=0))
 # ---------------------------------------------------------------- Fig. 12
 f,ax=plt.subplots(1,3,figsize=(7.2,2.8),gridspec_kw=dict(width_ratios=[1.15,1.1,1],wspace=.33));a=ax[0];x=np.arange(len(last))
@@ -61,7 +66,7 @@ a.errorbar(x,last.x,[last.um,last.up],fmt='o',color=INK,ms=4.8,elinewidth=.9,cap
 for n in open_:i=list(last.index).index(n);a.plot(i,last.x[n],'o',color=INK,mfc='white',ms=4.8,zorder=6)
 for g,co,mk,lb in (('kb3g.snt',BLU,'s','KB3G'),('jun45.snt',ORA,'D','JUN45')):
     i=[j for j in range(len(last)) if last.inter.iloc[j]==g];a.plot(i,last.q.iloc[i],mk+'--',color=co,mfc='white',ms=5,lw=.9,label=lb+r', $q=0.74$')
-a.set_xticks(x,[sup(n) for n in last.index],rotation=90);a.set(ylabel=r'Effective $B$(GT)',xlim=(-.6,len(last)-.4),ylim=(0,1.75));a.legend(loc='upper right');a.set_title(r'(a) $T_z=-1$ nuclei');a.tick_params(axis='x',length=0)
+a.set_xticks(x,[sup(n) for n in last.index],rotation=90);a.set(ylabel=r'Effective $B$(GT)',xlim=(-.6,len(last)-.4),ylim=(0,max(1.75,1.55*last.q.max())));a.legend(loc='upper right');a.set_title(r'(a) $T_z=-1$ nuclei');a.tick_params(axis='x',length=0)
 b=ax[1];t0,t2=(S[(S.A0==.25)&(S.A1==.25)&(S.t==t)] for t in (0,2))
 for k,g,co,mk in (('100Sn',2,RED,'-'),('98Cd',2,BLU,'-')):
     q=f'{k} A0 0.25 A1 0.25 t{g}'
@@ -71,21 +76,22 @@ b.set(xlim=(-1.5,5.5),xlabel='Energy above the main $1^+$ state (MeV)',ylabel=r'
 c=ax[2];rows=[('2012',tin.loc['AME2026 (beta decay 2012)'],INK,'o',INK),('2019',tin.loc['beta decay 2019'],GRY,'o',GRY),('this mass',tin.loc['mean of the two mass estimates'],VIO,'D','white')]
 for i,(n,q,co,mk,fc) in enumerate(rows):c.errorbar(i,q['B(GT)'],[[q['u-']],[q['u+']]],fmt=mk,color=co,mfc=fc,ms=5,elinewidth=1,capsize=1.8)
 if 'BSn' in out:c.errorbar(3,out['BSn'],out['uBSn'],fmt='s',color=RED,mfc='white',ms=5,elinewidth=1,capsize=1.8);c.axhspan(out['BSn']-out['uBSn'],out['BSn']+out['uBSn'],color='#f8dfe0',lw=0,zorder=0)
-c.axhspan(5.2,7.,color='#fbe6cf',lw=0,zorder=0);c.text(3.42,6.1,'ab initio',ha='right',va='center',fontsize=6.5,color='#a65b05');c.set_xticks(range(4),['decay\n2012','decay\n2019','mass of\nthis work','ratio to\n'+sup('98Cd')]);c.set(xlim=(-.5,3.5),ylim=(0,14),ylabel=r'$B$(GT) of '+sup('100Sn'));c.set_title(r'(c) Four values for '+sup('100Sn'));c.tick_params(axis='x',length=0)
+c.axhspan(5.2,7.,color='#fbe6cf',lw=0,zorder=0);c.text(3.42,7.12,'band: ab initio',ha='right',va='bottom',fontsize=6.3,color='#a65b05');c.set_xticks(range(4),['decay\n2012','decay\n2019','mass of\nthis work','ratio to\n'+sup('98Cd')],fontsize=5.9);c.set(xlim=(-.5,3.5),ylim=(0,14),ylabel=r'$B$(GT) of '+sup('100Sn'));c.set_title(r'(c) Four values for '+sup('100Sn'));c.tick_params(axis='x',length=0)
 fig(f,'12')
 # ---------------------------------------------------------------- Fig. S8: strength functions of all T_z = -1 nuclei; Fig. S9: convergence
 L=list(last.index);f,ax=plt.subplots(2,(len(L)+1)//2,figsize=(7.2,3.9),sharex=True,gridspec_kw=dict(wspace=.28,hspace=.24));ax=ax.ravel()
 for i,n in enumerate(L):
     s=np.array(R[last.run[n]]['states']);q=X.loc[n,'Q_EC (MeV)'];a=ax[i];a.vlines(s[:,0],0,Q2*s[:,1],color=BLU if last.inter[n]=='kb3g.snt' else ORA,lw=1.4);a.axvspan(q,14,color='#eceef0',lw=0,zorder=0);a.axvline(0,color=INK,lw=.7,ls=(0,(4,2)));a.set(xlim=(-1,13));a.set_ylim(0,max(.05,1.18*Q2*s[:,1].max()));a.set_title(f'({"abcdefgh"[i]}) '+sup(n),pad=3)
 for a in ax[len(L):]:a.axis('off')
-for a in ax[(len(L)+1)//2:]:a.set_xlabel('Energy above analog state (MeV)',fontsize=6.6)
+for a in ax[(len(L)+1)//2:]:a.set_xlabel('$E-E_{\\rm analog}$ (MeV)')
+for a in ax[len(L)-(len(L)+1)//2:(len(L)+1)//2]:a.tick_params(labelbottom=True);a.set_xlabel('$E-E_{\\rm analog}$ (MeV)')
 for a in ax[::(len(L)+1)//2]:a.set_ylabel(r'$q^2B$(GT)')
 fig(f,'S8')
 f,ax=plt.subplots(1,2,figsize=(7.2,2.7),gridspec_kw=dict(wspace=.26));a=ax[0]
 for n,co,mk in (('50Fe',BLU,'o'),('54Ni',TEA,'s'),('58Zn',VIO,'^')):
     g=T[T.n==n];t=[int(k[-1]) for k in g.run]
-    if len(g):a.plot(t,g.q,mk+'-',color=co,mfc='white',ms=5,lw=1,label=sup(n)+', calculated');a.errorbar(4.35+.12*'os^'.index(mk),g.x.iloc[0],g.up.iloc[0],fmt=mk,color=co,ms=4.6,elinewidth=.8)
-a.set(xlim=(1.6,4.9),ylim=(0,1.),xlabel='Particles allowed above $f_{7/2}$ in the parent',ylabel=r'Effective $B$(GT), $q=0.74$');a.set_xticks([2,3,4]);a.legend(loc='upper right');a.set_title('(a) Truncation (filled: mass and half-life)')
+    if len(g):a.plot(t,g.q,mk+'-',color=co,mfc='white',ms=5,lw=1,label=sup(n)+', calculated');a.errorbar(4.5+.12*'os^'.index(mk),g.x.iloc[0],g.up.iloc[0],fmt=mk,color=co,ms=4.6,elinewidth=.8)
+a.set(xlim=(.6,4.95),ylim=(0,1.3),xlabel='Particles allowed above $f_{7/2}$ in the parent',ylabel=r'Effective $B$(GT), $q=0.74$');a.set_xticks([1,2,3,4]);a.legend(loc='upper right');a.set_title('(a) Truncation (filled: mass and half-life)')
 b=ax[1];g=P[P.strength=='total B(GT)'];lab=sorted({(p.A0,p.A1) for p in g.itertuples()})
 for t,co,mk,dx in ((0,GRY,'o',-.08),(2,RED,'D',.08)):
     q=g[g.t==t];b.plot([lab.index((p.A0,p.A1))+dx for p in q.itertuples()],q['ratio 100Sn / 98Cd'],mk,color=co,mfc='white',ms=5,label=f'up to {t} particles above $g_{{9/2}}$')

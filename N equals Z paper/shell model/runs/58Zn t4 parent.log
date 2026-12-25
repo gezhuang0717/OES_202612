@@ -1,0 +1,219 @@
+OpenMP :  # of threads=  2
+
+random seed is   3229  2707  1879  3251
+&INPUT
+ FN_INT="kb3g.snt                                                                                                                                                                                                                                                        ",
+ FN_PTN="58Zn t4 parent.ptn                                                                                                                                                                                                                                              ",
+ FN_PTN_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ MTOT=0          ,
+ HW_TYPE=2          ,
+ N_EIGEN=1          ,
+ N_RESTART_VEC=15         ,
+ MAX_LANC_VEC=200        ,
+ MAXITER=300        ,
+ IS_DOUBLE_J=T,
+ FN_SAVE_WAVE="58Zn t4 parent.wav                                                                                                                                                                                                                                              ",
+ FN_LOAD_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
+ IS_LOAD_SNAPSHOT=F,
+ BETA_CM=  0.0000000000000000     ,
+ EFF_CHARGE=  1.5000000000000000     , 0.50000000000000000     ,
+ GL=  1.0000000000000000     ,  0.0000000000000000     ,
+ GS=  5.5850000000000000     , -3.8260000000000001     ,
+ E1_CHARGE= 2*0.0000000000000000       ,
+ OP_TYPE_INIT="NO_INIT                                                                                                                                                                                                                                                         ",
+ MASS=0          ,
+ MODE_LV_HDD=0          ,
+ IS_CALC_TBDM=F,
+ TOL=  9.9999999999999995E-007,
+ NEIG_LOAD_WAVE=1          ,
+ SS_E_RANGE= 2*-100000000.00000000      ,
+ N_BLOCK=0          ,
+ N_LD_RESO=-1         ,
+ SKIP_LD=  0.0000000000000000     ,
+ NV_SHIFT=1          ,
+ NPROCS_REDUCE=1          ,
+ TT_PROJ=-1         ,
+ ADD_RANDINIT=  0.0000000000000000     ,
+ ORBS_RATIO= 36*0          ,
+ IS_MATVECONE_DUMP=F,
+ FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
+ IS_H2=F,
+ /
+compile conf. kwf, kdim, kmbit, nmbit =  8  8  8  1
+
+ proton  core 20, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2
+ neutron core 20, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2
+
+ model space
+   k,  n,  l,  j, tz,  p, 2n+l
+   1   0   3   7  -1  -1   3   p 0f_7/2
+   2   1   1   3  -1  -1   3   p 1p_3/2
+   3   0   3   5  -1  -1   3   p 0f_5/2
+   4   1   1   1  -1  -1   3   p 1p_1/2
+   5   0   3   7   1  -1   3   n 0f_7/2
+   6   1   1   3   1  -1   3   n 1p_3/2
+   7   0   3   5   1  -1   3   n 0f_5/2
+   8   1   1   1   1  -1   3   n 1p_1/2
+
+set partition Mtotal=  0  partition_file= 58Zn t4 parent.ptn
+Max 2*J =  30
+
+pn= 1   # of mbits=           3164
+pn= 2   # of mbits=           1551
+
+init_partition  time it took was:     0.081 sec
+
+Memory usage in partition        0.09 MB
+M =   0/2  :  parity = +
+
+N. of valence protons and neutrons =  10  8   mass= 58   z,n-core    20   20
+TBME mass dependence (mass/  42)^ -0.33333330
+ hbar_omega: set by 45A^(-1/3)-25A^(-2/3) MeV
+hbar_omega =    9.95679 MeV;     b =    2.04086 fm
+ partition distribution based on counted dim.           1
+ partition distribution based on counted dim.           1
+
+loadbalancing cost max/min       29792.00000       29792.00000
+
+ partition distribution algorithm time:   3.5703999856195878E-005
+ max proton  dim. / a partition                   330
+ max neutron dim. / a partition                    70
+
+total # of partitions                644  = 10** 2.81
+total m-scheme dimension           29792  = 10** 4.47
+ max. # dim. / a partition                  330
+ max local dim. / proc, average                29792                29792
+
+Memory for one global Lanczos vector:     0.000 GB
+Memory / process is:     0.000 GB x    205 =      0.046 GB
+Total Memory for Lanczos vectors:     0.046 GB
+
+
+max. working area for pn-int.:      0.089GB        1000000
+split partition threshold dim.            200  max. # of split ptn   2
+ # of split partitions        0 /          644
+init_bp_operator time it took was:     0.008 sec
+
+ max/min # of connected ptns / proc      113002      113002
+
+init_bp_op allocated mem size    0.000421 GB
+
+
+ *** Lanczos start ***
+
+          JJ  lanczos     1    1      33.659017
+time / thread at rank 0    0     0.02096
+time / thread at rank 0    1     0.02096
+max time / a partition    0   0.00137
+ JJ   operate_time      0.021
+          JJ  lanczos     2    2      18.151490
+          JJ  lanczos     3    3      11.945280
+          JJ  lanczos     4    4       8.412048
+          JJ  lanczos     5    5       6.204722
+          JJ  lanczos     6    6       4.756398
+          JJ  lanczos     7    7       3.712167
+          JJ  lanczos     8    8       2.935038
+          JJ  lanczos     9    9       2.337450
+          JJ  lanczos    10   10       1.870230
+          JJ  lanczos    11   11       1.489722
+          JJ  lanczos    12   12       1.172414
+          JJ  lanczos    13   13       0.902238
+          JJ  lanczos    14   14       0.659402
+          JJ  lanczos    15   15       0.417658
+          JJ bn converged   16  0.21E-17
+time diag     0.000 sec
+time re-orth     0.000 sec
+          JJ bn converged    1  0.32E-19
+H  lanczos     1    1    -208.898827
+time / thread at rank 0    0     0.09052
+time / thread at rank 0    1     0.09052
+max time / a partition    0   0.00383
+ H    operate_time      0.091
+          JJ bn converged    1  0.81E-19
+H  lanczos     2    2    -213.492580
+          JJ bn converged    1  0.23E-19
+H  lanczos     3    3    -217.856603
+          JJ bn converged    1  0.57E-19
+H  lanczos     4    4    -222.023165
+          JJ bn converged    1  0.27E-19
+H  lanczos     5    5    -225.542419
+          JJ bn converged    1  0.45E-19
+H  lanczos     6    6    -227.493576
+          JJ bn converged    1  0.40E-19
+H  lanczos     7    7    -228.803071
+          JJ bn converged    1  0.64E-19
+H  lanczos     8    8    -229.617903
+          JJ bn converged    1  0.47E-19
+H  lanczos     9    9    -229.792456
+          JJ bn converged    1  0.55E-19
+H  lanczos    10   10    -229.813285
+          JJ bn converged    1  0.65E-19
+H  lanczos    11   11    -229.817216
+          JJ bn converged    1  0.28E-19
+H  lanczos    12   12    -229.820310
+          JJ bn converged    1  0.11E-18
+H  lanczos    13   13    -229.822610
+          JJ bn converged    1  0.51E-19
+H  lanczos    14   14    -229.823049
+          JJ bn converged    1  0.80E-19
+H  lanczos    15   15    -229.823095
+          JJ bn converged    1  0.68E-19
+H  lanczos    16   16    -229.823100
+          JJ bn converged    1  0.73E-19
+H converged  0.410175E-06
+time restart     0.000
+time dump_snapshot I/O:     0.001 tmp_snapshot_58Zn t4 parent.ptn_0_(myrank)     0.508 GB/s x     1
+
+lanczos eigenvalues     1 -229.823100
+
+total time it took was:     2.943 sec.      0.001 hours
+
+
+    summary of time, total =     0:00:02
+
+                       time,    ncall, time/ncall,   ratio 
+          total       2.943         1     2.94308   1.0000
+    pre-process       0.108         1     0.10794   0.0367
+        operate       2.519        50     0.05038   0.8559
+     re-orthog.       0.223        50     0.00447   0.0759
+  thick-restart       0.013        19     0.00068   0.0044
+   diag tri-mat       0.002        50     0.00004   0.0007
+  dump snapshot       0.001         1     0.00087   0.0003
+           misc       0.077                         0.0261
+
+   I/O LV write       0.001         1     0.00087   0.0003
+           tmp        0.091         1     0.09057   0.0308
+
+
+ effective charges   1.500  0.500
+ gl,gs =   1.0000  0.0000  5.5850 -3.8260
+ p orbit 0f_7/2 1p_3/2 0f_5/2 1p_1/2 
+ n orbit 0f_7/2 1p_3/2 0f_5/2 1p_1/2 
+-------------------------------------------------
+   1  <H>:  -229.82310  <JJ>:    -0.00000  J:  0/2  prty  1
+                        <TT>:     2.00000  T:  2/2
+ <p Nj>  7.827  1.095  0.898  0.179
+ <n Nj>  7.776  0.075  0.124  0.025
+-------------------------------------------------
+wave functions save in 58Zn t4 parent.wav # of wf    1
+time I/O      0.000 GB  /      0.000 sec. =      3.28 GB/s
+
+
+ maximum num of allocated lanczos vec.          19
+ present num of allocated lanczos vec.           1
+
+
+    summary of time, total =     0:00:03
+
+                       time,    ncall, time/ncall,   ratio 
+          total       3.223         2     1.61127   1.0000
+    pre-process       0.108         1     0.10794   0.0335
+        operate       2.590        53     0.04887   0.8038
+     re-orthog.       0.223        50     0.00447   0.0693
+  thick-restart       0.013        19     0.00068   0.0040
+   diag tri-mat       0.002        50     0.00004   0.0007
+  dump snapshot       0.001         1     0.00087   0.0003
+           misc       0.285                         0.0884
+
+   I/O LV write       0.001         1     0.00087   0.0003
+

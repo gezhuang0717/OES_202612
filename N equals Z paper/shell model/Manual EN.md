@@ -146,10 +146,11 @@ python3 $KSHELL_DIR/bin/gen_partition.py kb3g.snt out.ptn 10 8 +
 
 | Dimension | Memory, 100 vectors | Time for 100 iterations, 2 processors |
 |---:|---:|---:|
-| 10⁵ | 0.04 GB | 1 min |
-| 10⁶ | 0.4 GB | 3–4 min |
-| 10⁷ | 4 GB | about 40 min |
-| 10⁸ | 40 GB | cluster |
+| 10⁵ | 0.04 GB | 1.5 min |
+| 10⁶ | 0.4 GB | 5 min |
+| 3 × 10⁶ | 1.2 GB | 10 min |
+| 6 × 10⁶ | 2.5 GB | 1.5 hours |
+| 10⁸ | 40 GB | not possible on a small computer; cluster |
 
 **Settings in the .input file**
 
@@ -182,7 +183,7 @@ A long run in the background: `nohup $KSHELL_DIR/bin/kshell.exe parent.input > p
 - **Occupation numbers:** `<p Nj>` and `<n Nj>`, in the order of the orbits.
 - **Total strength:** `sum rule Sum_k B(GT…)`. It is \|⟨στ⟩\|² without quenching and without g_A².
 - **Strength function:** lines `strength function  iteration  state  energy  B(GT)  part`. Use only the lines with the largest iteration number.
-- **Energy relative to the analog state:** energy of the 1⁺ state minus the energy of the parent. The interaction conserves isospin, so the analog state in the daughter has the same energy as the parent.
+- **Energy relative to the analog state:** energy of the 1⁺ state minus the energy of the parent. The interaction conserves isospin, so the analog state in the daughter has the same energy as the parent. This holds only if both use the same space. In a truncated space the daughter has one more excitation, and the analog state must be calculated there: lowest J = 0 state with `mtot = 0` (function `analog` in script 2). Without this step the result for ⁵⁸Zn is wrong by a factor of four.
 - **Half-life:** each state decays with the rate q² g_A² B(GT) f(Q−E) / 6144.5 s. The rate function f is `rate(Q, Z, A)` in [../code/masses.py](../code/masses.py). [Script 3](code/3%20analyze%20and%20draw.py) does this and gives the effective B(GT) that can be compared directly with mass and half-life.
 - **Quenching:** calculated strengths are larger than measured ones, because the valence space is finite. For the pf shell q = 0.74, q² = 0.55 is the usual value (https://doi.org/10.1103/PhysRevC.53.R2602).
 
@@ -191,7 +192,7 @@ A long run in the background: `nohup $KSHELL_DIR/bin/kshell.exe parent.input > p
 ```sh
 export KSHELL_DIR=~/kshell
 cd "N equals Z paper/shell model/code"
-python3 "2 run KSHELL.py"                    # all runs that have no result yet
+python3 "2 run KSHELL.py"                    # all runs that have no result yet (about 1 hour)
 python3 "2 run KSHELL.py" "42Ti" "62Ge"      # only these, also if they exist
 python3 "3 analyze and draw.py"              # tables and figures, a few seconds, KSHELL not needed
 ```

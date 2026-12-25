@@ -1,184 +1,19 @@
-OpenMP :  # of threads=  2
-
-random seed is   3229  2707  1879  3251
-&INPUT
+# shortened by "2 run KSHELL.py"
  FN_INT="SDI A0 0.25 A1 0.25.snt                                                                                                                                                                                                                                         ",
  FN_PTN="94Ru A0 0.25 A1 0.25 t0 daughter.ptn                                                                                                                                                                                                                            ",
  FN_PTN_INIT="94Ru A0 0.25 A1 0.25 t0 parent.ptn                                                                                                                                                                                                                              ",
  MTOT=2          ,
- HW_TYPE=2          ,
  N_EIGEN=10         ,
- N_RESTART_VEC=15         ,
  MAX_LANC_VEC=80         ,
  MAXITER=1          ,
- IS_DOUBLE_J=T,
  FN_SAVE_WAVE="NO_INIT                                                                                                                                                                                                                                                         ",
  FN_LOAD_WAVE="94Ru A0 0.25 A1 0.25 t0 parent.wav                                                                                                                                                                                                                              ",
- IS_LOAD_SNAPSHOT=F,
- BETA_CM=  0.0000000000000000     ,
- EFF_CHARGE=  1.5000000000000000     , 0.50000000000000000     ,
- GL=  1.0000000000000000     ,  0.0000000000000000     ,
- GS=  5.5850000000000000     , -3.8260000000000001     ,
- E1_CHARGE= 2*0.0000000000000000       ,
  OP_TYPE_INIT="GT                                                                                                                                                                                                                                                              ",
- MASS=0          ,
- MODE_LV_HDD=0          ,
- IS_CALC_TBDM=F,
- TOL=  9.9999999999999995E-007,
- NEIG_LOAD_WAVE=1          ,
- SS_E_RANGE= 2*-100000000.00000000      ,
- N_BLOCK=0          ,
- N_LD_RESO=-1         ,
- SKIP_LD=  0.0000000000000000     ,
- NV_SHIFT=1          ,
- NPROCS_REDUCE=1          ,
- TT_PROJ=-1         ,
- ADD_RANDINIT=  0.0000000000000000     ,
- ORBS_RATIO= 36*0          ,
- IS_MATVECONE_DUMP=F,
  FN_THREE_BODY_MP="NO_INIT                                                                                                                                                                                                                                                         ",
- IS_H2=F,
- /
-compile conf. kwf, kdim, kmbit, nmbit =  8  8  8  1
-
- proton  core 40, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2 0f_7/2 0f_5/2 1p_3/2 1p_1/2
- neutron core 40, orbit: 0s_1/2 0p_3/2 0p_1/2 0d_5/2 0d_3/2 1s_1/2 0f_7/2 0f_5/2 1p_3/2 1p_1/2
-
- model space
-   k,  n,  l,  j, tz,  p, 2n+l
-   1   0   4   9  -1   1   4   p 0g_9/2
-   2   1   2   5  -1   1   4   p 1d_5/2
-   3   0   4   7  -1   1   4   p 0g_7/2
-   4   1   2   3  -1   1   4   p 1d_3/2
-   5   2   0   1  -1   1   4   p 2s_1/2
-   6   0   4   9   1   1   4   n 0g_9/2
-   7   1   2   5   1   1   4   n 1d_5/2
-   8   0   4   7   1   1   4   n 0g_7/2
-   9   1   2   3   1   1   4   n 1d_3/2
-  10   2   0   1   1   1   4   n 2s_1/2
-
 set partition Mtotal=  2  partition_file= 94Ru A0 0.25 A1 0.25 t0 daughter.ptn
-Max 2*J =  28
-
-pn= 1   # of mbits=             73
-pn= 2   # of mbits=             20
-
-init_partition  time it took was:     0.099 sec
-
-Memory usage in partition        0.00 MB
-M =   2/2  :  parity = +
-
-N. of valence protons and neutrons =   3 11   mass= 94   z,n-core    40   40
- hbar_omega: set by 45A^(-1/3)-25A^(-2/3) MeV
-hbar_omega =    8.68773 MeV;     b =    2.18484 fm
- partition distribution based on counted dim.           1
- partition distribution based on counted dim.           1
-
-loadbalancing cost max/min         189.00000         189.00000
-
- partition distribution algorithm time:   7.7569000040966785E-005
- max proton  dim. / a partition                    10
- max neutron dim. / a partition                     1
-
-total # of partitions                 20  = 10** 1.30
 total m-scheme dimension             189  = 10** 2.28
- max. # dim. / a partition                   10
- max local dim. / proc, average                  189                  189
-
-Memory for one global Lanczos vector:     0.000 GB
-Memory / process is:     0.000 GB x     85 =      0.000 GB
-Total Memory for Lanczos vectors:     0.000 GB
-
-
-initial vec = T(GT)|M=  0/2>
- load ptn_init= 94Ru A0 0.25 A1 0.25 t0 parent.ptn
-
-wave functions load from 94Ru A0 0.25 A1 0.25 t0 parent.wav # of wf    1
-time I/O      0.000 GB  /      0.000 sec. =      0.05 GB/s
-
  sum rule   2.3703703703703862     
-
- load   1-th w.f.  J=  0/2+ M=  0/2  E=   -57.25000
  sum rule Sum_k B(GT;  0/2+(  1)  =>  2/2+(k)) =    7.11111
-
-  load w.f. finished
-
-max. working area for pn-int.:      0.089GB        1000000
-split partition threshold dim.            200  max. # of split ptn   2
- # of split partitions        0 /           20
-init_bp_operator time it took was:     0.000 sec
-
- max/min # of connected ptns / proc         400         400
-
-init_bp_op allocated mem size    0.000001 GB
-
-
- *** Lanczos start ***
-
-          JJ bn converged    1  0.10E-21
-time diag     0.000 sec
-time re-orth     0.000 sec
-time / thread at rank 0    0     0.00011
-time / thread at rank 0    1     0.00011
-max time / a partition    0   0.00001
- JJ   operate_time      0.000
-          JJ bn converged    1  0.90E-21
-strength function    1    1   -49.12167     7.11111111 1.0000000
-H  lanczos     1    1     -49.121669 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
-time / thread at rank 0    0     0.00024
-time / thread at rank 0    1     0.00024
-max time / a partition    0   0.00003
- H    operate_time      0.000
-          JJ bn converged    1  0.79E-21
-strength function    2    1   -49.36964     5.75147578 0.8088013
-strength function    2    2   -48.07271     1.35963533 0.1911987
-H  lanczos     2    2     -49.369641     -48.072707 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
-          JJ bn converged    1  0.78E-20
-strength function    3    1   -49.45796     4.74844688 0.6677503
-strength function    3    2   -48.49477     2.30666980 0.3243754
-strength function    3    3   -46.42844     0.05599444 0.0078742
-H  lanczos     3    3     -49.457959     -48.494769     -46.428435 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
-          JJ bn converged    1  0.63E-20
-strength function    4    1   -49.46361     4.65984439 0.6552906
-strength function    4    2   -48.54524     2.30708307 0.3244336
-strength function    4    3   -47.68434     0.10393372 0.0146157
-strength function    4    4   -46.28639     0.04024994 0.0056601
-H  lanczos     4    4     -49.463607     -48.545239     -47.684341     -46.286389 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
-          JJ bn converged    1  0.13E-18
-strength function    5    1   -49.46550     4.61852785 0.6494805
-strength function    5    2   -48.64492     1.59020008 0.2236219
-strength function    5    3   -48.31472     0.84724502 0.1191438
-strength function    5    4   -46.60335     0.04134109 0.0058136
-strength function    5    5   -46.07139     0.01379707 0.0019402
-H  lanczos     5    5     -49.465503     -48.644916     -48.314725     -46.603354     -46.071393 1000000.000000 1000000.000000 1000000.000000 1000000.000000 1000000.000000
-          JJ bn converged    1  0.59E-18
-strength function    6    1   -49.46558     4.61621846 0.6491557
-strength function    6    2   -48.67011     1.32133093 0.1858122
-strength function    6    3   -48.38284     1.06774870 0.1501522
-strength function    6    4   -48.00253     0.05165650 0.0072642
-strength function    6    5   -46.57957     0.04161982 0.0058528
-strength function    6    6   -46.05676     0.01253671 0.0017630
-H  lanczos     6    6     -49.465583     -48.670107     -48.382840     -48.002532     -46.579566     -46.056756 1000000.000000 1000000.000000 1000000.000000 1000000.000000
-          JJ bn converged    1  0.55E-18
-strength function    7    1   -49.46560     4.61562167 0.6490718
-strength function    7    2   -48.70094     0.92228357 0.1296961
-strength function    7    3   -48.49182     1.15496580 0.1624171
-strength function    7    4   -48.22295     0.36358466 0.0511291
-strength function    7    5   -46.60230     0.03947445 0.0055511
-strength function    7    6   -46.22360     0.00599876 0.0008436
-strength function    7    7   -46.03163     0.00918219 0.0012912
-H  lanczos     7    7     -49.465600     -48.700939     -48.491820     -48.222948     -46.602302     -46.223602     -46.031625 1000000.000000 1000000.000000 1000000.000000
-          JJ bn converged    1  0.50E-17
-strength function    8    1   -49.46560     4.61547318 0.6490509
-strength function    8    2   -48.73470     0.53926181 0.0758337
-strength function    8    3   -48.56279     1.30443233 0.1834358
-strength function    8    4   -48.27955     0.59457538 0.0836122
-strength function    8    5   -47.64435     0.00307022 0.0004317
-strength function    8    6   -46.58582     0.04125079 0.0058009
-strength function    8    7   -46.06597     0.01300263 0.0018285
-strength function    8    8   -45.71037     0.00004477 0.0000063
-H  lanczos     8    8     -49.465603     -48.734702     -48.562791     -48.279554     -47.644352     -46.585821     -46.065972     -45.710368 1000000.000000 1000000.000000
-          JJ bn converged    1  0.11E-14
 strength function    9    1   -49.46560     4.61547050 0.6490505
 strength function    9    2   -48.73690     0.51746050 0.0727679
 strength function    9    3   -48.56683     1.30767740 0.1838921
@@ -188,49 +23,5 @@ strength function    9    6   -47.55989     0.00178546 0.0002511
 strength function    9    7   -46.58560     0.04124729 0.0058004
 strength function    9    8   -46.06575     0.01299351 0.0018272
 strength function    9    9   -45.70568     0.00004231 0.0000059
-H  lanczos     9    9     -49.465603     -48.736903     -48.566835     -48.285273     -47.950543     -47.559893     -46.585604     -46.065748     -45.705680 1000000.000000
-H bn converged   10  0.69E-18
-time restart     0.000
-lanczos eigenvalues     1  -49.465603
-lanczos eigenvalues     2  -48.737007
-lanczos eigenvalues     3  -48.567172
-lanczos eigenvalues     4  -48.288872
-lanczos eigenvalues     5  -48.210884
-lanczos eigenvalues     6  -47.889052
-lanczos eigenvalues     7  -47.551519
-lanczos eigenvalues     8  -46.585602
-lanczos eigenvalues     9  -46.065746
-lanczos eigenvalues    10  -45.705661
-
-total time it took was:     0.154 sec.      0.000 hours
-
-
     summary of time, total =     0:00:00
-
-                       time,    ncall, time/ncall,   ratio 
-          total       0.154         1     0.15362   1.0000
-    pre-process       0.149         1     0.14932   0.9720
-        operate       0.004        21     0.00018   0.0240
-     re-orthog.       0.000        20     0.00000   0.0003
-  thick-restart       0.000        11     0.00002   0.0011
-   diag tri-mat       0.000        29     0.00001   0.0011
-           misc       0.000                         0.0015
-
-
-
- maximum num of allocated lanczos vec.          11
- present num of allocated lanczos vec.          10
-
-
     summary of time, total =     0:00:00
-
-                       time,    ncall, time/ncall,   ratio 
-          total       0.154         2     0.07683   1.0000
-    pre-process       0.149         1     0.14932   0.9717
-        operate       0.004        21     0.00018   0.0240
-     re-orthog.       0.000        20     0.00000   0.0003
-  thick-restart       0.000        11     0.00002   0.0011
-   diag tri-mat       0.000        29     0.00001   0.0011
-           misc       0.000                         0.0018
-
-

@@ -33,6 +33,8 @@ Do not edit the finished files in `manuscript/`. They are overwritten. Edit `tex
 **Figures**
 - Filled symbol: measured. Open symbol: extrapolated, predicted, derived from a mirror nucleus, or a model.
 - AME values carry uncertainties, models do not.
+- 3D figures are drawn from the back to the front (`walls` in the N = Z paper, `guides.columns` in the mass-filter paper). A line at the back must not cross a surface in front.
+- Common symbols only; no Ξ. One symbol has one meaning in the whole paper.
 - Closed frame, ticks inside, several colors instead of one, labels that do not cover data.
 - The caption explains every line, band, color and symbol, with the N, Z or A of each dashed line.
 - Every figure ships with its table, its program and an entry in the figure atlas.
@@ -45,8 +47,9 @@ Do not edit the finished files in `manuscript/`. They are overwritten. Edit `tex
 - Acknowledgments: Academy of Finland projects 354589, 345869 and 354968; EURO-LABS, grant agreement 101057511.
 
 **Working**
-- Work on the branch `claude/revision-2026-12-22`. Do not merge into or push to `main` without the author's word.
+- Work on the branch `claude/nz-paper-2026-12-25`. Do not merge into or push to `main` without the author's word.
 - After each finished step: rebuild, check, update the documents, commit, push, and give the author the links. Do not collect a day of work in one push.
+- This repository is public. Nothing confidential goes into it.
 - Names, links and manuals of private repositories never appear on public web pages.
 - The disks of the author are read only unless he says otherwise.
 - He runs the updater of the JYU website himself.
@@ -55,7 +58,7 @@ Do not edit the finished files in `manuscript/`. They are overwritten. Edit `tex
 ## Install
 
 ```
-git clone --branch claude/revision-2026-12-22 https://github.com/gezhuang0717/OES_202612.git
+git clone --branch claude/nz-paper-2026-12-25 https://github.com/gezhuang0717/OES_202612.git
 cd OES_202612
 pip install -r "Revision 2026-12-22/code/requirements.txt"
 ```
@@ -67,14 +70,16 @@ Also needed: TeX Live with REVTeX 4.2 and xeCJK, pandoc, and the font Noto Serif
 | Task | Steps |
 |---|---|
 | Change a sentence | edit `text/paper_EN.tex` and `text/paper_ZH.tex`, then scripts 3, 4, 6 |
-| Quote a number | write `[[name:2]]` (2 decimals) or `[[name:uncertainty:2]]`; the names are in `results/numbers.json`, `numbers beta.json`, `numbers decay.json` |
+| Quote a number | write `[[name:2]]` (2 decimals) or `[[name:uncertainty:2]]`; the names are in `results/numbers.json`, `numbers beta.json`, `numbers decay.json`, `numbers shell model.json` |
 | Add a calculation | put it into script 1, 1b or 1c; save a table in `data/` and the quoted values in the JSON file |
 | Add a figure | new function in script 2, entry in `ALL`; caption in both texts; entry in the dictionary `T` of script 6 |
 | Add a reference | line in `text/references.tex`; script 3 stops if a reference is not cited or a citation has no reference |
 | Add a folder | entry in the list `D` of script 6, otherwise the file list stops |
+| Shell-model calculation | folder [shell model](N%20equals%20Z%20paper/shell%20model/README.md): one line in script 2, then its script 3; [manual](N%20equals%20Z%20paper/shell%20model/Manual%20EN.md) |
+| Add a mass model | column in `inputs/mass models.csv`, name in `MODEL_ALL` of `masses.py`; drawn in the figures only if it is the newest table of its family |
 | Add a check | script 4; it must not import `masses.py`, so that errors there are found |
 
-Order of the scripts: 1, 1b, 1c, 2, 3, 4, 5, 6. The functions for filters, mirror masses and decay rates are in `code/masses.py`.
+Order of the scripts: 1, 1b, 1c, 2, shell model/code/3, 3, 4, 5, 6. The functions for filters, mirror masses and decay rates are in `code/masses.py`.
 
 ## Before every push
 
@@ -83,7 +88,7 @@ Order of the scripts: 1, 1b, 1c, 2, 3, 4, 5, 6. The functions for filters, mirro
 3. English and Chinese texts contain the same numbers. In the N = Z paper three differences are known and harmless: `100` twice and `22` once.
 4. Updated: README, Manual, Literature, Further ideas (English and Chinese), figure atlas and file list (script 6), and the log and open points in both handoff files.
 5. No `__pycache__` folder. The broken-link list of script 6 is empty.
-6. `git push origin HEAD:claude/revision-2026-12-22`
+6. `git push origin HEAD:claude/nz-paper-2026-12-25`
 
 ## Known traps
 
@@ -93,4 +98,6 @@ Order of the scripts: 1, 1b, 1c, 2, 3, 4, 5, 6. The functions for filters, mirro
 - The mass of ¹⁰⁴Te follows that of ¹⁰⁰Sn through its α decay. `LINK` in `masses.py` handles this correlation.
 - The decay energy of ⁷⁴Rb in AME2026 is itself derived from its half-life.
 - `code/4 build manuscript.py` of the mass-filter paper restores an old Chinese font. Run `make Chinese font subset.py` afterwards, as `run all.sh` does.
+- Shell model: in a truncated space the analog state must be calculated in the space of the daughter, otherwise ⁵⁸Zn is wrong by a factor of four.
+- The website file for HFB-17 contains HFB-24. Do not use it.
 - Crossref refuses many requests in a row. Wait a minute and try again.
