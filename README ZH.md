@@ -27,6 +27,7 @@
 | [逐步复现指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) | 从下载到每幅图 |
 | [质量滤波量手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) | 每个滤波量的推导、含义和算例 |
 | **[新论文：沿 N = Z 的原子核质量](N%20equals%20Z%20paper/README%20ZH.md)** | Wigner 能、质子–中子对、双幻性、预言质量、β 衰变、Gamow–Teller 强度与 ¹⁰⁰Sn 质量 |
+| **[理论：从零开始的壳模型计算](N%20equals%20Z%20paper/shell%20model/README%20ZH.md)** | 安装 KSHELL、输入、全部 40 次计算、结果、图和 Python 程序；[手册](N%20equals%20Z%20paper/shell%20model/Manual%20ZH.md) · [全部计算](N%20equals%20Z%20paper/shell%20model/All%20runs%20ZH.md) |
 | **[交接说明](HANDOFF%20ZH.md)** · [English](HANDOFF.md) | 目前进展、待决定事项、下一步和工作记录 |
 | [给 AI 助手的规则](AGENTS.md) | 规则、命令、检查和已知陷阱 |
 | [修改清单](Revision%202026-12-22/What%20changed.md) | 自 12 月 20 日以来的修改 |

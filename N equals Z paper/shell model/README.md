@@ -4,6 +4,31 @@
 
 The strengths that the paper extracts from masses and half-lives are calculated here with the open code [KSHELL](https://github.com/GaffaSnobb/kshell) ([paper](https://doi.org/10.1016/j.cpc.2019.06.011)). The results are Sec. X and Figs. 12, S8 and S9 of the paper.
 
+## From zero to every figure
+
+Five steps. Steps 1 to 3 need KSHELL; steps 4 and 5 work without it, because every result is saved here.
+
+| Step | Command (in the folder `code`) | Time | What you get |
+|---|---|---|---|
+| 0. Download | `git clone https://github.com/gezhuang0717/OES_202612.git` then `cd "OES_202612/N equals Z paper/shell model/code"` | 2 min | this folder |
+| 1. Install KSHELL | `sh "1 install KSHELL.sh"` then `export KSHELL_DIR=~/kshell` | 1 min | the program `kshell.exe` ([Manual, section 2](Manual%20EN.md#2-install)) |
+| 2. First run | `python3 "2 run KSHELL.py" "42Ti"` | 5 s | [results/runs/42Ti.json](results/runs/42Ti.json): total B(GT) = 6.00 |
+| 3. All runs of the paper | `python3 "2 run KSHELL.py"` | 2 hours, 2 processors, 4 GB | 40 result files, [listed here with inputs and outputs](All%20runs%20EN.md) |
+| 4. Tables and figures | `python3 "3 analyze and draw.py"` | 10 s | the tables in [results](results) and Figs. 12, S8, S9 |
+| 5. Table of all runs | `python3 "4 list all runs.py"` | 1 s | [All runs EN.md](All%20runs%20EN.md), [all runs.csv](results/all%20runs.csv) |
+
+How the inputs are written, what every line of an input file means, and how to calculate another nucleus: [Manual](Manual%20EN.md), sections 4, 5 and 9. The physics in one page: [section 1](Manual%20EN.md#1-what-kshell-does).
+
+## Figure, program, data
+
+| Figure | Shows | Drawn by | Reads | Redraw |
+|---|---|---|---|---|
+| [Fig. 12](../figures/Fig%2012.png) | theory with uncertainties against measured strength; ¹⁰⁰Sn against the decay energy | [3 analyze and draw.py](code/3%20analyze%20and%20draw.py) | [theory with uncertainties.csv](results/theory%20with%20uncertainties.csv), [strength functions.csv](results/strength%20functions.csv), [ratio of tin-100 to cadmium-98.csv](results/ratio%20of%20tin-100%20to%20cadmium-98.csv) | `python3 "3 analyze and draw.py"` |
+| [Fig. S8](../figures/Fig%20S8.png) | calculated strength functions of seven nuclei | same | [strength functions.csv](results/strength%20functions.csv) | same |
+| [Fig. S9](../figures/Fig%20S9.png) | truncation, second interaction and total uncertainty | same | [Tz=-1 effective strength.csv](results/Tz%3D-1%20effective%20strength.csv), [N=50 strengths.csv](results/N%3D50%20strengths.csv) | same |
+
+Colors, titles, axis ranges and the quenching factor: [Manual, section 10](Manual%20EN.md#10-change-the-figures).
+
 ## Results
 
 | Question | Answer |
@@ -25,6 +50,7 @@ The strengths that the paper extracts from masses and half-lives are calculated 
 | [code/shell_model.py](code/shell_model.py) | writes interactions, partitions and inputs, runs KSHELL, reads the results |
 | [code/2 run KSHELL.py](code/2%20run%20KSHELL.py) | all runs of the paper, one line per nucleus |
 | [code/3 analyze and draw.py](code/3%20analyze%20and%20draw.py) | tables and figures from the saved results, KSHELL not needed |
+| [code/4 list all runs.py](code/4%20list%20all%20runs.py) | writes the table of all runs: [All runs EN.md](All%20runs%20EN.md), [all runs.csv](results/all%20runs.csv) |
 | [interactions](interactions) | the surface delta interactions made here |
 | [runs](runs) | input, partition and shortened output of every run |
 | [results/runs](results/runs) | one result file per run: energy, occupation numbers, strength function |

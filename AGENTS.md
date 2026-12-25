@@ -76,6 +76,7 @@ Also needed: TeX Live with REVTeX 4.2 and xeCJK, pandoc, and the font Noto Serif
 | Add a reference | line in `text/references.tex`; script 3 stops if a reference is not cited or a citation has no reference |
 | Add a folder | entry in the list `D` of script 6, otherwise the file list stops |
 | Shell-model calculation | folder [shell model](N%20equals%20Z%20paper/shell%20model/README.md): one line in script 2, then its script 3; [manual](N%20equals%20Z%20paper/shell%20model/Manual%20EN.md) |
+| Table of all shell-model runs | `python3 "4 list all runs.py"` in `shell model/code` after any new run |
 | Add a mass model | column in `inputs/mass models.csv`, name in `MODEL_ALL` of `masses.py`; drawn in the figures only if it is the newest table of its family |
 | Add a check | script 4; it must not import `masses.py`, so that errors there are found |
 

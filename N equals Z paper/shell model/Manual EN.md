@@ -199,6 +199,7 @@ cd "N equals Z paper/shell model/code"
 python3 "2 run KSHELL.py"                    # all runs that have no result yet (about 2 hours)
 python3 "2 run KSHELL.py" "42Ti" "62Ge"      # only these, also if they exist
 python3 "3 analyze and draw.py"              # tables and figures, a few seconds, KSHELL not needed
+python3 "4 list all runs.py"                 # table of all runs with links to inputs and outputs
 ```
 
 | Folder | Content |

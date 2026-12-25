@@ -27,6 +27,7 @@ Every version keeps its own README, file list and figure atlas. The dated log of
 | [Step-by-step guide](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) | From download to every plot |
 | [Book of mass filters](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) | Derivation, meaning and example of every filter |
 | **[New paper: nuclear masses along N = Z](N%20equals%20Z%20paper/README.md)** | Wigner energy, proton–neutron pairs, double magicity, predicted masses, β decay, Gamow–Teller strength and mass of ¹⁰⁰Sn |
+| **[Theory: shell-model calculations from zero](N%20equals%20Z%20paper/shell%20model/README.md)** | Install KSHELL, inputs, all 40 runs, results, figures, Python programs; [manual](N%20equals%20Z%20paper/shell%20model/Manual%20EN.md) · [all runs](N%20equals%20Z%20paper/shell%20model/All%20runs%20EN.md) |
 | **[Handoff](HANDOFF.md)** · [中文](HANDOFF%20ZH.md) | Where the work stands, open decisions, next steps, dated log |
 | [Rules for AI agents](AGENTS.md) | Rules, commands, checks and known traps for any AI that continues |
 | [What changed](Revision%202026-12-22/What%20changed.md) | Changes since 20 December |

@@ -199,6 +199,7 @@ cd "N equals Z paper/shell model/code"
 python3 "2 run KSHELL.py"                    # 运行所有尚无结果的计算（约 2 小时）
 python3 "2 run KSHELL.py" "42Ti" "62Ge"      # 只运行这些，即使已有结果
 python3 "3 analyze and draw.py"              # 表格和图，几秒钟，不需要 KSHELL
+python3 "4 list all runs.py"                 # 全部计算一览表，附输入和输出的链接
 ```
 
 | 文件夹 | 内容 |

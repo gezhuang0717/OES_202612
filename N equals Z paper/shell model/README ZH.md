@@ -4,6 +4,31 @@
 
 论文由质量和半衰期提取的强度，在这里用开源程序 [KSHELL](https://github.com/GaffaSnobb/kshell)（[论文](https://doi.org/10.1016/j.cpc.2019.06.011)）计算。结果见论文第 X 节以及图 12、S8 和 S9。
 
+## 从零到每一幅图
+
+共五步。第 1–3 步需要 KSHELL；第 4、5 步不需要，因为全部结果都已保存在这里。
+
+| 步骤 | 命令（在 `code` 文件夹中） | 时间 | 得到什么 |
+|---|---|---|---|
+| 0. 下载 | `git clone https://github.com/gezhuang0717/OES_202612.git`，然后 `cd "OES_202612/N equals Z paper/shell model/code"` | 2 分钟 | 本文件夹 |
+| 1. 安装 KSHELL | `sh "1 install KSHELL.sh"`，然后 `export KSHELL_DIR=~/kshell` | 1 分钟 | 程序 `kshell.exe`（[手册第 2 节](Manual%20ZH.md)） |
+| 2. 第一次计算 | `python3 "2 run KSHELL.py" "42Ti"` | 5 秒 | [results/runs/42Ti.json](results/runs/42Ti.json)：总 B(GT) = 6.00 |
+| 3. 论文的全部计算 | `python3 "2 run KSHELL.py"` | 2 小时，2 个处理器，4 GB | 40 个结果文件，[连同输入和输出列在这里](All%20runs%20ZH.md) |
+| 4. 表格和图 | `python3 "3 analyze and draw.py"` | 10 秒 | [results](results) 中的表格和图 12、S8、S9 |
+| 5. 全部计算一览表 | `python3 "4 list all runs.py"` | 1 秒 | [All runs ZH.md](All%20runs%20ZH.md)、[all runs.csv](results/all%20runs.csv) |
+
+输入文件怎样生成、每一行的含义、怎样计算别的核：见[手册](Manual%20ZH.md)第 4、5、9 节；物理原理见第 1 节。
+
+## 图、程序、数据
+
+| 图 | 内容 | 绘图程序 | 读取 | 重画 |
+|---|---|---|---|---|
+| [图 12](../figures/Fig%2012.png) | 带不确定度的理论值与实测强度；¹⁰⁰Sn 与衰变能 | [3 analyze and draw.py](code/3%20analyze%20and%20draw.py) | [theory with uncertainties.csv](results/theory%20with%20uncertainties.csv)、[strength functions.csv](results/strength%20functions.csv)、[ratio of tin-100 to cadmium-98.csv](results/ratio%20of%20tin-100%20to%20cadmium-98.csv) | `python3 "3 analyze and draw.py"` |
+| [图 S8](../figures/Fig%20S8.png) | 七个核的计算强度函数 | 同上 | [strength functions.csv](results/strength%20functions.csv) | 同上 |
+| [图 S9](../figures/Fig%20S9.png) | 截断、第二种相互作用和总不确定度 | 同上 | [Tz=-1 effective strength.csv](results/Tz%3D-1%20effective%20strength.csv)、[N=50 strengths.csv](results/N%3D50%20strengths.csv) | 同上 |
+
+颜色、标题、坐标范围和阻滞因子的修改：见[手册第 10 节](Manual%20ZH.md)。
+
 ## 结果
 
 | 问题 | 答案 |
@@ -25,6 +50,7 @@
 | [code/shell_model.py](code/shell_model.py) | 生成相互作用、分区和输入，运行 KSHELL，读取结果 |
 | [code/2 run KSHELL.py](code/2%20run%20KSHELL.py) | 论文的全部计算，每个核一行 |
 | [code/3 analyze and draw.py](code/3%20analyze%20and%20draw.py) | 由已保存的结果生成表格和图，不需要 KSHELL |
+| [code/4 list all runs.py](code/4%20list%20all%20runs.py) | 生成全部计算一览表：[All runs ZH.md](All%20runs%20ZH.md)、[all runs.csv](results/all%20runs.csv) |
 | [interactions](interactions) | 自制的表面 δ 相互作用 |
 | [runs](runs) | 每次运行的输入、分区和缩短的输出 |
 | [results/runs](results/runs) | 每次运行一个结果文件：能量、占据数、强度函数 |

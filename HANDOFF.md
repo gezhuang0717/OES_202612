@@ -75,6 +75,7 @@ Newest first. Times are Helsinki time.
 | 25 Dec, later | Shell model with uncertainties: second interaction (GXPF1A) for every nucleus, larger spaces, ⁶²Ge with a hole in f7/2, Q_EC bands for ¹⁰⁰Sn; Figs. 12 and S9 redrawn; label "this work"; 166 checks, 0 problems | main |
 | 25 Dec, evening | Front pages: table of all versions, newest first, with PDFs, file lists and atlases (EN, ZH) | main |
 | 25 Dec, evening | Mass models: only the newest available table of each family (WS4, FRDM-2012, BSkG4, HFB-27, HFB-D1M, KTUY05); the eight older versions moved to a separate input file and no longer used. Open: tables of HFB-31/32 and BSkG5 | main |
+| 25 Dec, evening | Shell model "from zero": five-step table, figure–program–data table, page of all 40 runs with links to inputs and outputs (script 4), link on the top front page. Fresh-download test passed: install 33 s, ⁴²Ti and ⁴⁶Cr reproduced exactly, all tables identical | main |
 | 24 Dec, 22:50 | AGENTS.md, handoff in English and Chinese, links on the front pages | 8f2db3a |
 | 24 Dec, 22:42 | N = Z paper: decay energies used or rejected by AME2026, results without decay data (Sec. IX, Fig. 11, Table II); 133 checks | 9cecb12 |
 | 24 Dec, 18:42 | N = Z paper: β decay, Gamow–Teller strength, ⁹⁴Ag, ¹⁰⁰Sn; open symbols for predicted values | 4258397 |
