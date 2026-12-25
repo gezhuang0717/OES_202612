@@ -122,7 +122,7 @@ def draw(name,c,check=None,lang='EN'):
     for k,left in enumerate((-.02,.475)):          # (a) columns, (b) ridges
         a=fig.add_axes([left,.688,.53,.312],projection='3d');a.set_proj_type('ortho');a.view_init(29,-59) if k==0 else a.view_init(34,-68);a.set_box_aspect((1.25,1,.95),zoom=.93)
         for ax in (a.xaxis,a.yaxis,a.zaxis):ax.pane.fill=False;ax.pane.set_edgecolor('#d5dadd');ax._axinfo['grid'].update(color='#e4e7e9',linewidth=.45)
-        if k==0:a.bar3d(d.x-.4,d.y-.4,np.minimum(v,0),.8,.8,abs(v),color=cmap(norm(v)),edgecolor='#4a4a4a',linewidth=.12,shade=False)
+        if k==0:guides.columns(a,d.x,d.y,v,cmap(norm(v)))
         else:
             a.computed_zorder=False                   # drawn from back to front, so that near chains cover far ones
             for o,z in enumerate(sorted(d.y.unique(),reverse=True)):
@@ -130,7 +130,7 @@ def draw(name,c,check=None,lang='EN'):
                 for _,g in q.groupby((q.x.diff()!=1).cumsum()):
                     if len(g)<2:continue
                     P=[(g.x.iloc[0],z,0),*zip(g.x,g.y,g.plotted_keV),(g.x.iloc[-1],z,0)]
-                    a.add_collection3d(Poly3DCollection([P],fc='#ffc966' if main else '#eef0f1',ec='none',alpha=.55 if main else .30,zorder=10+2*o))
+                    a.add_collection3d(Poly3DCollection([P],fc='#ffd894' if main else '#f3f5f6',ec='none',alpha=.97 if main else .93,zorder=10+2*o))
                     S=np.array(list(zip(g.x,g.y,g.plotted_keV)));seg=np.stack([S[:-1],S[1:]],1)
                     a.add_collection3d(Line3DCollection(seg,colors=cmap(norm((S[:-1,2]+S[1:,2])/2)) if not main else [INK]*len(seg),lw=1.5 if main else 1.1,zorder=11+2*o))
         a.set(xlim=(x0,x1),ylim=(y0,y1),zlim=(lo-(pad if lo<0 else 0),hi+pad),zticks=ticks(lo,hi))

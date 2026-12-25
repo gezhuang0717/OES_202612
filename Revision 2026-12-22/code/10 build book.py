@@ -229,7 +229,7 @@ def exfigure(f,zh):
     a.margins(y=.12);a.set(xlabel=xl,ylabel=lab);a.xaxis.set_major_locator(mpl.ticker.MaxNLocator(7,integer=True));a.legend(frameon=False,fontsize=7);closed(a);a.set_title('(a) '+t('three chains','三条链'),loc='left',fontsize=8.5)
     b=g.add_axes([.50,1-2.75/H,.50,2.75/H],projection='3d');b.set_proj_type('ortho');b.view_init(30,-60);b.set_box_aspect((1.3,1,.85),zoom=.9)
     for ax in(b.xaxis,b.yaxis,b.zaxis):ax.pane.fill=False;ax.pane.set_edgecolor('#d5dadd');ax._axinfo['grid'].update(color='#e4e7e9',linewidth=.45)
-    b.bar3d(x[:,1]+h-.4,x[:,0]-.4,np.minimum(v,0),.8,.8,abs(v),color=cm(norm(v)),edgecolor='#4a4a4a',linewidth=.12,shade=False);b.tick_params(pad=-1.5,labelsize=6.5);b.tick_params(axis='z',pad=1.5);b.set_xlabel(xl,labelpad=-3);b.set_ylabel('$Z$',labelpad=-3);b.set_zlabel(lab,labelpad=0)
+    GL.columns(b,x[:,1]+h,x[:,0],v,cm(norm(v)));b.tick_params(pad=-1.5,labelsize=6.5);b.tick_params(axis='z',pad=1.5);b.set_xlabel(xl,labelpad=-3);b.set_ylabel('$Z$',labelpad=-3);b.set_zlabel(lab,labelpad=0)
     b.xaxis.set_major_locator(mpl.ticker.MaxNLocator(5,integer=True));b.yaxis.set_major_locator(mpl.ticker.MaxNLocator(5,integer=True));b.zaxis.set_major_locator(mpl.ticker.MaxNLocator(4));g.text(.52,1-.27/H,'(b) '+t('columns','柱状图'),fontsize=8.5)
     y0=.42/H;d=g.add_axes([.09,y0,.80,1-3.25/H-y0])
     for (z,n),(w,_) in D.items():

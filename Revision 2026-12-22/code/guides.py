@@ -103,3 +103,9 @@ def describe(m,axis='N',zh=False,tail=''):
     f=lambda s:f'${axis}={sorted(s)[0]}$'+''.join((' and ' if not zh and i==len(s)-2 else '、' if zh else ', ')+str(n) for i,n in enumerate(sorted(s)[1:]))
     p=[(_C[k] if zh else _E[k][len(g[k])>1])+('（' if zh else ' (')+f(g[k])+('）' if zh else ')') for k in 'CGDPM' if k in g]
     return ('带数字的竖线：'+'，'.join(p)+tail+'。') if zh else 'Numbered vertical lines: '+'; '.join(p)+tail+'. '
+def columns(ax,x,y,v,color,width=.8):
+    """3D columns drawn one by one from the back to the front, so that no edge of a far column crosses a near one.
+    Call it after view_init. x, y: centers of the columns, v: heights (negative values hang below zero), color: one color per column."""
+    import numpy as np
+    ax.computed_zorder=False;a=np.radians(ax.azim);x,y,v=(np.asarray(q,float) for q in (x,y,v));near=x*np.cos(a)+y*np.sin(a)
+    for k,i in enumerate(np.argsort(near,kind='stable')):ax.bar3d(x[i]-width/2,y[i]-width/2,min(v[i],0),width,width,abs(v[i]),color=color[i],edgecolor='#4a4a4a',linewidth=.12,shade=False,zorder=10+k)
