@@ -26,7 +26,7 @@ A separate paper on nuclei with N ≈ Z. It asks how much of the extra binding c
 | Is a double closure the sum of its proton and neutron parts? | equal to the neighboring ridges within 0.35 MeV for ¹⁶O, ²⁸Si, ⁴⁸Ca, ⁵⁶Ni, ²⁰⁸Pb, that is 1.1 ± 0.3 MeV more than a smooth liquid drop; not for ⁴⁰Ca and ³⁴Si | measured masses |
 | Isospin ladder T = 0, 1, 2 | ratio 3.09 for A = 60–96 (T(T+1): 3); odd nuclei 2.58 ± 0.16 (T(T+1): 2.67) | T = 2 states measured up to A = 60 |
 | Wigner coefficient | 47/A MeV up to ⁹⁶Cd | above A = 76 one mirror mass per nucleus |
-| Shape of the Wigner cusp | confined to N = Z in the data; HFB-27 and BSkG4 contain the full strength but smear it over the neighbors; 14 models compared | [table](data/all%20mass%20models.csv) |
+| Shape of the Wigner cusp | confined to N = Z in the data; HFB-27 and BSkG4 contain the full strength but smear it over the neighbors; six models compared, the newest available of each family | [table](data/all%20mass%20models.csv) |
 | T = 1 proton–neutron pairs | energy 152/A MeV; no broken pair | measured masses |
 | T = 0 condensate | no sign up to A = 94 (7⁺ state of ⁹⁴Ag: d/W = 0.61 ± 0.09) | measured masses |
 | Predicted masses of ⁸⁶Tc, ⁹⁰Rh, ⁹⁴Ag, ⁹⁸In | 0.6–1.4 MeV more bound than the AME2026 extrapolation | prediction, two methods (⁹⁸In: one) |
@@ -60,7 +60,7 @@ In all figures a filled symbol is a measured value. An open symbol contains a pr
 | [text](text) | Source text; numbers stand as placeholders and are filled in by script 3 |
 | [figures](figures) | 21 figures as PDF and PNG |
 | [data](data) | One table per quantity, column names in the first line |
-| [inputs](inputs) | [14 mass models](inputs/mass%20models.csv) with their [sources](inputs/mass%20models%20sources.csv); 184 β⁺ and electron-capture energies near N = Z with their labels, taken from Table I of AME2026 Part I |
+| [inputs](inputs) | [six mass models](inputs/mass%20models.csv) with their [sources](inputs/mass%20models%20sources.csv); 184 β⁺ and electron-capture energies near N = Z with their labels, taken from Table I of AME2026 Part I |
 | [results](results) | [numbers.json](results/numbers.json), [numbers beta.json](results/numbers%20beta.json) and [numbers decay.json](results/numbers%20decay.json), every number quoted in the text; [check.txt](results/check.txt), result of the independent check |
 | [shell model](shell%20model/README.md) | KSHELL calculations of Gamow–Teller strength: scripts, inputs, results, [manual](shell%20model/Manual%20EN.md) |
 | [code](code) | Programs 1, 1b, 1c and 2 to 6, run in this order by [run all.sh](code/run%20all.sh) |

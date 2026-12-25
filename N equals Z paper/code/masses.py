@@ -1,6 +1,6 @@
 """Masses, filters and predictions for nuclei near N = Z. All other scripts import this file.
 AME2026 and AME2020 are read from ../../LD2026/input, 14 mass models from ../inputs/mass models.csv (sources beside it).
-MODEL holds the newest version of each of six model families (drawn in the figures), MODEL_ALL all 14.
+MODEL holds the six mass models, the newest available table of each family. MODEL_ALL is the same set (older versions are not used).
 80Zr is taken from AME2026 only. Extrapolated values (marked # in the tables) are never used as data; they appear only where the text tests them.
 A filter is a dictionary {(Z, N): weight}. It acts on mass excesses in keV. A new filter needs one line; everything else (value,
 uncertainty, models, response to the Wigner cusp) follows from the weights."""

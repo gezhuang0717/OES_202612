@@ -164,5 +164,5 @@ ok  data of AME2026: 15384.0000 against 15384.0000
 ok  labels B and C: 778.0000 against 778.0000
 ok  96Cd, two measurements (keV): 132.2722 against 132.2722
 ok  influence of the 74Rb decay energy on the ft value (%): 0.0200 against 0.0000
-numbers in the English text 1478, in the Chinese text 1481, different: {'100': 2, '22': 1}
+numbers in the English text 1481, in the Chinese text 1484, different: {'100': 2, '22': 1}
 PROBLEMS: 0

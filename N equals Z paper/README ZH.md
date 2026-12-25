@@ -26,7 +26,7 @@
 | 双闭壳是否等于质子部分与中子部分之和 | ¹⁶O、²⁸Si、⁴⁸Ca、⁵⁶Ni、²⁰⁸Pb 与旁侧两条脊之和在 0.35 MeV 以内相等，即比平滑液滴模型多 1.1 ± 0.3 MeV；⁴⁰Ca 和 ³⁴Si 不成立 | 实测质量 |
 | 同位旋阶梯 T = 0、1、2 | A = 60–96 的比值为 3.09（T(T+1) 为 3）；奇质量核为 2.58 ± 0.16（T(T+1) 为 2.67） | T = 2 态到 A = 60 均已实测 |
 | Wigner 系数 | 直到 ⁹⁶Cd 都是 47/A MeV | A = 76 以上每个核用一个镜像质量 |
-| Wigner 尖点的形状 | 数据中只限于 N = Z；HFB-27 和 BSkG4 含有全部强度，但分散到相邻的核上；共比较 14 种模型 | [表格](data/all%20mass%20models.csv) |
+| Wigner 尖点的形状 | 数据中只限于 N = Z；HFB-27 和 BSkG4 含有全部强度，但分散到相邻的核上；比较六种模型，均为各系列现有的最新表格 | [表格](data/all%20mass%20models.csv) |
 | T = 1 质子–中子对 | 能量 152/A MeV，核子对未被拆散 | 实测质量 |
 | T = 0 凝聚 | 直到 A = 94 没有迹象（⁹⁴Ag 的 7⁺ 态：d/W = 0.61 ± 0.09） | 实测质量 |
 | ⁸⁶Tc、⁹⁰Rh、⁹⁴Ag、⁹⁸In 的预言质量 | 比 AME2026 外推值多束缚 0.6–1.4 MeV | 预言，两种方法（⁹⁸In 为一种） |
@@ -60,7 +60,7 @@
 | [text](text) | 源文字；数值以占位符表示，由程序 3 填入 |
 | [figures](figures) | 21 幅图，PDF 和 PNG |
 | [data](data) | 每个量一个表，第一行为列名 |
-| [inputs](inputs) | [14 种质量模型](inputs/mass%20models.csv)及其[来源](inputs/mass%20models%20sources.csv)；N = Z 附近的 184 个 β⁺ 衰变能和电子俘获能及其标记，取自 AME2026 第一部分的表 I |
+| [inputs](inputs) | [六种质量模型](inputs/mass%20models.csv)及其[来源](inputs/mass%20models%20sources.csv)；N = Z 附近的 184 个 β⁺ 衰变能和电子俘获能及其标记，取自 AME2026 第一部分的表 I |
 | [results](results) | [numbers.json](results/numbers.json)、[numbers beta.json](results/numbers%20beta.json) 和 [numbers decay.json](results/numbers%20decay.json)：文中引用的全部数值；[check.txt](results/check.txt)：独立检查的结果 |
 | [shell model](shell%20model/README%20ZH.md) | 用 KSHELL 计算 Gamow–Teller 强度：脚本、输入、结果、[手册](shell%20model/Manual%20ZH.md) |
 | [code](code) | 程序 1、1b、1c 和 2 到 6，由 [run all.sh](code/run%20all.sh) 依次运行 |

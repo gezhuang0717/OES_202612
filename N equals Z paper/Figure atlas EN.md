@@ -148,11 +148,11 @@ Data: [pair staggering at constant N-Z.csv](data/pair%20staggering%20at%20consta
 
 Data: [strengths of 62Ge and 70Kr.csv](data/strengths%20of%2062Ge%20and%2070Kr.csv), [smallest Gamow-Teller strength.csv](data/smallest%20Gamow-Teller%20strength.csv), [gap above N=50.csv](data/gap%20above%20N%3D50.csv) · [PDF](figures/Fig%20S6.pdf) · function `s6()`
 
-## Fig. S7: Shape of the Wigner cusp; 14 mass models
+## Fig. S7: Shape of the Wigner cusp; six mass models
 
 ![Figure S7](figures/Fig%20S7.png)
 
-\(a\) Double difference $\delta V_{pn}$ of even–even nuclei multiplied by $A$, as a function of $N-Z$. Each point is the mean of the nuclei with $Z=30$–46. Filled circles are AME2026 values. The values for $N<Z$ (open circles) are the mirror images of those for $N>Z$, because the proton-rich masses are not measured. Open symbols are mass models. (b) Fourteen mass models, ordered by the rms deviation from all measured masses with $Z,N\geq8$. The columns are the rms deviation (MeV), the mean deviation at $N=Z$ (model minus experiment, MeV), the rms deviation of $\delta_\alpha$ at $N=Z$ (MeV), the Wigner coefficient $A\,W$ (MeV, mean for $A=60$–96, data 46), the total strength of the cusp relative to AME2026 (1 means complete), and the mass excess of $^{100}$Sn (MeV, this work $-56.6$). Darker cells lie farther from the data. Asterisks mark the six models drawn in the figures.
+\(a\) Double difference $\delta V_{pn}$ of even–even nuclei multiplied by $A$, as a function of $N-Z$. Each point is the mean of the nuclei with $Z=30$–46. Filled circles are AME2026 values. The values for $N<Z$ (open circles) are the mirror images of those for $N>Z$, because the proton-rich masses are not measured. Open symbols are mass models. (b) The six mass models, ordered by the rms deviation from the measured masses with $Z=28$–50 and $0\leq N-Z\leq4$. The columns are the rms deviation (MeV), the mean deviation at $N=Z$ (model minus experiment, MeV), the rms deviation of $\delta_\alpha$ at $N=Z$ (MeV), the Wigner coefficient $A\,W$ (MeV, mean for $A=60$–96, data 46), the total strength of the cusp relative to AME2026 (1 means complete), and the mass excess of $^{100}$Sn (MeV, this work $-56.6$). Darker cells lie farther from the data.
 
 Data: [shape of the cusp.csv](data/shape%20of%20the%20cusp.csv), [all mass models.csv](data/all%20mass%20models.csv) · [PDF](figures/Fig%20S7.pdf) · function `s7()`
 

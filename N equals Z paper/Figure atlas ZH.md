@@ -148,11 +148,11 @@ AME2026 中的衰变能。(a) $|N-Z|\leq4$ 的核：实测 $\beta^+$ 衰变能�
 
 数据：[strengths of 62Ge and 70Kr.csv](data/strengths%20of%2062Ge%20and%2070Kr.csv), [smallest Gamow-Teller strength.csv](data/smallest%20Gamow-Teller%20strength.csv), [gap above N=50.csv](data/gap%20above%20N%3D50.csv) · [PDF](figures/Fig%20S6.pdf) · 函数 `s6()`
 
-## 图 S7: Wigner 尖点的形状；14 种质量模型
+## 图 S7: Wigner 尖点的形状；六种质量模型
 
 ![图 S7](figures/Fig%20S7.png)
 
-\(a\) 偶–偶核的双重差分 $\delta V_{pn}$ 乘以 $A$ 后随 $N-Z$ 的变化。每个点为 $Z=30$–46 各核的平均值。实心圆为 AME2026 数值。由于丰质子核的质量尚未测量，$N<Z$ 的数值（空心圆）取自 $N>Z$ 数值的镜像。空心符号为质量模型。(b) 十四种质量模型，按与 $Z,N\geq8$ 全部实测质量的均方根偏差排序。各列依次为：均方根偏差（MeV）、$N=Z$ 处的平均偏差（模型减实验，MeV）、$N=Z$ 处 $\delta_\alpha$ 的均方根偏差（MeV）、Wigner 系数 $A\,W$（MeV，$A=60$–96 的平均，数据为 46）、尖点总强度相对于 AME2026 的比值（1 表示完整），以及 $^{100}$Sn 的质量过剩（MeV，本文为 $-56.6$）。颜色越深，偏离数据越远。星号标出图中画出的六种模型。
+\(a\) 偶–偶核的双重差分 $\delta V_{pn}$ 乘以 $A$ 后随 $N-Z$ 的变化。每个点为 $Z=30$–46 各核的平均值。实心圆为 AME2026 数值。由于丰质子核的质量尚未测量，$N<Z$ 的数值（空心圆）取自 $N>Z$ 数值的镜像。空心符号为质量模型。(b) 六种质量模型，按与 $Z=28$–50、$0\leq N-Z\leq4$ 实测质量的均方根偏差排序。各列依次为：均方根偏差（MeV）、$N=Z$ 处的平均偏差（模型减实验，MeV）、$N=Z$ 处 $\delta_\alpha$ 的均方根偏差（MeV）、Wigner 系数 $A\,W$（MeV，$A=60$–96 的平均，数据为 46）、尖点总强度相对于 AME2026 的比值（1 表示完整），以及 $^{100}$Sn 的质量过剩（MeV，本文为 $-56.6$）。颜色越深，偏离数据越远。
 
 数据：[shape of the cusp.csv](data/shape%20of%20the%20cusp.csv), [all mass models.csv](data/all%20mass%20models.csv) · [PDF](figures/Fig%20S7.pdf) · 函数 `s7()`
 

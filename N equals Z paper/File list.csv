@@ -1,29 +1,29 @@
 ﻿File,What it is,Size (kB),Link
 Figure atlas EN.md,"All figures with captions, data and programs",19.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Figure%20atlas%20EN.md
-Figure atlas ZH.md,"All figures with captions, data and programs",18.0,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Figure%20atlas%20ZH.md
+Figure atlas ZH.md,"All figures with captions, data and programs",17.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Figure%20atlas%20ZH.md
 Further ideas EN.md,More physics near N = Z that can be done next,4.8,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Further%20ideas%20EN.md
 Further ideas ZH.md,More physics near N = Z that can be done next,4.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Further%20ideas%20ZH.md
 Literature EN.md,Papers searched and read for the paper,6.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Literature%20EN.md
 Literature ZH.md,Papers searched and read for the paper,6.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Literature%20ZH.md
-Manual EN.md,Step-by-step manual,7.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Manual%20EN.md
-Manual ZH.md,Step-by-step manual,7.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Manual%20ZH.md
+Manual EN.md,Step-by-step manual,7.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Manual%20EN.md
+Manual ZH.md,Step-by-step manual,7.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/Manual%20ZH.md
 README ZH.md,Front page,6.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/README%20ZH.md
-README.md,Front page,6.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/README.md
-code/1 analysis.py,Program,16.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/1%20analysis.py
+README.md,Front page,6.8,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/README.md
+code/1 analysis.py,Program,16.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/1%20analysis.py
 code/1b beta decay.py,Program,13.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/1b%20beta%20decay.py
 code/1c decay data in AME2026.py,Program,10.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/1c%20decay%20data%20in%20AME2026.py
-code/2 draw figures.py,Program,41.8,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/2%20draw%20figures.py
+code/2 draw figures.py,Program,41.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/2%20draw%20figures.py
 code/3 build manuscript.py,Program,10.0,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/3%20build%20manuscript.py
 code/4 check numbers.py,Program,15.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/4%20check%20numbers.py
 code/5 first look at further ideas.py,Program,2.0,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/5%20first%20look%20at%20further%20ideas.py
 code/6 atlas file list and ZIPs.py,Program,9.0,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/6%20atlas%20file%20list%20and%20ZIPs.py
-code/masses.py,Program,9.8,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/masses.py
+code/masses.py,Program,9.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/masses.py
 code/requirements.txt,Program,0.0,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/requirements.txt
 code/run all.sh,Program,0.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/code/run%20all.sh
 data/Gamow-Teller energies.csv,Table behind a figure or an idea,1.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/Gamow-Teller%20energies.csv
 data/Wigner coefficient.csv,Table behind a figure or an idea,1.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/Wigner%20coefficient.csv
 data/additivity.csv,Table behind a figure or an idea,1.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/additivity.csv
-data/all mass models.csv,Table behind a figure or an idea,0.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/all%20mass%20models.csv
+data/all mass models.csv,Table behind a figure or an idea,0.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/all%20mass%20models.csv
 data/alpha gap map.csv,Table behind a figure or an idea,22.1,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/alpha%20gap%20map.csv
 data/beta strength in half-lives.csv,Table behind a figure or an idea,5.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/beta%20strength%20in%20half-lives.csv
 data/blind test.csv,Table behind a figure or an idea,0.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/blind%20test.csv
@@ -43,7 +43,7 @@ data/odd-odd N=Z masses.csv,Table behind a figure or an idea,1.4,https://github.
 data/pair staggering at constant N-Z.csv,Table behind a figure or an idea,1.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/pair%20staggering%20at%20constant%20N-Z.csv
 data/proton-neutron double difference.csv,Table behind a figure or an idea,1.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/proton-neutron%20double%20difference.csv
 data/proton-rich masses from mirror nuclei.csv,Table behind a figure or an idea,2.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/proton-rich%20masses%20from%20mirror%20nuclei.csv
-data/shape of the cusp.csv,Table behind a figure or an idea,0.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/shape%20of%20the%20cusp.csv
+data/shape of the cusp.csv,Table behind a figure or an idea,0.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/shape%20of%20the%20cusp.csv
 data/smallest Gamow-Teller strength.csv,Table behind a figure or an idea,0.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/smallest%20Gamow-Teller%20strength.csv
 data/strengths of 62Ge and 70Kr.csv,Table behind a figure or an idea,0.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/strengths%20of%2062Ge%20and%2070Kr.csv
 data/tin-100.csv,Table behind a figure or an idea,0.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/data/tin-100.csv
@@ -86,21 +86,22 @@ figures/Fig S5.pdf,Figure S5: Odd-odd staggering in 3D; alpha gap in the models,
 figures/Fig S5.png,Figure S5: Odd-odd staggering in 3D; alpha gap in the models,211.0,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S5.png
 figures/Fig S6.pdf,"Figure S6: Fermi strengths, lower limit of B(GT), N = 50 gap",30.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S6.pdf
 figures/Fig S6.png,"Figure S6: Fermi strengths, lower limit of B(GT), N = 50 gap",96.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S6.png
-figures/Fig S7.pdf,Figure S7: Shape of the Wigner cusp; 14 mass models,37.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S7.pdf
-figures/Fig S7.png,Figure S7: Shape of the Wigner cusp; 14 mass models,178.0,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S7.png
+figures/Fig S7.pdf,Figure S7: Shape of the Wigner cusp; six mass models,35.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S7.pdf
+figures/Fig S7.png,Figure S7: Shape of the Wigner cusp; six mass models,122.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S7.png
 figures/Fig S8.pdf,"Figure S8: Calculated strength functions, T_z = -1",25.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S8.pdf
 figures/Fig S8.png,"Figure S8: Calculated strength functions, T_z = -1",79.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S8.png
 figures/Fig S9.pdf,Figure S9: Shell model: uncertainties,28.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S9.pdf
 figures/Fig S9.png,Figure S9: Shell model: uncertainties,97.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/figures/Fig%20S9.png
 inputs/decay energies in AME2026.csv,Decay energies taken from Table I of AME2026 Part I,7.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/inputs/decay%20energies%20in%20AME2026.csv
-inputs/mass models sources.csv,"Fourteen mass models: mass excess in keV, sources",2.1,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/inputs/mass%20models%20sources.csv
-inputs/mass models.csv,"Fourteen mass models: mass excess in keV, sources",716.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/inputs/mass%20models.csv
-manuscript/EN/NZ_EN.pdf,Paper,1249.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf
-manuscript/EN/NZ_EN.tex,Paper,88.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN.tex
-manuscript/EN/NZ_EN_parentheses.pdf,Paper,1246.1,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN_parentheses.pdf
-manuscript/EN/NZ_EN_parentheses.tex,Paper,88.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN_parentheses.tex
-manuscript/EN/NZ_EN_parentheses_submission.zip,Paper,730.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN_parentheses_submission.zip
-manuscript/EN/NZ_EN_submission.zip,Paper,730.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN_submission.zip
+inputs/mass models sources.csv,"Fourteen mass models: mass excess in keV, sources",2.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/inputs/mass%20models%20sources.csv
+inputs/mass models.csv,"Fourteen mass models: mass excess in keV, sources",330.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/inputs/mass%20models.csv
+"inputs/older versions of the mass models, not used.csv",Decay energies taken from Table I of AME2026 Part I,421.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/inputs/older%20versions%20of%20the%20mass%20models%2C%20not%20used.csv
+manuscript/EN/NZ_EN.pdf,Paper,1247.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf
+manuscript/EN/NZ_EN.tex,Paper,88.8,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN.tex
+manuscript/EN/NZ_EN_parentheses.pdf,Paper,1244.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN_parentheses.pdf
+manuscript/EN/NZ_EN_parentheses.tex,Paper,88.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN_parentheses.tex
+manuscript/EN/NZ_EN_parentheses_submission.zip,Paper,729.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN_parentheses_submission.zip
+manuscript/EN/NZ_EN_submission.zip,Paper,729.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/NZ_EN_submission.zip
 manuscript/EN/figures/Fig_1.pdf,Figure 1: Weights and response of the eight filters,36.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_1.pdf
 manuscript/EN/figures/Fig_10.pdf,Figure 10: Gamow-Teller decay near 100Sn,32.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_10.pdf
 manuscript/EN/figures/Fig_11.pdf,Figure 11: Decay energies in AME2026: used and rejected,46.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_11.pdf
@@ -119,15 +120,15 @@ manuscript/EN/figures/Fig_S3.pdf,Figure S3: Proton capture and alpha separation 
 manuscript/EN/figures/Fig_S4.pdf,"Figure S4: Alpha gap: models minus AME2026, 3D",32.1,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_S4.pdf
 manuscript/EN/figures/Fig_S5.pdf,Figure S5: Odd-odd staggering in 3D; alpha gap in the models,43.8,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_S5.pdf
 manuscript/EN/figures/Fig_S6.pdf,"Figure S6: Fermi strengths, lower limit of B(GT), N = 50 gap",30.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_S6.pdf
-manuscript/EN/figures/Fig_S7.pdf,Figure S7: Shape of the Wigner cusp; 14 mass models,37.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_S7.pdf
+manuscript/EN/figures/Fig_S7.pdf,Figure S7: Shape of the Wigner cusp; six mass models,35.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_S7.pdf
 manuscript/EN/figures/Fig_S8.pdf,"Figure S8: Calculated strength functions, T_z = -1",25.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_S8.pdf
 manuscript/EN/figures/Fig_S9.pdf,Figure S9: Shell model: uncertainties,28.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/EN/figures/Fig_S9.pdf
-manuscript/ZH/NZ_ZH.pdf,Paper,1118.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf
-manuscript/ZH/NZ_ZH.tex,Paper,82.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.tex
-manuscript/ZH/NZ_ZH_parentheses.pdf,Paper,1117.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH_parentheses.pdf
-manuscript/ZH/NZ_ZH_parentheses.tex,Paper,82.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH_parentheses.tex
-manuscript/ZH/NZ_ZH_parentheses_submission.zip,Paper,1493.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH_parentheses_submission.zip
-manuscript/ZH/NZ_ZH_submission.zip,Paper,1493.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH_submission.zip
+manuscript/ZH/NZ_ZH.pdf,Paper,1116.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf
+manuscript/ZH/NZ_ZH.tex,Paper,82.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.tex
+manuscript/ZH/NZ_ZH_parentheses.pdf,Paper,1115.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH_parentheses.pdf
+manuscript/ZH/NZ_ZH_parentheses.tex,Paper,82.1,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH_parentheses.tex
+manuscript/ZH/NZ_ZH_parentheses_submission.zip,Paper,1492.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH_parentheses_submission.zip
+manuscript/ZH/NZ_ZH_submission.zip,Paper,1492.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH_submission.zip
 manuscript/ZH/figures/Fig_1.pdf,Figure 1: Weights and response of the eight filters,36.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_1.pdf
 manuscript/ZH/figures/Fig_10.pdf,Figure 10: Gamow-Teller decay near 100Sn,32.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_10.pdf
 manuscript/ZH/figures/Fig_11.pdf,Figure 11: Decay energies in AME2026: used and rejected,46.9,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_11.pdf
@@ -146,17 +147,17 @@ manuscript/ZH/figures/Fig_S3.pdf,Figure S3: Proton capture and alpha separation 
 manuscript/ZH/figures/Fig_S4.pdf,"Figure S4: Alpha gap: models minus AME2026, 3D",32.1,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_S4.pdf
 manuscript/ZH/figures/Fig_S5.pdf,Figure S5: Odd-odd staggering in 3D; alpha gap in the models,43.8,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_S5.pdf
 manuscript/ZH/figures/Fig_S6.pdf,"Figure S6: Fermi strengths, lower limit of B(GT), N = 50 gap",30.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_S6.pdf
-manuscript/ZH/figures/Fig_S7.pdf,Figure S7: Shape of the Wigner cusp; 14 mass models,37.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_S7.pdf
+manuscript/ZH/figures/Fig_S7.pdf,Figure S7: Shape of the Wigner cusp; six mass models,35.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_S7.pdf
 manuscript/ZH/figures/Fig_S8.pdf,"Figure S8: Calculated strength functions, T_z = -1",25.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_S8.pdf
 manuscript/ZH/figures/Fig_S9.pdf,Figure S9: Shell model: uncertainties,28.7,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/figures/Fig_S9.pdf
-manuscript/ZH/fonts/NZPaperSC-Bold.otf,Paper,460.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/fonts/NZPaperSC-Bold.otf
-manuscript/ZH/fonts/NZPaperSC-Regular.otf,Paper,452.4,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/fonts/NZPaperSC-Regular.otf
+manuscript/ZH/fonts/NZPaperSC-Bold.otf,Paper,460.1,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/fonts/NZPaperSC-Bold.otf
+manuscript/ZH/fonts/NZPaperSC-Regular.otf,Paper,452.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/fonts/NZPaperSC-Regular.otf
 manuscript/ZH/fonts/OFL.txt,Paper,4.3,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/manuscript/ZH/fonts/OFL.txt
 results/check.txt,Numbers quoted in the text; result of the check,9.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/results/check.txt
 results/numbers beta.json,Numbers quoted in the text; result of the check,9.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/results/numbers%20beta.json
 results/numbers decay.json,Numbers quoted in the text; result of the check,2.2,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/results/numbers%20decay.json
 results/numbers shell model.json,Numbers quoted in the text; result of the check,1.6,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/results/numbers%20shell%20model.json
-results/numbers.json,Numbers quoted in the text; result of the check,13.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/results/numbers.json
+results/numbers.json,Numbers quoted in the text; result of the check,12.8,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/results/numbers.json
 shell model/Manual EN.md,Manual or front page of the shell-model part,15.1,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/shell%20model/Manual%20EN.md
 shell model/Manual ZH.md,Manual or front page of the shell-model part,14.5,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/shell%20model/Manual%20ZH.md
 shell model/README ZH.md,Manual or front page of the shell-model part,4.0,https://github.com/gezhuang0717/OES_202612/blob/claude/nz-paper-2026-12-25/N%20equals%20Z%20paper/shell%20model/README%20ZH.md

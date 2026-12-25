@@ -47,7 +47,7 @@ Do not edit the finished files in `manuscript/`. They are overwritten. Edit `tex
 - Acknowledgments: Academy of Finland projects 354589, 345869 and 354968; EURO-LABS, grant agreement 101057511.
 
 **Working**
-- Work on the branch `claude/nz-paper-2026-12-25`. Do not merge into or push to `main` without the author's word.
+- Push every finished step to `main` (author's rule of 25 December 2026: he does not look at branches). A different version goes into its own subfolder of `main`, never onto a separate branch. Before each push: checks pass, `git pull --ff-only` first, never force-push.
 - After each finished step: rebuild, check, update the documents, commit, push, and give the author the links. Do not collect a day of work in one push.
 - This repository is public. Nothing confidential goes into it.
 - Names, links and manuals of private repositories never appear on public web pages.
@@ -58,7 +58,7 @@ Do not edit the finished files in `manuscript/`. They are overwritten. Edit `tex
 ## Install
 
 ```
-git clone --branch claude/nz-paper-2026-12-25 https://github.com/gezhuang0717/OES_202612.git
+git clone https://github.com/gezhuang0717/OES_202612.git
 cd OES_202612
 pip install -r "Revision 2026-12-22/code/requirements.txt"
 ```
@@ -88,7 +88,7 @@ Order of the scripts: 1, 1b, 1c, 2, shell model/code/3, 3, 4, 5, 6. The function
 3. English and Chinese texts contain the same numbers. In the N = Z paper three differences are known and harmless: `100` twice and `22` once.
 4. Updated: README, Manual, Literature, Further ideas (English and Chinese), figure atlas and file list (script 6), and the log and open points in both handoff files.
 5. No `__pycache__` folder. The broken-link list of script 6 is empty.
-6. `git push origin HEAD:claude/nz-paper-2026-12-25`
+6. `git pull --ff-only origin main && git push origin HEAD:main`
 
 ## Known traps
 

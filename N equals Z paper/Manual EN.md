@@ -14,7 +14,6 @@
 ```
 git clone https://github.com/gezhuang0717/OES_202612.git
 cd OES_202612
-git checkout claude/nz-paper-2026-12-25   # not needed after the branch has been merged into main
 cd "N equals Z paper/code"
 pip install -r requirements.txt
 ```
@@ -25,7 +24,7 @@ The scripts need the neighboring folders `LD2026` and `Revision 2026-12-22`, so 
 
 | Command | Reads | Writes |
 |---|---|---|
-| `python "1 analysis.py"` | AME2026, NUBASE2026, `inputs/mass models.csv` (14 models) | all tables in `data`, `results/numbers.json` |
+| `python "1 analysis.py"` | AME2026, NUBASE2026, `inputs/mass models.csv` (6 models) | all tables in `data`, `results/numbers.json` |
 | `python "1b beta decay.py"` | AME2026, NUBASE2026, results of script 1 | nine tables in `data`, `results/numbers beta.json` |
 | `python "1c decay data in AME2026.py"` | `inputs/decay energies in AME2026.csv`, results of scripts 1 and 1b | four tables in `data`, `results/numbers decay.json` |
 | `python "2 draw figures.py"` | `data`, `results` | `figures/Fig 1` to `Fig 11`, `Fig S1` to `Fig S7`, PDF and PNG |
@@ -72,7 +71,7 @@ S=2*FT/(rate(Q,32,62)*0.0735)          # 2.40; the Fermi strength is 2
 
 A result below 2 (below 1 for mirror nuclei) means that the mass or the half-life is wrong. For a transition to an excited state subtract its energy from Q and divide the half-life by the branching ratio: B(GT) = KGT·branch/(f·T½).
 
-`value(filter, MODEL['WS4'])` gives the same quantity in a model. `MODEL` holds the six models drawn in the figures: WS4, HFB-27, FRDM-2012, BSkG4, HFB-D1M and KTUY05. `MODEL_ALL` holds all 14. To add a model, add a column to `inputs/mass models.csv` (mass excess in keV) and its name to `MODEL_ALL` in `masses.py`; to draw it, add it to `MODEL` and to `MOD` in script 2.
+`value(filter, MODEL['WS4'])` gives the same quantity in a model. `MODEL` holds the six models: WS4, HFB-27, FRDM-2012, BSkG4, HFB-D1M and KTUY05, the newest available table of each family. To add a model, add a column to `inputs/mass models.csv` (mass excess in keV) and its name to `MODEL_ALL` in `masses.py`; to draw it, add it to `MODEL` and to `MOD` in script 2.
 
 ### Which decay energies does AME2026 use?
 

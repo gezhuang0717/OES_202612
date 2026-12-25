@@ -2,7 +2,7 @@
 
 **English** · [中文](HANDOFF%20ZH.md) · [Front page](README.md) · [Rules and commands for AI agents](AGENTS.md)
 
-State: 25 December 2026 (Helsinki). Branch: [claude/nz-paper-2026-12-25](https://github.com/gezhuang0717/OES_202612/tree/claude/nz-paper-2026-12-25). The author merged the state of 24 December into `main`; the work of 25 December is on this branch only. The repository is public.
+State: 25 December 2026 (Helsinki). Everything is on `main` (author's rule of 25 December: always push to `main`, versions in subfolders, no side branches).
 
 ## State of each part
 
@@ -20,7 +20,7 @@ State: 25 December 2026 (Helsinki). Branch: [claude/nz-paper-2026-12-25](https:/
 | α gap without the Wigner cusp: ⁵⁶Ni 5.31, ¹⁰⁰Sn 9.1 ± 0.3, ⁸⁰Zr 0.32 ± 0.02 MeV | III | [CSV](N%20equals%20Z%20paper/data/gaps%20along%20N%3DZ.csv) |
 | Double closures equal the sum of the neighboring ridges within 0.35 MeV in five nuclei, 1.1 ± 0.3 MeV more than a liquid drop | III | [CSV](N%20equals%20Z%20paper/data/additivity.csv) |
 | Wigner coefficient 47/A MeV up to ⁹⁶Cd | IV | [CSV](N%20equals%20Z%20paper/data/Wigner%20coefficient.csv) |
-| The Wigner cusp is confined to N = Z; HFB-27 and BSkG4 smear it; 14 models compared | IV | [CSV](N%20equals%20Z%20paper/data/all%20mass%20models.csv) |
+| The Wigner cusp is confined to N = Z; HFB-27 and BSkG4 smear it; six models compared | IV | [CSV](N%20equals%20Z%20paper/data/all%20mass%20models.csv) |
 | ⁸⁶Tc, ⁹⁰Rh, ⁹⁴Ag, ⁹⁸In are 0.6–1.4 MeV more bound than in AME2026 | VI | [CSV](N%20equals%20Z%20paper/data/odd-odd%20N%3DZ%20masses.csv) |
 | ⁸⁶Tc and ⁹⁸In live too long for these masses; cause unknown | VII | [CSV](N%20equals%20Z%20paper/data/masses%20from%20half-lives.csv) |
 | ¹⁰⁰Sn: −56.58 ± 0.11 MeV, B(GT) = 4.8 ± 0.7 | VIII | [CSV](N%20equals%20Z%20paper/data/tin-100.csv) |
@@ -32,7 +32,7 @@ State: 25 December 2026 (Helsinki). Branch: [claude/nz-paper-2026-12-25](https:/
 1. N = Z paper: is the scope right, and are co-authors to be added? It now has one author.
 2. Mass-filter paper: AI-use statement (he adds it), length of the abstract and contents.
 3. The repository is public. Should it be? It also holds working notes, reviews and an inventory of files.
-4. Merge into `main`: only on his word.
+4. Push every finished step to `main`.
 
 ## Next steps, ready to start
 
@@ -53,7 +53,7 @@ State: 25 December 2026 (Helsinki). Branch: [claude/nz-paper-2026-12-25](https:/
 
 Give it access to this repository and send:
 
-> Read AGENTS.md and HANDOFF.md on the branch claude/nz-paper-2026-12-25. Then do step … Work on that branch only, run the checks, update both handoff files and push after each finished step. Send me the links.
+> Read AGENTS.md and HANDOFF.md on `main`. Then do step … Push to `main`, run the checks, update both handoff files and push after each finished step. Send me the links.
 
 ## Continue by hand
 
@@ -71,9 +71,10 @@ Newest first. Times are Helsinki time.
 
 | Date | What was done | Commit |
 |---|---|---|
-| 25 Dec | N = Z paper: the 16 suggested corrections checked, new symbols, six newest mass models and a comparison of 14, measured T = 2 states, three estimates for ¹⁰⁰Sn, sources of the masses, shell-model calculations with KSHELL and their manuals. Both papers: 3D figures drawn from the back to the front | this branch |
-| 25 Dec, later | Shell model with uncertainties: second interaction (GXPF1A) for every nucleus, larger spaces, ⁶²Ge with a hole in f7/2, Q_EC bands for ¹⁰⁰Sn; Figs. 12 and S9 redrawn; label "this work"; 166 checks, 0 problems | this branch |
-| 25 Dec, evening | Front pages: table of all versions, newest first, with PDFs, file lists and atlases (EN, ZH) | this branch |
+| 25 Dec | N = Z paper: the 16 suggested corrections checked, new symbols, six newest mass models and a comparison of 14, measured T = 2 states, three estimates for ¹⁰⁰Sn, sources of the masses, shell-model calculations with KSHELL and their manuals. Both papers: 3D figures drawn from the back to the front | main |
+| 25 Dec, later | Shell model with uncertainties: second interaction (GXPF1A) for every nucleus, larger spaces, ⁶²Ge with a hole in f7/2, Q_EC bands for ¹⁰⁰Sn; Figs. 12 and S9 redrawn; label "this work"; 166 checks, 0 problems | main |
+| 25 Dec, evening | Front pages: table of all versions, newest first, with PDFs, file lists and atlases (EN, ZH) | main |
+| 25 Dec, evening | Mass models: only the newest available table of each family (WS4, FRDM-2012, BSkG4, HFB-27, HFB-D1M, KTUY05); the eight older versions moved to a separate input file and no longer used. Open: tables of HFB-31/32 and BSkG5 | main |
 | 24 Dec, 22:50 | AGENTS.md, handoff in English and Chinese, links on the front pages | 8f2db3a |
 | 24 Dec, 22:42 | N = Z paper: decay energies used or rejected by AME2026, results without decay data (Sec. IX, Fig. 11, Table II); 133 checks | 9cecb12 |
 | 24 Dec, 18:42 | N = Z paper: β decay, Gamow–Teller strength, ⁹⁴Ag, ¹⁰⁰Sn; open symbols for predicted values | 4258397 |
