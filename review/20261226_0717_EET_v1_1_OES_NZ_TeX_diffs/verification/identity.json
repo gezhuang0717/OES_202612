@@ -1,0 +1,24 @@
+{
+  "repo": "gezhuang0717/OES_202612",
+  "folder": "review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs",
+  "sub": "90290b7f2f4c95423ab0586a173ce37b5d7b769b",
+  "sha": "a6ff9888af26fff93ce74d6874c830f7c55099b4",
+  "tree": "bbc986da361d570a868c2eea54a9cbaa7792cd6e",
+  "date": "2026-12-26T05:25:10Z",
+  "opened": {
+    "u": "2026-12-26T05:17:59Z",
+    "e": "2026-12-26T07:17:59+02:00",
+    "folder": "20261226_0717_EET_v1_1_OES_NZ_TeX_diffs"
+  },
+  "checked_utc": "2026-12-26T05:26:53Z",
+  "checked_eet": "2026-12-26T07:26:53+02:00",
+  "version": "1.1",
+  "predecessor": "1.0",
+  "proposal": "b568879d0c32c50bedf63aaca45ecee1b07009e0",
+  "byte_readback_reference": "a6ff9888af26fff93ce74d6874c830f7c55099b4",
+  "verification": "A fresh Git checkout of this pinned commit matched all 145 files byte for byte.",
+  "navigation_and_selected_text_checks": 13,
+  "sha256_manifest": "57d010ebb64edb8340815cb05838ffe5ceb2644f5fcdfd4faa1aa1883aba350c",
+  "files": 145,
+  "bytes": 71109263
+}
