@@ -1,0 +1,754 @@
+% !TEX TS-program = XeLaTeX
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL gezhuang0717/OES_202612 @ 8261634bbcdb0b5f0298ab4a2499e475bfb38c94 / N equals Z paper/manuscript/ZH/NZ_ZH.tex
+%DIF ADD gezhuang0717/OES_202612 @ b568879d0c32c50bedf63aaca45ecee1b07009e0 / review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/NZ/preview/NZ_ZH.tex
+% !TEX encoding = UTF-8 Unicode
+\documentclass[prc,reprint,superscriptaddress,amsmath,amssymb,floatfix,nofootinbib]{revtex4-2}
+\usepackage{xeCJK}
+\setCJKmainfont[Path=fonts/,BoldFont=NZReviewSC-Bold.otf,ItalicFont=NZReviewSC-Regular.otf,BoldItalicFont=NZReviewSC-Bold.otf]{NZReviewSC-Regular.otf}
+\setCJKsansfont[Path=fonts/,BoldFont=NZReviewSC-Bold.otf]{NZReviewSC-Regular.otf}
+\setCJKmonofont[Path=fonts/]{NZReviewSC-Regular.otf}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={沿 N=Z 的原子核质量：用质量滤波器分离 Wigner 能、质子-中子对关联与双幻性},pdfauthor={Zhuang Ge}}
+\graphicspath{{figures/}}
+\newcommand{\ME}{\mathrm{ME}}
+\setlist{leftmargin=1.5em,itemsep=1pt,topsep=2pt}
+\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}\renewcommand{\appendixname}{附录}\renewcommand{\acknowledgmentsname}{致谢}
+\makeatletter\def\Dated@name{日期：}\makeatother
+\setcounter{topnumber}{4}\setcounter{dbltopnumber}{4}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{.95}\renewcommand{\dbltopfraction}{.95}\renewcommand{\bottomfraction}{.6}\renewcommand{\textfraction}{.04}\renewcommand{\floatpagefraction}{.8}\renewcommand{\dblfloatpagefraction}{.8}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF CFONT PREAMBLE %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue} \ifmmode\else\sffamily\fi #1}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red} \ifmmode\else\scriptsize\fi #1}} %DIF PREAMBLE
+%DIF COLOR PREAMBLE %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{\protect\color{blue}} %DIF PREAMBLE
+\providecommand{\DIFaddend}{\protect\color{black}} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{\protect\color{red}} %DIF PREAMBLE
+\providecommand{\DIFdelend}{\protect\color{black}} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\DeclareRobustCommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+% Redline-only styling. Keep cross-references and URLs in the ambient text color.
+\colorlet{BLACK}{black}
+\definecolor{red}{HTML}{AA2437}\definecolor{blue}{HTML}{004FA6}
+\colorlet{RED}{red}\colorlet{BLUE}{blue}
+\hypersetup{hidelinks}
+\begin{document}
+\title{沿 $N=Z$ 的原子核质量：\\用质量滤波器分离 Wigner 能、质子--中子对关联与双幻性}
+\author{葛壮 (Zhuang~Ge)}
+\email{zhuang.z.ge@jyu.fi}
+\affiliation{Department of Physics, University of Jyv\"askyl\"a, P.O.\ Box 35, FI-40014 Jyv\"askyl\"a, Finland}
+\date{2026 年 12 月 \DIFdelbegin \DIFdel{24 }\DIFdelend \DIFaddbegin \DIFadd{25 }\DIFaddend 日}
+\begin{abstract}
+\noindent{\small\bfseries 2026-12-24 $\rightarrow$ 2026-12-26 \quad \textcolor{red}{删去的原文}\quad $\rightarrow$\quad \textcolor{blue}{新增内容}}\par\medskip
+
+质子数与中子数相等的原子核具有额外的结合能，即 Wigner 能，它在 $N=Z$ \DIFdelbegin \DIFdel{处形成一个尖点。该尖点使每个双核子能隙增加四倍的 }\DIFdelend \DIFaddbegin \DIFadd{处形成一个尖点。在偶--偶自共轭核中，该尖点使每个双核子能隙增加约四倍的 }\DIFaddend Wigner 系数，因此所有 $N=Z$ 核看起来都带有幻数特征。沿 $N-Z$ 不变方向构造的质量滤波器不受尖点影响。相邻两次 $\alpha$ 衰变能之差在本文中称为 $\alpha$ 能隙 $\delta_\alpha$，\DIFdelbegin \DIFdel{它只用 }\DIFdelend \DIFaddbegin \DIFadd{它刻画偶--偶核沿 }\DIFaddend $N=Z$ \DIFdelbegin \DIFdel{核就能给出中子能隙与质子能隙之和。利用 }\DIFdelend \DIFaddbegin \DIFadd{线的质量曲率。利用 }\DIFaddend AME2026 质量，可将其追踪到 $^{100}$Sn。它在 $^{56}$Ni 处为 5.31~MeV，在 $^{100}$Sn 处为 $9.1\pm0.3$~MeV，而在 $^{80}$Zr 处仅为 $0.32\pm0.02$~MeV。在 $^{16}$O、$^{28}$Si、$^{48}$Ca、$^{56}$Ni 和 $^{208}$Pb 中，$\alpha$ 能隙等于质子部分与中子部分之和，偏差不超过 0.35~MeV；$^{40}$Ca \DIFdelbegin \DIFdel{是例外。}\DIFdelend \DIFaddbegin \DIFadd{是例外。在 $A=76$ 以上引入镜像估计后，所得 }\DIFaddend Wigner 系数直到 $^{96}$Cd \DIFdelbegin \DIFdel{都遵循 }\DIFdelend \DIFaddbegin \DIFadd{均与 }\DIFaddend $47/A$~MeV \DIFdelbegin \DIFdel{。在 }\DIFdelend \DIFaddbegin \DIFadd{相容。在 }\DIFaddend $60\leq A\leq96$ 范围内，\DIFdelbegin \DIFdel{$N=Z$ 核 $T=0$、1、2 态的能量遵循 }\DIFdelend \DIFaddbegin \DIFadd{部分由推算得到的同位旋阶梯与 }\DIFaddend $T(T+1)$ \DIFdelbegin \DIFdel{。质量模型 }\DIFdelend \DIFaddbegin \DIFadd{相容。质量模型 }\DIFaddend HFB-27 和 BSkG4 \DIFdelbegin \DIFdel{在这一范围内给出的 Wigner 系数不到实验值的一半。利用同位旋对称性以及相邻偶}\DIFdelend \DIFaddbegin \DIFadd{把尖点分散到了相邻的核上。利用同位旋对称性以及相邻偶}\DIFaddend --偶核的结合能，本文预言了 $^{86}$Tc、$^{90}$Rh、$^{94}$Ag 和 $^{98}$In 的质量。所得原子核比 AME2026 的外推值多束缚 0.6--1.4~MeV；若采用外推值对应的衰变能，$^{90}$Rh、$^{94}$Ag 和 $^{98}$In \DIFdelbegin \DIFdel{的衰变将快于实验观测。
+}\DIFdelend \DIFaddbegin \DIFadd{的衰变将快于实验观测。这三个核的实测衰变能虽被 AME2026 舍弃，却与预言一致。质量与半衰期结合即可测出跃迁强度。$^{90}$Rh 和 $^{94}$Ag 的强度符合超允许衰变，而 $^{86}$Tc 和 $^{98}$In 的强度偏小。$T_z=-1$ 核的相空间加权 Gamow--Teller 强度从 $^{62}$Ge 到 $^{74}$Sr 增大到四倍。在以五个核定标且假设误差相互独立的条件下，由 21 个核的 Gamow--Teller 态能量以及与其他双闭壳核的比较，得到 $^{100}$Sn 的质量过剩为 $-56.58\pm0.11$~MeV，比 AME2026 高 2.2 倍标准差；该质量对应的 Gamow--Teller 强度为 $4.8\pm0.7$。壳模型计算再现了 $^{46}$Cr、$^{50}$Fe 和 $^{54}$Ni 的强度，偏差不超过 16\%；以 $^{98}$Cd 为参照，它给出 $^{100}$Sn 的强度为 $3.9\pm0.4$。
+}\DIFaddend \end{abstract}
+\maketitle
+
+\section{引言}
+$N=Z$ 核中的质子和中子占据相同的轨道，波函数重叠很大，二者之间的剩余相互作用强于核素图上的任何其他区域。三种效应在这里交汇。第一是 Wigner 能，即随 $|N-Z|$ 线性减小的额外结合能，它在质量面上形成尖点~\cite{Wigner1937,VanIsacker1995,Satula1997}。第二是质子--中子对关联，它既可以像同类核子那样形成同位旋 $T=1$ 的核子对，也可以形成 $T=0$ 的核子对~\cite{Frauendorf2014}。第三是质子数与中子数相等时的双幻性，见于 $^{40}$Ca、$^{56}$Ni 和 $^{100}$Sn。三者都增加 $N=Z$ 核的结合能，单一的质量差往往无法把它们区分开。
+
+双中子能隙和双质子能隙体现了这一困难。二者都在闭壳处出现峰值，也都包含 Wigner 尖点。对较轻的核，已有工作指出对关联和 Wigner 能会使 $N=Z$ 处提取的能隙偏大~\cite{Chasman2007,Kaneko2008}。对 $^{80}$Zr，曾由较早的质量值推断存在形变双壳闭合以及局部增强的 Wigner 能~\cite{Hamaker2021}；两种贡献的划分依赖于 Wigner 项的参数化形式。
+
+实验状况已经改变。AME2026~\cite{AME2026a,AME2026b} 给出了直到 $^{104}$Te 的全部偶--偶 $N=Z$ 核的实测质量，而在 AME2020 中，$^{80}$Zr、$^{84}$Mo、$^{88}$Ru 和 $^{96}$Cd 仍为外推值。\DIFdelbegin \DIFdel{$^{84}$Mo 附近的直接测量推动了这一进展~\cite{Kimura2025}。奇}\DIFdelend \DIFaddbegin \DIFadd{$^{92}$Pd 的质量过剩 $-54645\pm25$~keV 是首个直接测量值~\cite{Hou2026}；在 AME2020 中，它依据 $\beta$ 衰变能得到，不确定度为 345~keV。表~\ref{tab:sources} 列出对本文最重要的质量出自哪些实验。奇}\DIFaddend --奇核 $^{78}$Y 和 $^{82}$Nb 现在也有了实测质量。本文对 $^{80}$Zr 始终采用 AME2026 的推荐值 $-54355.9\pm1.5$~keV。在丰质子一侧，实测质量止于 $A=79$ 附近，因此 $A>76$ 的 $N=Z$ 核无法构造通常的双核子能隙。
+
+本文用质量滤波器分离这三种效应。滤波器是质量的线性组合，其权重能够精确消去选定的项~\cite{Ge2026}。第~\ref{sec:filters} 节介绍对尖点无响应的滤波器；第~\ref{sec:magic}--\ref{sec:pairs} 节将其用于双幻性、Wigner 能和质子--中子对关联；第~\ref{sec:isospin} 节检验同位旋对称性并预言尚未测量的质量；第~\DIFaddbegin \DIFadd{\ref{sec:beta} 节把质量与 $\beta$ 衰变半衰期结合起来；第~}\DIFaddend \ref{sec:sn} 节讨论 $^{100}$Sn；第~\DIFaddbegin \DIFadd{\ref{sec:eval} 节考察 AME2026 采用或舍弃的衰变能；第~\ref{sec:shell} 节把强度与壳模型计算比较；第~}\DIFaddend \ref{sec:outlook} 节讨论核合成以及尚待解决的问题。
+
+\section{$N=Z$ 附近的滤波器}\label{sec:filters}
+\subsection{数据}
+\DIFdelbegin \DIFdel{所有数值均由 }\DIFdelend \DIFaddbegin \DIFadd{经验质量滤波器以 }\DIFaddend AME2026 \DIFdelbegin \DIFdel{的实测质量过剩 }\DIFdelend \DIFaddbegin \DIFadd{的非外推质量过剩 }\DIFaddend $\ME(Z,N)$~\cite{AME2026b} \DIFdelbegin \DIFdel{构成。外推值不作为数据使用}\DIFdelend \DIFaddbegin \DIFadd{为基础。外推值不作为数据使用}\DIFaddend ，\DIFdelbegin \DIFdel{仅在专门检验它们时出现。不确定度按平方和合成。有两个核需要特别处理}\DIFdelend \DIFaddbegin \DIFadd{仅在专门检验它们时出现；其中一些外推值取代了被 AME2026 舍弃的实测衰变能（第~\ref{sec:eval} 节）。在所有图中，实心符号为实测值；空心符号含有预言、外推或由镜像核得到的质量，或表示模型。不确定度按平方和合成。有两个核需要特别处理}\DIFaddend ：$^{104}$Te 和 $^{108}$Xe 的质量只能通过终止于 $^{100}$Sn 的 $\alpha$ 衰变链得到~\cite{Auranen2018}，因而与 $^{100}$Sn 共享不确定度，\DIFdelbegin \DIFdel{本文计入了这一关联。奇}\DIFdelend \DIFaddbegin \DIFadd{本文计入这一关联及 Wigner 滤波器内同一实测镜像核的重复使用。其余质量协方差及共同拟合不确定度仍需另行分析。奇}\DIFaddend --奇 $N=Z$ 核 $T=0$ 和 $T=1$ 态的激发能取自 NUBASE2026~\cite{NUBASE2026}\DIFdelbegin \DIFdel{。结果与质量模型 }\DIFdelend \DIFaddbegin \DIFadd{。图中与六种可用的质量模型数据表进行比较：}\DIFaddend WS4~\DIFdelbegin \DIFdel{\cite{WS4}}\DIFdelend \DIFaddbegin \DIFadd{\cite{WS4,RIPLws4}}\DIFaddend 、HFB-27~\DIFdelbegin \DIFdel{\cite{HFB27}}\DIFdelend \DIFaddbegin \DIFadd{\cite{HFB27,RIPLhfb27}}\DIFaddend 、FRDM-2012~\cite{FRDM2012}\DIFdelbegin \DIFdel{和 }\DIFdelend \DIFaddbegin \DIFadd{、}\DIFaddend BSkG4~\cite{BSkG4}\DIFdelbegin \DIFdel{进行比较。$N=Z$ 附近的实测质量可在文献}\DIFdelend \DIFaddbegin \DIFadd{、HFB-D1M~\cite{D1M} 和 KTUY05~\cite{KTUY05}。图~\ref{fig:S7} 汇总同样六种模型。BSkG5~\cite{BSkG5} 发表不久，未包括在内。质量和模型可在文献}\DIFaddend ~\cite{JYUchart} 的网页上交互查看。
+
+\subsection{通常能隙中的尖点}
+Wigner 能对质量的贡献为~\cite{Satula1997}
+\begin{equation}
+E_W=W(A)\,|N-Z|+d(A)\,\delta_{NZ}\,\pi_{pn},
+\label{eq:wigner}
+\end{equation}
+其中奇--奇核的 $\pi_{pn}=1$，其他核为零。双中子能隙为
+\begin{align}
+\delta_{2n}(Z,N)&=\ME(Z,N+2)+\ME(Z,N-2)\nonumber\\
+&\quad-2\,\ME(Z,N),
+\end{align}
+交换质子与中子即得 $\delta_{2p}$。在 $N=Z$ 处，两侧的相邻核都偏离该线两个单位，\DIFdelbegin \DIFdel{因此每个能隙增加 }\DIFdelend \DIFaddbegin \DIFadd{因此偶--偶核的每个能隙增加约 }\DIFaddend $4W$。取 $W=47/A$~MeV~\cite{Satula1997}，这一贡献在 $^{56}$Ni 中为 3.4~MeV，在 $^{80}$Zr 中为 2.4~MeV，与许多壳能隙相当。
+
+\subsection{$\alpha$ 能隙}
+同时增加两个质子和两个中子时 $N-Z$ 保持不变。沿这一方向的二阶差分
+\begin{align}
+\delta_\alpha(Z,N)&=\ME(Z+2,N+2)+\ME(Z-2,N-2)\nonumber\\
+&\quad-2\,\ME(Z,N)\nonumber\\
+&=Q_\alpha(Z+2,N+2)-Q_\alpha(Z,N)
+\label{eq:da}
+\end{align}
+\DIFdelbegin \DIFdel{因此不含 $|N-Z|$ 项。}\DIFdelend \DIFaddbegin \DIFadd{消去所有仅依赖 $N-Z$ 的项。对任意 $W(A)$，$W(A)|N-Z|$ 在 $N=Z$ 处严格相消。}\DIFaddend $\alpha$ 粒子的质量相消，$\delta_\alpha$ 就是 $\alpha$ 衰变链上相邻两核衰变能的变化。$Q_\alpha$ 在闭壳处的转折早已为人熟知，沿 $N-Z$ 不变的核链的结合能近来也被用于研究 $\alpha$ 关联~\cite{Qi2026}。本文强调的是，在 $N=Z$ 处这个量能把壳闭合与 Wigner \DIFdelbegin \DIFdel{能分开。大小为 $g_n$ 和 $g_p$ 的中子能隙与质子能隙均以完整的权重贡献}\DIFdelend \DIFaddbegin \DIFadd{能分开。若质量面可分离}\DIFaddend ，\DIFdelbegin \DIFdel{即 $\delta_\alpha=g_n+g_p$。三种能隙满足恒等式
+}\DIFdelend \DIFaddbegin \DIFadd{中子与质子曲率相加。混合项会改变这种解释。三种能隙满足恒等式
+}\DIFaddend \begin{align}
+\delta_\alpha(Z,N)&=\delta_{2n}+\delta_{2p}\nonumber\\
+&\quad-4[\delta V_{pn}(Z,N)+\delta V_{pn}(Z+2,N+2)],
+\label{eq:identity}
+\end{align}
+其中 $\delta V_{pn}(Z,N)=\frac{1}{4}[\ME(Z,N-2)+\ME(Z-2,N)-\ME(Z,N)-\ME(Z-2,N-2)]$ 是反映最后两个质子与最后两个中子之间相互作用的双重差分~\cite{Zhang1989,Brenner1990}。在 $\alpha$ 能隙中，\DIFdelbegin \DIFdel{这一相互作用已从两个能隙中扣除。
+}\DIFdelend \DIFaddbegin \DIFadd{这一相互作用已从两个能隙中扣除。第二项 $\delta V_{pn}(Z+2,N+2)$ 在图~\ref{fig:gaps} 中记作 $\delta V_{pn}^{\prime}$。对奇--奇核，步长为一个核子，$\delta V_{pn}(Z,N)=\ME(Z,N-1)+\ME(Z-1,N)-\ME(Z,N)-\ME(Z-1,N-1)$，它反映最后一个质子与最后一个中子之间的相互作用。
+}\DIFaddend 
+
+\begin{figure*}
+\includegraphics[width=.86\textwidth]{Fig_1}
+\caption{本文使用的滤波器。(a)--(h) 各质量的权重，中心核位于 $(N_0,Z_0)$，虚线为 $N=Z$，红色和蓝色方格分别表示正、负权重。(i) 滤波器置于 $N=Z$ 时，对左侧所列各项一个单位的响应。第一行为零表示 Wigner 尖点精确相消。最后一行为 $A=80$ 处液滴模型的平滑部分（MeV），采用文献~\cite{Ge2026} 的参数，不含对称能、对能和 Wigner 项。}
+\label{fig:filters}
+\end{figure*}
+
+\subsection{双闭壳是两个闭壳之和吗？}
+质子闭壳沿固定的 $Z$ 形成 $\delta_\alpha$ 的脊，中子闭壳沿固定的 $N$ 形成脊。在二者交叉处，组合量
+\DIFdelbegin \begin{align*}
+\DIFdel{\Xi(Z_0,N_0)}&\DIFdel{=\delta_\alpha(Z_0,N_0)-\delta_\alpha(Z_0,N_0+2)\nonumber}\\
+&\DIFdel{\quad-\delta_\alpha(Z_0-2,N_0)
+%DIFDELCMD < \label{eq:xi}%%%
+}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{align}
+\DIFadd{R_\alpha(Z_0,N_0)}&\DIFadd{=\delta_\alpha(Z_0,N_0)-\delta_\alpha(Z_0,N_0+2)\nonumber}\\
+&\DIFadd{\quad-\delta_\alpha(Z_0-2,N_0)
+\label{eq:rem}
+}\end{align}\DIFaddend 
+\DIFdelbegin \DIFdel{扣除了交叉点旁的两条脊。若双闭壳等于两部分之和}\DIFdelend \DIFaddbegin \DIFadd{扣除了交叉点旁的两条脊。较大的正值表示两个闭壳相互加强}\DIFaddend ，\DIFdelbegin \DIFdel{则 $\Xi$ 为零；若两个闭壳相互加强}\DIFdelend \DIFaddbegin \DIFadd{即所谓相互增强的幻数性~\cite{Gap2023}。需要注意两项本底。第一}\DIFaddend ，\DIFdelbegin \DIFdel{即出现所谓相互增强的幻数性~\cite{Gap2023}}\DIFdelend \DIFaddbegin \DIFadd{平滑的质量面给出的是负值而不是零}\DIFaddend ，\DIFdelbegin \DIFdel{则 $\Xi$ 为正。三项都在 }\DIFdelend \DIFaddbegin \DIFadd{因为三项属于不同的质量数。对下文讨论的核，文献~\cite{Ge2026} 的液滴模型给出 $-0.6$ 至 $-1.3$~MeV。第二，每一项都在 }\DIFaddend $N-Z$ 不变的方向上构造，\DIFdelbegin \DIFdel{因此 $\Xi$ 不含尖点。
+}\DIFdelend \DIFaddbegin \DIFadd{不含尖点本身，但 $|N-Z|=2$ 处的脊含有 $W$ 随 $A$ 的变化。取 $W=47/A$~MeV，这一项在 $^{16}$O 中为 $-1.7$~MeV，在 $^{28}$Si 中为 $-0.3$~MeV，从 $^{48}$Ca 起小于 0.2~MeV。
+}\DIFaddend 
+
+\subsection{Wigner 系数与奇--奇核}
+偶--偶核的 Wigner 系数为~\cite{Satula1997}
+\begin{align}
+W(A)&=\delta V_{pn}(\tfrac A2,\tfrac A2)-\tfrac12\big[\delta V_{pn}(\tfrac A2-2,\tfrac A2)\nonumber\\
+&\quad+\delta V_{pn}(\tfrac A2,\tfrac A2+2)\big],
+\label{eq:W}
+\end{align}
+自变量的次序为 $(Z,N)$。所用的八个质量中只有 $(Z,N)=(\frac{A}{2},\frac{A}{2}-2)$ 位于丰质子一侧，其权重为 $\frac{1}{4}$。当 $A\geq80$ 时，该质量由其镜像核得到（第~\ref{sec:isospin} 节）。它的 100~keV 误差只使 $W$ 改变 25~keV。
+
+对奇--奇核，未配对的质子和中子所付出的能量代价以 $N-Z$ 相同的两个相邻偶--偶核为参照：
+\begin{align}
+P_{k}(A)&=\ME(Z,N)-\tfrac12[\ME(Z-1,N-1)\nonumber\\
+&\quad+\ME(Z+1,N+1)],\quad k=N-Z.
+\label{eq:P}
+\end{align}
+在 $N=Z$ 处，最低的 $T=0$ 态和 $T=1$ 态分别处理，$\Lambda_T=P_0+E_x(T)$。组合量
+\begin{equation}
+d(A)=\Lambda_0(A)-\tfrac12[P_2(A-2)+P_2(A+2)]
+\label{eq:d}
+\end{equation}
+单独给出式~(\ref{eq:wigner}) 的第二项，所用的质量都满足 $N\geq Z$。图~\ref{fig:filters} 给出各滤波器的权重及其对每一项的响应。
+
+\section{除去 Wigner 能后的双幻性}\label{sec:magic}
+\begin{figure*}
+\includegraphics[width=.95\textwidth]{Fig_2}
+\caption{(a) 由 AME2026 得到的偶--偶 $N=Z$ 核的双中子能隙（圆）、双质子能隙（方块）和 $\alpha$ 能隙（菱形）。虚线曲线为取 $W=47/A$~MeV 时 Wigner 能对 $\delta_{2n}$ 和 $\delta_{2p}$ 的贡献 $4W$。竖直虚线标出 $A=28$、40、56 和 100。在灰色区域内，两种通常能隙中至少有一种需要尚未测量的丰质子核质量。(b) 左柱：两种通常能隙之和；右柱：式~(\ref{eq:identity}) 中的质子--中子相互作用。二者之差即 $\alpha$ 能隙（MeV），标在柱顶。多数不确定度小于符号。}
+\label{fig:gaps}
+\end{figure*}
+
+\subsection{从 $^{16}$O 到 $^{100}$Sn}
+图~\ref{fig:gaps}(a) 比较了 $N=Z$ 处的三种能隙。通常能隙从不低于 4.2~MeV。即使是比 $^{56}$Ni 多两个质子和两个中子的 $^{60}$Zn，也有 $\delta_{2n}=4.92\pm0.03$~MeV 和 $\delta_{2p}=5.83\pm0.04$~MeV，而同一核的 $\alpha$ 能隙只有 0.13~MeV。在 $^{60}$Zn 中，式~(\ref{eq:identity}) 的质子--中子相互作用为 10.6~MeV，几乎等于两种通常能隙之和［图~\ref{fig:gaps}(b)］。在 $^{56}$Ni 中该值为 12.3~MeV，剩余 5.3~MeV。
+
+$\alpha$ 能隙只在 $^{28}$Si（3.0~MeV）、$^{40}$Ca（1.9~MeV）、$^{56}$Ni（5.3~MeV）和 $^{100}$Sn（$9.1\pm0.3$~MeV）处有明显的极大值。对 $^{100}$Sn，$\delta_\alpha=Q_\alpha(^{104}\mathrm{Te})-Q_\alpha(^{100}\mathrm{Sn})$，其中 $Q_\alpha(^{104}\mathrm{Te})=5.20\pm0.08$~MeV；不确定度主要来自 $^{100}$Sn 自身的质量。从 $^{60}$Zn 到 $^{96}$Cd，所有数值都在 $-0.64$ 至 0.32~MeV 之间。平滑液滴模型在 $A=80$ 处给出 0.55~MeV［图~\ref{fig:map}(c) 中的点线］。
+
+\begin{figure*}
+\includegraphics[width=.93\textwidth]{Fig_3}
+\caption{偶--偶核的 $\alpha$ 能隙。(a) 分布图。斜虚线为 $N=Z$，水平和竖直虚线对应 $Z$ 或 $N=8$、14、20、28 和 50。黑框标出正文讨论的交叉点，紫框标出 $^{80}$Zr。色标在零附近为线性，其外为对数。(b) 同样的数值沿 $N-Z$ 不变的方向以墙面形式表示。(c) $N-Z$ 不变的核链。竖直虚线标出 $Z=28$ 和 50，点线为 $N=Z$ 处的平滑液滴值。(d) 两个闭壳之间的放大图。阴影带包含 $^{76}$Sr 和 $^{80}$Zr，超出图框的峰属于 $N=50$。小于符号的误差棒不可见。}
+\label{fig:map}
+\end{figure*}
+
+\subsection{$^{80}$Zr}
+$^{80}$Zr 的 $\alpha$ 能隙为 $0.32\pm0.02$~MeV，仅为 $^{56}$Ni 的十七分之一。$^{76}$Sr 的数值与之相近，为 $0.22\pm0.02$~MeV。二者都高于外侧的相邻核 $^{72}$Kr（$-0.56\pm0.02$~MeV）和 $^{84}$Mo（$-0.33\pm0.05$~MeV），这一对核的平均值比外侧相邻核的平均值高 0.7~MeV。沿 $N-Z=2$ 和 4，同样的弱极大值出现在 $Z=38$［图~\ref{fig:map}(d)］。因此，在形变很强的 $Z=38$--40 区域，质量显示出浅而宽的结构，而不是可与 $^{56}$Ni 或 $^{100}$Sn 相比的能隙。由于缺少 $^{78}$Zr 的质量，以及 $\delta_{2p}$ 所需的 $^{82}$Mo 质量，目前还无法构造 $^{80}$Zr 的通常能隙，而 $\alpha$ 能隙不需要它们。质量上没有明显信号，并不排除形变核单粒子谱中存在能隙；它表明这样的能隙没有带来大的结合能增益。
+
+\subsection{质子部分与中子部分之和}
+\begin{figure*}
+\includegraphics[width=.92\textwidth]{Fig_4}
+\caption{(a) 双幻核的 $\alpha$ 能隙与其旁侧质子脊和中子脊之和的比较。虚线表示二者相等，色带为 $\pm0.35$~MeV。(b) 式~(\DIFdelbeginFL \DIFdelFL{5}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\ref{eq:rem}}\DIFaddendFL ) 的剩余量 \DIFdelbeginFL \DIFdelFL{$\Xi$}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{$R_\alpha$}\DIFaddendFL ：AME2026（实心圆）\DIFdelbeginFL \DIFdelFL{与四种质量模型}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{与六种质量模型}\DIFaddendFL （空心符号）。虚线和色带的含义与 (a) \DIFdelbeginFL \DIFdelFL{相同。}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{相同。红色短线为平滑液滴模型的数值，即没有壳闭合时的数值；红线到圆点的距离就是双闭壳增加的结合能。模型数据表从 $Z=8$ 开始，不含 $^{16}$O 的全部相邻核；HFB-D1M 缺少 $^{100}$Sn 的一个相邻核。}\DIFaddendFL $^{80}$Zr 用于对照。未见误差棒处，其大小小于符号。}
+\label{fig:additivity}
+\end{figure*}
+图~\ref{fig:additivity} 检验双闭壳是否等于质子闭壳与中子闭壳之和。对 $^{16}$O、$^{28}$Si、$^{48}$Ca、$^{56}$Ni 和 $^{208}$Pb，剩余量 \DIFdelbegin \DIFdel{$\Xi$ }\DIFdelend \DIFaddbegin \DIFadd{$R_\alpha$ }\DIFaddend 分别为 0.09、0.35、0.32、0.25 和 $-0.06$~MeV，平均值为 0.19~MeV，标准差为 0.17~MeV，而 $\alpha$ 能隙本身的范围为 2.4 至 8.4~MeV。在 $^{56}$Ni 旁，两条脊之和为 5.05~MeV，交叉点处为 5.31~MeV\DIFdelbegin \DIFdel{。扣除尖点后}\DIFdelend \DIFaddbegin \DIFadd{。这是一条经验规律，并不表示没有额外的结合能。以液滴模型为基准，五个双闭壳比各自的两条脊多获得 $1.1\pm0.3$~MeV，而且各处几乎相同。因此，扣除尖点后}\DIFaddend ，$N=Z$ 处的闭壳与 $^{48}$Ca 和 $^{208}$Pb \DIFdelbegin \DIFdel{的闭壳表现一致，不需要额外的增强。质子数和中子数 }\DIFdelend \DIFaddbegin \DIFadd{的闭壳表现一致。质子数和中子数 }\DIFaddend 8、14、20、28、50、82 和 126 共有九个交叉点的所需质量全部已测。其余四个是下文讨论的 $^{40}$Ca 和 $^{34}$Si，第~\ref{sec:sn} 节的 $^{100}$Sn，以及 $^{22}$O；对 $^{22}$O 该检验不适用，因为相邻的 $^{24}$O 本身就是双幻核~\cite{Kanungo2009}。对 $^{132}$Sn 只缺少一个质量，即 $^{126}$Pd 的质量。
+
+$^{40}$Ca 则不同，其剩余量为 2.71~MeV，因为旁侧没有 $Z=20$ 的质子脊：$^{42}$Ca 的 $\delta_\alpha$ 为 $-1.75$~MeV。$^{34}$Si 的情形类似，\DIFdelbegin \DIFdel{$\Xi=2.51\pm0.15$}\DIFdelend \DIFaddbegin \DIFadd{$R_\alpha=2.51\pm0.15$}\DIFaddend ~MeV。在这两个核中，只有质子数和中子数同时为幻数时才出现完整的闭壳。质量模型在若干核中与数据相差 1~MeV 或更多，且符号不一，没有一个模型能对所有核再现这种可加性。
+
+\section{直到 \DIFdelbegin \DIFdel{$^{96}$Cd }\DIFdelend \DIFaddbegin \DIFadd{$^{96}\mathrm{Cd}$ }\DIFaddend 的 Wigner 能}\label{sec:wigner}
+\begin{figure*}
+\includegraphics[width=.95\textwidth]{Fig_5}
+\caption{(a) 式~(\ref{eq:W}) 的 Wigner 系数乘以 $A$。圆点只用实测质量，\DIFdelbeginFL \DIFdelFL{菱形使用一个由镜像核得到的质量}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{空心菱形使用一个由镜像核得到的质量}\DIFaddendFL ，用线连接的空心符号为质量模型。橙线为 $47$~MeV~\cite{Satula1997}，色带为 $20\leq A\leq76$ 实测值的平均值和标准差。(b) 偶--偶（圆）和奇--奇（方块）$N=Z$ 核的质子--中子双重差分。空心符号含有一个预言质量。点线 $\kappa/A$ 由 $T(T+1)$ 得到，$\kappa=76$~MeV。竖直虚线标出 $A=28$、40、56 和 100。}
+\label{fig:wigner}
+\end{figure*}
+在 $20\leq A\leq76$ 范围内，实测质量给出的 $A\,W$ 平均值为 46.6~MeV，壳结构造成的标准差为 7.2~MeV［图~\ref{fig:wigner}(a)］。从 $^{80}$Zr 到 $^{96}$Cd 的五个核扩展了这一范围，其平均值为 47.6~MeV，离散仅为 1.6~MeV。如果五个镜像核的库仑能都朝同一方向偏离，平均值将改变 4.3~MeV。对 $^{100}$Sn 以下所有核拟合 \DIFdelbegin \DIFdel{$W\propto A^{-\alpha}$}\DIFdelend \DIFaddbegin \DIFadd{$W\propto A^{-p}$}\DIFaddend ，得到 \DIFdelbegin \DIFdel{$\alpha=1.00$}\DIFdelend \DIFaddbegin \DIFadd{$p=1.00$}\DIFaddend ［95\% 区间为 0.86--1.10］\DIFdelbegin \DIFdel{。因此}\DIFdelend \DIFaddbegin \DIFadd{。在采用镜像估计的条件下}\DIFaddend ，\DIFdelbegin \DIFdel{文献~\cite{Satula1997} 由较轻核得到的 $1/A$ 规律一直保持到 }\DIFdelend \DIFaddbegin \DIFadd{直到 }\DIFaddend $A=96$ \DIFdelbegin \DIFdel{。
+}\DIFdelend \DIFaddbegin \DIFadd{的结果均与文献~\cite{Satula1997} 的 $1/A$ 趋势相容。
+}\DIFaddend 
+
+$^{80}$Zr 的 $A\,W=49\pm4$~MeV。采用推荐质量后，此前得到的局部增强~\cite{Hamaker2021} 不再出现。$^{92}$Pd 的数值为 $46\pm5$~MeV。曾根据能级结构提出该核中存在自旋同向排列的质子--中子对~\cite{Cederwall2011}；在 10\% 的精度内，它们没有在 Wigner 能中留下额外的痕迹。$^{100}$Sn 的数值 $64\pm11$~MeV 与 $^{56}$Ni 一样包含双闭壳的影响。
+
+\DIFdelbegin \DIFdel{各模型差别很大。在 }\DIFdelend \DIFaddbegin \subsection{\DIFadd{尖点的形状与质量模型}}
+\DIFadd{在 }\DIFaddend $60\leq A\leq96$ 范围内，$A\,W$ 的平均值在数据中为 46~MeV，在 \DIFaddbegin \DIFadd{KTUY05 中为 53~MeV，在 }\DIFaddend WS4 中为 51~MeV，在 FRDM-2012 中为 33~MeV，在 BSkG4 中为 17~MeV，在 HFB-27 中为 11~\DIFdelbegin \DIFdel{MeV。后两个模型缺失了一半以上的强度。这对外推很重要}\DIFdelend \DIFaddbegin \DIFadd{MeV}\DIFaddend ，\DIFdelbegin \DIFdel{因为 }\DIFdelend \DIFaddbegin \DIFadd{在 HFB-D1M 中为 6~MeV。$W$ 只计入 $N=Z$ 处相对于 $|N-Z|=2$ 的超出部分。沿 $N-Z$ 方向的双重差分显示其余部分在哪里［图~\ref{fig:S7}(a)］。在数据中，$A\,\delta V_{pn}$ 从 $N-Z=2$ 到 6 保持在 41 至 44~MeV，在 $N=Z$ 处增加一倍，达到 89~MeV。以 $N-Z=4$ 和 6 的平均值为基准，超出部分在 $N=Z$ 处为 47~MeV，在 $N-Z=2$ 处只有 2~MeV。尖点的锐度达到了该滤波器的分辨极限，这正是与 $|N-Z|$ 成线性的项所要求的。
+}
+
+\DIFadd{HFB-27 和 BSkG4 在 $N=Z$ 处为 23 和 30~MeV，在 $N-Z=2$ 处为 13~MeV。将后者按镜像对称计两次，总和为 49 和 57~MeV，数据为 51~MeV。这种展宽可能来自衰减函数或对关联。仅凭该滤波器无法分辨这些机制。在 HFB-D1M 中三者之和仅为 14~MeV，表明该模型对此滤波器的响应较弱。对 }\DIFaddend $^{80}$Zr 与 $^{100}$Sn \DIFdelbegin \DIFdel{之间的核正处于这一范围。
+}\DIFdelend \DIFaddbegin \DIFadd{之间的外推，形状与强度同样重要，因为弥散的尖点会改变 $N=Z$ 与 $N=Z+2$ 之间的预言差别。
+}
+
+\DIFadd{式~(\ref{eq:W}) 消去二次背景，但可保留三次项。例如，对测试质量面 $Z^2 N$，采用本文的双核子步长得到 $-2$。因此需显式估计平滑库仑项的贡献。
+}\DIFaddend 
+
+\DIFaddbegin \subsection{\DIFadd{质子--中子双重差分}}
+\DIFaddend 图~\ref{fig:wigner}(b) 给出双重差分 $\delta V_{pn}$ 本身。偶--偶核的数值平滑下降。已有工作发现，奇--奇核的数值在 $Z=28$ 以上随 $A$ 增大，并将其归因于三核子力和占主导地位的 $T=1$ 对关联~\cite{Wang2023}。这一增长持续到 $^{74}$Rb，其 $\delta V_{pn}=3.29\pm0.04$~MeV。在 $^{78}$Y 处它降至 $1.88\pm0.01$~MeV，所用四个质量均为实测值。在 $^{82}$Nb 处，使用一个镜像质量得到的数值又回升到 $3.1\pm0.1$~MeV。可见这一趋势在形变最大的区域发生中断。
+
+\section{质子--中子对与同位旋}\label{sec:pairs}
+\begin{figure*}
+\includegraphics[width=\textwidth]{Fig_6}
+\caption{(a) 奇--奇核相对于 $N-Z$ 相同的相邻偶--偶核平均值的能量：$N=Z$ 处的 $T=1$ 态（圆）和 $T=0$ 态（\DIFdelbeginFL \DIFdelFL{空心菱形}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{菱形}\DIFaddendFL ），以及 $N=Z+2$ 处的基态（方块）。曲线和色带为 $152/A$~MeV 以及 $46\leq A\leq82$ 数据的离散。(b) 式~(\ref{eq:d}) 的 $T=0$ 项 $d$，以 $W$ 为单位。虚线为 SU(4) 的数值 1，点线为文献~\cite{Satula1997} 引用的较早估计 0.56，红色柱为新结果。\DIFaddbeginFL \DIFaddFL{$^{94}$Ag 的数值使用 $7^+$ 态~\cite{Virtanen2026}，并给出误差棒。}\DIFaddendFL (c) $N=Z$ 处 $T=2$ 态与 $T=1$ 态激发能之比。水平线分别为 $T^2$、$T(T+1)$ 和 $T(T+4)$ \DIFdelbeginFL \DIFdelFL{的比值。实心圆两侧的 $T=1$ 态均为实测}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{的比值。实心圆只用实测能量。空心圆的 $T=2$ 能量由相似核得到；当 $A\geq68$ 时}\DIFaddendFL ，\DIFdelbeginFL \DIFdelFL{空心圆使用 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{除 $A=76$ 和 80 外，$T=1$ 能量取自 }\DIFaddendFL (a) \DIFdelbeginFL \DIFdelFL{中的曲线。}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{中的曲线。其误差棒主要来自各点共有的不确定度。}\DIFaddendFL (a) 和 (c) 中的竖直虚线标出 $A=28$、40 和 56。}
+\label{fig:pairs}
+\end{figure*}
+\subsection{$T=1$ 核子对}
+在远离 $N=Z$ 的奇--奇核中，最后一个质子和最后一个中子都未配对。在 $N=Z+2$ 处，其代价为 2--3~MeV［图~\ref{fig:pairs}(a) 中的方块］。$N=Z$ 处的 $T=1$ 态表现不同，其能量遵循
+\begin{equation}
+\Lambda_1(A)=\frac{152\pm9\ \mathrm{MeV}}{A}\qquad(46\leq A\leq82),
+\label{eq:law}
+\end{equation}
+其中的不确定度为九个核的离散。$^{78}$Y 和 $^{82}$Nb 的新数值 $A\Lambda_1=154$ 和 158~MeV 延续了较轻核的趋势。从 $A=62$ 到 82，$T=1$ 态的代价比普通奇--奇核低 0.2--0.5~MeV。其能量按 $1/A$ 变化，类似对称能，而不像对能隙。如果质子和中子形成的 $T=1$ 对与同类核子对强度相同，正应出现这样的行为~\cite{Macchiavelli2000}：没有核子对被拆散，只需付出同位旋由 0 变为 1 的能量。
+
+\subsection{$T=0$ 核子对}
+如果 $T=0$ 核子对获得相当的凝聚能，$T=0$ 态就应低于 $N=Z+2$ 处被阻塞的奇--奇核，$d$ \DIFdelbegin \DIFdel{应为负值。十一个数值全部为正。比值 }\DIFdelend \DIFaddbegin \DIFadd{应为负值。$A=26$ 至 82 的十一个数值全部为正。比值 }\DIFaddend $d/W$ 的平均值为 0.69，在 0.1 与 1.1 之间变化［图~\ref{fig:pairs}(b)］。严格的自旋--同位旋对称性 SU(4) 要求 $d/W=1$~\cite{VanIsacker1995}。最小的两个数值属于 $^{58}$Cu（$1^+$ 态）和 $^{78}$Y（$5^+$ 态），其 $T=0$ 态几乎与参照核同样有利。在 $^{82}$Nb 中，$d/W$ 又回到 1.1。$^{78}$Y 和 $^{82}$Nb 中 $5^+$ 态的 $T=0$ \DIFdelbegin \DIFdel{指认以其自旋为依据。因此}\DIFdelend \DIFaddbegin \DIFadd{指认以其自旋为依据。$^{94}$Ag 中自旋同向排列的 $7^+$ 态的质量过剩已直接测得}\DIFaddend ，\DIFdelbegin \DIFdel{直到 $A=82$}\DIFdelend \DIFaddbegin \DIFadd{为 $-52496(28)(30)$~keV~\cite{Virtanen2026}，它把这一检验推进到 $g_{9/2}$ 壳。若该态是最低的 $T=0$ 态，则 $d=306\pm46$~keV，$d/W=0.61\pm0.09$，接近较轻核的平均值。可见质子与中子自旋同向排列并不带来凝聚所应有的额外束缚。直到 $A=94$}\DIFaddend ，质量没有显示 $T=0$ 凝聚的迹象，\DIFdelbegin \DIFdel{但表明 }\DIFdelend \DIFaddbegin \DIFadd{这与近期对较轻 $N=Z$ 核的从头计算一致~\cite{Sahoo2026}；但质量表明 }\DIFaddend $T=0$ 关联随组态发生强烈变化。
+
+\subsection{同位旋阶梯}
+偶--偶 $N=Z$ 核的 $T=2$ 态是 $N-Z=4$ \DIFdelbegin \DIFdel{核的同位旋相似态。扣除库仑能后}\DIFdelend \DIFaddbegin \DIFadd{核的同位旋相似态。到 $A=60$ 为止，其能量均已实测~\cite{NUBASE2026}；更重的核则由相似核扣除库仑能后得到}\DIFaddend （\DIFdelbegin \DIFdel{第~\ref{sec:isospin} 节}\DIFdelend \DIFaddbegin \DIFadd{附录~\ref{app:der}}\DIFaddend ）\DIFdelbegin \DIFdel{，它们给出阶梯的第二级。对称能
+}\DIFdelend \DIFaddbegin \DIFadd{。它们给出阶梯的第二级。对称能
+}\DIFaddend \begin{equation}
+E(T)=\frac{\kappa}{A}\,T(T+x)
+\label{eq:ladder}
+\end{equation}
+给出 $E_2/E_1=(4+2x)/(1+x)$。没有 Wigner 项（$x=0$）时比值为 4，$T(T+1)$ 对应 3，SU(4) 形式 $T(T+4)$ 对应 2.4。从 $A=60$ 起，\DIFdelbegin \DIFdel{数据稳定在 3 附近}\DIFdelend \DIFaddbegin \DIFadd{比值在 2.96 与 3.19 之间，平均为 3.09}\DIFaddend ［图~\ref{fig:pairs}(c)］\DIFaddbegin \DIFadd{。$A=60$ 以上每个数值的不确定度约为 0.15}\DIFaddend ，\DIFdelbegin \DIFdel{对应的 }\DIFdelend \DIFaddbegin \DIFadd{其中大部分为各核共有。对应的 }\DIFaddend $x$ 介于 \DIFdelbegin \DIFdel{0.9 }\DIFdelend \DIFaddbegin \DIFadd{0.7 }\DIFaddend 与 \DIFdelbegin \DIFdel{1.4 }\DIFdelend \DIFaddbegin \DIFadd{1.1 }\DIFaddend 之间，中位数为 \DIFdelbegin \DIFdel{1.07}\DIFdelend \DIFaddbegin \DIFadd{0.82}\DIFaddend 。较早的质量表曾显示 $x$ 在 $A=80$ 以上升至约 4，其中一部分已随质量的改进而消失~\cite{Bentley2013}；\DIFdelbegin \DIFdel{新的质量使其完全消失。两级阶梯给出的强度一致}\DIFdelend \DIFaddbegin \DIFadd{在所采用的外推假设下，未见同等幅度的上升。两级阶梯给出的强度一致}\DIFaddend ：由 $T=1$ 得 $\kappa=76$~MeV，由 $T=2$ 得 \DIFdelbegin \DIFdel{75}\DIFdelend \DIFaddbegin \DIFadd{$78\pm4$}\DIFaddend ~MeV。
+
+\DIFaddbegin \DIFadd{奇质量核提供了独立的检验。对 $T=\frac{1}{2}$、$\frac{3}{2}$ 和 $\frac{5}{2}$，激发能之比在 $T^2$ 时为 3，在 $T(T+1)$ 时为 2.67，在 $T(T+4)$ 时为 2.33。$61\leq A\leq95$ 的 18 个核给出的平均值为 2.58，离散为 0.16；其强度 $\kappa=77\pm8$~MeV 与偶质量核相同。
+}
+
+\DIFaddend 式~(\ref{eq:ladder}) 还把这一结果与 Wigner 系数联系起来。将其代入式~(\ref{eq:W})，得到 $W=x\kappa/(2A)$（附录~\ref{app:der}）。取 $x=1$ 和 $\kappa=76$~MeV，同位旋对称性给出 $38/A$~MeV，为实测 $47/A$~MeV 的五分之四。可见 Wigner 能的主要部分来自对称能的 $T(T+1)$ 依赖关系，而恢复同位旋这一好量子数后，这种依赖关系便会出现~\cite{SatulaWyss2001,Neergard2009,Bentley2013}。
+
+\section{同位旋对称性与质量预言}\label{sec:isospin}
+\begin{figure*}
+\includegraphics[width=\textwidth]{Fig_7}
+\caption{(a) $T=1$ 三重态的曲率 $c$。圆点为实测值，\DIFdelbeginFL \DIFdelFL{方块至少含有一个 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{空心方块至少含有一个 }\DIFaddendFL AME2026 外推值。虚线为对 $A\geq26$ 实测三重态的线性拟合。(b) 奇--奇 $N=Z$ \DIFdelbeginFL \DIFdelFL{核的质量相对于本文采用的预言值。三角形分别表示两种方法。阴影区内没有实测质量。}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{核的质量相对于本文采用的预言值。空心三角形分别表示两种方法，空心方块为 AME2026 外推值。阴影区内没有实测质量。}\DIFaddendFL (c) 超允许 Fermi 衰变的半衰期：实测值（圆点）、用本文预言质量计算的值（\DIFdelbeginFL \DIFdelFL{菱形}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{空心菱形}\DIFaddendFL ）以及用 AME2026 外推质量计算的值（\DIFdelbeginFL \DIFdelFL{方块}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{空心方块}\DIFaddendFL ）。(c) 中没有误差棒的符号为计算值，或其不确定度小于符号。}
+\label{fig:isospin}
+\end{figure*}
+\subsection{三重态}
+$T=1$、$T_z=(N-Z)/2=-1$、0、1 的三个核结构相同，差别主要来自库仑能，其质量满足 $\ME=a+b\,T_z+c\,T_z^2$。曲率
+\begin{equation}
+c=\tfrac12[\ME(T_z=1)+\ME(T_z=-1)]-\ME(T_z=0)
+\end{equation}
+为正，因为库仑能随电荷的平方增长。在全部 16 个实测三重态中，它介于 218 与 362~keV 之间，并随 $A$ 缓慢减小［图~\ref{fig:isospin}(a)］。文献~\cite{Li2024} 详细研究了 $fp$ 壳上部的三重态。
+
+\DIFdelbegin \DIFdel{若采用 AME2026 的外推值}\DIFdelend \DIFaddbegin \DIFadd{$A=70$ 和 $78$ 的三重态已经使用了外推输入。在 $A=82$ 处}\DIFaddend ， \DIFdelbegin \DIFdel{曲率从 }\DIFdelend \DIFaddbegin \DIFadd{$c=-13\pm150$~keV，既与零相容，也与走势相容。从 }\DIFaddend $A=86$ \DIFdelbegin \DIFdel{起变为负值}\DIFdelend \DIFaddbegin \DIFadd{起，AME2026 的外推值给出负的曲率}\DIFaddend ：$A=86$、90、94 和 98 时分别为 $-935\pm361$、$-1422\pm283$、$-1000\pm472$ 和 $-399\pm392$~keV\DIFdelbegin \DIFdel{。这样的数值意味着质子之间相互吸引}\DIFdelend \DIFaddbegin \DIFadd{。这些负的中心值偏离经验趋势}\DIFaddend ，\DIFdelbegin \DIFdel{因此外推质量与同位旋对称性不相容。它们的误差棒较大}\DIFdelend \DIFaddbegin \DIFadd{比较结果依赖能态指认及外推质量的不确定度。它们的误差棒较大}\DIFaddend ，\DIFdelbegin \DIFdel{只有 }\DIFdelend \DIFaddbegin \DIFadd{仅 }\DIFaddend $A=86$ 和 90 \DIFdelbegin \DIFdel{处的偏离超过三倍标准差}\DIFdelend \DIFaddbegin \DIFadd{相对拟合趋势的偏离超过三倍名义标准差}\DIFaddend ，但四个数值都偏向同一方向。
+
+\subsection{\DIFdelbegin \DIFdel{两种独立的预言}\DIFdelend \DIFaddbegin \DIFadd{两种质量估计}\DIFaddend }
+奇--奇 $N=Z$ 核的 $T=1$ 态可由两种方法得到。第一种方法从质量已测的 $N-Z=2$ 相似核出发，扣除库仑斜率 $b(A)$ 和曲率 $c(A)$。斜率由 $A\leq79$ 的 $T=\frac{1}{2}$ 和 $T=1$ 镜像核对拟合得到（图~\ref{fig:S2}），离散为 88~keV。第二种方法从两个相邻的偶--偶 $N=Z$ 核出发，加上式~(\ref{eq:law}) 的 $\Lambda_1$。两种方法的出发核各不相同。
+
+如果只使用 $A\leq67$ 的数据，两种方法对 $^{74}$Rb、$^{78}$Y 和 $^{82}$Nb 实测质量的偏离最大为 239~keV，且符号相反，其平均值的偏离不超过 90~keV\DIFdelbegin \DIFdel{。本文将后者取为加权平均值的不确定度。在闭壳附近式}\DIFdelend \DIFaddbegin \DIFadd{。将这三个检验中算术平均值的最大偏差作为加权平均不确定度的经验下限，其覆盖率未知。在闭壳附近式}\DIFaddend ~(\ref{eq:law}) 并不可靠，$^{54}$Co 即为一例，因此 $^{98}$In 只由其相似核预言。结果列于表~\ref{tab:masses}。
+
+四个奇--奇核的预言值比外推值多束缚 0.6--1.4~MeV［图~\ref{fig:isospin}(b)］。从 $^{78}$Zr 到 $^{90}$Pd 的 $N=Z-2$ 偶--偶核则少束缚 0.6--0.9~MeV\DIFaddbegin \DIFadd{。对 $^{95}$Cd、$^{97}$In 和 $^{99}$Sn，由镜像核得到 $-46762\pm104$、$-47326\pm106$ 和 $-48033\pm108$~keV，与由库仑位移能独立得到的估计~\cite{Lange2026} 相差不超过 11~keV}\DIFaddend 。
+
+\begin{table}
+\caption{无实测质量的核的预言质量过剩与 AME2026 外推值的比较（keV）\DIFdelbeginFL \DIFdelFL{。奇}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{。对 $^{90}$Rh、$^{94}$Ag 和 $^{98}$In，外推值取代了表~\ref{tab:rejected} 中的实测衰变能。奇}\DIFaddendFL --奇核的数值对应 $T=1$、$0^+$ 态。“相似核”和“阶梯”两列为第~\ref{sec:isospin} 节的两种方法。除 $^{98}$In 外，\DIFdelbeginFL \DIFdelFL{采用值为二者的加权平均。}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{采用值为二者的加权平均。方括号中的阶梯值未被采用，因为式~(\ref{eq:law}) 在闭壳附近不成立。}\DIFaddendFL }
+\label{tab:masses}
+\scriptsize\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{lcccc}\toprule
+核素 & 相似核 & 阶梯 & 采用值 & AME2026\\\midrule
+$^{86}$Tc & $-52286\pm98$ & $-52425\pm107$ & $\mathbf{-52350\pm90}$ & $-51570\pm300$\\
+$^{90}$Rh & $-52636\pm101$ & $-52758\pm103$ & $\mathbf{-52696\pm90}$ & $-51346\pm200$\\
+$^{94}$Ag & $-53428\pm105$ & $-53545\pm99$ & $\mathbf{-53490\pm90}$ & $-52399\pm400$\\
+$^{98}$In & $-54577\pm109$ & [$-54863\pm153$] & $\mathbf{-54577\pm239}$ & $-53931\pm300$\\
+\midrule
+$^{78}$Zr & $-40808\pm183$ & --- & $\mathbf{-40808\pm183}$ & $-41410\pm400$\\
+$^{82}$Mo & $-40383\pm187$ & --- & $\mathbf{-40383\pm187}$ & $-41040\pm300$\\
+$^{86}$Ru & $-40024\pm193$ & --- & $\mathbf{-40024\pm193}$ & $-40900\pm400$\\
+$^{90}$Pd & $-39958\pm199$ & --- & $\mathbf{-39958\pm199}$ & $-40650\pm400$\\
+$^{94}$Cd & $-40341\pm206$ & --- & $\mathbf{-40341\pm206}$ & $-40700\pm500$\\
+$^{98}$Sn & $-41086\pm214$ & --- & $\mathbf{-41086\pm214}$ & $-41000\pm503$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{用超允许衰变检验}
+这些核通过强度相同的超允许 Fermi 跃迁衰变到其相似态~\cite{Hardy2020}，因此半衰期只由衰变能决定，\DIFdelbegin \DIFdel{其他分支只能使半衰期缩短。若计算的半衰期短于实测值}\DIFdelend \DIFaddbegin \DIFadd{其他分支只能使半衰期缩短。若计算值显著偏短}\DIFaddend ，\DIFdelbegin \DIFdel{所假定的质量即被排除。以 }\DIFdelend \DIFaddbegin \DIFadd{需检验所假定的质量、能态指认与 Fermi 强度是否相容。以 }\DIFaddend $^{62}$Ga 和 $^{74}$Rb 归一后，外推质量给出 $^{90}$Rh、$^{94}$Ag 和 $^{98}$In 的半衰期为 1\DIFdelbegin \DIFdel{9}\DIFdelend \DIFaddbegin \DIFadd{8}\DIFaddend 、\DIFdelbegin \DIFdel{19 }\DIFdelend \DIFaddbegin \DIFadd{18 }\DIFaddend 和 \DIFdelbegin \DIFdel{19}\DIFdelend \DIFaddbegin \DIFadd{18}\DIFaddend ~ms，而实测半衰期为 $29\pm3$、$26.2\pm0.9$ 和 $30.2\pm0.9$~ms~\cite{NUBASE2026,Park2019}。本文的预言给出 3\DIFdelbegin \DIFdel{3}\DIFdelend \DIFaddbegin \DIFadd{2}\DIFaddend 、\DIFdelbegin \DIFdel{28 }\DIFdelend \DIFaddbegin \DIFadd{27 }\DIFaddend 和 \DIFdelbegin \DIFdel{24}\DIFdelend \DIFaddbegin \DIFadd{23}\DIFaddend ~ms［图~\ref{fig:isospin}(c)］。可见半衰期独立于质量支持更强的束缚。对 $^{98}$In 和 $^{86}$Tc，计算值 \DIFdelbegin \DIFdel{24 }\DIFdelend \DIFaddbegin \DIFadd{23 和 37~ms 仍低于实测值。下一节再讨论这两个核。
+}
+
+\section{\DIFadd{质量与半衰期的结合}}\label{sec:beta}
+\begin{figure*}
+\includegraphics[width=.95\textwidth]{Fig_8}
+\caption{\DIFaddFL{由质量和半衰期得到的跃迁强度，式~(\ref{eq:S})。(a) 母态为 $0^+$、$T=1$ 的奇--奇 $N=Z$ 核。虚线为 Fermi 强度 2。在灰色区域内，实测半衰期长于所假定质量允许的数值。$A\geq86$ 处，同一核的符号为清晰起见左右错开。(b) 超出 Fermi 强度 $B_{\rm F}$ 的部分除以 $g_A^2$。空心符号含有外推质量（$^{70}$Kr，因其子核 $^{70}$Br）或本文由镜像核预言的质量（$A\geq91$）。不确定度大于 0.5 的核未画出。竖直虚线标出 $A=40$ 和 56。}}
+\label{fig:beta}
+\end{figure*}
+\subsection{\DIFadd{半衰期中包含的强度}}
+\DIFadd{无需知道衰变分支，半衰期和衰变能就能确定一个强度。设 $f$ 为到同位旋相似态的衰变能所对应的统计速率函数。若只馈送相似态，则
+}\begin{equation}
+\DIFadd{B_{\rm eff}=\frac{2\mathcal F}{f(Q)\,T_{1/2}},\qquad \mathcal F=3073~\mathrm s
+\label{eq:S}
+}\end{equation}
+\DIFadd{等于 Fermi 强度 $B_{\rm F}$，其中 $\mathcal F$ 为 $^{62}$Ga 和 $^{74}$Rb 的 $ft$ 平均值。对 $T=1$ 态之间的衰变，$B_{\rm F}=2$；对 $T=\frac{1}{2}$ 的镜像核，$B_{\rm F}=1$。任何其他分支都会缩短半衰期并增大 $B_{\rm eff}$。若显著低于 $B_{\rm F}$，应核查质量、半衰期、能态指认及跃迁修正。在 $A=38$ 至 82 之间、$T_z=-1$、$-\frac{1}{2}$ 和 0 且质量已实测的 37 个核中，没有一个比该下限低两倍标准差以上。
+}
+
+\subsection{\DIFadd{直到 $^{98}$In 的超允许衰变}}
+\DIFadd{$^{78}$Y 和 $^{82}$Nb 的质量现已实测，其强度不再需要外推：$B_{\rm eff}=2.02\pm0.20$ 和 $1.75\pm0.20$［图~\ref{fig:beta}(a)］。它们的质量允许达到 0.2\% 的精度，目前的限制来自仅知道到 10\% 的半衰期。
+}
+
+\DIFadd{对四个更重的核，AME2026 的外推质量给出 1.0 至 1.3 之间的强度，全部低于 2。采用本文预言的质量，$^{90}$Rh 和 $^{94}$Ag 的 $B_{\rm eff}=2.18\pm0.29$ 和 $2.07\pm0.12$，符合预期；$^{86}$Tc }\DIFaddend 和 \DIFdelbegin \DIFdel{38~ms 仍低于实测值。若要再现 }\DIFdelend $^{98}$In \DIFdelbegin \DIFdel{的半衰期}\DIFdelend \DIFaddbegin \DIFadd{仍然偏低}\DIFaddend ，\DIFdelbegin \DIFdel{其质量过剩应为 $-55127\pm73$}\DIFdelend \DIFaddbegin \DIFadd{为 $1.34\pm0.20$ 和 $1.53\pm0.17$。换算成质量，两者的半衰期要求 $-53200\pm230$ 和 $-55253\pm76$}\DIFaddend ~keV，\DIFdelbegin \DIFdel{比由相似核得到的预言低 0.5}\DIFdelend \DIFaddbegin \DIFadd{比预言值低 0.85 和 0.68}\DIFaddend ~MeV\DIFdelbegin \DIFdel{。因此}\DIFdelend \DIFaddbegin \DIFadd{。对 $^{98}$In}\DIFaddend ，\DIFdelbegin \DIFdel{直接测量 }\DIFdelend \DIFaddbegin \DIFadd{若只用相似核给出的预言，该差别为合成不确定度的 5 倍；若采用表~\ref{tab:masses} 中较大的不确定度，则为 2.7 倍。
+}
+
+\DIFadd{预言衰变能的误差不大可能解释这一差别。$A=58$ 至 82 的实测能量遵循一条平滑曲线，其延伸在 }\DIFaddend $^{98}$In \DIFdelbegin \DIFdel{的质量尤其有意义。
+}\DIFdelend \DIFaddbegin \DIFadd{处给出 13.12~MeV，与本文使用的 13.08~MeV 接近。在较早一项不确定度约为 2\% 的库仑能外推中，偏离计算半衰期最大的也是这两个核~\cite{Faestermann2024}。$^{78}$Y 和 $^{82}$Nb 的实测衰变能与该外推的差别在 0.15~MeV 以内，并缩短了到 $^{98}$In 的外推距离。额外的分支只会加大差别。若由同位旋混合损失四分之一的 Fermi 强度，则比所有已测超允许衰变的修正（均小于 2\%~\cite{Hardy2020}）高出一个量级。重新测量 $^{86}$Tc 的半衰期和测量 $^{98}$In 的质量可以查明原因：对 $^{98}$In，同位旋对称性预言 $-54.6$~MeV，半衰期则要求 $-55.3$~MeV。
+}
+
+\subsection{\DIFadd{沿 $T_z=-1$ 的 Gamow--Teller 强度}}
+\DIFadd{超出部分 $B_{\rm eff}-B_{\rm F}$ 来自 Gamow--Teller 跃迁。除以 $g_A^2=1.2754^2$ 后，它是一个有效 $B$(GT)，其中每个态以其速率函数相对于相似态的比值加权。它只用两个数就给出一个核的低能强度，并可沿核链比较［图~\ref{fig:beta}(b)］。对 $T_z=-1$，在 $A=58$ 以上现在才能这样做：$^{62}$Ge、$^{66}$Se、$^{70}$Kr 和 $^{74}$Sr 的质量在 AME2020 中为外推值，在 AME2026 中均已实测。
+}
+
+\DIFadd{对 $T_z=-1$，最大值 1.31 出现在 $^{42}$Ti，$^{42}$Sc 中单个低能 $1^+$ 态集中了大部分强度~\cite{Fujita2014}。该值在 $^{46}$Cr 处降至 0.35，在 $^{62}$Ge 处达到最小值 $0.25\pm0.03$，随后在 $^{66}$Se 处升至 $0.49\pm0.15$，在 $^{74}$Sr 处升至 $1.03\pm0.24$。后者是 $^{62}$Ge 的四倍，相差 3.2 倍标准差。$T_z=-\frac{1}{2}$ 的镜像核没有这种增长，在 $67\leq A\leq75$ 范围内保持在 0.09 与 0.20 之间。
+}
+
+\DIFadd{衰变谱学曾观测到低能强度从 $^{62}$Ge 到 $^{70}$Kr 增大，并解释为近似的赝 SU(4) 对称性~\cite{Vitez2022,VanIsacker2023}。已发表的强度以母核的外推质量为依据。$^{70}$Kr 的衰变能由 10.33 增至 $10.61\pm0.14$~MeV，但在 AME2026 中，其子核 $^{70}$Br 的实测质量被舍弃，改用估计值（第~\ref{sec:eval} 节）。其相似跃迁的 Fermi 强度变为 $1.88\pm0.15$，Gamow--Teller 强度减小约 14\%。对 $^{62}$Ge，过去的外推质量给出的 Fermi 强度仅为 $1.5\pm0.1$，因而不得不直接取为 2~\cite{Orrigo2021}；现在的实测质量给出 $2.05\pm0.05$（图~\ref{fig:S6}）。$^{70}$Kr 的有效强度为 $0.36\pm0.11$，相对于 $^{62}$Ge 的增大尚不显著。这一增长主要依据 $^{74}$Sr，其半衰期的不确定度为 9\%。在同一区域，质量的 $T=0$ 项在 $^{78}$Y 处变小（第~\ref{sec:pairs} 节）。若 $Z=38$ 附近的 $T=0$ 关联较强，两种现象都会出现。测量 $^{74}$Sr 的衰变分支可以检验这一点。
+}\DIFaddend 
+
+\section{\DIFdelbegin \DIFdel{$^{100}$Sn 的质量}\DIFdelend \DIFaddbegin \DIFadd{$^{100}\mathrm{Sn}$ 的质量与衰变}\DIFaddend }\label{sec:sn}
+\begin{figure*}
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=.95\textwidth]{Fig_8}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=.95\textwidth]{Fig_9}
+\DIFaddendFL \caption{(a) $^{100}$Sn 的质量过剩。AME2026 的数值对应文献~\cite{Hinke2012} 的 $\beta$ 衰变能。第二个点由文献~\cite{Lubos2019} 的衰变能和文献~\cite{Mougeot2021} 的 $^{100}$In \DIFdelbeginFL \DIFdelFL{质量得到。菱形和色带为由可加性得到的估计}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{质量得到。空心菱形为本文由与其他双闭壳核的比较、由 Gamow--Teller 能量得到的估计及二者的平均（色带）}\DIFaddendFL ，\DIFdelbeginFL \DIFdelFL{空心符号为质量模型。}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{下方六个空心符号为质量模型。}\DIFaddendFL (b) $N=Z$ 附近的核。绿色标尺为 AME2026 实测质量的不确定度，橙色格为本文由同位旋对称性预言的核，红框标出表~\ref{tab:masses} 中的奇--奇 $N=Z$ 核。}
+\label{fig:sn}
+\end{figure*}
+\DIFaddbegin \subsection{\DIFadd{两个衰变能与可加性估计}}
+\DIFaddend 两次 $\beta$ 衰变实验给出了不同的 $^{100}$Sn 质量~\cite{Hinke2012,Lubos2019}。结合 $^{100}$In 的精确质量，两个衰变能对应的数值相差约 650~keV~\cite{Mougeot2021}。AME2026 \DIFdelbegin \DIFdel{采用 }\DIFdelend \DIFaddbegin \DIFadd{使用较早的衰变能，舍弃较新的，采用值为 }\DIFaddend $-57148\pm240$~keV\DIFdelbegin \DIFdel{，}\DIFdelend \DIFaddbegin \DIFadd{；}\DIFaddend 较新的衰变能给出 $-56488\pm160$~keV~\cite{Lubos2019,Mougeot2021}。
+
+可加性提供了一个不依赖 $^{100}$Sn 衰变的估计。由式~(\ref{eq:da}) 和 (\DIFdelbegin \DIFdel{5}\DIFdelend \DIFaddbegin \DIFadd{\ref{eq:rem}}\DIFaddend ) 得
+\DIFdelbegin \begin{align*}
+\DIFdel{\ME(^{100}\mathrm{Sn})}&\DIFdel{=Q_\alpha(^{104}\mathrm{Te})+\ME(^4\mathrm{He})+\ME(^{96}\mathrm{Cd})\nonumber}\\
+&\DIFdel{\quad-\delta_\alpha(^{102}\mathrm{Sn})-\delta_\alpha(^{98}\mathrm{Cd})-\Xi .
+%DIFDELCMD < \label{eq:sn}%%%
+}\end{align*}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \begin{align}
+\DIFadd{\ME(^{100}\mathrm{Sn})}&\DIFadd{=Q_\alpha(^{104}\mathrm{Te})+\ME(^4\mathrm{He})+\ME(^{96}\mathrm{Cd})\nonumber}\\
+&\DIFadd{\quad-\delta_\alpha(^{102}\mathrm{Sn})-\delta_\alpha(^{98}\mathrm{Cd})-R_\alpha .
+\label{eq:sn}
+}\end{align}\DIFaddend 
+除 \DIFdelbegin \DIFdel{$\Xi$ }\DIFdelend \DIFaddbegin \DIFadd{$R_\alpha$ }\DIFaddend 外，\DIFdelbegin \DIFdel{其余各量均为实测值。取图~\ref{fig:additivity} 中五个核的平均剩余量 $\Xi=0.19\pm0.17$~MeV}\DIFdelend \DIFaddbegin \DIFadd{其余各量均为实测值。由图~\ref{fig:additivity} 的五个核可以得到三个 $R_\alpha$ 值}\DIFaddend ，\DIFdelbegin \DIFdel{结果为 $-56.52\pm0.21$}\DIFdelend \DIFaddbegin \DIFadd{取决于假定哪个量在 $^{100}$Sn 中保持不变：剩余量本身，为 $0.19\pm0.17$~MeV；相对于液滴模型的增益，对应 0.49~MeV；双闭壳与两条脊之比，对应 0.43}\DIFaddend ~MeV\DIFdelbegin \DIFdel{。它与较新的衰变能一致}\DIFdelend \DIFaddbegin \DIFadd{。相应的质量过剩为 $-56.52$、$-56.83$ 和 $-56.77$~MeV，平均为 $-56.71\pm0.26$~MeV，其不确定度包括五个核的离散以及三种取法所跨范围的一半。它与较新的衰变能一致}\DIFaddend ，比采用值高 \DIFdelbegin \DIFdel{1.9 }\DIFdelend \DIFaddbegin \DIFadd{1.2 }\DIFaddend 倍合成标准差［图~\ref{fig:sn}(a)］。这是一种迹象，而不是证明。该估计假定 $^{100}$Sn 的行为与 $^{56}$Ni 和 $^{208}$Pb 相同，而不同于 $^{40}$Ca。若采用现有的推荐质量，剩余量为 \DIFdelbegin \DIFdel{$\Xi=0.81\pm0.26$}\DIFdelend \DIFaddbegin \DIFadd{$R_\alpha=0.81\pm0.26$}\DIFaddend ~MeV，大于五个核中的任何一个，\DIFdelbegin \DIFdel{但不能排除。不确定度为 }\DIFdelend \DIFaddbegin \DIFadd{但不能排除。
+}
+
+\subsection{\DIFadd{Gamow--Teller 态的能量}}
+\begin{figure*}
+\includegraphics[width=\textwidth]{Fig_10}
+\caption{\DIFaddFL{$^{100}$Sn 附近的 Gamow--Teller 衰变。(a) 从 Ru 到 Sn 的 21 个核按式~(\ref{eq:egt}) 得到的能量，已减去拟合中的库仑部分和奇粒子部分。虚线为拟合。叉号为不使用这五个核时拟合的预言。空心菱形为对 $^{100}$Sn 的预言。左右错开的灰色符号由文献~\cite{Hinke2012}（2012）和 \cite{Lubos2019}（2019）实测的端点能量得到。(b) 取 $T_{1/2}=1.17$~s 时 $^{100}$Sn 的 $B$(GT) 随其质量的变化（曲线）。水平误差棒为质量的不确定度，竖直误差棒由其导出。色带为文献~\cite{Gysbers2019} 的从头计算范围。(c) 偶--偶 $N=50$ 核的单粒子强度与 $B$(GT) 之比。}}
+\label{fig:gt}
+\end{figure*}
+\DIFadd{在 $^{100}$Sn 及其所有邻近核中，衰变都把一个 $g_{9/2}$ 质子变为 $g_{7/2}$ 中子。末态相对于母核的能量
+}\begin{equation}
+\DIFadd{E_{\rm GT}=\bar E_x(\mathrm{GT})-Q_{\rm EC}
+\label{eq:egt}
+}\end{equation}
+\DIFadd{是一个包含子核中实测强度重心 $\bar E_x$ 的质量滤波器。在 $N\geq Z$ 的每个衰变中，$N-Z$ 都增加两个单位，因此 Wigner 能对所有核的贡献均为 $2W$，在 $N=Z$ 处不产生台阶。Batist 等人~\cite{Batist2010} 汇编的 21 个重心与 AME2026 质量结合后，是 $(N-Z)/A$ 和库仑能的线性函数，残差标准误差（16 个自由度）为 87~keV［图~\ref{fig:gt}(a)，附录~\ref{app:der}］。只用 $(N-Z)/A\geq0.035$ 的 16 个核拟合，对 $^{103}$Sn、$^{102}$Sn、$^{100}$In、$^{98}$Cd 和 $^{97}$Ag 的预言的均方根误差为 96~keV。
+}
+
+\DIFadd{对 $^{100}$Sn，拟合给出 $E_{\rm GT}=-4.87\pm0.12$~MeV。2019 年测得的端点能量对应 $-4.93\pm0.15$~MeV，2012 年的对应 $-4.31\pm0.20$~MeV。取 $^{100}$In 的 $1^+$ 态能量为 2.76~MeV~\cite{Lubos2019}，并用 $^{100}$In 的实测质量，得到 $\ME(^{100}\mathrm{Sn})=-56.55\pm0.13$~MeV。虽然所用观测量不同，它与可加性给出的数值一致。假定估计误差相互独立，二者的加权平均为 $-56.58\pm0.11$~MeV，比 AME2026 高 2.2 倍合成标准差。
+}
+
+\subsection{\DIFadd{$^{100}$Sn 的 Gamow--Teller 强度}}
+\DIFadd{由于 $B$(GT) 与速率函数成反比，质量就决定了强度［图~\ref{fig:gt}(b)］。用 AME2026 质量得到 $B(\mathrm{GT})=9.3^{+3.5}_{-2.5}$，用两个质量估计的平均得到 $4.8^{+0.7}_{-0.7}$。后者比无关联的 $g_{9/2}$ 质子满壳的数值 $160/9=17.8$ 小 3.7 倍。在 $^{94}$Ru、$^{96}$Pd 和 $^{98}$Cd 中，同一比值为 6.8、5.0 和 4.9。较小的强度平滑地延续这一序列，而 AME2026 的质量要求比值突然降至 1.9［图~\ref{fig:gt}(c)］。从头计算给出 5.2--7.0~\cite{Gysbers2019}，高于本文数值，但其下端仍在本文不确定度之内。
+}
+
+\DIFadd{有一项观测指向相反的方向。$N=50$ 与其后中子之间的能隙 $\ME(Z,50)-2\ME(Z,52)+\ME(Z,54)$ 从 Ru 到 Cd 减小。AME2026 的质量延续这一减小，而束缚较弱的质量要求能隙跳升 0.4~MeV（图~\ref{fig:S6}）。这一论据曾被用来支持较强的束缚~\cite{Mougeot2021,Mollaebrahimi2023}。未平移的能隙 $\ME(Z,48)-2\ME(Z,50)+\ME(Z,52)$ 现已在 Cd 处测得~\cite{Lange2026}，其行为不同，从 Ru 到 Cd 上升；没有 $^{98}$Sn 的质量，就无法在 $^{100}$Sn 处构成它。因此，可加性、Gamow--Teller 能量和阻滞因子支持束缚较弱的 $^{100}$Sn，中子能隙则支持束缚较强的 $^{100}$Sn。不确定度为 }\DIFaddend 100~keV \DIFdelbegin \DIFdel{的直接质量测量即可在两个数值之间作出判断。
+}\DIFdelend \DIFaddbegin \DIFadd{的直接质量测量即可作出判断。
+}
+
+\section{\DIFadd{质量评估中的衰变能}}\label{sec:eval}
+\begin{figure*}
+\includegraphics[width=.9\textwidth]{Fig_11}
+\caption{\DIFaddFL{AME2026 中的衰变能。(a) $|N-Z|\leq4$ 的核：实测 $\beta^+$ 衰变能和电子俘获能减去由采用质量得到的能量。标记 B、C、D、F 的含义见正文。灰色区内实测能量系统性偏低。已被同一研究组取代的数值和不确定度大于 0.7~MeV 的数值未画出。(b) 文献~\cite{Park2019} 和 \cite{Lubos2019} 的衰变能（圆点和菱形）与 AME2026 的采用值（方块），均相对于由实测质量（左）或由本文预言质量（中、右）得到的能量。色带为左侧五个核的加权平均。(c) 奇--奇核相对于具有相同 $N-Z$ 的偶--偶近邻平均值的能量。圆点为 $N=Z$ 处实测的 $T=1$ 态；由线段连接的方块为 $N=Z+2$ 处的基态，取 $A\pm2$ 的平均；虚线为 $152/A$~MeV。(d) $^{70}$Br 的质量。虚线为半衰期允许的最大质量，此处式~(\ref{eq:S}) 的强度 $B_{\rm eff}$ 等于 2。空心符号含有估计或预言的质量。}}
+\label{fig:eval}
+\end{figure*}
+\subsection{\DIFadd{未被采用的数据}}
+\DIFadd{AME2026 对 15384 个实验值作质量平差，其中 6410 个参与平差。其余数据大多权重过小，或已被同一研究组的新结果取代。另有 1026 个被舍弃~\cite{AME2026a}：与其他数据冲突（标记 B 和 C，778 个），精度可疑（F，188 个），或者给出的质量偏离相邻核的走势（D，60 个）。对最后一类，质量改用由走势得到的估计值，并标为外推值。在 $N=Z$ 附近，这主要涉及 $\beta$ 衰变能，与本文有关的情形列于表~\ref{tab:rejected}。$^{86}$Tc 没有衰变能数据。$^{80}$Zr 的早期质量~\cite{Hamaker2021} 也不再使用（标记 F），因为它与同一研究组的新测量相冲突。
+}
+
+\begin{table}
+\caption{\DIFaddFL{$N=Z$ 附近被 AME2026 舍弃的实测衰变能 $Q_{\rm EC}$（MeV）及其标记、AME2026 改用的数值以及由本文质量得到的数值。$^{70}$Br 的数值由彭宁阱质量~\cite{Savory2009} 得到，其余为 $\beta$ 衰变能，取自文献~\cite{Park2018}（$^{91}$Pd、$^{95}$Cd、$^{99}$Sn）、\cite{Park2019}（$^{90}$Rh、$^{94}$Ag、$^{98}$In）和 \cite{Lubos2019}（$^{100}$Sn）。}}
+\label{tab:rejected}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}\toprule
+\DIFaddFL{核素 }& \DIFaddFL{标记 }& \DIFaddFL{实测 }& \DIFaddFL{AME2026 }& \DIFaddFL{本文}\\\midrule
+\DIFaddFL{$^{70}$Br }& \DIFaddFL{B }& \DIFaddFL{$10.50\pm0.01$ }& \DIFaddFL{$9.99\pm0.02$ }& \DIFaddFL{$10.05\pm0.09$}\\
+\DIFaddFL{$^{90}$Rh }& \DIFaddFL{D }& \DIFaddFL{$13.4\pm1.3$ }& \DIFaddFL{$13.54\pm0.20$ }& \DIFaddFL{$12.19\pm0.09$}\\
+\DIFaddFL{$^{91}$Pd }& \DIFaddFL{D }& \DIFaddFL{$11.8\pm2.2$ }& \DIFaddFL{$12.24\pm0.30$ }& \DIFaddFL{$12.57\pm0.10$}\\
+\DIFaddFL{$^{94}$Ag }& \DIFaddFL{D }& \DIFaddFL{$13.40\pm0.65$ }& \DIFaddFL{$13.70\pm0.40$ }& \DIFaddFL{$12.61\pm0.09$}\\
+\DIFaddFL{$^{95}$Cd }& \DIFaddFL{D }& \DIFaddFL{$10.2\pm1.7$ }& \DIFaddFL{$12.85\pm0.40$ }& \DIFaddFL{$12.98\pm0.10$}\\
+\DIFaddFL{$^{98}$In }& \DIFaddFL{D }& \DIFaddFL{$12.93\pm0.40$ }& \DIFaddFL{$13.73\pm0.30$ }& \DIFaddFL{$13.08\pm0.24$}\\
+\DIFaddFL{$^{99}$Sn }& \DIFaddFL{D }& \DIFaddFL{$14.7\pm3.6$ }& \DIFaddFL{$13.40\pm0.50$ }& \DIFaddFL{$13.39\pm0.11$}\\
+\DIFaddFL{$^{100}$Sn }& \DIFaddFL{B }& \DIFaddFL{$7.69\pm0.16$ }& \DIFaddFL{$7.03\pm0.24$ }& \DIFaddFL{$7.60\pm0.11$}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\DIFadd{$\beta$ 衰变能有多可靠？}}
+\DIFadd{若母核与子核的质量都由其他数据确定，就可以检验衰变能。在 $38\leq A\leq106$、$|N-Z|\leq4$ 范围内，AME2026 的输入数据包含 158 个这样的数值。在 $A=76$ 以下，偏差的中位数为 $-1$~keV，两个方向上出现大偏差的次数相当［图~\ref{fig:eval}(a)］。在 $A=76$ 至 90 之间，中位数为 $-0.38$~MeV。这一范围的 38 个数值中，有 18 个偏低超过两倍标准差，没有一个偏高到这一程度。最大的偏差为 $^{88}$Tc 处的 $-3.2$~MeV。若高激发态发出的弱 $\gamma$ 射线未被探测到，就会出现这种情形~\cite{Hardy1977}：端点能量被归到过低的能级。AME2026 没有采用这 38 个数值中的任何一个。在 $A=90$ 以上未发现系统偏差。
+}
+
+\subsection{\DIFadd{$^{90}$Rh、$^{94}$Ag 和 $^{98}$In}}
+\DIFadd{这三个核的衰变能出自同一个实验~\cite{Park2019}。该实验还包含五个现已知道质量的核：$^{92,93}$Pd、$^{95}$Ag 和 $^{96,97}$Cd。实测能量与由质量得到的能量平均相差 $-69\pm181$~keV，五个数值的 $\chi^2=1.8$［图~\ref{fig:eval}(b)］。该样本与平均偏差为零相容，但不足以将偏差限定在 0.2~MeV 之内。被舍弃的三个能量与表~\ref{tab:masses} 的预言质量相符，分别相差 0.9、1.2 和 0.3 倍标准差。对 $^{98}$In，实测值为 $12.93\pm0.40$~MeV，预言值为 $13.08\pm0.24$~MeV，而改用的数值为 13.73~MeV。半衰期要求的能量 $12.41\pm0.08$~MeV 比实测值低 1.3 倍标准差，不能被实测值排除。
+}
+
+\DIFadd{图~\ref{fig:eval}(c) 提示了改用的质量为何偏大。从 $A=86$ 起，它们使奇--奇 $N=Z$ 核比 $N=Z+2$ 的奇--奇核高 $-0.1$ 至 0.4~MeV，这正是质子和中子都未配对的普通奇--奇核的能量。而在 $A=62$ 至 82 之间，实测的 $T=1$ 态比后者低 0.2--0.5~MeV。由 $N>Z$ 核延伸得到的走势不包含 $T=1$ 对。表~\ref{tab:masses} 的预言包含了这种对，因而比 $N=Z+2$ 的核低 0.3--0.9~MeV。
+}
+
+\subsection{\DIFadd{$^{70}$Br}}
+\DIFadd{对 $^{70}$Br，被舍弃的是一次直接测量。彭宁阱测量的是长寿命的 $9^+$ 同质异能态。扣除其激发能 2.29~MeV 后，基态的质量过剩为 $-51425\pm15$~keV~\cite{Savory2009}。该数值使 $A=70$ 三重态的曲率为负~\cite{Huang2023}，用 AME2026 质量得到 $c=-199\pm71$~keV，由它得到的 $ft$ 值也远离其他超允许衰变。因此，AME2026 采用由库仑能得到的 $-51934\pm16$~keV~\cite{Huang2023}，对应 $c=309\pm72$~keV。第~\ref{sec:isospin} 节的两个关系不含 $^{70}$Br，它们支持这一选择：相似核给出 $-51878\pm91$~keV，式~(\ref{eq:law}) 给出 $-51893\pm130$~keV，后者只用 $N=Z$ 核的质量而不涉及库仑能。阱测值比二者的平均高 5.0 倍合成标准差［图~\ref{fig:eval}(d)］。它在式~(\ref{eq:S}) 中的强度为 $B_{\rm eff}=1.53$，低于下限 2，而采用值给出 1.99。新的直接测量仍有必要。质量与半衰期的联系在质量评估中也已使用：其中 $^{74}$Rb 的衰变能就是由半衰期和分支比导出的~\cite{Piechaczek2003}。它对 $\mathcal F$ 的影响小于 0.1\%。
+}
+
+\subsection{\DIFadd{不使用衰变能的结果}}
+\DIFadd{$^{100}$Sn 是唯一一个采用质量依赖 $\beta$ 衰变能的偶--偶 $N=Z$ 核。被舍弃的 2019 年数值~\cite{Lubos2019} 与文献~\cite{Park2019} 的衰变使用同一套探测系统，而上述检验表明后者没有偏差。若对两个实验不加偏向，取加权平均并按二者的分歧放大不确定度，则 $Q_{\rm EC}=7.49\pm0.30$~MeV，对应的质量过剩为 $-56.69\pm0.30$~MeV，与第~\ref{sec:sn} 节不含 $^{100}$Sn 衰变能的 $-56.58\pm0.11$~MeV 一致。
+}
+
+\DIFadd{若用后一数值取代采用值，本文有四个结果发生变化。$^{96}$Cd 的 $\alpha$ 能隙由 $-0.43$ 变为 0.14~MeV，$^{100}$Sn 的由 9.1 变为 8.5~MeV。$^{100}$Sn 处的 Wigner 系数 $A\,W$ 由 64 降至 43~MeV。剩余量 $R_\alpha$ 由 0.81 降至 0.24~MeV；由于该质量用到了可加性，这是必然的。除了针对 $^{100}$Sn 本身的比较外，其他结果都与它的衰变能无关。
+}
+
+\DIFadd{第二处冲突涉及 $^{96}$Cd 的两次质量测量。AME2026 采用 ISOLTRAP 的数值~\cite{Lange2026}。RIKEN 的数值~\cite{Hou2026} 标记为 B，其束缚弱 132~keV。若采用后者，由可加性得到的 $^{100}$Sn 估计由 $-56.71$ 变为 $-56.57$~MeV，$d(^{94}\mathrm{Ag})$ 由 306 变为 240~keV，$^{96}$Cd 处的 $A\,W$ 改变 $-4.8$~MeV。各项结论均不取决于这一选择。
+}
+
+\section{\DIFadd{与壳模型的比较}}\label{sec:shell}
+\begin{figure*}
+\includegraphics[width=\textwidth]{Fig_12}
+\caption{\DIFaddFL{壳模型中的 Gamow--Teller 强度。(a) $T_z=-1$ 核的有效 $B$(GT)。圆点：由质量和半衰期得到的数值，与图~\ref{fig:beta}(b) 相同。空心符号：用 KB3G（方块）、JUN45（菱形）和 GXPF1A（三角）计算的数值，阻滞因子 $q=0.744$。红线和红色方框：计算的平均值及其总不确定度（附录~\ref{app:shell}）。(b) 计算得到的 $^{100}$Sn 和 $^{98}$Cd 强度函数，未计入阻滞，以 0.3~MeV 的宽度画出，能量从强度最大的 $1^+$ 态算起。(c) 曲线为在实测半衰期下每个衰变能所对应的 $^{100}$Sn 的 $B$(GT)。竖线与竖直色带：文献~\cite{Hinke2012}（2012，实线）和 \cite{Lubos2019}（2019，虚线）以及本文质量（点线）给出的衰变能及其 $1\sigma$ 不确定度。水平线与色带：$^{98}$Cd 的实测强度乘以计算比值，带 $1\sigma$ 不确定度；方块标出与之对应的衰变能。}}
+\label{fig:shell}
+\end{figure*}
+\DIFadd{第~\ref{sec:beta} 和 \ref{sec:sn} 节的强度可以直接计算。程序 KSHELL~\cite{KSHELL} 是公开的，它先求母核基态，再作用 Gamow--Teller 算符，并以所得的态作为子核的第一个 Lanczos 矢量，由此得到完整的强度函数。输入文件和使用手册随本文提供。
+}
+
+\subsection{\DIFadd{$T_z=-1$ 的核}}
+\DIFadd{有效 $B$(GT) 需要每个 $1^+$ 态相对于相似态的能量。计算同时给出二者，因此不需要任何能谱信息。每个核都用两种相互作用计算：对 $^{42}$Ti 至 $^{58}$Zn，在 $pf$ 壳中采用 KB3G~\cite{KB3G} 和 GXPF1A~\cite{GXPF1A}；对 $^{62}$Ge 和 $^{66}$Se，采用 $^{56}$Ni 核芯之外的 JUN45~\cite{JUN45} 以及 GXPF1A。所有强度都乘以 $q^2$，其中 $q=0.744\pm0.015$ 为 $pf$ 壳中得到的数值~\cite{MartinezPinedo1996}，不调整任何参数。计算的不确定度包括两种相互作用的差别、空间截断、阻滞因子和衰变能（附录~\ref{app:shell}）。
+}
+
+\DIFadd{对 $^{46}$Cr、$^{50}$Fe 和 $^{54}$Ni，计算给出 $0.41\pm0.02$、$0.38\pm0.02$ 和 $0.30\pm0.06$，质量和半衰期给出 $0.35\pm0.02$、$0.42\pm0.02$ 和 $0.34\pm0.02$［图~\ref{fig:shell}(a)］，相差不超过 16\%，也不超过两倍标准差。对 $^{58}$Zn，计算结果为 $0.48\pm0.14$，实测为 $0.39\pm0.05$。因此，$^{42}$Ti 之后的陡降和随后的平台是 $pf$ 壳的性质。对 $^{42}$Ti，计算值 $2.04\pm0.14$ 比实测值 $1.31\pm0.03$ 高 5 倍标准差。KB3G 给出的强 $1^+$ 态位于相似态以上 0.34~MeV，而实测为 0.61~MeV~\cite{Fujita2014}。两种计算都缺少 $^{40}$Ca 核芯的激发，不确定度也没有包括这一项。
+}
+
+\DIFadd{$^{62}$Ge 处的极小值说明 $^{56}$Ni 的激发十分重要。在封闭核芯下，JUN45 给出 1.09，是实测值 $0.25\pm0.03$ 的 4 倍；$f_{7/2}$ 壳封闭的 GXPF1A 给出 0.71。只要允许一个粒子离开 $f_{7/2}$，强度就降到 0.33，接近实测值。强度并没有消失，而是移到了更高的能量。因此，两种相互作用的平均值 $0.71\pm0.54$ 不确定度很大，而且 GXPF1A 的计算尚未收敛。对 $^{66}$Se，两种相互作用给出 0.77 和 0.63，实测为 $0.49\pm0.15$；这个核的计算未能包括 $f_{7/2}$ 中的空穴。向 $^{74}$Sr 的增长仍不能由这些计算解释。
+}
+
+\subsection{\DIFadd{$^{100}$Sn}}
+\DIFadd{对 $N=50$ 的核，采用 $^{80}$Zr 之外的 $g_{9/2}$、$d_{5/2}$、$g_{7/2}$、$d_{3/2}$ 和 $s_{1/2}$ 轨道以及表面 $\delta$ 相互作用（附录~\ref{app:shell}）。母核中最多有两个、子核中最多有三个粒子从 $g_{9/2}$ 激发。这样简单的相互作用不能给出绝对强度：$^{98}$Cd 的计算值 12 是实测值 $2.90\pm0.22$~\cite{Batist2010} 的四倍。但相邻两核之比可靠得多，因为缺少的关联对二者强度的减小程度几乎相同。对四组相互作用，$^{100}$Sn 与 $^{98}$Cd 之比介于 1.30 与 1.45 之间；满壳的数值为 1.25。
+}
+
+\DIFadd{取平均比值 $1.35\pm0.08$ 和 $^{98}$Cd 的实测强度，得到 $^{100}$Sn 的 $B(\mathrm{GT})=3.9\pm0.4$［图~\ref{fig:shell}(c)］。它既不用 $^{100}$Sn 的质量，也不用其端点能量。该值与 2019 年实验的结果相差 0.5 倍标准差，与本文建议的质量所对应的强度相差 1.2 倍标准差；由 2012 年端点能量得到的强度则高出 2.2 倍标准差。计算强度对应的衰变能为 $Q_{\rm EC}=7.78\pm0.09$~MeV，质量过剩为 $-56.40\pm0.09$~MeV。计算中 99\% 的强度位于单个 $1^+$ 态，这支持两个实验以及第~\ref{sec:sn} 节对 $^{100}$Sn 所作的假定。若在同一空间中采用现实相互作用，就不再需要参照核。
+}\DIFaddend 
+
+\section{影响与尚待解决的问题}\label{sec:outlook}
+\subsection{X 射线暴中的质子俘获}
+从 $^{64}$Ge 开始，偶--偶 $N=Z$ 核是快速质子俘获过程的等待点，因为再俘获的质子不受束缚或束缚极弱。能否相继俘获两个质子取决于增加两个质子后的核的 $S_{2p}$。实测质量和由镜像核得到的质量给出：$^{64}$Ge 为 $S_{2p}=2.24\pm0.06$~MeV，$^{68}$Se 为 $1.7\pm0.1$~MeV，$^{72}$Kr 为 $1.61\pm0.03$~MeV。它在 $^{80}$Zr 处降至 $0.6\pm0.2$~MeV，在 $^{96}$Cd 附近趋于零（图~\ref{fig:S3}）。$^{84}$Mo 的 $\alpha$ 分离能为 $2.21\pm0.02$~MeV，它限制了可能的 Zr--Nb 循环，见文献~\cite{Kimura2025} 的讨论。
+
+\subsection{可检验这些结果的测量}
+\emph{奇--奇 $N=Z$ 核。} 以 100~keV 的不确定度测量 $^{86}$Tc、$^{90}$Rh、$^{94}$Ag 和 $^{98}$In 的质量，可以区分表~\ref{tab:masses} 的预言值与外推值，并把式~(\ref{eq:law}) 的 $T=1$ 规律推进到 $^{100}$Sn。结合半衰期，还可在可及的最重核中检验超允许衰变。\DIFaddbegin \DIFadd{$^{78}$Y 和 $^{82}$Nb 的质量已经足够精确，需要改进的是半衰期，应由 10\% 提高到 1\% 以内。
+}\DIFaddend 
+
+\emph{同质异能态。} \DIFdelbegin \DIFdel{同一批核中高自旋 }\DIFdelend \DIFaddbegin \DIFadd{$^{86}$Tc、$^{90}$Rh 和 $^{98}$In 中 }\DIFaddend $T=0$ \DIFdelbegin \DIFdel{态的能量将给出 $^{82}$Nb 与 $^{100}$Sn 之间的 }\DIFdelend \DIFaddbegin \DIFadd{态的能量将补全 $g_{9/2}$ 壳内的 }\DIFaddend $d/W$\DIFdelbegin \DIFdel{；在这一区域}\DIFdelend ，\DIFdelbegin \DIFdel{$g_{9/2}$ 壳应有利于自旋同向排列的 $T=0$ 对。这需要分辨相差几百 }\DIFdelend \DIFaddbegin \DIFadd{目前只有 $^{94}$Ag 已知。这需要分辨相差几百 }\DIFaddend keV 的态。
+
+\DIFaddbegin \DIFadd{\emph{$^{74}$Sr 与 $^{70}$Br。} 测量 $^{74}$Sr 的衰变分支以及不确定度为 3\% 的半衰期，可以判明 Gamow--Teller 强度是否确实向 $Z=38$ 增大。$^{70}$Br 的质量直接影响 $^{70}$Kr 的强度，而它唯一的直接测量值存在疑问。
+}
+
+\DIFaddend \emph{丰质子核。} 以 100~keV 的不确定度测量 $^{78}$Zr 的质量，即可取代镜像值，并使 $^{80}$Zr 处 $A\,W$ 的不确定度由 3.7 降至 2.0~MeV。
+
+\emph{$^{100}$Sn 区域。} $^{100}$Sn \DIFdelbegin \DIFdel{质量的直接测量可检验其闭壳的可加性。}\DIFdelend \DIFaddbegin \DIFadd{质量的直接测量可检验其闭壳的可加性，并确定其 Gamow--Teller 强度。}\DIFaddend $^{101}$Sn \DIFdelbegin \DIFdel{的质量也需要确认}\DIFdelend \DIFaddbegin \DIFadd{的质量不久前才首次直接测量~\cite{Ireland2026}}\DIFaddend ，\DIFdelbegin \DIFdel{因为邻近数据提示应作修正~\cite{Ireland2024}}\DIFdelend \DIFaddbegin \DIFadd{也需要确认，因为邻近核的数据曾提示较早的数值应作修正~\cite{Nies2025}}\DIFaddend 。
+
+\emph{$^{126}$Pd。} 该核远离 $N=Z$，但它的质量决定 $Z=50$ 处的闭壳能否相加。它是 \DIFdelbegin \DIFdel{$\Xi(^{132}\mathrm{Sn})$ }\DIFdelend \DIFaddbegin \DIFadd{$R_\alpha(^{132}\mathrm{Sn})$ }\DIFaddend 中唯一缺少的质量。可加性要求其质量过剩为 \DIFdelbegin \DIFdel{$-50614\pm190$}\DIFdelend \DIFaddbegin \DIFadd{$-50730\pm280$}\DIFaddend ~keV。AME2026 的外推值 $-51500\pm400$~keV 对应 \DIFdelbegin \DIFdel{$\Xi=1.07\pm0.40$}\DIFdelend \DIFaddbegin \DIFadd{$R_\alpha=1.07\pm0.40$}\DIFaddend ~MeV。若 $^{132}$Sn 的剩余量接近 1~MeV，则支持 $^{100}$Sn 的现有推荐质量；\DIFdelbegin \DIFdel{若接近 }\DIFdelend \DIFaddbegin \DIFadd{若为 }\DIFaddend 0.2\DIFaddbegin \DIFadd{--0.6}\DIFaddend ~MeV，则支持束缚较弱的数值。
+
+\subsection{对理论的问题}
+有三个观测结果需要解释。闭壳在 $^{16}$O、$^{28}$Si、$^{48}$Ca、$^{56}$Ni 和 $^{208}$Pb 中可以相加，在 $^{40}$Ca 和 $^{34}$Si 中却不能。尽管从 $A=60$ 到 96 原子核的形状由球形变为强形变，第一级与第二级阶梯的 $T(T+1)$ \DIFdelbegin \DIFdel{系数仍在 2\% 以内一致。}\DIFdelend \DIFaddbegin \DIFadd{系数平均仍在 3\% 以内一致，每个核都在 7\% 以内。}\DIFaddend $T=0$ 项在 $^{58}$Cu 和 $^{78}$Y 处几乎消失，在相邻核中却很大。由于每个滤波器只需要总结合能，包含质子--\DIFdelbegin \DIFdel{中子对关联的壳模型和密度泛函计算可以直接与这些滤波器比较。
+}\DIFdelend \DIFaddbegin \DIFadd{中子对关联的壳模型和密度泛函结合能计算可以直接与这些滤波器比较。
+}\DIFaddend 
+
+\section{结论}
+沿 $N-Z$ 不变方向的质量滤波器无需模型即可把壳闭合与 Wigner 能分开。将其用于 AME2026，得到以下结果。
+\begin{enumerate}
+\item $N=Z$ 处的 $\alpha$ 能隙在 $^{56}$Ni 和 $^{100}$Sn 处很大，在 $^{80}$Zr 处几乎不存在。
+\item 在五个双幻核中，\DIFdelbegin \DIFdel{该能隙等于质子部分与中子部分之和}\DIFdelend \DIFaddbegin \DIFadd{该能隙等于旁侧质子脊与中子脊之和}\DIFaddend ，偏差在 0.35~MeV 以内\DIFaddbegin \DIFadd{，比平滑液滴模型多 $1.1\pm0.3$~MeV}\DIFaddend ；$^{40}$Ca 和 $^{34}$Si 的偏离超过 2~MeV。
+\item \DIFaddbegin \DIFadd{所得 }\DIFaddend Wigner 系数直到 $^{96}$Cd \DIFdelbegin \DIFdel{都遵循 }\DIFdelend \DIFaddbegin \DIFadd{均与 }\DIFaddend $47/A$~MeV \DIFdelbegin \DIFdel{。在 $A=60$ 以上}\DIFdelend \DIFaddbegin \DIFadd{相容。在所选样本中}\DIFaddend ，\DIFaddbegin \DIFadd{超出部分集中于 $N=Z$。}\DIFaddend HFB-27 和 BSkG4 \DIFdelbegin \DIFdel{给出的数值不到其一半。
+}\DIFdelend \DIFaddbegin \DIFadd{给出较宽的轮廓和相近的对称化总和。
+}\DIFaddend \item 在 $60\leq A\leq96$ 范围内，\DIFaddbegin \DIFadd{部分由推算得到的 }\DIFaddend $T=0$、1、2 \DIFdelbegin \DIFdel{态遵循 }\DIFdelend \DIFaddbegin \DIFadd{阶梯与 }\DIFaddend $T(T+1)$ \DIFdelbegin \DIFdel{。}\DIFdelend \DIFaddbegin \DIFadd{相容。}\DIFaddend $T=1$ 态的能量符合质子--中子对未被拆散的预期。直到 \DIFdelbegin \DIFdel{$A=82$}\DIFdelend \DIFaddbegin \DIFadd{$A=94$}\DIFaddend ，未发现 $T=0$ 凝聚的迹象。
+\item $^{86}$Tc、$^{90}$Rh、$^{94}$Ag 和 $^{98}$In \DIFdelbegin \DIFdel{的外推质量破坏同位旋对称性}\DIFdelend \DIFaddbegin \DIFadd{的外推质量高于依据同位旋趋势得到的估计。本文检验过的质量关系和半衰期都支持更强的束缚。
+}\item \DIFadd{由质量与半衰期反推的强度可检验超允许跃迁假设及输入量。$^{90}$Rh 和 $^{94}$Ag 按超允许 Fermi 跃迁衰变；对所预言的质量而言}\DIFaddend ，\DIFdelbegin \DIFdel{数值偏大。本文检验过的质量关系和半衰期都支持更强的束缚。
+}\DIFdelend \DIFaddbegin \DIFadd{$^{86}$Tc 和 $^{98}$In 的半衰期过长。
+}\DIFaddend \item \DIFdelbegin \DIFdel{如果 }\DIFdelend \DIFaddbegin \DIFadd{$T_z=-1$ 核的低能 Gamow--Teller 强度在 $^{62}$Ge 处最小，到 $^{74}$Sr 增大到四倍。
+}\item \DIFadd{可加性与 Gamow--Teller 能量均给出 }\DIFaddend $^{100}$Sn \DIFdelbegin \DIFdel{的闭壳像 }\DIFdelend \DIFaddbegin \DIFadd{的质量过剩约为 $-56.6$~MeV，$B(\mathrm{GT})=4.8\pm0.7$。$N=50$ 能隙的走势则支持 AME2026 中束缚较强的数值。
+}\item \DIFadd{被 AME2026 舍弃的 $^{90}$Rh、$^{94}$Ag 和 $^{98}$In 的 $\beta$ 衰变能与同位旋对称性一致，而改用的数值把这些核当作普通奇--奇核处理。对 $^{70}$Br，本文的关系支持舍弃阱测质量。只有 $^{96}$Cd 和 $^{100}$Sn 处包含 $^{100}$Sn 质量的结果依赖衰变能。
+}\item \DIFadd{采用标准相互作用和阻滞因子的壳模型计算再现了 $^{46}$Cr、$^{50}$Fe 和 $^{54}$Ni 的有效 Gamow--Teller 强度，偏差不超过 16\%；若把 }\DIFaddend $^{56}$Ni \DIFdelbegin \DIFdel{一样可以相加}\DIFdelend \DIFaddbegin \DIFadd{当作封闭核芯}\DIFaddend ，\DIFdelbegin \DIFdel{其质量过剩约为 $-56.5$~MeV。$^{126}$Pd 的质量可在 $^{132}$Sn 处检验同一假设。
+}\DIFdelend \DIFaddbegin \DIFadd{则 $^{62}$Ge 的强度被高估到四倍，而 $f_{7/2}$ 中的一个空穴可消除大部分偏差。$^{100}$Sn 与 $^{98}$Cd 的计算比值给出 $B(\mathrm{GT})=3.9\pm0.4$，支持 2019 年而不是 2012 年的 $\beta$ 衰变能。
+}\DIFaddend \end{enumerate}
+
+\begin{acknowledgments}
+感谢芬兰科学院项目（编号 354589、345869 和 354968）的支持。本项目获得欧盟“地平线欧洲”研究与创新计划的资助，资助协议编号 101057511（EURO-LABS）。
+\end{acknowledgments}
+
+\section*{数据可用性}
+本文所用质量取自 AME2026~\cite{AME2026b} 和 NUBASE2026~\cite{NUBASE2026}。图中所有数值以及生成它们的程序随本文一并提供。
+
+\appendix
+\section{推导}\label{app:der}
+\subsection{对尖点的响应}
+质量中的 \DIFdelbegin \DIFdel{$f(N-Z)$ }\DIFdelend \DIFaddbegin \DIFadd{$g(N-Z)$ }\DIFaddend 项在式~(\ref{eq:da}) 的三个核中取值相同，而权重 $1,1,-2$ 之和为零。若 $W$ 随 $A$ 变化，$\delta_\alpha$ 含有 $|N-Z|\,[W(A+4)+W(A-4)-2W(A)]$，对任意 $W(A)$，它在 $N=Z$ 处都为零。对 $N=Z$ 处的 $\delta_{2n}$，外侧两核的贡献为 $2W(A+2)+2W(A-2)\simeq4W(A)$\DIFdelbegin \DIFdel{。
+}\DIFdelend \DIFaddbegin \DIFadd{。对 $N=Z$ 核的 $R_\alpha$，两条脊位于 $|N-Z|=2$，质量数为 $A+2$ 和 $A-2$，留下 $-2[W(A+6)+W(A-2)-2W(A+2)]-2[W(A+2)+W(A-6)-2W(A-2)]$，数值见第~\ref{sec:filters} 节。
+}\DIFaddend 
+
+\subsection{能隙之间的恒等式}
+记 $m_{ij}=\ME(Z+2i,N+2j)$，则 $-4\,\delta V_{pn}(Z,N)=m_{00}-m_{0,-1}-m_{-1,0}+m_{-1,-1}$，$-4\,\delta V_{pn}(Z+2,N+2)=m_{11}-m_{10}-m_{01}+m_{00}$。加上 $\delta_{2n}+\delta_{2p}=m_{01}+m_{0,-1}+m_{10}+m_{-1,0}-4m_{00}$，剩下 $m_{11}+m_{-1,-1}-2m_{00}=\delta_\alpha$，即式~(\ref{eq:identity})。
+
+\subsection{同位旋阶梯的 Wigner 系数}
+设质量中含有 $E(T)=\kappa T(T+x)/A$，其中 $T=|N-Z|/2$，$\kappa/A$ 缓慢变化。在 $N=Z$ 处，$\delta V_{pn}$ 的四个核的 $T$ 为 0、1、1、0，因此 $\delta V_{pn}=\frac{1}{2}E(1)=\kappa(1+x)/(2A)$。对两个相邻的双重差分，同位旋为 1、0、2、1，给出 $\frac{1}{4}[E(2)-2E(1)]=\kappa/(2A)$。由式~(\ref{eq:W}) 得 $W=x\kappa/(2A)$。当 $x=1$ 时，$N=Z$ 处的双重差分为 $\kappa/A$，即图~\ref{fig:wigner}(b) 中的点线。
+
+\subsection{库仑斜率与相似态质量}
+对镜像核对，$b(A)=[\ME(T_z=T)-\ME(T_z=-T)]/(2T)$。斜率用七种拟合描述，它们的 $A$ 下限（20 至 66）和自变量（$A^{2/3}$ 或 $(A-1)/A^{1/3}$）不同，取其平均值；不确定度由各拟合之间的差异与数据的离散合成。丰质子核满足 $\ME(-T)=\ME(T)-2T\,b(A)$，三重态中 $T_z=0$ 的成员满足 $\ME(0)=\ME(1)-b(A)-c(A)$，其中 $c(A)$ 由 $A\geq26$ 的实测三重态线性拟合得到。对阶梯的 $T=2$ 态，\DIFdelbegin \DIFdel{$E(2)=\ME(T_z=2)-2b-4c-\ME(T_z=0)$}\DIFdelend \DIFaddbegin \DIFadd{$E(2)=\ME(T_z=2)-2b-4c_2-\ME(T_z=0)$，其中 $c_2$ 为 $T=2$ 五重态的曲率。它与三重态的曲率不同，后者还含有一个核子对的额外库仑能。$A=40$--60 的实测 $T=2$ 态给出 $c_2/c=0.73\pm0.14$，本文对更重的核采用这一比值。若直接使用 $c$，$A=44$ 至 60 的实测态会平均偏低 309~keV}\DIFaddend 。当 $A\geq68$ 且相邻的 $T=1$ 态之一没有实测值时，$E(1)$ 取自式~(\ref{eq:law})；$A=76$ 和 80 使用实测态。
+
+\subsection{\DIFdelbegin \DIFdel{超允许衰变半衰期}\DIFdelend \DIFaddbegin \DIFadd{速率函数与强度}\DIFaddend }
+\DIFdelbegin \DIFdel{分支半衰期为 $t=K/f$，其中 $f=\int_1^{W_0}F(Z_d,w)\,p\,w\,(W_0-w)^2dw$ 为统计速率函数}\DIFdelend \DIFaddbegin \DIFadd{对原子衰变能为 $E$ 的跃迁}\DIFaddend ，\DIFaddbegin \DIFadd{速率函数为
+}\begin{align}
+\DIFadd{f}&\DIFadd{=\int_1^{W_0}\!F\,L_0\,p\,w\,(W_0-w)^2dw+f_{\rm EC},\nonumber}\\
+\DIFadd{W_0}&\DIFadd{=E/m_ec^2-1 .
+}\end{align}
+\DIFaddend $w$ 和 $p$ 为以电子质量为单位的正电子总能量和动量，$F$ 为点电荷 Fermi 函数在核半径处的数值，\DIFdelbegin \DIFdel{$W_0=Q_{\rm EC}/m_ec^2-1$。常数 $K$ 取分别再现 $^{62}$Ga 和 }\DIFdelend \DIFaddbegin \DIFadd{$L_0$ 修正原子核的有限大小。屏蔽通过平移正电子能量计入，$f_{\rm EC}$ 描述电子俘获。对从 $^{26m}$Al 到 }\DIFaddend $^{74}$Rb \DIFdelbegin \DIFdel{的两个数值的平均}\DIFdelend \DIFaddbegin \DIFadd{的六个超允许衰变}\DIFaddend ，\DIFdelbegin \DIFdel{二者相差 2\% 。电子俘获和各项小修正都包含在 $K$ 中。
+}\DIFdelend \DIFaddbegin \DIFadd{结果与文献~\cite{Hardy2015} 的速率函数在 0.2\% 以内一致。强度为 $B(\mathrm F)=6144.5~\mathrm s/ft$ 和 $B(\mathrm{GT})=6144.5~\mathrm s/(g_A^2ft)$，其中 $t$ 为分支半衰期。$B_{\rm eff}$ 的不确定度包括两个质量和半衰期的误差，以及 $\mathcal F$ 变化的 1\%（含辐射修正）。对 $^{58}$Zn，衰变能以 $^{58}$Cu 中 203~keV 的相似态为准。
+}
+
+\subsection{\DIFadd{Gamow--Teller 能量的拟合}}
+\DIFadd{所用函数为 $E_{\rm GT}=a_0+a_1(N-Z)/A+a_C[(Z-1)/A^{1/3}-49/100^{1/3}]+a_p\,\pi_Z+a_n\,\pi_N$，其中 $\pi_Z$ 和 $\pi_N$ 在 $Z$ 或 $N$ 为奇数时取 1，否则为零。$^{100}$Sn 处的不确定度由拟合的预言误差与另外四个只用部分数据的拟合之间的离散合成，后者给出 $-5.03$ 至 $-4.87$~MeV。所汇编的重心描述衰变窗口内的强度；对 $^{100}$Sn，假定强度由单个 $1^+$ 态携带。
+}\DIFaddend 
+
+\subsection{$^{100}$Sn 的估计}
+式~(\ref{eq:sn}) 的不确定度包括：\DIFdelbegin \DIFdel{$\Xi$ }\DIFdelend \DIFaddbegin \DIFadd{$R_\alpha$ }\DIFaddend 的标准差（因使用五个数值的平均而乘以 $\sqrt{1+1/5}$）\DIFdelbegin \DIFdel{、}\DIFdelend \DIFaddbegin \DIFadd{、三种 $R_\alpha$ 估计所跨范围的一半、}\DIFaddend $Q_\alpha(^{104}\mathrm{Te})$ 的不确定度 83~keV，以及 $^{96}$Cd 和两条脊的不确定度。对 $^{104}$Te 和 $^{100}$Sn，只有 $\alpha$ 衰变能的不确定度是独立的。
+
+\DIFaddbegin \subsection{\DIFadd{壳模型计算}}\label{app:shell}
+\DIFadd{$^{42}$Ti 和 $^{46}$Cr 使用完整的 $pf$ 壳，$^{62}$Ge 的 JUN45 计算使用完整空间。在母核 $^{50}$Fe 和 $^{54}$Ni 中最多三个、在 $^{58}$Zn 中最多五个（KB3G）或四个（GXPF1A）粒子占据 $f_{7/2}$ 以上的轨道。对用 GXPF1A 计算的 $^{62}$Ge 和 $^{66}$Se，这一数目为七和十，即 $f_{7/2}$ 中最多一个空穴和没有空穴。子核允许多一个，因为算符本身就能激发一个粒子，相似态也在子核的空间中计算。用 JUN45 计算 $^{66}$Se 时最多两个粒子占据 $g_{9/2}$。强度函数至少经过 42 次 Lanczos 迭代。对裸算符，Ikeda 求和规则为 $S_{\beta^+}-S_{\beta^-}=3(Z-N)=6$~\cite{VanIsacker2023}。对 $^{42}$Ti，在此价空间中反向强度为零。
+}
+
+\DIFadd{图~\ref{fig:shell}(a) 和图~\ref{fig:S9} 中的理论不确定度由四部分平方相加得到。第一部分是两种相互作用在同一空间中差别的一半；对 $^{62}$Ge 和 $^{66}$Se 则取各自可用的最大空间。第二部分是最后一步放宽截断所引起的变化；$^{66}$Se 只计算了一个空间，因此缺少这一部分。第三部分是 $q$ 的不确定度，为强度的 4\%。第四部分是衰变能改变 $1\sigma$ 时计算值的变化，它小于 0.01，因为衰变能在有效强度中基本抵消。衰变能影响的是由质量和半衰期得到的数值，已包含在其误差棒中。这些不确定度是估计值，不是统计误差。
+}
+
+\DIFadd{表面 $\delta$ 相互作用在 $T=0$ 和 $T=1$ 中的强度分别为 $A_0$ 和 $A_1$。四组取值为 $(A_0,A_1)=(0.25,0.25)$、$(0.35,0.35)$、$(0.25,0.40)$ 和 $(0.40,0.25)$~MeV。$^{100}$Sn 处 $g_{9/2}$、$d_{5/2}$、$g_{7/2}$、$d_{3/2}$ 和 $s_{1/2}$ 的单粒子能为 $-6.5$、0、0.17、2.2 和 1.6~MeV。文中的比值为八个数值的平均，即每组相互作用的总强度和主要态 1.5~MeV 以内的强度；其不确定度取标准差与半范围中较大者。若自旋--轨道伙伴简并且 $A_0=A_1$，相互作用具有 SU(4) 对称性，$N=Z$ 核的强度必须为零；对两个质子和两个中子的计算给出零。
+}
+
+\section{\DIFadd{质量的来源}}\label{app:src}
+\DIFadd{AME2026 的采用质量综合了所有被接受的数据。表~\ref{tab:sources} 列出对决定本文结果的核影响最大的实验。$^{96}$Cd 采用 ISOLTRAP 的数值，RIKEN 的数值与之不同（第~\ref{sec:eval} 节）。银同位素 $^{95-97}$Ag 在 JYFLTRAP 测量~\cite{Ge2024}，$A=82$--94 附近的较轻核见文献~\cite{Weber2008,Vilen2019}。AME2026 中有些数值为未发表的私人通信，其中包括 $^{80}$Zr 的新质量以及 $^{102}$Sn 和 $^{77-79}$Y 的质量。
+}
+
+\begin{table}
+\caption{\DIFaddFL{AME2026 给出的对本文结果起决定作用的核的质量过剩（keV）以及贡献最大的实验。“私人通信”表示直接提供给评估者的数据。}}
+\label{tab:sources}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}\toprule
+\DIFaddFL{核素 }& \DIFaddFL{质量过剩 }& \DIFaddFL{方法 }& \DIFaddFL{文献}\\\midrule
+\DIFaddFL{$^{62}$Ge }& \DIFaddFL{$-42289\pm37$ }& \DIFaddFL{储存环 }& \DIFaddFL{\cite{Wang2023}}\\
+\DIFaddFL{$^{66}$Se }& \DIFaddFL{$-41982\pm61$ }& \DIFaddFL{储存环 }& \DIFaddFL{\cite{Wang2023}}\\
+\DIFaddFL{$^{70}$Kr }& \DIFaddFL{$-41321\pm140$ }& \DIFaddFL{储存环 }& \DIFaddFL{\cite{Wang2023}}\\
+\DIFaddFL{$^{74}$Sr }& \DIFaddFL{$-40970\pm31$ }& \DIFaddFL{MR-TOF }& \DIFaddFL{\cite{Hockenbery2025}}\\
+\DIFaddFL{$^{76}$Sr }& \DIFaddFL{$-54256\pm9$ }& \DIFaddFL{MR-TOF }& \DIFaddFL{\cite{Hockenbery2025}}\\
+\DIFaddFL{$^{80}$Zr }& \DIFaddFL{$-54355.9\pm1.5$ }& \DIFaddFL{离子阱 }& \DIFaddFL{私人通信}\\
+\DIFaddFL{$^{84}$Mo }& \DIFaddFL{$-54137\pm22$ }& \DIFaddFL{MR-TOF }& \DIFaddFL{\cite{Kimura2025}}\\
+\DIFaddFL{$^{88}$Ru }& \DIFaddFL{$-54250\pm19$ }& \DIFaddFL{MR-TOF }& \DIFaddFL{\cite{Kimura2025}}\\
+\DIFaddFL{$^{92}$Pd }& \DIFaddFL{$-54645\pm25$ }& \DIFaddFL{MR-TOF }& \DIFaddFL{\cite{Hou2026}}\\
+\DIFaddFL{$^{95}$Ag }& \DIFaddFL{$-59743.2\pm1.4$ }& \DIFaddFL{离子阱 }& \DIFaddFL{\cite{Ge2024}}\\
+\DIFaddFL{$^{96}$Cd }& \DIFaddFL{$-55681\pm30$ }& \DIFaddFL{MR-TOF }& \DIFaddFL{\cite{Lange2026}}\\
+\DIFaddFL{$^{100}$In }& \DIFaddFL{$-64178\pm2$ }& \DIFaddFL{MR-TOF }& \DIFaddFL{\cite{Mougeot2021,Nies2023}}\\
+\DIFaddFL{$^{100}$Sn }& \DIFaddFL{$-57148\pm240$ }& \DIFaddFL{$\beta$ 衰变 }& \DIFaddFL{\cite{Hinke2012}}\\
+\DIFaddFL{$^{101}$Sn }& \DIFaddFL{$-59889.9\pm0.9$ }& \DIFaddFL{离子阱 }& \DIFaddFL{\cite{Ireland2026}}\\
+\DIFaddFL{$^{104}$Te }& \DIFaddFL{$-49523\pm254$ }& \DIFaddFL{$\alpha$ 衰变 }& \DIFaddFL{\cite{Auranen2018}}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\DIFaddend \begin{thebibliography}{99}
+\bibitem{Wigner1937} E.~Wigner, \href{https://doi.org/10.1103/PhysRev.51.106}{Phys.\ Rev.~\textbf{51}, 106} (1937).
+\bibitem{VanIsacker1995} P.~Van Isacker, D.~D.~Warner, and D.~S.~Brenner, \href{https://doi.org/10.1103/PhysRevLett.74.4607}{Phys.\ Rev.\ Lett.~\textbf{74}, 4607} (1995).
+\bibitem{Satula1997} W.~Satu{\l}a \emph{et al.}, \href{https://doi.org/10.1016/S0370-2693(97)00711-9}{Phys.\ Lett.\ B~\textbf{407}, 103} (1997).
+\bibitem{Frauendorf2014} S.~Frauendorf and A.~O.~Macchiavelli, \href{https://doi.org/10.1016/j.ppnp.2014.07.001}{Prog.\ Part.\ Nucl.\ Phys.~\textbf{78}, 24} (2014).
+\bibitem{Chasman2007} R.~R.~Chasman, \href{https://doi.org/10.1103/PhysRevLett.99.082501}{Phys.\ Rev.\ Lett.~\textbf{99}, 082501} (2007).
+\bibitem{Kaneko2008} K.~Kaneko, J.-Y.~Zhang, and Y.~Sun, \href{https://arxiv.org/abs/0811.4093}{arXiv:0811.4093} (2008).
+\bibitem{Hamaker2021} A.~Hamaker \emph{et al.}, \href{https://doi.org/10.1038/s41567-021-01395-w}{Nat.\ Phys.~\textbf{17}, 1408} (2021).
+\bibitem{AME2026a} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebcec}{Chin.\ Phys.\ C~\textbf{50}, 120002} (2026).
+\bibitem{AME2026b} W.~J.~Huang \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebceb}{Chin.\ Phys.\ C~\textbf{50}, 120003} (2026).
+\bibitem{Hou2026} \DIFdel{S.~Kimura \emph{et al.}, \href{https://doi.org/10.1103/2dyn-q7wp}{Phys.\ Rev.\ Lett.~\textbf{135}, 152701} (2025).}\par\DIFadd{D.~S.~Hou \emph{et al.}, \href{https://doi.org/10.1103/7pdn-qq9q}{Phys.\ Rev.\ C} (accepted 19 November 2026), \href{https://arxiv.org/abs/2602.23776}{arXiv:2602.23776}.}
+\bibitem{Ge2026} Z.~Ge, \href{https://arxiv.org/abs/2612.31895}{arXiv:2612.31895} (2026).
+\bibitem{Auranen2018} K.~Auranen \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.121.182501}{Phys.\ Rev.\ Lett.~\textbf{121}, 182501} (2018).
+\bibitem{NUBASE2026} F.~G.~Kondev \emph{et al.}, \href{https://doi.org/10.1088/1674-1137/aebced}{Chin.\ Phys.\ C~\textbf{50}, 120001} (2026).
+\bibitem{WS4} N.~Wang, M.~Liu, X.~Wu, and J.~Meng, \href{https://doi.org/10.1016/j.physletb.2014.05.049}{Phys.\ Lett.\ B~\textbf{734}, 215} (2014).
+\DIFaddbegin \bibitem{RIPLws4} \DIFadd{IAEA Nuclear Data Section, }\href{https://github.com/IAEA-NDS/RIPL-4/blob/ef97ec77008f2728da708221abfacf4ad01ef08a/masses/mass-ws4.dat}{\DIFadd{RIPL-4, mass-ws4.dat}}\DIFadd{, revision \texttt{ef97ec77}, theoretical mass excesses.
+}\DIFaddend \bibitem{HFB27} S.~Goriely, N.~Chamel, and J.~M.~Pearson, \href{https://doi.org/10.1103/PhysRevC.88.061302}{Phys.\ Rev.\ C~\textbf{88}, 061302(R)} (2013).
+\DIFaddbegin \bibitem{RIPLhfb27} \DIFadd{IAEA Nuclear Data Section, }\href{https://github.com/IAEA-NDS/RIPL-4/blob/ef97ec77008f2728da708221abfacf4ad01ef08a/masses/mass-hfb27.dat}{\DIFadd{RIPL-4, mass-hfb27.dat}}\DIFadd{, revision \texttt{ef97ec77}, theoretical mass excesses.
+}\DIFaddend \bibitem{FRDM2012} P.~M{\"o}ller, A.~J.~Sierk, T.~Ichikawa, and H.~Sagawa, \href{https://doi.org/10.1016/j.adt.2015.10.002}{At.\ Data Nucl.\ Data Tables~\textbf{109--110}, 1} (2016).
+\bibitem{BSkG4} G.~Grams \emph{et al.}, \href{https://doi.org/10.1140/epja/s10050-025-01503-x}{Eur.\ Phys.\ J.\ A~\textbf{61}, 35} (2025).
+\DIFaddbegin \bibitem{D1M} \DIFadd{S.~Goriely, S.~Hilaire, M.~Girod, and S.~P}{\DIFadd{\'e}}\DIFadd{ru, }\href{https://doi.org/10.1103/PhysRevLett.102.242501}{\DIFadd{Phys.\ Rev.\ Lett.~\textbf{102}, 242501}} \DIFadd{(2009).
+}\bibitem{KTUY05} \DIFadd{H.~Koura, T.~Tachibana, M.~Uno, and M.~Yamada, }\href{https://doi.org/10.1143/PTP.113.305}{\DIFadd{Prog.\ Theor.\ Phys.~\textbf{113}, 305}} \DIFadd{(2005).
+}\bibitem{BSkG5} \DIFadd{G.~Grams \emph{et al.}, }\href{https://doi.org/10.1016/j.physletb.2026.140590}{\DIFadd{Phys.\ Lett.\ B~\textbf{879}, 140590}} \DIFadd{(2026).
+}\DIFaddend \bibitem{JYUchart} Z.~Ge, \href{https://users.jyu.fi/~zgexy/CoN_PT/}{Chart of Nuclides and Periodic Table}, University of Jyv\"askyl\"a (accessed \DIFdelbegin \DIFdel{24 }\DIFdelend \DIFaddbegin \DIFadd{25 }\DIFaddend December 2026).
+\bibitem{Qi2026} C.~Qi, R.~J.~Liotta, and R.~Wyss, \href{https://arxiv.org/abs/2602.11299}{arXiv:2602.11299} (2026).
+\bibitem{Zhang1989} J.-Y.~Zhang, R.~F.~Casten, and D.~S.~Brenner, \href{https://doi.org/10.1016/0370-2693(89)91273-2}{Phys.\ Lett.\ B~\textbf{227}, 1} (1989).
+\bibitem{Brenner1990} D.~S.~Brenner \emph{et al.}, \href{https://doi.org/10.1016/0370-2693(90)90945-3}{Phys.\ Lett.\ B~\textbf{243}, 1} (1990).
+\bibitem{Gap2023} V.~Manea, M.~Mougeot, and D.~Lunney, \href{https://doi.org/10.1140/epja/s10050-023-00929-5}{Eur.\ Phys.\ J.\ A~\textbf{59}, 22} (2023).
+\bibitem{Kanungo2009} R.~Kanungo \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.102.152501}{Phys.\ Rev.\ Lett.~\textbf{102}, 152501} (2009).
+\bibitem{Cederwall2011} B.~Cederwall \emph{et al.}, \href{https://doi.org/10.1038/nature09644}{Nature~\textbf{469}, 68} (2011).
+\bibitem{Wang2023} M.~Wang \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.130.192501}{Phys.\ Rev.\ Lett.~\textbf{130}, 192501} (2023).
+\DIFaddbegin \bibitem{Virtanen2026} \DIFadd{V.~Virtanen \emph{et al.}, }\href{https://arxiv.org/abs/2611.34355}{\DIFadd{arXiv:2611.34355}} \DIFadd{(2026).
+}\DIFaddend \bibitem{Macchiavelli2000} A.~O.~Macchiavelli \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.61.041303}{Phys.\ Rev.\ C~\textbf{61}, 041303(R)} (2000).
+\DIFaddbegin \bibitem{Sahoo2026} \DIFadd{S.~Sahoo and P.~C.~Srivastava, }\href{https://doi.org/10.1103/5ykl-ddjx}{\DIFadd{Phys.\ Rev.\ C~\textbf{114}, 014304}} \DIFadd{(2026).
+}\DIFaddend \bibitem{Bentley2013} I.~Bentley and S.~Frauendorf, \href{https://doi.org/10.1103/PhysRevC.88.014322}{Phys.\ Rev.\ C~\textbf{88}, 014322} (2013).
+\bibitem{SatulaWyss2001} W.~Satu{\l}a and R.~Wyss, \href{https://doi.org/10.1103/PhysRevLett.86.4488}{Phys.\ Rev.\ Lett.~\textbf{86}, 4488} (2001).
+\bibitem{Neergard2009} K.~Neerg{\aa}rd, \href{https://doi.org/10.1103/PhysRevC.80.044313}{Phys.\ Rev.\ C~\textbf{80}, 044313} (2009).
+\bibitem{Li2024} H.~F.~Li \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.110.L021301}{Phys.\ Rev.\ C~\textbf{110}, L021301} (2024).
+\DIFaddbegin \bibitem{Lange2026} \DIFadd{D.~Lange \emph{et al.}, }\href{https://arxiv.org/abs/2604.18287}{\DIFadd{arXiv:2604.18287}} \DIFadd{(2026).
+}\DIFaddend \bibitem{Hardy2020} J.~C.~Hardy and I.~S.~Towner, \href{https://doi.org/10.1103/PhysRevC.102.045501}{Phys.\ Rev.\ C~\textbf{102}, 045501} (2020).
+\bibitem{Park2019} J.~Park \emph{et al.}, \href{https://doi.org/10.1103/PhysRevC.99.034313}{Phys.\ Rev.\ C~\textbf{99}, 034313} (2019).
+\DIFaddbegin \bibitem{Faestermann2024} \DIFadd{T.~Faestermann, }\href{https://doi.org/10.1140/epja/s10050-024-01263-0}{\DIFadd{Eur.\ Phys.\ J.\ A~\textbf{60}, 41}} \DIFadd{(2024).
+}\bibitem{Fujita2014} \DIFadd{Y.~Fujita \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevLett.112.112502}{\DIFadd{Phys.\ Rev.\ Lett.~\textbf{112}, 112502}} \DIFadd{(2014).
+}\bibitem{Vitez2022} \DIFadd{A.~Vit}{\DIFadd{\'e}}\DIFadd{z-Sveiczer \emph{et al.}, }\href{https://doi.org/10.1016/j.physletb.2022.137123}{\DIFadd{Phys.\ Lett.\ B~\textbf{830}, 137123}} \DIFadd{(2022).
+}\bibitem{VanIsacker2023} \DIFadd{P.~Van~Isacker \emph{et al.}, }\href{https://doi.org/10.3390/sym15112001}{\DIFadd{Symmetry~\textbf{15}, 2001}} \DIFadd{(2023).
+}\bibitem{Orrigo2021} \DIFadd{S.~E.~A.~Orrigo \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevC.103.014324}{\DIFadd{Phys.\ Rev.\ C~\textbf{103}, 014324}} \DIFadd{(2021).
+}\DIFaddend \bibitem{Hinke2012} C.~B.~Hinke \emph{et al.}, \href{https://doi.org/10.1038/nature11116}{Nature~\textbf{486}, 341} (2012).
+\bibitem{Lubos2019} D.~Lubos \emph{et al.}, \href{https://doi.org/10.1103/PhysRevLett.122.222502}{Phys.\ Rev.\ Lett.~\textbf{122}, 222502} (2019).
+\bibitem{Mougeot2021} M.~Mougeot \emph{et al.}, \href{https://doi.org/10.1038/s41567-021-01326-9}{Nat.\ Phys.~\textbf{17}, 1099} (2021).
+\DIFdelbegin \bibitem{Ireland2024} \DIFdelend \DIFaddbegin \bibitem{Gysbers2019} \DIFadd{P.~Gysbers \emph{et al.}, }\href{https://doi.org/10.1038/s41567-019-0450-7}{\DIFadd{Nat.\ Phys.~\textbf{15}, 428}} \DIFadd{(2019).
+}\bibitem{Batist2010} \DIFadd{L.~Batist \emph{et al.}, }\href{https://doi.org/10.1140/epja/i2010-11025-x}{\DIFadd{Eur.\ Phys.\ J.\ A~\textbf{46}, 45}} \DIFadd{(2010).
+}\bibitem{Mollaebrahimi2023} \DIFadd{A.~Mollaebrahimi \emph{et al.}, }\href{https://doi.org/10.1016/j.physletb.2023.137833}{\DIFadd{Phys.\ Lett.\ B~\textbf{839}, 137833}} \DIFadd{(2023).
+}\bibitem{Savory2009} \DIFadd{J.~Savory \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevLett.102.132501}{\DIFadd{Phys.\ Rev.\ Lett.~\textbf{102}, 132501}} \DIFadd{(2009).
+}\bibitem{Park2018} \DIFadd{J.~Park \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevC.97.051301}{\DIFadd{Phys.\ Rev.\ C~\textbf{97}, 051301}} \DIFadd{(2018).
+}\bibitem{Hardy1977} \DIFadd{J.~C.~Hardy, L.~C.~Carraz, B.~Jonson, and P.~G.~Hansen, }\href{https://doi.org/10.1016/0370-2693(77)90223-4}{\DIFadd{Phys.\ Lett.\ B~\textbf{71}, 307}} \DIFadd{(1977).
+}\bibitem{Huang2023} \DIFadd{W.~J.~Huang \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevC.108.034301}{\DIFadd{Phys.\ Rev.\ C~\textbf{108}, 034301}} \DIFadd{(2023).
+}\bibitem{Piechaczek2003} \DIFadd{A.~Piechaczek \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevC.67.051305}{\DIFadd{Phys.\ Rev.\ C~\textbf{67}, 051305}} \DIFadd{(2003).
+}\bibitem{KSHELL} \DIFadd{N.~Shimizu, T.~Mizusaki, Y.~Utsuno, and Y.~Tsunoda, }\href{https://doi.org/10.1016/j.cpc.2019.06.011}{\DIFadd{Comput.\ Phys.\ Commun.~\textbf{244}, 372}} \DIFadd{(2019).
+}\bibitem{KB3G} \DIFadd{A.~Poves, J.~S}{\DIFadd{\'a}}\DIFadd{nchez-Solano, E.~Caurier, and F.~Nowacki, }\href{https://doi.org/10.1016/S0375-9474(01)00967-8}{\DIFadd{Nucl.\ Phys.\ A~\textbf{694}, 157}} \DIFadd{(2001).
+}\bibitem{GXPF1A} \DIFadd{M.~Honma, T.~Otsuka, B.~A.~Brown, and T.~Mizusaki, }\href{https://doi.org/10.1140/epjad/i2005-06-032-2}{\DIFadd{Eur.\ Phys.\ J.\ A~\textbf{25}, Suppl.~1, 499}} \DIFadd{(2005).
+}\bibitem{JUN45} \DIFadd{M.~Honma, T.~Otsuka, T.~Mizusaki, and M.~Hjorth-Jensen, }\href{https://doi.org/10.1103/PhysRevC.80.064323}{\DIFadd{Phys.\ Rev.\ C~\textbf{80}, 064323}} \DIFadd{(2009).
+}\bibitem{MartinezPinedo1996} \DIFadd{G.~Mart}{\DIFadd{\'i}}\DIFadd{nez-Pinedo, A.~Poves, E.~Caurier, and A.~P.~Zuker, }\href{https://doi.org/10.1103/PhysRevC.53.R2602}{\DIFadd{Phys.\ Rev.\ C~\textbf{53}, R2602(R)}} \DIFadd{(1996).
+}\bibitem{Kimura2025} \DIFadd{S.~Kimura \emph{et al.}, }\href{https://doi.org/10.1103/2dyn-q7wp}{\DIFadd{Phys.\ Rev.\ Lett.~\textbf{135}, 152701}} \DIFadd{(2025).
+}\bibitem{Ireland2026} \DIFaddend C.~M.~Ireland \emph{et al.}, \DIFdelbegin %DIFDELCMD < \href{https://arxiv.org/abs/2410.17995}{%%%
+\DIFdel{arXiv:2410.17995}\DIFdelend \DIFaddbegin \href{https://arxiv.org/abs/2510.11815}{\DIFadd{Phys.\ Rev.\ C~\textbf{113}, L021302}\DIFaddend } (\DIFaddbegin \DIFadd{2026).
+}\bibitem{Nies2025} \DIFadd{L.~Nies \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevC.111.014315}{\DIFadd{Phys.\ Rev.\ C~\textbf{111}, 014315}} \DIFadd{(2025).
+}\bibitem{Hardy2015} \DIFadd{J.~C.~Hardy and I.~S.~Towner, }\href{https://doi.org/10.1103/PhysRevC.91.025501}{\DIFadd{Phys.\ Rev.\ C~\textbf{91}, 025501}} \DIFadd{(2015).
+}\bibitem{Ge2024} \DIFadd{Z.~Ge \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevLett.133.132503}{\DIFadd{Phys.\ Rev.\ Lett.~\textbf{133}, 132503}} \DIFadd{(}\DIFaddend 2024).
+\DIFaddbegin \bibitem{Weber2008} \DIFadd{C.~Weber \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevC.78.054310}{\DIFadd{Phys.\ Rev.\ C~\textbf{78}, 054310}} \DIFadd{(2008).
+}\bibitem{Vilen2019} \DIFadd{M.~Vil}{\DIFadd{\'e}}\DIFadd{n \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevC.100.054333}{\DIFadd{Phys.\ Rev.\ C~\textbf{100}, 054333}} \DIFadd{(2019).
+}\bibitem{Hockenbery2025} \DIFadd{Z.~Hockenbery \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevC.111.014327}{\DIFadd{Phys.\ Rev.\ C~\textbf{111}, 014327}} \DIFadd{(2025).
+}\bibitem{Nies2023} \DIFadd{L.~Nies \emph{et al.}, }\href{https://doi.org/10.1103/PhysRevLett.131.022502}{\DIFadd{Phys.\ Rev.\ Lett.~\textbf{131}, 022502}} \DIFadd{(2023).
+}\DIFaddend \end{thebibliography}
+\DIFdelbegin %DIFDELCMD < \clearpage%%%
+\DIFdelend \onecolumngrid
+\setcounter{figure}{0}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\theHfigure}{S\arabic{figure}}
+\section*{补充图}
+\begin{figure*}[h!]\includegraphics[width=.9\textwidth]{Fig_S1}\caption{用两种滤波器观察同一批核。每面墙为一条 $N-Z$ 不变的偶--偶核链。(a) 双重差分 $\delta V_{pn}$ 在 $N=Z$（红色）处几乎是 $N-Z=2$ 处的两倍，这一台阶就是 Wigner 尖点。(b) 在 $\alpha$ 能隙中，$N=Z$ 核链与其他核链之间没有台阶，只有 $Z$ 或 $N=28$ 和 50 的闭壳突出。从 $^{80}$Zr 到 $^{100}$Sn，(a) 中 $N=Z$ 处每个核使用一个由镜像核得到的质量。}\label{fig:S1}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.92\textwidth]{Fig_S2}\caption{(a) 实测镜像核对的库仑斜率 $b(A)$ 减去平滑拟合。色带为数据的离散。竖直虚线标出 $A=40$ 和 56，最后一个质子在此进入新的壳层，斜率发生跳变。(b) $N<Z$ 核的 AME2026 质量过剩减去由镜像核得到的数值，\DIFdelbeginFL \DIFdelFL{误差棒合成了两者的不确定度。实测核在零附近分布。}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{误差棒合成了两者的不确定度。实测核（实心）在零附近分布。}\DIFaddendFL $A=78$ 至 92 \DIFdelbeginFL \DIFdelFL{的外推核大多低于零}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{的外推核（空心）大多低于零}\DIFaddendFL ，即 AME2026 给出的束缚强于同位旋对称性的预期。}\label{fig:S2}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.92\textwidth]{Fig_S3}\caption{(a) 决定 $N=Z$ 等待点质子俘获的分离能：多一个质子的核的 $S_p$（圆）和多两个质子的核的 $S_{2p}$（菱形）。空心符号含有由镜像核得到的质量。水平线以下，被俘获的质子不受束缚。(b) $N=Z$ 核的 $\alpha$ 分离能。较小的数值（如 $^{72}$Kr 和 $^{84}$Mo）有利于 $(p,\alpha)$ 和 $(\gamma,\alpha)$ 反应。未显示的不确定度小于符号。}\label{fig:S3}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.9\textwidth]{Fig_S4}\caption{\DIFdelbeginFL \DIFdelFL{四种质量模型的 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{六种质量模型的 }\DIFaddendFL $\alpha$ 能隙与 AME2026 之差（MeV），核链从 $N-Z=0$（红色）到 8（紫色）。灰线为零。超出 $\pm3$~MeV 的数值画在边界处。各分图的均方根值对应图中全部核。}\label{fig:S4}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.95\textwidth]{Fig_S5}\caption{(a) 奇--奇核基态相对于相邻偶--偶核的能量 $P$，见式~(\ref{eq:P})，从 $N-Z=0$（前）到 6（后）。从 $A=62$ 起，$N=Z$ 处的柱低于相邻核链，因为质子与中子形成 $T=1$ 对。(b) AME2026 \DIFdelbeginFL \DIFdelFL{和四种质量模型在 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{和六种质量模型在 }\DIFaddendFL $N=Z$ 处的 $\alpha$ 能隙。竖直虚线标出 $A=28$、40、56 和 100。}\label{fig:S5}\DIFaddbeginFL \end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.95\textwidth]{Fig_S6}\caption{\DIFaddFL{(a) $^{62}$Ge 和 $^{70}$Kr 相似跃迁的 Fermi 强度：已发表的数值（方块）~\cite{Orrigo2021,Vitez2022} 和用 AME2026 质量得到的数值（圆点）。虚线为预期值 2。空心符号含有外推质量。(b) 与质量和半衰期相容的偶--偶 $N=Z$ 核的最小 Gamow--Teller 强度；若全部强度都位于子核基态，它即为总强度。(c) 能隙 $\ME(Z,50)-2\,\ME(Z,52)+\ME(Z,54)$。虚线为对 $Z=42$--48 的拟合。Sn 处的两个符号只在 $^{100}$Sn 的质量上不同。}}\label{fig:S6}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.95\textwidth]{Fig_S7}\caption{\DIFaddFL{(a) 偶--偶核的双重差分 $\delta V_{pn}$ 乘以 $A$ 后随 $N-Z$ 的变化。每个点为 $Z=30$--46 各核的平均值。黑色实心圆仅使用实测输入。$N=Z$ 处的黑色空心菱形对应九个滤波器，其中四个使用镜像估计质量。数据及模型的负半轴均由正半轴镜像得到。黑色空心圆表示镜像值，彩色符号表示模型。(b) 六种质量模型，按与 $Z=28$--50、$0\leq N-Z\leq4$ 实测质量的均方根偏差排序。各列依次为：均方根偏差（MeV）、偶--偶核在 $N=Z$ 处的平均偏差（模型减实验，MeV）、$N=Z$ 处 $\delta_\alpha$ 的均方根偏差（MeV）、Wigner 系数 $A\,W$（MeV，$A=60$--96 的平均，数据为 46）、对称化超出量相对于经验值的比值（1 表示两者总和相等），以及 $^{100}$Sn 的质量过剩（MeV，本文为 $-56.6$）。颜色越深，偏离该列参照值越远。最后一列以本文的质量估计为参照。}}\label{fig:S7}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.95\textwidth]{Fig_S8}\caption{\DIFaddFL{计算得到的 $T_z=-1$ 核的 Gamow--Teller 强度函数，已乘以 $q^2=0.744^2$。蓝色：KB3G；橙色：JUN45。每条线为一个 Lanczos 态，只有最低的几个态已经收敛，较高的态代表强度分布。零处的虚线为相似态。灰色区高于到相似态的衰变能，$\beta$ 衰变不能到达。}}\label{fig:S8}\end{figure*}
+\begin{figure*}[h!]\includegraphics[width=.92\textwidth]{Fig_S9}\caption{\DIFaddFL{壳模型计算的不确定度。(a)--(d) 用 KB3G（方块）、GXPF1A（三角）和 JUN45（菱形）在不同截断下计算的有效 $B$(GT)，其误差棒包括阻滞因子和衰变能的 $1\sigma$ 不确定度。红色：平均值和总不确定度。黑线与灰色带：由质量和半衰期得到的数值及其 $1\sigma$ 不确定度，其中包括衰变能的贡献。(d) 中六个粒子对应封闭的 $f_{7/2}$ 壳，七个粒子对应最多一个空穴。(e) 对四组表面 $\delta$ 相互作用强度计算的 $^{100}$Sn 与 $^{98}$Cd 强度之比：总强度（菱形）和 1.5~MeV 以内的主要部分（圆）。红线与红色带：正文采用的平均值和不确定度。虚线：满壳。}}\label{fig:S9}\DIFaddendFL \end{figure*}
+\clearpage\onecolumngrid\normalfont\color{black}\centering
+{\large\bfseries 图件核对\hfill 1 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~1}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_1.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~1}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_1.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 2 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~2}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_2.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~2}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_2.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 3 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~3}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_3.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~3}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_3.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 4 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~4}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_4.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~4}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_4.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 5 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~5}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_5.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~5}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_5.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 6 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~6}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_6.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~6}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_6.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 7 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~7}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_7.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~7}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_7.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 8 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~8}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_8.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~9}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_9.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 9 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~S1}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_S1.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~S1}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_S1.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 10 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~S2}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_S2.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~S2}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_S2.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 11 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~S3}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_S3.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~S3}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_S3.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 12 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~S4}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_S4.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~S4}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_S4.pdf}\par\medskip
+\clearpage
+{\large\bfseries 图件核对\hfill 13 / 13}\par\vspace{4pt}\hrule\vspace{5pt}
+{\small 本次对照含此前作者修改。}\par\medskip
+\textcolor{red}{\bfseries 2026-12-24 \quad 图~S5}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures_24/Fig_S5.pdf}\par\medskip
+\textcolor{blue}{\bfseries 2026-12-26 \quad 图~S5}\par\smallskip
+\includegraphics[width=.94\linewidth,height=.39\textheight,keepaspectratio]{figures/Fig_S5.pdf}\par\medskip
+\end{document}

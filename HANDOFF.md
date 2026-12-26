@@ -8,6 +8,7 @@ State: 26 December 2026 (Helsinki). Everything is on `main` (author's rule of 25
 
 | Part | State | Open |
 |---|---|---|
+| [OES and N ≈ Z • TeX diffs v1.1](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/README.md) | For review. Original manuscripts retained. S9 proof separate. | [arXiv v1 → 26 Dec](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/OES/EN/OES_arxiv_EN.pdf) · [OES ZIP](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/OES_TeX_v1_1.zip) · [N ≈ Z ZIP](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/NZ_TeX_v1_1.zip) · [Decisions](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/Decisions_EN.md) |
 | [HFB provenance and manuscript review v1.0](review/20261226_0556_EET_v1_0_HFB_OES_NZ/README_EN.md) | Author review pending. Original drafts retained. Site unchanged. | [OES](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/OES/OES_review_EN.md) · [N ≈ Z](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/NZ/NZ_review_EN.md) · [patch](review/20261226_0556_EET_v1_0_HFB_OES_NZ/corrections/website.patch) · [readback](review/20261226_0556_EET_v1_0_HFB_OES_NZ/verification/README.md) |
 | Mass-filter paper (arXiv:2612.31895), revised | finished, waits for the author | [PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [中文](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [changes since arXiv](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [front page](Revision%202026-12-22/README.md) |
 | Book of mass filters and step-by-step guide | finished | [book](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) · [guide](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) |
@@ -72,6 +73,7 @@ Newest first. Times are Helsinki time.
 
 | Date | What was done | Commit |
 |---|---|---|
+| 2026-12-26 07:17 EET | TeX review v1.1. Seven marked manuscripts, twelve source pairs verified both ways. S9 repair separate from v1.0. | [OES and N ≈ Z • TeX diffs v1.1](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/README.md) |
 | 26 Dec, 05:56 EET | HFB and manuscript review v1.0 opened. Three reversible patches. Both original drafts retained. Review the N ≈ Z ratio 2.96–3.19, α-linked errors and OES Fig. S33 selection. | [record](review/20261226_0556_EET_v1_0_HFB_OES_NZ/RELEASE.md) |
 | 25 Dec | N = Z paper: the 16 suggested corrections checked, new symbols, six newest mass models and a comparison of 14, measured T = 2 states, three estimates for ¹⁰⁰Sn, sources of the masses, shell-model calculations with KSHELL and their manuals. Both papers: 3D figures drawn from the back to the front | main |
 | 25 Dec, later | Shell model with uncertainties: second interaction (GXPF1A) for every nucleus, larger spaces, ⁶²Ge with a hole in f7/2, Q_EC bands for ¹⁰⁰Sn; Figs. 12 and S9 redrawn; label "this work"; 166 checks, 0 problems | main |

@@ -1,0 +1,32 @@
+{
+  "OES_v1_EN.tex": {
+    "sha": "2051283b5a2a69373a3bea6678885b2edb2e0c01",
+    "path": "Revision 2026-12-22/manuscript/arXiv 2612.31895v1 EN.tex",
+    "ref": "d7da0a7b610e316b661a9ac06f13584e1cd0ac9d",
+    "sha256": "ff8ad5a402adcf56c148debef3b8ee5c0e10015e1c94a36c1edecd6b181587a9"
+  },
+  "OES_before_EN.tex": {
+    "sha": "2d4d328776d1fc2e7c23620e1792f7f023c78621",
+    "path": "Revision 2026-12-22/manuscript/EN/OES_EN.tex",
+    "ref": "d7da0a7b610e316b661a9ac06f13584e1cd0ac9d",
+    "sha256": "44ecee4ce3894e07f11a265ff5c4aaf23f6d50ecb91e8fb6093684e73e3fe18c"
+  },
+  "OES_before_ZH.tex": {
+    "sha": "ed81fef746a42771e0d9cf5a49c3e2df1f5ee89d",
+    "path": "Revision 2026-12-22/manuscript/ZH/OES_ZH.tex",
+    "ref": "d7da0a7b610e316b661a9ac06f13584e1cd0ac9d",
+    "sha256": "c9be6a12f46aeb13b584f86d314ecc369d6ddbe3e1ac26e86b58400fcc62c259"
+  },
+  "OES_EN_proposed.tex": {
+    "sha": "856f4c1f2905a13134b7e846e5957d76895c43b3",
+    "path": "review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/OES/illustrated/OES_EN_proposed.tex",
+    "ref": "b568879d0c32c50bedf63aaca45ecee1b07009e0",
+    "sha256": "ba0fb7b3d3e212f85e6c9c3c6b5925d70019e13ccb4ae37ab9430cc2dd1534d7"
+  },
+  "OES_ZH_proposed.tex": {
+    "sha": "c75d6b29b3dfd27405bf537708618e7063f40947",
+    "path": "review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/OES/illustrated/OES_ZH_proposed.tex",
+    "ref": "b568879d0c32c50bedf63aaca45ecee1b07009e0",
+    "sha256": "8cf085f7101725b98b32acbbbec8d21d88f9642ead269d590a606e94b466ad4e"
+  }
+}

@@ -1,0 +1,34 @@
+OES redlines v1.1 • 2026-12-26T07:14:39+02:00
+latexdiff 1.3.2 • TeX Live 2025/dev Debian • pdfTeX 1.40.26 • XeTeX 0.999996
+OES_arxiv_EN.tex 48/48 figures recorded • 0 missing characters, undefined references, multiply defined labels, oversized floats and overfull boxes.
+Underfull boxes 85 • bookmark token warnings 30
+OES_preedit_EN.tex 48/48 figures recorded • 0 missing characters, undefined references, multiply defined labels, oversized floats and overfull boxes.
+Underfull boxes 14 • bookmark token warnings 30
+OES_preedit_ZH.tex 48/48 figures recorded • 0 missing characters, undefined references, multiply defined labels, oversized floats and overfull boxes.
+Underfull boxes 8 • bookmark token warnings 30
+13 ['tab:matched', 'tab:closures', 'tab:parity', 'tab:sens'] {'tab:matched': 'V', 'tab:closures': 'VI', 'tab:parity': 'VIII', 'tab:sens': 'IX'}
+OES_preedit_EN.tex --accept matches normalized document body
+OES_preedit_EN.tex --decline matches normalized document body
+OES_preedit_ZH.tex --accept matches normalized document body
+OES_preedit_ZH.tex --decline matches normalized document body
+OES_arxiv_EN.tex source reproduced exactly
+OES_preedit_EN.tex source reproduced exactly
+OES_preedit_ZH.tex source reproduced exactly
+OES_arxiv_EN.pdf 88 pages. Dated review legend correct True
+48 direct forms. No empty pages, unresolved reference markers or omitted-figure placeholders.
+OES_preedit_EN.pdf 84 pages. Dated review legend correct True
+48 direct forms. No empty pages, unresolved reference markers or omitted-figure placeholders.
+OES_preedit_ZH.pdf 76 pages. Dated review legend correct True
+48 direct forms. No empty pages, unresolved reference markers or omitted-figure placeholders.
+OES_arxiv_EN.tex 2 0
+Output written on OES_arxiv_EN.pdf (88 pages, 15102042 bytes).
+OES_arxiv_EN bytes 9831726
+OES_arxiv_EN 7 compressed streams identical after decoding, 88 pages. All text, link counts and grayscale page rasters match.
+OES_preedit_EN.tex 2 0
+Output written on OES_preedit_EN.pdf (84 pages, 14923342 bytes).
+OES_preedit_EN bytes 9645026
+OES_preedit_EN 7 compressed streams identical after decoding, 84 pages. All text, link counts and grayscale page rasters match.
+OES_preedit_ZH.tex 2 0
+Output written on OES_preedit_ZH.pdf (76 pages).
+OES_preedit_ZH bytes 10087402
+OES_preedit_ZH 7 compressed streams identical after decoding, 76 pages. All text, link counts and grayscale page rasters match.

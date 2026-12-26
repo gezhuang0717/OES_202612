@@ -8,6 +8,7 @@
 
 | 部分 | 状态 | 打开 |
 |---|---|---|
+| [OES 与 N ≈ Z 论文对照 v1.1](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/README_ZH.md) | 审阅对照，正文原稿保留。S9 排版修复单列。 | [arXiv v1 → 26 Dec](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/OES/EN/OES_arxiv_EN.pdf) · [OES ZIP](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/OES_TeX_v1_1.zip) · [N ≈ Z ZIP](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/NZ_TeX_v1_1.zip) · [待定事项](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/Decisions_ZH.md) |
 | [HFB 来源及两篇论文审阅 v1.0](review/20261226_0556_EET_v1_0_HFB_OES_NZ/README_ZH.md) | 待作者审阅，原稿保留，网站未部署 | [OES](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/OES/OES_review_ZH.md) · [N ≈ Z](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/NZ/NZ_review_ZH.md) · [补丁](review/20261226_0556_EET_v1_0_HFB_OES_NZ/corrections/website.patch) · [读回核验](review/20261226_0556_EET_v1_0_HFB_OES_NZ/verification/README.md) |
 | 质量滤波器论文（arXiv:2612.31895）修订版 | 已完成，等待作者决定 | [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [英文 PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [相对 arXiv 版的修改](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [首页](Revision%202026-12-22/README%20ZH.md) |
 | 质量滤波器手册与逐步指南 | 已完成 | [手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) · [指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) |
@@ -72,6 +73,7 @@
 
 | 日期 | 完成的工作 | 提交 |
 |---|---|---|
+| 2026-12-26 07:17 EET | 论文对照 v1.1。7 份标记稿，12 对双向源文件核验。S9 修复未并入 v1.0。 | [OES 与 N ≈ Z 论文对照 v1.1](review/20261226_0717_EET_v1_1_OES_NZ_TeX_diffs/README_ZH.md) |
 | 12 月 26 日 05:56 EET | HFB 与论文审阅 v1.0 开始归档。三个补丁均可逆，保留两篇原稿。待复核 N ≈ Z 比值 2.96–3.19、α 衰变关联误差和 OES 图 S33 的实验筛选条件。 | [版本记录](review/20261226_0556_EET_v1_0_HFB_OES_NZ/RELEASE.md) |
 | 12 月 25 日 | N = Z 论文：核对所列的 16 条建议，更换符号，采用六个系列的最新质量模型并比较 14 种模型，使用实测 T = 2 态，对 ¹⁰⁰Sn 作三种估计，列出质量的来源，用 KSHELL 作壳模型计算并编写手册。两篇论文：三维图改为从后向前绘制 | main |
 | 12 月 25 日（稍后） | 带不确定度的壳模型：每个核都用第二种相互作用（GXPF1A）计算，空间更大，⁶²Ge 允许 f7/2 中有一个空穴，¹⁰⁰Sn 图中加入 Q_EC 误差带；重画图 12 和 S9；标注改为“this work”；166 项检查，0 个问题 | main |

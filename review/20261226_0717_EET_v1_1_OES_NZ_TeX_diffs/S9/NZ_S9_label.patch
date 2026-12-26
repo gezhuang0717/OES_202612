@@ -1,0 +1,10 @@
+--- a/N equals Z paper/shell model/code/3 analyze and draw.py
++++ b/N equals Z paper/shell model/code/3 analyze and draw.py
+@@ -108,3 +108,6 @@
+ for st,mk,co,l in (('total B(GT)','D',RED,'total strength'),('B(GT) within 1.5 MeV of the main peak','o',VIO,'main group')):
+     g=P[(P.t==2)&(P.strength==st)];b.plot([lab.index((q.A0,q.A1)) for q in g.itertuples()],g['ratio 100Sn / 98Cd'],mk,color=co,mfc='white',ms=4.8,label=l)
+-b.set_xticks(range(len(lab)),[f'{x:.2f}\n{y:.2f}' for x,y in lab],fontsize=6.3);b.set(ylim=(1.18,1.56),xlim=(-.5,3.5),xlabel='$A_0$ (upper), $A_1$ (lower) in MeV');b.legend(loc='upper left',labelspacing=.3);b.set_title('(e) '+sup('100Sn')+' / '+sup('98Cd'));fig(f,'S9')
++b.set_xticks(range(len(lab)),[f'{x:.2f}\n{y:.2f}' for x,y in lab],fontsize=6.3);b.set(ylim=(1.18,1.56),xlim=(-.5,3.5),xlabel='$A_0$ (upper), $A_1$ (lower) in MeV');b.legend(loc='upper left',labelspacing=.3);b.set_title('(e) '+sup('100Sn')+' / '+sup('98Cd'))
++# Keep the entire interaction-strength label inside panel (e)'s PDF bounds.
++b.xaxis.label.set_x(.34)
++fig(f,'S9')

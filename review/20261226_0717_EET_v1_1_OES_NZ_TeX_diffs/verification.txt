@@ -1,0 +1,15 @@
+Verified 12 pinned sources and 12 patch pairs in both directions. Matched 84 bilingual entries. Pre-edit and review display equations, table environments and image calls identical.
+arXiv 2612.31895v1 TeX and GitHub reference identical, 177059 bytes.
+Local Markdown paths and subfolder navigation checked.
+OES source ZIP, checksums and assets verified 73 members
+NZ source ZIP, checksums and assets verified 106 members
+OES/EN/OES_arxiv_EN.pdf 88 pages rendered, no blank pages or unresolved double question marks
+OES/EN/OES_preedit_EN.pdf 84 pages rendered, no blank pages or unresolved double question marks
+OES/ZH/OES_preedit_ZH.pdf 76 pages rendered, no blank pages or unresolved double question marks
+NZ/NZ_EN_vs_20261224.pdf 38 pages rendered, no blank pages or unresolved double question marks
+NZ/NZ_EN_vs_20261225.pdf 27 pages rendered, no blank pages or unresolved double question marks
+NZ/NZ_ZH_vs_20261224.pdf 36 pages rendered, no blank pages or unresolved double question marks
+NZ/NZ_ZH_vs_20261225.pdf 25 pages rendered, no blank pages or unresolved double question marks
+Total marked pages 374
+S9 separate repair and 14 original figure comparisons verified.
+Checks address document identity and rendering. Scientific caveats remain in Decisions_EN.md and Decisions_ZH.md.

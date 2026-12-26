@@ -1,0 +1,11 @@
+A=56  exact even-even two-neutron cusp 3.361430 MeV, local 4W 3.357143 MeV, diagonal 0
+A=80  exact even-even two-neutron cusp 2.351470 MeV, local 4W 2.350000 MeV, diagonal 0
+A=96  exact even-even two-neutron cusp 1.959184 MeV, local 4W 1.958333 MeV, diagonal 0
+A=100  exact even-even two-neutron cusp 1.880752 MeV, local 4W 1.880000 MeV, diagonal 0
+W filter on Z^2 N = -2. Mixed-term gap identity checked on 25 monomials.
+Ladder at A=80, x=1 and kappa=76 MeV. Full stencil 0.487503 MeV, leading approximation 0.475000 MeV.
+Pb central value divided by quoted uncertainty 5.446. This is a scale ratio for one chain, not a population test.
+206Pt  nearest spacing 46 keV, 2u=209.81 keV, pass=False
+78Zr  nearest spacing 375.5 keV, 2u=200.11 keV, pass=True
+Five-value bias, normal limits in keV [-424.6085494338405, 286.72250550415663]
+Training RMS from rounded residual standard error, keV 76.28897442650293
