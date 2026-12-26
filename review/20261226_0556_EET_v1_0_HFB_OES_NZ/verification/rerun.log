@@ -1,0 +1,414 @@
+Verified 306 manifest entries
+original applied and reversed, byte exact, 21 files
+papers applied and reversed, byte exact, 25 files
+test_corruption_rejected (test_provenance.AuditTests.test_corruption_rejected) ... ok
+test_historical_samples (test_provenance.AuditTests.test_historical_samples) ... ok
+test_legacy_identification (test_provenance.AuditTests.test_legacy_identification) ... ok
+test_numeric_controls (test_provenance.AuditTests.test_numeric_controls) ... ok
+test_sentinel_and_duplicate_rejected (test_provenance.AuditTests.test_sentinel_and_duplicate_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.703s
+
+OK
+{
+  "HFB27_controls": {
+    "RIPL4_vs_site_RIPL4": 10175,
+    "sentinel_beta2_null": 196,
+    "site27_exact_LISE": 8386,
+    "site27_minus_RIPL4": {
+      "n": 8386,
+      "exact": 831,
+      "le5": 8386,
+      "le15": 8386,
+      "mean_keV": 0.001789,
+      "rms_keV": 2.944454,
+      "max_abs_keV": 5
+    },
+    "O2scl27_minus_site27": {
+      "n": 8385,
+      "exact": 3212,
+      "le5": 3212,
+      "le15": 3732,
+      "mean_keV": -74.267144,
+      "rms_keV": 336.371409,
+      "max_abs_keV": 4960
+    },
+    "papers": {
+      "oes_models.csv": {
+        "Zmax": 110,
+        "RIPL4_exact": 8507,
+        "vs_site27": {
+          "n": 8386,
+          "exact": 831,
+          "le5": 8386,
+          "le15": 8386,
+          "mean_keV": -0.001789,
+          "rms_keV": 2.944454,
+          "max_abs_keV": 5
+        }
+      },
+      "nz_models.csv": {
+        "Zmax": 84,
+        "RIPL4_exact": 5545,
+        "vs_site27": {
+          "n": 5483,
+          "exact": 569,
+          "le5": 5483,
+          "le15": 5483,
+          "mean_keV": 0.029911,
+          "rms_keV": 2.9414,
+          "max_abs_keV": 5
+        }
+      }
+    },
+    "legacy17_minus_site24_Z8to109": {
+      "n": 8281,
+      "exact": 840,
+      "le5": 8281,
+      "le15": 8281,
+      "mean_keV": -0.016785,
+      "rms_keV": 2.897829,
+      "max_abs_keV": 5
+    },
+    "legacy17_minus_RIPL4_Z110to124": {
+      "n": 1704,
+      "exact": 1256,
+      "le5": 1704,
+      "le15": 1704,
+      "mean_keV": -0.014085,
+      "rms_keV": 1.555695,
+      "max_abs_keV": 5
+    },
+    "beta_accepted_pairs_Z8to109": 8281,
+    "beta_accepted_pairs_Z110to124": 1704
+  },
+  "checked_input_files": 19,
+  "LISE_HFB17_exact": 8388,
+  "HFB24_site_exact_in_each_external_text_table": 8392,
+  "tabulated_energy_checks": {
+    "HFB17": {
+      "Neutron separation energy": {
+        "n": 8284,
+        "max_abs_keV": 11.31714
+      },
+      "Proton separation energy": {
+        "n": 8140,
+        "max_abs_keV": 11.02941
+      },
+      "Beta-decay energy": {
+        "n": 8040,
+        "max_abs_keV": 10
+      }
+    },
+    "HFB24_O2scl": {
+      "Neutron separation energy": {
+        "n": 8285,
+        "max_abs_keV": 11.31714
+      },
+      "Proton separation energy": {
+        "n": 8141,
+        "max_abs_keV": 11.02941
+      },
+      "Beta-decay energy": {
+        "n": 8041,
+        "max_abs_keV": 10
+      }
+    }
+  },
+  "AME_minus_model": {
+    "2003": {
+      "legacy_site17": {
+        "n": 2149,
+        "exact": 0,
+        "le5": 11,
+        "le15": 50,
+        "mean_keV": -40.704712,
+        "rms_keV": 563.593362,
+        "max_abs_keV": 2798.449
+      },
+      "HFB17": {
+        "n": 2149,
+        "exact": 0,
+        "le5": 12,
+        "le15": 48,
+        "mean_keV": -19.021604,
+        "rms_keV": 581.205541,
+        "max_abs_keV": 2776.946
+      },
+      "HFB24_O2scl": {
+        "n": 2149,
+        "exact": 0,
+        "le5": 20,
+        "le15": 63,
+        "mean_keV": -27.141659,
+        "rms_keV": 566.414607,
+        "max_abs_keV": 2802.449
+      },
+      "HFB24_site": {
+        "n": 2149,
+        "exact": 0,
+        "le5": 11,
+        "le15": 54,
+        "mean_keV": -40.757295,
+        "rms_keV": 563.636398,
+        "max_abs_keV": 2802.449
+      }
+    },
+    "2012": {
+      "legacy_site17": {
+        "n": 2353,
+        "exact": 0,
+        "le5": 8,
+        "le15": 53,
+        "mean_keV": -24.986622,
+        "rms_keV": 545.903832,
+        "max_abs_keV": 2798.391
+      },
+      "HFB17": {
+        "n": 2353,
+        "exact": 0,
+        "le5": 13,
+        "le15": 48,
+        "mean_keV": 1.890981,
+        "rms_keV": 575.761988,
+        "max_abs_keV": 2767.614
+      },
+      "HFB24_O2scl": {
+        "n": 2353,
+        "exact": 0,
+        "le5": 15,
+        "le15": 57,
+        "mean_keV": -11.615181,
+        "rms_keV": 549.059513,
+        "max_abs_keV": 2802.391
+      },
+      "HFB24_site": {
+        "n": 2353,
+        "exact": 0,
+        "le5": 10,
+        "le15": 51,
+        "mean_keV": -24.751603,
+        "rms_keV": 546.12472,
+        "max_abs_keV": 2802.391
+      }
+    }
+  },
+  "model_comparisons": {
+    "legacy_site17 minus HFB17": {
+      "all": {
+        "n": 8387,
+        "exact": 8,
+        "le5": 67,
+        "le15": 196,
+        "mean_keV": 491.519614,
+        "rms_keV": 1093.520113,
+        "max_abs_keV": 11713
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 4,
+        "le5": 34,
+        "le15": 115,
+        "mean_keV": 21.683108,
+        "rms_keV": 352.80147,
+        "max_abs_keV": 4980
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 4,
+        "le5": 38,
+        "le15": 125,
+        "mean_keV": 26.877603,
+        "rms_keV": 352.285674,
+        "max_abs_keV": 4980
+      }
+    },
+    "legacy_site17 minus HFB24_site": {
+      "all": {
+        "n": 8392,
+        "exact": 840,
+        "le5": 8281,
+        "le15": 8281,
+        "mean_keV": 46.587822,
+        "rms_keV": 561.740658,
+        "max_abs_keV": 11353
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 217,
+        "le5": 2149,
+        "le15": 2149,
+        "mean_keV": -0.052583,
+        "rms_keV": 2.850143,
+        "max_abs_keV": 5
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 238,
+        "le5": 2351,
+        "le15": 2351,
+        "mean_keV": 0.235019,
+        "rms_keV": 10.94566,
+        "max_abs_keV": 488
+      }
+    },
+    "HFB17 minus HFB24_O2scl": {
+      "all": {
+        "n": 8387,
+        "exact": 68,
+        "le5": 68,
+        "le15": 200,
+        "mean_keV": -313.698581,
+        "rms_keV": 888.19969,
+        "max_abs_keV": 4980
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 37,
+        "le5": 37,
+        "le15": 117,
+        "mean_keV": -8.120056,
+        "rms_keV": 353.124918,
+        "max_abs_keV": 4980
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 38,
+        "le5": 38,
+        "le15": 123,
+        "mean_keV": -13.506162,
+        "rms_keV": 352.699142,
+        "max_abs_keV": 4980
+      }
+    },
+    "HFB24_O2scl minus HFB24_site": {
+      "all": {
+        "n": 8388,
+        "exact": 2158,
+        "le5": 2158,
+        "le15": 2860,
+        "mean_keV": -131.189795,
+        "rms_keV": 327.694691,
+        "max_abs_keV": 4090
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 1428,
+        "le5": 1428,
+        "le15": 1692,
+        "mean_keV": -13.615635,
+        "rms_keV": 53.96602,
+        "max_abs_keV": 1160
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 1556,
+        "le5": 1556,
+        "le15": 1847,
+        "mean_keV": -13.136422,
+        "rms_keV": 49.858704,
+        "max_abs_keV": 1160
+      }
+    },
+    "HFB17 minus HFB24_site": {
+      "all": {
+        "n": 8387,
+        "exact": 60,
+        "le5": 60,
+        "le15": 191,
+        "mean_keV": -444.904018,
+        "rms_keV": 959.71357,
+        "max_abs_keV": 4980
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 32,
+        "le5": 32,
+        "le15": 114,
+        "mean_keV": -21.735691,
+        "rms_keV": 352.818935,
+        "max_abs_keV": 4980
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 36,
+        "le5": 36,
+        "le15": 123,
+        "mean_keV": -26.642584,
+        "rms_keV": 352.434132,
+        "max_abs_keV": 4980
+      }
+    }
+  }
+}
+Wrote static/data/massmodels.json: frdm1995 8755, frdm2012 9318, hfb17 8388, hfbd1m 8322, hfb14 8388, hfb24 8392, bskg3 8485, hfb21 8387, hfb25 9484, hfb26 9511, hfb27 8386, ktuy05 9436, ws4 10237, ws4rbf 10237, ripl4_bskg3 8485, ripl4_d1m 8323, ripl4_frdm12 9318, ripl4_hfb27 10175, ripl4_ws4 10237; paths r 289, rp 111; 3821 kB
+....................                                                     [100%]
+20 passed in 0.58s
+✔ hfb17 identity, original payload hash, rejected substitutions, no model sigma (46.514705ms)
+✔ hfb24 identity, original payload hash, rejected substitutions, no model sigma (35.575413ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 202.197117
+sn old, new, both, shifted 82 67 63 23
+s2n old, new, both, shifted 90 78 77 37
+sp old, new, both, shifted 164 134 132 28
+s2p old, new, both, shifted 173 145 145 33
+All energies in keV. Common measured means anchor and every nonzero input available.
+29 observables 59043 matched rows 159776 paired kernel tests
+{
+  values: 239915,
+  missing: 79637,
+  largest_difference_keV: 2.3283064365386963e-10,
+  filters: 16
+}
+12 file blobs matched. Forward and reverse application, Python parsing, TeX delimiter and wording checks passed.
+S33 a 563 closest pair > 2u at 100 keV: 64 impossible at known floor: 298
+S33 b 348 closest pair > 2u at 100 keV: 9 impossible at known floor: 228
+30-comparison band, contiguous Z group size 1 groups 100 critical 3.1604400437980176 positive lower limits 30 lowest D5 FRDM-2012 0.008893414952887466
+30-comparison band, contiguous Z group size 2 groups 52 critical 3.1823182695826135 positive lower limits 27 lowest D5 FRDM-2012 -0.011643946535061261
+Z union and gaps 8 110 [105, 107, 109]
+OES HFB-27 = exact RIPL subset for Z<=110. ['mass', 'table', 8507, 8386, np.int64(831), np.float64(2.944453569152002), np.float64(5.0)]
+All assertions passed.
+delta_alpha 56 MeV 5.308088
+delta_alpha 80 MeV 0.318462
+delta_alpha 100 MeV 9.091517
+uncertainties, independent vs linked (MeV): alpha and R 0.5438351576424606 0.2556119682018039 0.5445390372122094 0.2571061310976461
+W(Z^2 N) = -2.0
+Coulomb-only W at A 56 keV 0.856
+Coulomb-only W at A 80 keV 0.514
+Coulomb-only W at A 96 keV 0.398
+ladder range and mean 2.964561832331425 3.1912160298080994 3.094571641321528 overwritten minimum 1.2968990324981395 law-derived E1 6
+number of mirror-derived central samples, Z=30:2:46 4
+calculated model AW and excess (MeV), reflected total and direct k=-2 coverage
+WS4 50.601 55.283 4.952 65.186 9 5.644
+FRDM-2012 32.722 37.46 4.804 47.068 9 5.3
+BSkG4 16.646 30.328 13.261 56.85 9 11.31
+HFB-27 10.537 22.626 13.004 48.635 9 13.242
+HFB-D1M 5.922 8.192 2.656 13.504 9 2.327
+KTUY05 53.37 52.581 1.305 55.192 9 1.58
+100Sn calibration sensitivity 5 closures: mean R, sd R, direct ME, three-estimate mean ME 0.1885 0.1721 -56.5221 -56.7053
+100Sn calibration sensitivity 6 closures: mean R, sd R, direct ME, three-estimate mean ME 0.6087 1.0409 -56.9424 -55.3837
+100Sn calibration sensitivity 7 closures: mean R, sd R, direct ME, three-estimate mean ME 0.8809 1.1922 -57.2145 -56.3667
+GT prediction, RMS, residual s, leverage at 100Sn -56.54750909614811 0.07628702178564283 0.08739776296886337 0.49352639664987075
+group test I cut n= 5 ME and RMSE -56.57949400664451 0.09595089740931932
+group test no Sn n= 6 ME and RMSE -56.61037891763797 0.12150590863371485
+group test no N=50 n= 4 ME and RMSE -56.538006973526514 0.07274860667568221
+fixed weights, correlation sensitivity, rho 0 ME, sigma, z -56.576680230892535 0.11288734953522843 2.153501044309351
+fixed weights, correlation sensitivity, rho 0.5 ME, sigma, z -56.576680230892535 0.1330047586903664 2.0815593457685515
+fixed weights, correlation sensitivity, rho 1 ME, sigma, z -56.576680230892535 0.1504559004608206 2.0163772293290956
+blind analog weight 0.5 errors and max in keV [14.77  90.146 58.812] 90.146
+blind analog weight 0.6 errors and max in keV [ 51.118 120.008  93.194] 120.008
+blind analog weight 0.7 errors and max in keV [ 87.466 149.87  127.575] 149.87
+nominal 95% independent-normal bias interval (keV) -424.6085494338405 286.72250550415663
+94Ag W fixed vs common slope sensitivity, neglecting covariance 0.090090867267129 0.10520441165806185
+PASS
+all numeric tokens EN count 1483 ZH count 1486 EN extra {} ZH extra {'100': 2, '22': 1}
+isotope labels (A,element) EN count 411 ZH count 414 EN extra {} ZH extra {('100', 'Sn'): 2, ('22', 'O'): 1}
+tokens with isotope labels removed EN count 1072 ZH count 1072 EN extra {} ZH extra {}
+Offline rerun completed. The browser, TeX and full manuscript builds are separate.

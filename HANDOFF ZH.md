@@ -8,7 +8,7 @@
 
 | 部分 | 状态 | 打开 |
 |---|---|---|
-| [HFB 来源及两篇论文审阅 v1.0](review/20261226_0556_EET_v1_0_HFB_OES_NZ/README_ZH.md) | 待作者审阅，原稿保留，网站未部署 | [OES](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/OES/OES_review_ZH.md) · [N ≈ Z](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/NZ/NZ_review_ZH.md) · [补丁](review/20261226_0556_EET_v1_0_HFB_OES_NZ/corrections/website.patch) |
+| [HFB 来源及两篇论文审阅 v1.0](review/20261226_0556_EET_v1_0_HFB_OES_NZ/README_ZH.md) | 待作者审阅，原稿保留，网站未部署 | [OES](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/OES/OES_review_ZH.md) · [N ≈ Z](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/NZ/NZ_review_ZH.md) · [补丁](review/20261226_0556_EET_v1_0_HFB_OES_NZ/corrections/website.patch) · [读回核验](review/20261226_0556_EET_v1_0_HFB_OES_NZ/verification/README.md) |
 | 质量滤波器论文（arXiv:2612.31895）修订版 | 已完成，等待作者决定 | [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [英文 PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [相对 arXiv 版的修改](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [首页](Revision%202026-12-22/README%20ZH.md) |
 | 质量滤波器手册与逐步指南 | 已完成 | [手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) · [指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) |
 | N = Z 论文 | 完整初稿：12 + 9 幅图，12 节，68 篇参考文献；[壳模型部分](N%20equals%20Z%20paper/shell%20model/README%20ZH.md) | [中文 PDF](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) · [英文 PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) · [图集](N%20equals%20Z%20paper/Figure%20atlas%20ZH.md) · [首页](N%20equals%20Z%20paper/README%20ZH.md) |
