@@ -1,0 +1,15 @@
+model,year,paper,used in the paper,table taken from
+WS4,2014,https://doi.org/10.1016/j.physletb.2014.05.049,yes,https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+WS4+RBF,2014,https://doi.org/10.1103/PhysRevC.84.051303,"no, older version; table in ""older versions of the mass models, not used.csv""",https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+FRDM-2012,2016,https://doi.org/10.1016/j.adt.2015.10.002,yes,https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+FRDM-1992,1995,https://doi.org/10.1006/adnd.1995.1002,"no, older version; table in ""older versions of the mass models, not used.csv""",https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+BSkG4,2025,https://doi.org/10.1140/epja/s10050-025-01503-x,yes,supplement of the paper (Revision 2026-12-22/inputs)
+BSkG3,2023,https://doi.org/10.1140/epja/s10050-023-01158-6,"no, older version; table in ""older versions of the mass models, not used.csv""",https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+HFB-27,2013,https://doi.org/10.1103/PhysRevC.88.061302,yes,https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+HFB-26,2013,https://doi.org/10.1103/PhysRevC.88.024308,"no, older version; table in ""older versions of the mass models, not used.csv""",https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+HFB-25,2013,https://doi.org/10.1103/PhysRevC.88.024308,"no, older version; table in ""older versions of the mass models, not used.csv""",https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+HFB-24,2013,https://doi.org/10.1103/PhysRevC.88.024308,"no, older version; table in ""older versions of the mass models, not used.csv""",https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+HFB-21,2010,https://doi.org/10.1103/PhysRevC.82.035804,"no, older version; table in ""older versions of the mass models, not used.csv""",https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+HFB-14,2007,https://doi.org/10.1103/PhysRevC.75.064312,"no, older version; table in ""older versions of the mass models, not used.csv""",https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+HFB-D1M,2009,https://doi.org/10.1103/PhysRevLett.102.242501,yes,https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels
+KTUY05,2005,https://doi.org/10.1143/PTP.113.305,yes,https://github.com/gezhuang0717/gezhuang0717.github.io/tree/main/static/data/massmodels

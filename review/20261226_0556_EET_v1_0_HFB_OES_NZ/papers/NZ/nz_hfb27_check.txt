@@ -1,0 +1,16 @@
+mass models.csv ddcd0521663a8b0e66a2b3d7c030e15174a580f0a5f4952d644a54e3430e1e94
+hfb27.txt 880ec4813caeb931f9a663fcfec58ae413f205739b2fb9263cacfeb0627a0953
+ripl4-hfb27.json f1240b676b71a19dec42730961a0c5fbe85021f0cd4afd6f62ad33838998149c
+paper records 5545
+ULB 8386 shared 5483 paper only 62 external only 2903 exact 569 max abs keV 5 RMS keV 2.9413998263025265
+example unequal rows (Z,N,paper,external) keV [(8, 8, -4397, -4400), (8, 9, -125, -120), (8, 10, 1071, 1070), (8, 11, 5182, 5180)]
+RIPL-4 10175 shared 5545 paper only 0 external only 4630 exact 5545 max abs keV 0 RMS keV 0.0
+example unequal rows (Z,N,paper,external) keV []
+paper AW, symmetrized excess, 100Sn mass excess in MeV 10.53725 48.63530555555556 -57.611
+ULB AW, symmetrized excess, 100Sn mass excess in MeV 10.537500000000001 48.596666666666664 -57.61
+RIPL-4 AW, symmetrized excess, 100Sn mass excess in MeV 10.53725 48.63530555555556 -57.611
+mass models.csv ddcd0521663a8b0e66a2b3d7c030e15174a580f0a5f4952d644a54e3430e1e94
+ripl4-ws4.json 8dfc2ce5b4eccc180dfcfb63171120a603fcd7cdae24b6eb67626f1d5c494caf
+Paper WS4 vs RIPL-4 5874 exact
+ws4.json 069f34a030ae1c2835f95a9456bea1b16f81bb341e434817709d2df0b8699bb7
+Generic WS4 overlap 5874 exact (absolute tolerance 1e-7 keV) 556 largest absolute delta in keV 0.5000000000291038

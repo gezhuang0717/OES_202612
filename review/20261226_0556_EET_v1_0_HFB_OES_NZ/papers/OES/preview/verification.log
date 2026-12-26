@@ -1,0 +1,8 @@
+12 file blobs matched. Forward and reverse application, Python parsing, TeX delimiter and wording checks passed.
+44 substitutions reproduced the complete 12-file patch.
+EN 22 replacements, 138 unique labels, 297 references, 48 graphics. Source identity, labels, environments, equations, tables, graphics, numeric tokens verified.
+Additional Chinese characters over the original manuscript: 档滞
+ZH 22 replacements, 138 unique labels, 297 references, 48 graphics. Source identity, labels, environments, equations, tables, graphics, numeric tokens verified.
+1454 decimal/uncertainty tokens in each language, equal as multisets.
+OES_EN_proposed.tex ba0fb7b3d3e212f85e6c9c3c6b5925d70019e13ccb4ae37ab9430cc2dd1534d7
+OES_ZH_proposed.tex 8cf085f7101725b98b32acbbbec8d21d88f9642ead269d590a606e94b466ad4e

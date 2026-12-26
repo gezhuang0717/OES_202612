@@ -1,0 +1,33 @@
+delta_alpha 56 MeV 5.308088
+delta_alpha 80 MeV 0.318462
+delta_alpha 100 MeV 9.091517
+uncertainties, independent vs linked (MeV): alpha and R 0.5438351576424606 0.2556119682018039 0.5445390372122094 0.2571061310976461
+W(Z^2 N) = -2.0
+Coulomb-only W at A 56 keV 0.856
+Coulomb-only W at A 80 keV 0.514
+Coulomb-only W at A 96 keV 0.398
+ladder range and mean 2.964561832331425 3.1912160298080994 3.094571641321528 overwritten minimum 1.2968990324981395 law-derived E1 6
+number of mirror-derived central samples, Z=30:2:46 4
+calculated model AW and excess (MeV), reflected total and direct k=-2 coverage
+WS4 50.601 55.283 4.952 65.186 9 5.644
+FRDM-2012 32.722 37.46 4.804 47.068 9 5.3
+BSkG4 16.646 30.328 13.261 56.85 9 11.31
+HFB-27 10.537 22.626 13.004 48.635 9 13.242
+HFB-D1M 5.922 8.192 2.656 13.504 9 2.327
+KTUY05 53.37 52.581 1.305 55.192 9 1.58
+100Sn calibration sensitivity 5 closures: mean R, sd R, direct ME, three-estimate mean ME 0.1885 0.1721 -56.5221 -56.7053
+100Sn calibration sensitivity 6 closures: mean R, sd R, direct ME, three-estimate mean ME 0.6087 1.0409 -56.9424 -55.3837
+100Sn calibration sensitivity 7 closures: mean R, sd R, direct ME, three-estimate mean ME 0.8809 1.1922 -57.2145 -56.3667
+GT prediction, RMS, residual s, leverage at 100Sn -56.54750909614811 0.07628702178564283 0.08739776296886337 0.49352639664987075
+group test I cut n= 5 ME and RMSE -56.57949400664451 0.09595089740931932
+group test no Sn n= 6 ME and RMSE -56.61037891763797 0.12150590863371485
+group test no N=50 n= 4 ME and RMSE -56.538006973526514 0.07274860667568221
+fixed weights, correlation sensitivity, rho 0 ME, sigma, z -56.576680230892535 0.11288734953522843 2.153501044309351
+fixed weights, correlation sensitivity, rho 0.5 ME, sigma, z -56.576680230892535 0.1330047586903664 2.0815593457685515
+fixed weights, correlation sensitivity, rho 1 ME, sigma, z -56.576680230892535 0.1504559004608206 2.0163772293290956
+blind analog weight 0.5 errors and max in keV [14.77  90.146 58.812] 90.146
+blind analog weight 0.6 errors and max in keV [ 51.118 120.008  93.194] 120.008
+blind analog weight 0.7 errors and max in keV [ 87.466 149.87  127.575] 149.87
+nominal 95% independent-normal bias interval (keV) -424.6085494338405 286.72250550415663
+94Ag W fixed vs common slope sensitivity, neglecting covariance 0.090090867267129 0.10520441165806185
+PASS

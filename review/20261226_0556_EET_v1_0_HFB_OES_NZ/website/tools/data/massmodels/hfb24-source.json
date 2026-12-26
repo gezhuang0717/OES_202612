@@ -1,0 +1,35 @@
+{
+  "name": "HFB-24 (BSk24)",
+  "url": "https://doi.org/10.1103/PhysRevC.88.024308",
+  "table_url": "https://www.astro.ulb.ac.be/bruslib/nucdata/hfb24-dat",
+  "ref": "S. Goriely, N. Chamel, J.M. Pearson, Phys. Rev. C 88, 024308 (2013)",
+  "doi": "10.1103/PhysRevC.88.024308",
+  "raw_sha256": "23ced4dcf37a9ba7a06130dce16f9148a17e4591118857c6779e3ff06a76f63e",
+  "normalized_sha256": "d6f15b329e345e113025fa02511a6b266a1ab830eff6d44440c3c161a33a630e",
+  "rows": 8392,
+  "first": [
+    8,
+    16,
+    -2.75,
+    0.0
+  ],
+  "last": [
+    110,
+    360,
+    563.45,
+    0.09
+  ],
+  "mass_precision_keV": 10,
+  "beta2_precision": 0.01,
+  "uncertainty": null,
+  "validation": {
+    "neutron_separation_checks": 8288,
+    "maximum_difference_MeV": 0.011318100000048625,
+    "tolerance_MeV": 0.016
+  },
+  "reuse": "attributed numerical facts from public author-hosted table; raw table and webpage not redistributed",
+  "note": "ULB 8392-row distribution. This differs numerically from the 8388-row O2scl HFB-24 snapshot. Do not merge. Mcal is atomic mass excess. Err is a residual.",
+  "mass_crosscheck": "https://raw.githubusercontent.com/jeromemargueron/nucleardatapy/997a5c74b8cef7229d5fe93e2e411aa00314b072/version-1.1/nucleardatapy/data/nuclei/masses/Theory/2013-HFB24.txt",
+  "mass_crosscheck_sha256": "8b610b2385e849c3ee57b4d691ad13afb8a3e92e454ba8b953d071fd393e99e7",
+  "exact_mass_matches": 8392
+}

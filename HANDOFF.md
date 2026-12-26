@@ -2,12 +2,13 @@
 
 **English** · [中文](HANDOFF%20ZH.md) · [Front page](README.md) · [Rules and commands for AI agents](AGENTS.md)
 
-State: 25 December 2026 (Helsinki). Everything is on `main` (author's rule of 25 December: always push to `main`, versions in subfolders, no side branches).
+State: 26 December 2026 (Helsinki). Everything is on `main` (author's rule of 25 December: always push to `main`, versions in subfolders, no side branches).
 
 ## State of each part
 
 | Part | State | Open |
 |---|---|---|
+| [HFB provenance and manuscript review v1.0](review/20261226_0556_EET_v1_0_HFB_OES_NZ/README_EN.md) | Author review pending. Original drafts retained. Site unchanged. | [OES](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/OES/OES_review_EN.md) · [N ≈ Z](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/NZ/NZ_review_EN.md) · [patch](review/20261226_0556_EET_v1_0_HFB_OES_NZ/corrections/website.patch) |
 | Mass-filter paper (arXiv:2612.31895), revised | finished, waits for the author | [PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [中文](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [changes since arXiv](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [front page](Revision%202026-12-22/README.md) |
 | Book of mass filters and step-by-step guide | finished | [book](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20EN.pdf) · [guide](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20EN.pdf) |
 | N = Z paper | complete draft: 12 + 9 figures, 12 sections, 68 references; [shell-model part](N%20equals%20Z%20paper/shell%20model/README.md) | [PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) · [中文](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) · [figures](N%20equals%20Z%20paper/Figure%20atlas%20EN.md) · [front page](N%20equals%20Z%20paper/README.md) |
@@ -40,7 +41,7 @@ State: 25 December 2026 (Helsinki). Everything is on `main` (author's rule of 25
 
 **B. Shell model, larger spaces.** The [first results](N%20equals%20Z%20paper/shell%20model/README.md) exist. Next: two holes in f7/2 for ⁶²Ge (GXPF1A, `62Ge t8 gx`) and one for ⁶⁶Se, then g9/2 in addition (cluster needed); a realistic interaction for ¹⁰⁰Sn from NuHamil and imsrg++. Still open: binding energies with and without T = 0 pairing, passed through the filters of the paper (does the T = 0 term vanish at ⁵⁸Cu and ⁷⁸Y?).
 
-**E. Website data.** The file for HFB-17 on the website holds the values of HFB-24 (99.8% of the measured nuclei agree within 15 keV). It is not used here. The table on the website should be replaced or removed.
+**E. Website data.** The [26 December v1.0 audit](review/20261226_0556_EET_v1_0_HFB_OES_NZ/source/Provenance_EN.md) confirms agreement with HFB-24 within 15 keV for 2,588 of 2,592 unflagged evaluated nuclei. At 5 keV tolerance the old file matches HFB-24 for 8,281 rows at Z = 8–109 and RIPL-4 HFB-27 for 1,704 at Z = 110–124. A global rename would misidentify the latter. The candidate restores 8,388 finite HFB-17 masses, leaving ²⁵⁵Db blank. Both papers’ active HFB-27 columns passed exact checks. Author review of the website patch and the two manuscript proposals remains open. Recalculate historical exports made with the mixed table. The site is unchanged.
 
 **C. Smaller points of the mass-filter paper**
 - One sentence in the main text that points to Figs. S33 and S34.
@@ -71,6 +72,7 @@ Newest first. Times are Helsinki time.
 
 | Date | What was done | Commit |
 |---|---|---|
+| 26 Dec, 05:56 EET | HFB and manuscript review v1.0 opened. Three reversible patches. Both original drafts retained. Review the N ≈ Z ratio 2.96–3.19, α-linked errors and OES Fig. S33 selection. | [record](review/20261226_0556_EET_v1_0_HFB_OES_NZ/RELEASE.md) |
 | 25 Dec | N = Z paper: the 16 suggested corrections checked, new symbols, six newest mass models and a comparison of 14, measured T = 2 states, three estimates for ¹⁰⁰Sn, sources of the masses, shell-model calculations with KSHELL and their manuals. Both papers: 3D figures drawn from the back to the front | main |
 | 25 Dec, later | Shell model with uncertainties: second interaction (GXPF1A) for every nucleus, larger spaces, ⁶²Ge with a hole in f7/2, Q_EC bands for ¹⁰⁰Sn; Figs. 12 and S9 redrawn; label "this work"; 166 checks, 0 problems | main |
 | 25 Dec, evening | Front pages: table of all versions, newest first, with PDFs, file lists and atlases (EN, ZH) | main |

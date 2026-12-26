@@ -2,12 +2,13 @@
 
 [English](HANDOFF.md) · **中文** · [首页](README%20ZH.md) · [给 AI 助手的规则与命令](AGENTS.md)
 
-状态：2026 年 12 月 25 日（赫尔辛基时间）。全部内容都在 `main` 上（作者 12 月 25 日的规定：始终推送到 `main`，不同版本放在子文件夹中，不使用其他分支）。
+状态：2026 年 12 月 26 日（赫尔辛基时间）。全部内容都在 `main` 上（作者 12 月 25 日的规定：始终推送到 `main`，不同版本放在子文件夹中，不使用其他分支）。
 
 ## 各部分的状态
 
 | 部分 | 状态 | 打开 |
 |---|---|---|
+| [HFB 来源及两篇论文审阅 v1.0](review/20261226_0556_EET_v1_0_HFB_OES_NZ/README_ZH.md) | 待作者审阅，原稿保留，网站未部署 | [OES](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/OES/OES_review_ZH.md) · [N ≈ Z](review/20261226_0556_EET_v1_0_HFB_OES_NZ/papers/NZ/NZ_review_ZH.md) · [补丁](review/20261226_0556_EET_v1_0_HFB_OES_NZ/corrections/website.patch) |
 | 质量滤波器论文（arXiv:2612.31895）修订版 | 已完成，等待作者决定 | [中文 PDF](Revision%202026-12-22/manuscript/ZH/OES_ZH.pdf) · [英文 PDF](Revision%202026-12-22/manuscript/EN/OES_EN.pdf) · [相对 arXiv 版的修改](Revision%202026-12-22/manuscript/Changes%20since%20arXiv%20version%20EN.pdf) · [首页](Revision%202026-12-22/README%20ZH.md) |
 | 质量滤波器手册与逐步指南 | 已完成 | [手册](Revision%202026-12-22/Book%20of%20mass%20filters/Book%20of%20mass%20filters%20ZH.pdf) · [指南](Revision%202026-12-22/Book%20of%20mass%20filters/Step%20by%20step%20ZH.pdf) |
 | N = Z 论文 | 完整初稿：12 + 9 幅图，12 节，68 篇参考文献；[壳模型部分](N%20equals%20Z%20paper/shell%20model/README%20ZH.md) | [中文 PDF](N%20equals%20Z%20paper/manuscript/ZH/NZ_ZH.pdf) · [英文 PDF](N%20equals%20Z%20paper/manuscript/EN/NZ_EN.pdf) · [图集](N%20equals%20Z%20paper/Figure%20atlas%20ZH.md) · [首页](N%20equals%20Z%20paper/README%20ZH.md) |
@@ -40,7 +41,7 @@
 
 **B. 壳模型，更大的空间。** 已有[第一批结果](N%20equals%20Z%20paper/shell%20model/README%20ZH.md)。下一步：对 ⁶²Ge 允许 f7/2 中有两个空穴（GXPF1A，`62Ge t8 gx`），对 ⁶⁶Se 允许一个，然后再加入 g9/2（需要计算集群）；对 ¹⁰⁰Sn，用 NuHamil 和 imsrg++ 得到现实相互作用。尚未做：分别在有和没有 T = 0 对关联时计算结合能，再代入论文的滤波器（T = 0 项是否在 ⁵⁸Cu 和 ⁷⁸Y 处消失？）。
 
-**E. 网站数据。** 网站上 HFB-17 的文件实际上是 HFB-24 的数值（99.8% 的已测核相差不到 15 keV），本文没有使用。网站上的该表应更换或删除。
+**E. 网站数据。** [12 月 26 日核查 v1.0](review/20261226_0556_EET_v1_0_HFB_OES_NZ/source/Provenance_ZH.md) 复现了 2,588/2,592 个已评价非外推核素在 15 keV 内与 HFB-24 吻合。旧表按 5 keV 容差逐项比较，Z = 8–109 的 8,281 项与 HFB-24 吻合，Z = 110–124 的 1,704 项与 RIPL-4 HFB-27 吻合。不可将整张旧表改名。已恢复 8,388 个有效 HFB-17 质量，²⁵⁵Db 保持空缺。两篇论文现用 HFB-27 均通过逐项核对。待作者决定是否采纳网站补丁及两篇论文的更正，重算使用旧表的历史导出。网站未改动。
 
 **C. 质量滤波器论文的小问题**
 - 在正文中加一句话引到图 S33 和 S34。
@@ -71,6 +72,7 @@
 
 | 日期 | 完成的工作 | 提交 |
 |---|---|---|
+| 12 月 26 日 05:56 EET | HFB 与论文审阅 v1.0 开始归档。三个补丁均可逆，保留两篇原稿。待复核 N ≈ Z 比值 2.96–3.19、α 衰变关联误差和 OES 图 S33 的实验筛选条件。 | [版本记录](review/20261226_0556_EET_v1_0_HFB_OES_NZ/RELEASE.md) |
 | 12 月 25 日 | N = Z 论文：核对所列的 16 条建议，更换符号，采用六个系列的最新质量模型并比较 14 种模型，使用实测 T = 2 态，对 ¹⁰⁰Sn 作三种估计，列出质量的来源，用 KSHELL 作壳模型计算并编写手册。两篇论文：三维图改为从后向前绘制 | main |
 | 12 月 25 日（稍后） | 带不确定度的壳模型：每个核都用第二种相互作用（GXPF1A）计算，空间更大，⁶²Ge 允许 f7/2 中有一个空穴，¹⁰⁰Sn 图中加入 Q_EC 误差带；重画图 12 和 S9；标注改为“this work”；166 项检查，0 个问题 | main |
 | 12 月 25 日（晚） | 首页：全部版本一览表，最新在前，附 PDF、文件清单和图集（中英文） | main |

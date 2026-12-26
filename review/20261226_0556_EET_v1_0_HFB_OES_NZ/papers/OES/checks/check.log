@@ -1,0 +1,7 @@
+S33 a 563 closest pair > 2u at 100 keV: 64 impossible at known floor: 298
+S33 b 348 closest pair > 2u at 100 keV: 9 impossible at known floor: 228
+30-comparison band, contiguous Z group size 1 groups 100 critical 3.1604400437980176 positive lower limits 30 lowest D5 FRDM-2012 0.008893414952887466
+30-comparison band, contiguous Z group size 2 groups 52 critical 3.1823182695826135 positive lower limits 27 lowest D5 FRDM-2012 -0.011643946535061261
+Z union and gaps 8 110 [105, 107, 109]
+OES HFB-27 = exact RIPL subset for Z<=110. ['mass', 'table', 8507, 8386, np.int64(831), np.float64(2.944453569152002), np.float64(5.0)]
+All assertions passed.

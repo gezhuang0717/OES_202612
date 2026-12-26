@@ -1,0 +1,28 @@
+hugo v0.166.0-78400b4de8adc99273d3e674ed6c4d14c3bdf669+extended linux/amd64 BuildDate=2026-09-09T14:45:02Z VendorInfo=gohugoio
+Start building sites … 
+hugo v0.166.0-78400b4de8adc99273d3e674ed6c4d14c3bdf669+extended linux/amd64 BuildDate=2026-09-09T14:45:02Z VendorInfo=gohugoio
+
+WARN  deprecated: .Language.LanguageCode was deprecated in Hugo v0.158.0 and will be removed in a future release. Use .Language.Locale instead.
+
+           │  EN  │ ZH - H… │  FI  │  DE  │  JA  │  FR  
+───────────┼──────┼─────────┼──────┼──────┼──────┼──────
+ Pages     │ 2233 │    2231 │ 2231 │ 2231 │ 2231 │ 2212 
+ Paginator │    0 │       0 │    0 │    0 │    0 │    0 
+ pages     │      │         │      │      │      │      
+ Non-page  │    0 │       0 │    0 │    0 │    0 │    0 
+ files     │      │         │      │      │      │      
+ Static    │  623 │     623 │  623 │  623 │  623 │  623 
+ files     │      │         │      │      │      │      
+ Processed │    5 │       0 │    0 │    0 │    0 │    0 
+ images    │      │         │      │      │      │      
+ Aliases   │    4 │       3 │    3 │    3 │    3 │    3 
+ Cleaned   │    0 │       0 │    0 │    0 │    0 │    0 
+
+Total in 48319 ms
+CoN_PT BUILT index.html 159498 bytes 2b793dd0496992c714dc3038cfa53304bdc79a062871c8824e4fd0a036278242
+CoN_PT BUILT zh.html 150948 bytes 8c23de3cc0fb4444c37ac0d4e550f158fffb9597d3d8d81ba0c78b1edb596b32
+CoN_PT BUILT fi.html 159550 bytes bba0c9e79f961e2dde35245a2f293aecf10e62e4c9ac34a70e2003fd61d7c126
+CoN_PT BUILT de.html 163062 bytes d6a5bf0b1458ec079b2669634c8c96f9587a46c8ae0c2b1f502f70e7e0356de5
+CoN_PT BUILT ja.html 169719 bytes fbb5e78b70e865b86b725529ba9eb24dbb51b7256c1dfbf324379a57bea722ef
+CoN_PT BUILT fr.html 180499 bytes 21828c9195b238a3eaeed4dec764319c43d11b028d2c7fa16cc108a4243b3e3d
+CoN_PT TOTAL 983276 bytes; 61 existing shared assets; no duplicated data

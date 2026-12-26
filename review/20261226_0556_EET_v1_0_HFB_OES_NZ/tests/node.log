@@ -1,0 +1,80 @@
+✔ additional filters use forward slope signs and the R executable half-normalized Gsym (12.822748ms)
+✔ every nonzero neighbour is required; missing unused sites do not create false gaps (98.58432ms)
+✔ new filters propagate exact independent mass weights, unknown sigma and # provenance (88.530263ms)
+✔ a single 116Sn +10 keV mass changes exactly the inverse nonzero stencil, including N±4 (345.348502ms)
+✔ fixed proton-neutron filters agree at their physical parity with automatic δVpn (1.533631ms)
+✔ AMDC lower triangle, neutron multiplicity, sign, aliases, coverage and file integrity (297.729128ms)
+✔ published catalogue uncertainties and corrected 160Os states survive matrix loading (606.434876ms)
+✔ full chain retains nuclei with unavailable derived quantities and model-only endpoints (6.190677ms)
+✔ manual domain validation never propagates NaNs or reversed axes (0.273094ms)
+✔ model-expanded axis and both screen dimensions select the actual drawn point (6.384254ms)
+✔ missing neighbours make gaps, with two-step connection only explicit (0.301516ms)
+✔ isotope ranges never become isotone or isobar ranges (0.325983ms)
+✔ plot navigation preserves the cursor anchor and translates both axes reversibly (0.854996ms)
+✔ full nuclear chart fits every actual model endpoint, including extended HFB and KTUY coverage (573.008179ms)
+✔ model export retains missing deformation and every model-only chart nucleus (29.294012ms)
+✔ finite mass-table cutoffs never become drip lines; missing neighbours leave gaps (75.754485ms)
+✔ Rescale to whole fits actual selected points and leaves chain selection intact (12.432991ms)
+✔ unlisted imported chart coordinate has no fabricated evaluation or model mass (8.852729ms)
+✔ legend filtering preserves all original points and supports independent source labels (1.673819ms)
+✔ typed session format retains encoded visibility keys (6.074445ms)
+✔ revised curve: AME2020 everywhere, the changed value where one exists, consecutive N only (5.326858ms)
+✔ changed mode keeps only the segments that touch a changed point (0.213196ms)
+✔ a changed point without an AME neighbour still connects to the neighbours that exist (0.162941ms)
+✔ marker offset moves New left, New + AME2020 right, own points further left, AME and models not at all (0.107719ms)
+✔ template, script and six-language labels carry the publication options (5.269793ms)
+✔ the visible-points table has a row-count box (initial 300) and a list-all option instead of a fixed limit (9.395072ms)
+✔ one mass input gives one point: a New point equal to its New + AME2020 point is merged, unequal ones stay (16.888007ms)
+✔ view summary counts every point as either in view or cut off (1.385402ms)
+✔ only values resting on an extrapolated evaluation entry are left out (0.150663ms)
+✔ controls are created in script with twelve words in each language (0.513371ms)
+✔ markers are painted after all lines and error bars; plain page scrolling does not zoom (0.396507ms)
+Verified example-state session round trips: 810
+✔ quoted CSV, independent states, missing and zero sigma, exact names and duplicate diagnostics (8.09053ms)
+✔ original NuDat single-column headers infer units without assigning mass semantics (5.775813ms)
+✔ all public example CSVs match catalogue and can be adapted state by state (17427.774594ms)
+✔ CSV and TXT session retain selected state and colour scale (3.616776ms)
+✔ all catalogue example files survive three CSV and TXT session round trips for each usable source state (74246.941481ms)
+✔ equivalent CSV, TSV, whitespace TXT and legacy JSON preserve state identities and zero versus missing sigma (1.595553ms)
+✔ JYFLTRAP 2021–2026: complete coverage and distinct measured states (3.91008ms)
+✔ hypothetical separation/excitation tables never become adopted masses, including direct mass CSV and TXT imports (281.9334ms)
+✔ chart bracketed units and flagged numerical tokens preserve values and uncertainty (1.963859ms)
+✔ positive pairing energy from a known alternating mass pattern, both parities and axes (5.848401ms)
+✔ five-point pairing rejects a smooth cubic trend and preserves missing data (0.576023ms)
+✔ theoretical selection does not relabel measured metadata (0.97249ms)
+✔ drip source is independent of coloring; residual and missing model explicit (0.283399ms)
+✔ evaluated foreground never substitutes a theoretical mass for an evaluated stencil (0.841917ms)
+✔ hfb17 identity, original payload hash, rejected substitutions, no model sigma (83.678108ms)
+✔ hfb24 identity, original payload hash, rejected substitutions, no model sigma (45.545082ms)
+2020 3086
+2026 3251
+✔ odd and even signs, no interpolation, shared mass cancellation (42.759807ms)
+✔ AME2020 mass curvature against three independently evaluated S2n values (3217.369785ms)
+✔ AME2026 mass curvature against three independently evaluated S2n values (2173.551228ms)
+✔ one static or live preset per engine mass quantity, plus NUBASE half-life (2.679708ms)
+✔ all derived source records and raw flags are identical in CSV/TXT and never adoptable as masses (608.504296ms)
+✔ offline curvature examples retain all parities, explicit diagonal uncertainties and cannot adopt derived data as masses (103.577284ms)
+✔ LD5 and LD9 independently refit the 2592 measured AME2026 masses (92.696753ms)
+✔ Manuscript recipes use real quantity identities and valid OES anchor stencils (14.170844ms)
+✔ Studio manuscript presets explicitly enable their declared N/Z and chain windows (8.748945ms)
+✔ OES V4.3 anchors, parity, uncertainty and continuity (131.843211ms)
+OES GRID {"count":30146,"full":3119,"partial":25436,"uncovered":1591,"invalid":0,"changed":28255,"worst":1.1368683772161603e-13}
+OES AMDC covariance checks 16
+K identity n 2083
+K identity p 1808
+✔ OES covariance against explicit double sum on every supported Sn filter (4182.52323ms)
+✔ Bilingual OES definitions and shell-gap half-difference on both axes (263.877244ms)
+✔ One entry per OES quantity, localized names and independent input counts (46.003732ms)
+✔ published examples preserve state, numeric uncertainty, source and CSV roundtrips (13.931218ms)
+✔ Ag published values and identities match existing chart example (0.397008ms)
+✔ all published examples normalize against AME2026/NUBASE2026 and preserve separate isomer identities (129.440523ms)
+✔ all 19 measurements and four source-reported excitation energies match the checked primary tables (3.130025ms)
+✔ historical Cu assignment cannot silently enter AME2020 via a published CSV (143.93017ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 65
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94160.867754

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>HFB · Mass table comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#192f34;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:970px;margin:auto;padding:20px 30px 38px}button,select{font:inherit;color:inherit;background:white;border:1px solid #b6c4be;border-radius:6px;min-height:44px;padding:8px 13px;cursor:pointer}select{width:100%;margin-top:5px;font-weight:600}button:hover,select:hover{border-color:#006d64}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e8ab57;outline-offset:3px}header,.flex,.hero,.note{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:14px;border-bottom:1px solid #aeb9af;color:#086158;font-weight:700;font-size:13px;letter-spacing:1.6px}.lang{padding:7px 15px;white-space:nowrap;letter-spacing:0}h1,h2,p{margin:0}h1{font:500 clamp(31px,4.6vw,47px)/1.13 Georgia,serif;margin:23px 0 10px;letter-spacing:-.7px}h2{font-size:18px;font-weight:650}p,small,summary,label,.source{color:#465f61}label,summary{font-size:14px;font-weight:600}strong{font-weight:650}.controls{display:grid;grid-template-columns:1fr 1.65fr;gap:14px;margin:20px 0 12px}.presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:21px}.presets button{background:transparent;font-size:14px;min-height:40px;padding:6px 12px}.presets [aria-pressed=true]{background:#e2eee8;color:#00584f;border-color:#358579}.sheet{background:white;border:1px solid #d5dad3;border-radius:9px;overflow:hidden}.hero{background:#123d3d;color:#fff;padding:19px 24px}.hero h2{font:500 27px/1.3 Georgia,serif}.hero small{color:#c6e8df}.hero b{font-size:31px;display:block;color:#a6eee0;line-height:1.25}.right{text-align:right}.body{padding:15px 24px 20px}.row{display:grid;grid-template-columns:1.15fr 1fr 1.3fr 1fr;gap:10px;align-items:center;border-bottom:1px solid #e3e7e1;min-height:44px}.row :nth-child(2),.row :last-child{text-align:right}.head{font-size:13px;color:#496364;line-height:1.2}.row .rail{text-align:center}.rail{background:linear-gradient(to right,#f0f3f0 49.6%,#828e86 49.6%,#828e86 50.4%,#f0f3f0 50.4%);height:16px;position:relative}.rail i{position:absolute;height:8px;top:4px;left:var(--left);width:var(--width);background:#5b7582}.new{font-weight:700;color:#00665d}.new i{background:#007a6b}.old{color:#894315}.old i{background:#b86323}.axis,.source{font-size:13px;margin-top:8px}.note{margin-top:19px;align-items:flex-start;gap:25px}.note>div{flex:1}.note p{font-size:14px;margin-top:5px}.summary{margin-top:22px;border-top:1px solid #aeb9af;padding-top:16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0 10px;gap:10px}.metrics b{display:block;font:500 25px/1.25 Georgia,serif}.metrics small{display:block;font-size:13px}.source{overflow-wrap:anywhere}summary{cursor:pointer}details{margin-top:18px}code{font-size:12px;overflow-wrap:anywhere}#notice{color:#864020;margin-top:10px;font-size:14px}#notice:empty{display:none}.muted{color:#627577}.off{display:none}
+@media(max-width:650px){main{padding:13px 15px 30px}.controls{grid-template-columns:1fr;gap:9px;margin-top:13px}.hero{padding:14px;gap:5px;flex-wrap:wrap}.hero h2{font-size:21px}.hero b{font-size:24px}.hero small{font-size:12px}.body{padding:8px 12px 16px}.row{font-size:14px;grid-template-columns:1fr 1.06fr 1fr;gap:5px}.head{font-size:12px}.row .rail,.row .plot-title,.axis{display:none}.metrics{grid-template-columns:1fr 1fr}.note{display:block;margin-top:13px}.note>div+div{margin-top:13px}.presets{margin-bottom:13px;display:grid;grid-template-columns:1fr 1fr}.presets button{padding:5px;font-size:13px;min-height:42px}h1{margin-top:18px}h2{font-size:16px}.intro{font-size:14px}header{font-size:11px;letter-spacing:1px}.lang{font-size:14px}.row span{overflow-wrap:anywhere}}
+@media print{body{background:white}.lang,.presets,.controls{display:none}.hero{background:white;color:#192f34;border-bottom:1px solid #ccc}.hero b,.hero small{color:#00665d}main{padding:0}.sheet,.summary{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><span id="brand"></span><button class="lang" id="lang">中文</button></header>
+<h1 id="title"></h1><p id="intro" class="intro"></p>
+<div class="controls"><label><span id="nLabel"></span><select id="nuclide"></select></label><label><span id="qLabel"></span><select id="quantity"></select></label></div>
+<div class="presets" id="presets"></div>
+<section class="sheet"><div class="hero" aria-live="polite"><div><h2 id="case"></h2><small id="id"></small></div><div class="right"><b id="shift"></b><small id="delta"></small></div></div>
+<div class="body"><div id="rows" role="table"></div><p class="axis" id="axis"></p><p id="notice"></p>
+<div class="note"><div><h2 id="uTitle"></h2><p id="unc"></p></div><div><h2 id="cTitle"></h2><p id="cov"></p></div></div></div></section>
+<section class="summary"><h2 id="sumTitle"></h2><div class="metrics" id="metrics"></div><p id="domain" class="source"></p></section>
+<details><summary id="dataTitle"></summary><div id="source" class="source"></div></details>
+<noscript>Enable JavaScript for this offline comparison. 请启用 JavaScript。</noscript>
+</main><script>
+"use strict";
+const data=@@DATA@@;
+const el=id=>document.getElementById(id);
+let zh=false, A=132, q='oes_ro_n';
+const T=(en,cn)=>zh?cn:en;
+const put=(id,en,cn)=>el(id).textContent=T(en,cn);
+const symbols={8:'O',10:'Ne',20:'Ca',28:'Ni',40:'Zr',47:'Ag',50:'Sn',51:'Sb',62:'Sm',82:'Pb',105:'Db',110:'Ds'};
+const isotopes=Array.from(new Map(data.rows.map(r=>[r.A,r])).values());
+const iso=r=>String(r.A).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d])+symbols[r.Z];
+const sources={me:['Mass excess','质量过剩'],sn:['Sₙ','Sₙ'],s2n:['S₂ₙ','S₂ₙ'],sp:['Sₚ','Sₚ'],s2p:['S₂ₚ','S₂ₚ'],d2n:['δ₂ₙ','δ₂ₙ'],d2p:['δ₂ₚ','δ₂ₚ'],d3n:['Δₙ⁽³⁾','Δₙ⁽³⁾'],d3p:['Δₚ⁽³⁾','Δₚ⁽³⁾'],d5n:['Δₙ⁽⁵⁾','Δₙ⁽⁵⁾'],d5p:['Δₚ⁽⁵⁾','Δₚ⁽⁵⁾'],vpn:['δVₚₙ','δVₚₙ'],alpha_gap:['α gap','α 能隙']};
+function label(key){
+ if(sources[key])return T(...sources[key]);
+ let [,k,t]=key.split('_'),sub=t==='n'?'ₙ':'ₚ';
+ return (k==='ro'?'R':k==='cd'?'CΔ':k.toUpperCase())+sub+(k==='ro'?'ᴼᴱˢ':'');
+}
+const num=(n,signed=false,digits=4)=>n===null?'—':(signed&&n>0?'+':'')+n.toLocaleString('en-US',{maximumFractionDigits:digits,useGrouping:true}).replace('-','−');
+function optionList(id,arr,v){el(id).replaceChildren(...arr.map(([k,t])=>new Option(t,k)));el(id).value=v}
+function controls(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ put('brand','NUCLEAR MASSES   /   AUTHOR CHECK','核质量   /   作者核查');
+ put('lang','中文','English');
+ put('title','What changes with HFB-17?','恢复 HFB-17 后，数值如何变化？');
+ document.title=el('title').textContent;
+ put('intro','Compare the original website predictions with the corrected table. AME2026 is the reference. All energies are in keV.','比较网站旧表与修正表的理论预言。以 AME2026 为参考，能量单位均为 keV。');
+ put('nLabel','Nuclide','核素');put('qLabel','Observable','物理量');
+ const first=(arr,v)=>[v,...arr.filter(x=>x!==v)];
+ optionList('nuclide',first(isotopes.map(r=>r.A),132).map(k=>{const r=isotopes.find(r=>r.A===k);return [k,iso(r)+'   ·   Z = '+r.Z+'   N = '+r.N]}),A);
+ optionList('quantity',first(data.impact.map(s=>s.quantity),'oes_ro_n').map(k=>[k,label(k)+'   ·   '+k]),q);
+ el('presets').replaceChildren(...[[132,'oes_ro_n'],[100,'me'],[255,'me'],[271,'me']].map(([a,k])=>{
+  let b=document.createElement('button');b.textContent=iso(isotopes.find(r=>r.A===a))+'  '+label(k);b.dataset.key=a+k;
+  b.onclick=()=>{A=a;q=k;el('nuclide').value=A;el('quantity').value=q;render()};return b;
+ }));
+ put('delta','HFB-17 − legacy','HFB-17 − 旧表');
+ put('uTitle','AME2026 uncertainty','AME2026 不确定度');put('cTitle','Covariance coverage','协方差覆盖范围');
+ put('dataTitle','Offline data and precision','离线数据与精度');
+ el('source').innerHTML=T('Values are read from two embedded snapshots. Unavailable inputs stay blank. Display rounding does not change the stored numbers. SHA-256 checksums follow.','数据取自两份内嵌快照。缺失值保持为空。显示取整不改变原始数据。以下为 SHA-256 校验值。')+Object.entries(data.hashes).map(([k,v])=>'<p><strong>'+k+'</strong> <code>'+v+'</code></p>').join('');
+ render();
+}
+function render(){
+ let r=data.rows.find(r=>r.A===A&&r.quantity===q),s=data.impact.find(s=>s.quantity===q);
+ document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===A+q)));
+ el('case').textContent=iso(r)+'   ·   '+label(q);
+ el('id').textContent='Z = '+r.Z+'    N = '+r.N+'    /    '+q;
+ el('shift').textContent=r.HFB17_minus_old===null?T('Unavailable','缺失'):num(r.HFB17_minus_old,true)+' keV';
+ const items=[['HFB-17',r.HFB17,'new'],[T('Legacy','旧表'),r.old,'old'],['HFB-24',r.HFB24,''],['HFB-27¹',r.HFB27_RIPL4,''],['AME2026',r.AME26,'']];
+ const has=r.AME26!==null;
+ const res=items.map(([name,v])=>!has||v===null?null:v-r.AME26);
+ const max=Math.max(1,...res.map(x=>Math.abs(x||0)));
+ const head=[T('Source','来源'),T('Value','数值'),T('Residual','残差'),T('vs AME','相对 AME')];
+ el('rows').innerHTML='<div class="row head" role="row">'+head.map((x,i)=>'<span role="columnheader" class="'+(i===2?'plot-title':'')+'">'+x+'</span>').join('')+'</div>'+items.map(([name,v,cl],i)=>{
+  let w=res[i]===null?0:48*res[i]/max;
+  return '<div class="row '+cl+'" role="row"><span role="cell">'+name+'</span><span role="cell">'+num(v)+'</span><span role="cell" aria-hidden="true" class="rail" style="visibility:'+(res[i]===null?'hidden':'visible')+'"><i style="--left:'+(50+Math.min(0,w))+'%;--width:'+Math.abs(w)+'%"></i></span><span role="cell">'+num(res[i],true)+'</span></div>';
+ }).join('');
+ el('axis').textContent=has?T('Bars show prediction minus AME2026, centered at zero with a shared scale for this selection.','条形图表示理论值减 AME2026。中线为零，同一选择内使用相同刻度。'):'';
+ let warnings=[];
+ if(!has)warnings.push(T('The AME2026 reference is unavailable for this selection. Residuals cannot be calculated.','所选数据缺少 AME2026 参考值，无法计算残差。'));
+ if(r.HFB17===null||r.old===null)warnings.push(T('The correction cannot be calculated because a required prediction is missing.','所需的理论预言不全，无法计算修正量。'));
+ if(items.some(x=>x[1]===null))warnings.push(T('A dash means unavailable. Missing values are never set to zero.','破折号表示数据缺失，缺失值不以零代替。'));
+ el('notice').textContent=warnings.join(' ');
+ el('unc').textContent=has?T('Diagonal only','仅对角项')+'   '+num(r.diag_u,false,6)+' keV · '+T('AMDC partial','AMDC 部分协方差')+'   '+num(r.AMDC_partial_u,false,6)+' keV. '+T('These apply to the reference only.','仅适用于参考值。'):T('No reference uncertainty is available.','无参考值不确定度。');
+ el('cov').textContent=(r.covered===null?T('Coverage unavailable.','覆盖率未知。'):T(r.covered+' of '+r.inputs+' input masses covered.','共 '+r.inputs+' 个输入质量，覆盖 '+r.covered+' 个。'))+' '+T('The partial calculation uses available covariances and independent variances for uncovered masses.','部分协方差计算保留已知协方差，未覆盖的质量按独立方差处理。');
+ el('sumTitle').textContent=label(q)+T(' across the common AME2026 sample',' 的 AME2026 共同样本');
+ const metrics=[[s.common_measured,T('Common values','共同数据点')],[s.rms_shift_keV,T('RMS shift (keV)','修正量均方根 (keV)')],[s.old_rmse_keV,T('Legacy RMSE (keV)','旧表均方根误差 (keV)')],[s.HFB17_rmse_keV,T('HFB-17 RMSE (keV)','HFB-17 均方根误差 (keV)')]];
+ el('metrics').innerHTML=metrics.map(([v,t])=>'<div><b>'+num(v,false,2)+'</b><small>'+t+'</small></div>').join('');
+ put('domain','Each sample requires AME2026, legacy, HFB-17 and HFB-24 values for the same observable. RMSE compares predictions to AME2026. ¹ HFB-27 uses RIPL-4.','共同样本要求同一物理量的 AME2026、旧表、HFB-17 和 HFB-24 数值均可用。均方根误差以 AME2026 为参考。¹ HFB-27 取自 RIPL-4。');
+}
+el('lang').onclick=()=>{zh=!zh;controls()};
+el('nuclide').onchange=e=>{A=+e.target.value;render()};
+el('quantity').onchange=e=>{q=e.target.value;render()};
+controls();
+</script></body></html>

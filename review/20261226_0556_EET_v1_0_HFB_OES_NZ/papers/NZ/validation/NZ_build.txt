@@ -1,0 +1,8 @@
+Preview from corrected bilingual sources / 修订后双语预览
+TeX Live, REVTeX 4.2 (CTAN), xeCJK (Debian 2024.20250309-1), local extraction.
+Run in the corresponding manuscript/EN and manuscript/ZH folders after generating sources, figures and fonts. Repeat each command three times.
+在生成源文件、图和字体后，在相应的 manuscript/EN 与 manuscript/ZH 目录中分别运行以下命令各三次。
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode NZ_EN.tex
+xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode NZ_ZH.tex
+EN 25 pages, sampled 1, 7, 24. ZH 23 pages, sampled 1, 8, 22. No evident clipping on those pages. Hyperref removes math commands from some PDF bookmarks. Check bookmarks and page breaks before submission.
+英文共 25 页，抽查 1、7、24 页。中文共 23 页，抽查 1、8、22 页。抽查页未见明显裁切。部分 PDF 书签中的数学命令被 hyperref 去掉，投稿前需校对书签和分页。

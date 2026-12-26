@@ -1,0 +1,3 @@
+all numeric tokens EN count 1483 ZH count 1486 EN extra {} ZH extra {'100': 2, '22': 1}
+isotope labels (A,element) EN count 411 ZH count 414 EN extra {} ZH extra {('100', 'Sn'): 2, ('22', 'O'): 1}
+tokens with isotope labels removed EN count 1072 ZH count 1072 EN extra {} ZH extra {}

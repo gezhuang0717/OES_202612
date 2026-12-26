@@ -1,0 +1,183 @@
+ok  alpha gap A=16: 2.4321 against 2.4321
+ok  alpha gap A=28: 3.0365 against 3.0365
+ok  alpha gap A=40: 1.9127 against 1.9127
+ok  alpha gap A=56: 5.3081 against 5.3081
+ok  alpha gap A=60: 0.1252 against 0.1252
+ok  alpha gap A=72: -0.5647 against -0.5647
+ok  alpha gap A=76: 0.2164 against 0.2164
+ok  alpha gap A=80: 0.3185 against 0.3185
+ok  alpha gap A=84: -0.3322 against -0.3322
+ok  alpha gap A=92: -0.6406 against -0.6406
+ok  alpha gap A=100: 9.0915 against 9.0915
+ok  d2n A=56: 8.3022 against 8.3022
+ok  d2p A=56: 9.2950 against 9.2950
+ok  d2n A=60: 4.9150 against 4.9150
+ok  d2p A=60: 5.8305 against 5.8305
+ok  d2n A=64: 4.7350 against 4.7350
+ok  d2p A=64: 5.4809 against 5.4809
+ok  d2n A=68: 4.4676 against 4.4676
+ok  d2p A=68: 5.4508 against 5.4508
+ok  d2n A=72: 4.2282 against 4.2282
+ok  d2p A=72: 4.9824 against 4.9824
+ok  remainder 16O: 0.0864 against 0.0864
+ok  remainder 28Si: 0.3454 against 0.3454
+ok  remainder 40Ca: 2.7101 against 2.7101
+ok  remainder 48Ca: 0.3173 against 0.3173
+ok  remainder 56Ni: 0.2548 against 0.2548
+ok  remainder 34Si: 2.5137 against 2.5137
+ok  remainder 208Pb: -0.0615 against -0.0615
+ok  remainder 100Sn: 0.8142 against 0.8142
+ok  A*W A=56: 60.6960 against 60.6960
+ok  A*W A=76: 48.5031 against 48.5031
+ok  mean A*W 20-76: 46.6467 against 46.6467
+ok  odd-odd dVpn 74Rb: 3.2932 against 3.2932
+ok  odd-odd dVpn 78Y: 1.8800 against 1.8800
+ok  A*Lambda1 A=62: 140.0050 against 140.0050
+ok  A*Lambda1 A=66: 147.0079 against 147.0079
+ok  A*Lambda1 A=74: 161.5036 against 161.5036
+ok  A*Lambda1 A=78: 153.7626 against 153.7626
+ok  A*Lambda1 A=82: 158.4215 against 158.4215
+ok  c A=74: 265.1420 against 265.1420
+ok  rung value A=86: -52425.2651 against -52425.2651
+ok  rung value A=90: -52758.0451 against -52758.0451
+ok  rung value A=94: -53545.4114 against -53545.4114
+ok  Coulomb slope against a uniform sphere, A=86: -11.8248 against -12.8830
+ok  Coulomb slope against a uniform sphere, A=90: -12.2506 against -13.3171
+ok  Coulomb slope against a uniform sphere, A=94: -12.6702 against -13.7447
+ok  Coulomb slope against a uniform sphere, A=98: -13.0839 against -14.1662
+ok  100Sn, same remainder: -56.5221 against -56.5221
+ok  100Sn, same ratio to the ridges: -56.7664 against -56.7664
+ok  100Sn, mean of the three estimates: -56.7053 against -56.7053
+ok  gain above the liquid drop from the two estimates of 100Sn: 1.0616 against 1.0616
+ok  cusp left in the remainder, A=16: -1.7362 against -1.7362
+ok  cusp left in the remainder, A=28: -0.2887 against -0.2887
+ok  cusp left in the remainder, A=56: -0.0347 against -0.0347
+ok  mean A*W 60-96 in HFB-27: 10.5373 against 10.5373
+ok  mean A*W 60-96 in BSkG4: 16.6455 against 16.6455
+ok  mean A*W 60-96 in KTUY05: 53.3695 against 53.3695
+ok  mean A*W 60-96 in HFB-D1M: 5.9225 against 5.9225
+ok  ladder, largest deviation from 3 (%): 6.3667 against 6.4000
+ok  ladder, mean ratio: 3.0946 against 3.0946
+ok  isospin ratio minimum: 2.9650 against 2.9646
+ok  isospin ratio maximum: 3.1910 against 3.1912
+ok  104Te covariance in 100Sn sensitivity: 0.2560 against 0.2556
+ok  104Te covariance in 100Sn remainder: 0.2570 against 0.2571
+ok  E(T=1) at 64Ge (keV): 2242.7688 against 2242.7690
+ok  T=2 state of 56Ni (keV): 9944.0000 against 9944.0000
+ok  126Pd from additivity: -50.7303 against -50.7303
+ok  S2p after 64Ge: 2.2449 against 2.2449
+ok  S_alpha 84Mo: 2.2059 against 2.2059
+ok  4W at 56Ni: 3.3571 against 3.4000
+ok  4W at 80Zr: 2.3500 against 2.4000
+ok  alpha gap 208Pb: 8.4389 against 8.4000
+ok  alpha gap 42Ca: -1.7477 against -1.7500
+ok  W from T(T+1): 38.0000 against 38.0000
+ok  share of 47: 0.8085 against 0.8000
+ok  56Ni over 80Zr: 16.6679 against 17.0000
+ok  A*W with 78Zr to 100 keV: 2.0000 against 2.0000
+ok  SU(4) ratio: 2.4000 against 2.4000
+ok  T(T+1) ratio: 3.0000 against 3.0000
+ok  kappa agreement: 0.0272 against 0.0300
+ok  80Zr mass: -54355.8600 against -54355.9000
+ok  92Pd mass: -54645.2320 against -54645.0000
+ok  its uncertainty: 25.2420 against 25.0000
+ok  rate function A=26, relative to the published value: 0.9996 against 1.0000
+ok  rate function A=42, relative to the published value: 0.9996 against 1.0000
+ok  rate function A=46, relative to the published value: 0.9994 against 1.0000
+ok  rate function A=54, relative to the published value: 0.9988 against 1.0000
+ok  rate function A=62, relative to the published value: 0.9982 against 1.0000
+ok  rate function A=74, relative to the published value: 0.9987 against 1.0000
+ok  S 78Y: 2.0076 against 2.0153
+ok  S 82Nb: 1.7509 against 1.7497
+ok  effective B(GT) 42Ti: 1.3133 against 1.3133
+ok  effective B(GT) 62Ge: 0.2481 against 0.2485
+ok  effective B(GT) 74Sr: 1.0300 against 1.0313
+ok  effective B(GT) 67Se: 0.0863 against 0.0872
+ok  half-life mass A=94: strength at this mass: 2.0000 against 2.0000
+ok  half-life mass A=98: strength at this mass: 2.0000 against 2.0000
+ok  95Cd: mirror value against Coulomb displacement energies, arXiv:2604.18287 (keV): -46761.7675 against -46765.0000
+ok  97In: mirror value against Coulomb displacement energies, arXiv:2604.18287 (keV): -47326.4917 against -47336.0000
+ok  99Sn: mirror value against Coulomb displacement energies, arXiv:2604.18287 (keV): -48032.6788 against -48044.0000
+ok  94Ag: d of the 7+ state (keV): 306.1645 against 306.1645
+ok  GT energy of 100Sn: -4.8703 against -4.8703
+ok  100Sn mass from GT energies: -56.5475 against -56.5475
+ok  B(GT) of 100Sn, this work: 4.7397 against 4.7893
+ok  B(GT) of 100Sn, AME2026: 9.3553 against 9.3332
+ok  N=50 gap at Cd: 1.0689 against 1.0689
+ok  N=50 gap at Sn with AME2026: 0.8658 against 0.8658
+ok  GT energy from the endpoint of 2019: -4.9320 against -4.9300
+ok  GT energy from the endpoint of 2012: -4.3120 against -4.3100
+ok  single-particle strength: 17.7778 against 17.8000
+ok  uncertainty of the 74Sr half-life (%): 9.4203 against 9.0000
+ok  uncertainty of the 78Y half-life (%): 9.2593 against 10.0000
+ok  error of S from the 78Y mass (%): 0.1579 against 0.2000
+ok  74Sr over 62Ge: 4.1492 against 4.0000
+ok  missing Fermi strength, 98In: 0.2338 against 0.2500
+ok  nuclei below the limit: 0.0000 against 0.0000
+ok  shell model, effective B(GT) 46Cr: 0.3937 against 0.3937
+ok  shell model, effective B(GT) 50Fe t3: 0.3640 against 0.3640
+ok  shell model, effective B(GT) 54Ni t3: 0.3061 against 0.3061
+ok  shell model, effective B(GT) 58Zn t5: 0.5529 against 0.5529
+ok  shell model, effective B(GT) 62Ge: 1.0908 against 1.0908
+ok  shell model, effective B(GT) 66Se g2: 0.7669 against 0.7670
+ok  shell model, effective B(GT) 42Ti gx: 2.1457 against 2.1457
+ok  shell model, effective B(GT) 46Cr gx: 0.4237 against 0.4237
+ok  shell model, effective B(GT) 50Fe t3 gx: 0.3889 against 0.3889
+ok  shell model, effective B(GT) 54Ni t3 gx: 0.3029 against 0.3029
+ok  shell model, effective B(GT) 58Zn t4 gx: 0.5324 against 0.5324
+ok  shell model, effective B(GT) 62Ge t7 gx: 0.3293 against 0.3293
+ok  shell model, effective B(GT) 66Se t10 gx: 0.6348 against 0.6348
+ok  minimum 100Sn / 98Cd: 1.2969 against 1.2969
+ok  ratio 100Sn / 98Cd: 1.3472 against 1.3472
+ok  B(GT) of 100Sn from the ratio: 3.9069 against 3.9069
+ok  62Ge, calculated over measured, called fourfold: 4.3886 against 4.0000
+ok  calculated strength of 98Cd, called 12: 11.9666 against 12.0000
+ok  median deviation of decay energies A<76: -0.9560 against -0.9560
+ok  too low by 2 sigma A<76: 10.0000 against 10.0000
+ok  too high by 2 sigma A<76: 11.0000 against 11.0000
+ok  median deviation of decay energies 76<=A<=90: -383.7070 against -383.7070
+ok  too low by 2 sigma 76<=A<=90: 18.0000 against 18.0000
+ok  too high by 2 sigma 76<=A<=90: 0.0000 against 0.0000
+ok  largest deviation (keV): -3216.2520 against -3216.2520
+ok  its mass number: 88.0000 against 88.0000
+ok  RIKEN decay energies, weighted mean (keV): -68.9430 against -68.9430
+ok  its uncertainty: 181.4620 against 181.4620
+ok  rejected energy A=90: standard deviations: 0.9151 against 0.9151
+ok  rejected energy A=94: standard deviations: 1.2064 against 1.2064
+ok  rejected energy A=98: standard deviations: -0.3301 against -0.3300
+ok  98In: 0.3 standard deviations: 0.3300 against 0.3000
+ok  decay energy required by the half-life of 98In: 12.4081 against 12.4081
+ok  replaced masses against N=Z+2, lowest (MeV): -0.1253 against -0.1253
+ok  replaced masses against N=Z+2, highest (MeV): 0.4382 against 0.4382
+ok  predictions below N=Z+2, lowest (MeV): 0.3053 against 0.3053
+ok  predictions below N=Z+2, highest (MeV): 0.9119 against 0.9119
+ok  70Br from its even-even neighbors (keV): -51892.6751 against -51892.6751
+ok  70Br: trap value, standard deviations: 5.0036 against 5.0036
+ok  strength of 70Br with the trap mass: 1.5335 against 1.5335
+ok  strength of 70Br with the adopted mass: 1.9924 against 1.9924
+ok  Q of 70Br from the trap mass in the table (keV): 10503.0000 against 10503.2520
+ok  alpha gap 96Cd with the mass of this work: 0.1401 against 0.1401
+ok  alpha gap 100Sn with the mass of this work: 8.5203 against 8.5203
+ok  A*W 100Sn with the mass of this work: 42.8348 against 42.8348
+ok  remainder 100Sn with the mass of this work: 0.2431 against 0.2431
+ok  100Sn: weighted decay energy (MeV): 7.4869 against 7.4869
+ok  100Sn: enlarged uncertainty (MeV): 0.3046 against 0.3046
+ok  curvature of the A=70 triplet with the trap mass (keV): -199.3650 against -199.3650
+ok  and with the adopted mass (keV): 309.0350 against 309.0350
+ok  rejected data: 1026.0000 against 1026.0000
+ok  data of AME2026: 15384.0000 against 15384.0000
+ok  labels B and C: 778.0000 against 778.0000
+ok  96Cd, two measurements (keV): 132.2722 against 132.2722
+ok  influence of the 74Rb decay energy on the ft value (%): 0.0200 against 0.0000
+numbers in the English text 1483, in the Chinese text 1486, different: {'100': 2, '22': 1}
+ok  EN isospin minimum in Sec. V: 1.0000 against 1.0000
+ok  EN shell minimum in Sec. X: 1.0000 against 1.0000
+ok  EN rendered ratlo: 1.0000 against 1.0000
+ok  EN rendered ratloSn: 1.0000 against 1.0000
+ok  EN rendered Q70Kr: 1.0000 against 1.0000
+ok  ZH isospin minimum in Sec. V: 1.0000 against 1.0000
+ok  ZH shell minimum in Sec. X: 1.0000 against 1.0000
+ok  ZH rendered ratlo: 1.0000 against 1.0000
+ok  ZH rendered ratloSn: 1.0000 against 1.0000
+ok  ZH rendered Q70Kr: 1.0000 against 1.0000
+PROBLEMS: 0

@@ -1,0 +1,21 @@
+Verified input 2013-HFB24.txt
+Verified input hfb17.lme
+Verified input hfb17.o2
+Verified input hfb24.o2
+Verified input hfb27.lme
+Verified input hfb27.o2
+Verified input jitr_mass_HFB24.dat
+Verified input mass.mas03
+Verified input mass.mas12
+Verified input nseos_hfb24.data
+Restored 2013-HFB24.txt
+Restored hfb17.lme
+Restored hfb17.o2
+Restored hfb24.o2
+Restored hfb27.lme
+Restored hfb27.o2
+Restored jitr_mass_HFB24.dat
+Restored mass.mas03
+Restored mass.mas12
+Restored nseos_hfb24.data
+Verified 10 files by byte count and SHA-256, 10 restored.

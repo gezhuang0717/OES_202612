@@ -1,0 +1,11 @@
+unchanged  273334c5239a2857d3e8332a9c8c5669ce17c5f013476b5d71d314987f4ee224  OES_ZH_illustrated.pdf
+unchanged  8cf085f7101725b98b32acbbbec8d21d88f9642ead269d590a606e94b466ad4e  OES_ZH_proposed.tex
+unchanged  ba0fb7b3d3e212f85e6c9c3c6b5925d70019e13ccb4ae37ab9430cc2dd1534d7  OES_EN_proposed.tex
+unchanged  339f830542ae47d6d0c30955d2e7af1bd07b93cec0286f8a0961ddaf39aa239d  figure_sources.zip
+unchanged  95c2ddb696797f821d54ec4e51368a699bb519322755a75b42588bc397dd2056  figures.csv
+unchanged  068e236696e8d2e07ffb129fceedc0bf061678a7ec2829a7ada0aa0b4635b063  ZH_pages.csv
+unchanged  228c719db7e7052edfb0ea71cf1ef6cfadcc18f5d2bb707c2da3cb917edfc9d1  ZH_build.log
+illustrated   ab26cde3353be33000b46fe3f4a19f5ec048753494802ad3879601aee7e6277f  OES_EN_illustrated.pdf
+illustrated_full   abfde7746b80ffac936f20b5180135b21a4aa21ed10065a7e6df040e8f01ea13  OES_EN_illustrated.pdf
+Pages where PyMuPDF extracted text differs: []
+Pages where grayscale raster differs at 0.65 scale: [30]

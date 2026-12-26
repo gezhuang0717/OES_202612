@@ -1,0 +1,30 @@
+Offline restoration tests, Python 3.12.16
+Verified input 2013-HFB24.txt
+Verified input hfb17.lme
+Verified input hfb17.o2
+Verified input hfb24.o2
+Verified input hfb27.lme
+Verified input hfb27.o2
+Verified input jitr_mass_HFB24.dat
+Verified input mass.mas03
+Verified input mass.mas12
+Verified input nseos_hfb24.data
+Restored 2013-HFB24.txt
+Restored hfb17.lme
+Restored hfb17.o2
+Restored hfb24.o2
+Restored hfb27.lme
+Restored hfb27.o2
+Restored jitr_mass_HFB24.dat
+Restored mass.mas03
+Restored mass.mas12
+Restored nseos_hfb24.data
+Verified 10 files by byte count and SHA-256, 10 restored.
+PASS  Ten restored files are byte-identical to local originals. No other manifest files created.
+PASS  Repeat run checked all hashes and left modification times unchanged.
+PASS  Changed destination rejected without overwrite even at equal byte count.
+PASS  Short destination rejected without overwrite.
+PASS  Destination symlink rejected.
+PASS  Invalid local source aborted staging without partial install.
+PASS  Unexpected schemes, hosts and authority fields rejected.
+All offline checks passed. Live retrieval was not tested.

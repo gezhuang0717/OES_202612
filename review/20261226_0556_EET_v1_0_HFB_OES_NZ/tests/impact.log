@@ -1,0 +1,6 @@
+sn old, new, both, shifted 82 67 63 23
+s2n old, new, both, shifted 90 78 77 37
+sp old, new, both, shifted 164 134 132 28
+s2p old, new, both, shifted 173 145 145 33
+All energies in keV. Common measured means anchor and every nonzero input available.
+29 observables 59043 matched rows 159776 paired kernel tests

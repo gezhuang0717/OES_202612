@@ -1,0 +1,37 @@
+{
+  "input": {
+    "data/chart_hints.yaml": "29f0c3e42964c8e099253dc6f935007ba3d1f0cc",
+    "data/nuclide_chart_labels.yaml": "2c5b7b93ca9339ce2baae85ed8b4df0582abb41c",
+    "static/data/massmodels-index.json": "cff791488e7892294543a67c38aae2b685808d6c",
+    "static/data/massmodels.json": "764d52f5fea11e3b0e0437f10c86a3e45fe445ba",
+    "static/data/massmodels/hfb17.json": "371401d0b9e3dbee39a522d412e69a0d2cc2772f",
+    "static/data/massmodels/hfb24.json": "150ff7c5d689a4cc87f6219b236dd8df936b5d2c",
+    "static/js/mass-surface.js": "dc7c1729bb196026ca29f3a7d2520bb0ed20117d",
+    "static/js/nuclide-chart.js": "a4639d9db4b5908522e28e47815e3b01987aef13",
+    "static/oes/atlas-chart.js": "e5ec7e6d8950e58dd81718bd26a6071345ddf9ce",
+    "static/oes/atlas.html": "9b8205125146cf0479c9c21cefbe05c867956a0c",
+    "static/oes/figures.html": "056c011eb008d13bb2c7d95d18d7ce8b03f7f1bc",
+    "tools/data/massmodels/SOURCES.md": "0b8d8b2a9a64564e246e7f1f6c538862601b2113",
+    "tools/data/massmodels/hfb17.txt": "ceedc3b64c6acd44aa5dc6c9bd8bc18572b21669",
+    "tools/data/massmodels/hfb24-source.json": "66f065c961a4c2f2e5fce63b63dba8cc31eb2594",
+    "tools/import_bruslib.py": "6a82ecc3ca7f379067a2695bb27d4bd138a0ba06",
+    "tools/make_mass_models.py": "f9bf26842ef6abba13b2c8ee28ce2972adb7ab6b",
+    "static/oes/paper/data/S33_precision.csv": null,
+    "tests/hfb_identity.test.cjs": null,
+    "tests/test_hfb_identity.py": null,
+    "tools/data/massmodels/hfb17-source.json": null,
+    "tools/import_hfb17.py": null
+  },
+  "verified": {
+    "igisol.github.io": {
+      "sha": "34748a9d8b214360984303cd6d8cacabe7d02277",
+      "checked": 21,
+      "mismatches": []
+    },
+    "traps.github.io": {
+      "sha": "029943820333d2c48de862168f890e8df1490a57",
+      "checked": 21,
+      "mismatches": []
+    }
+  }
+}

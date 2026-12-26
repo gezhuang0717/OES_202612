@@ -1,0 +1,137 @@
+[
+  {
+    "file": "2013-HFB24.txt",
+    "sha256": "8b610b2385e849c3ee57b4d691ad13afb8a3e92e454ba8b953d071fd393e99e7",
+    "bytes": 129294,
+    "git_blob": "8714a1dcd1713e37133bde702b4aaef82172f765",
+    "url": "https://raw.githubusercontent.com/jeromemargueron/nucleardatapy/997a5c74b8cef7229d5fe93e2e411aa00314b072/version-1.1/nucleardatapy/data/nuclei/masses/Theory/2013-HFB24.txt"
+  },
+  {
+    "file": "hfb17.lme",
+    "sha256": "40fea7a58bb5916595b88d7e0ebc2c50c8b7fd335c8053d9ddc47a0dbfec785e",
+    "bytes": 108928,
+    "git_blob": "4c17dfaccad3e2d061c81381c46cfadcb246c032",
+    "url": "https://raw.githubusercontent.com/Kaloyano/LISE-Linux-Examples/79d09d10d03a2374618ccc981f7ef842e1bf2347/lisecfg/LME/hfb17.lme"
+  },
+  {
+    "file": "hfb17.o2",
+    "sha256": "24ae96856317da1b7f8edc56bea682fc011672e33b13d8a7bf486dd20790c43f",
+    "bytes": 958504,
+    "git_blob": "fa29a527699aaf0168692714d7770c15f4d74ab0",
+    "url": "https://raw.githubusercontent.com/awsteiner/o2scl/d68532ff31e59dac65844c3d387e1388cb71a770/data/o2scl/nucmass/hfb17.o2"
+  },
+  {
+    "file": "hfb24.o2",
+    "sha256": "bd8db6aef2a28766db11d7d95e0fb8439eaf5ee6a84c8c8aa4947033abe2d8dc",
+    "bytes": 958504,
+    "git_blob": "d60f885cfaa55346911686b99877d718d689cf04",
+    "url": "https://raw.githubusercontent.com/awsteiner/o2scl/d68532ff31e59dac65844c3d387e1388cb71a770/data/o2scl/nucmass/hfb24.o2"
+  },
+  {
+    "file": "hfb27.lme",
+    "sha256": "946fd0860984914a8078142a278add7a0a715915cabaa474c867d97d2eb2151d",
+    "bytes": 108890,
+    "git_blob": "2f99a4b25f0057833d1ea786765e21d3eb0abc75",
+    "url": "https://raw.githubusercontent.com/Kaloyano/LISE-Linux-Examples/79d09d10d03a2374618ccc981f7ef842e1bf2347/lisecfg/LME/hfb27.lme"
+  },
+  {
+    "file": "hfb27.o2",
+    "sha256": "670b1bea4d7436819baa91d82ba87f60dad2fa3c1e3df432279b3427a088503d",
+    "bytes": 1081704,
+    "git_blob": "0a68c3013abc5968a42db8ad97c8b8dd6c143876",
+    "url": "https://raw.githubusercontent.com/awsteiner/o2scl/d68532ff31e59dac65844c3d387e1388cb71a770/data/o2scl/nucmass/hfb27.o2"
+  },
+  {
+    "file": "jitr_mass_HFB24.dat",
+    "sha256": "1055debe01379913e44b06c9d1d98f0859e9f362c82deb788c9235cc7299a339",
+    "bytes": 167840,
+    "git_blob": "4cb8edb728608a93107d4762e438911b096e9b4c",
+    "url": "https://raw.githubusercontent.com/beykyle/jitr/e9f7f61acb44a63acb204d2b364a8f85d88ae8db/src/data/mass_data/mass_HFB24.dat"
+  },
+  {
+    "file": "legacy_site17.txt",
+    "sha256": "7ccb50d1e4297bf05a0731d27fb871519cad97ed42edb8f7aafe936839a1b3ce",
+    "bytes": 210554,
+    "git_blob": "ceedc3b64c6acd44aa5dc6c9bd8bc18572b21669",
+    "url": "https://api.github.com/repos/gezhuang0717/gezhuang0717.github.io/git/blobs/ceedc3b64c6acd44aa5dc6c9bd8bc18572b21669"
+  },
+  {
+    "file": "legacy_site24.txt",
+    "sha256": "d6f15b329e345e113025fa02511a6b266a1ab830eff6d44440c3c161a33a630e",
+    "bytes": 158196,
+    "git_blob": "6927c6a72df44bd6b60f1d62c6a6ebdf01a7c1e9",
+    "url": "https://api.github.com/repos/gezhuang0717/gezhuang0717.github.io/git/blobs/6927c6a72df44bd6b60f1d62c6a6ebdf01a7c1e9"
+  },
+  {
+    "file": "legacy_site27.txt",
+    "sha256": "880ec4813caeb931f9a663fcfec58ae413f205739b2fb9263cacfeb0627a0953",
+    "bytes": 158143,
+    "git_blob": "19b69d0d1b5b8d0c4ed45e351b589f7f2eb27f14",
+    "url": "https://api.github.com/repos/gezhuang0717/gezhuang0717.github.io/git/blobs/19b69d0d1b5b8d0c4ed45e351b589f7f2eb27f14"
+  },
+  {
+    "file": "legacy_site_ripl4-hfb27.json",
+    "sha256": "f1240b676b71a19dec42730961a0c5fbe85021f0cd4afd6f62ad33838998149c",
+    "bytes": 200733,
+    "git_blob": "1655802680b46ea36c22a06e91b53290e0cd9e20",
+    "url": "https://api.github.com/repos/gezhuang0717/gezhuang0717.github.io/git/blobs/1655802680b46ea36c22a06e91b53290e0cd9e20"
+  },
+  {
+    "file": "mass-hfb27.dat",
+    "sha256": "a263384708c67e00c696fc1c0ab68633903b61dfb81a65766be8ce179b9beebf",
+    "bytes": 695573,
+    "git_blob": "8051750c62c3bee4f06007f162d9f8f6375a4489",
+    "url": "https://raw.githubusercontent.com/IAEA-NDS/RIPL-4/ef97ec77008f2728da708221abfacf4ad01ef08a/masses/mass-hfb27.dat"
+  },
+  {
+    "file": "mass-hfb27.readme",
+    "sha256": "052a5d85a268b389c978f8216f624ca92571a35e7e30cb8b8ec4b6a00e4293f6",
+    "bytes": 3153,
+    "git_blob": "8f00204551e2727827e1bdb63b8c591b65b11f2e",
+    "url": "https://raw.githubusercontent.com/IAEA-NDS/RIPL-4/ef97ec77008f2728da708221abfacf4ad01ef08a/masses/mass-hfb27.readme"
+  },
+  {
+    "file": "mass.mas03",
+    "sha256": "33405560376f2adfb190beec44213523ec79149804df94e436d608019a4c70d1",
+    "bytes": 387460,
+    "git_blob": null,
+    "url": "https://amdc.impcas.ac.cn/masstables/Ame2003/mass.mas03"
+  },
+  {
+    "file": "mass.mas12",
+    "sha256": "81e887c71c2c54c76caea36fd861b195a7f3eeb77d04b520e05fa97e0eedd7f3",
+    "bytes": 408663,
+    "git_blob": null,
+    "url": "https://amdc.impcas.ac.cn/masstables/Ame2012/mass.mas12"
+  },
+  {
+    "file": "nseos_hfb24.data",
+    "sha256": "e79a887b4e6424e07a277214f905ec3213e525a3203716b4d6f090b4d1007c69",
+    "bytes": 111537,
+    "git_blob": "2e372716cb4e2a4c9aaed1711d670acbb0815c24",
+    "url": "https://raw.githubusercontent.com/thomascarreau/NSEoS/e7657f8b0eb28eb015c93a7f7e1d134db8bca20d/source/input/mass_tables/hfb24.data"
+  },
+  {
+    "file": "nz_models.csv",
+    "sha256": "ddcd0521663a8b0e66a2b3d7c030e15174a580f0a5f4952d644a54e3430e1e94",
+    "bytes": 338545,
+    "git_blob": "910e730cde42aae5799f1d943548f5c98f083bfb",
+    "url": "https://api.github.com/repos/gezhuang0717/OES_202612/git/blobs/910e730cde42aae5799f1d943548f5c98f083bfb",
+    "path": "N equals Z paper/inputs/mass models.csv"
+  },
+  {
+    "file": "oes_models.csv",
+    "sha256": "9e55b0b44edda26ada4528da76fb8e4097fa57be8a86be3111363986f827cd39",
+    "bytes": 349374,
+    "git_blob": "74ecc33fd192dc1a55625b1f162d00d5affc8c40",
+    "url": "https://api.github.com/repos/gezhuang0717/OES_202612/git/blobs/74ecc33fd192dc1a55625b1f162d00d5affc8c40",
+    "path": "Revision 2026-12-22/inputs/model_masses.csv"
+  },
+  {
+    "file": "riplLicense.md",
+    "sha256": "3b194824a30d3f5d01e5003d48d3e83b1574bbb55425f08aef2faf79c23ac287",
+    "bytes": 846,
+    "git_blob": "fc9ce6a7b9fe7ced0f40291d6ad95ddd42c792f5",
+    "url": "https://raw.githubusercontent.com/IAEA-NDS/RIPL-4/ef97ec77008f2728da708221abfacf4ad01ef08a/LICENSE.md"
+  }
+]

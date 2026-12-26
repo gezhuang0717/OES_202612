@@ -1,0 +1,331 @@
+{
+  "HFB27_controls": {
+    "RIPL4_vs_site_RIPL4": 10175,
+    "sentinel_beta2_null": 196,
+    "site27_exact_LISE": 8386,
+    "site27_minus_RIPL4": {
+      "n": 8386,
+      "exact": 831,
+      "le5": 8386,
+      "le15": 8386,
+      "mean_keV": 0.001789,
+      "rms_keV": 2.944454,
+      "max_abs_keV": 5
+    },
+    "O2scl27_minus_site27": {
+      "n": 8385,
+      "exact": 3212,
+      "le5": 3212,
+      "le15": 3732,
+      "mean_keV": -74.267144,
+      "rms_keV": 336.371409,
+      "max_abs_keV": 4960
+    },
+    "papers": {
+      "oes_models.csv": {
+        "Zmax": 110,
+        "RIPL4_exact": 8507,
+        "vs_site27": {
+          "n": 8386,
+          "exact": 831,
+          "le5": 8386,
+          "le15": 8386,
+          "mean_keV": -0.001789,
+          "rms_keV": 2.944454,
+          "max_abs_keV": 5
+        }
+      },
+      "nz_models.csv": {
+        "Zmax": 84,
+        "RIPL4_exact": 5545,
+        "vs_site27": {
+          "n": 5483,
+          "exact": 569,
+          "le5": 5483,
+          "le15": 5483,
+          "mean_keV": 0.029911,
+          "rms_keV": 2.9414,
+          "max_abs_keV": 5
+        }
+      }
+    },
+    "legacy17_minus_site24_Z8to109": {
+      "n": 8281,
+      "exact": 840,
+      "le5": 8281,
+      "le15": 8281,
+      "mean_keV": -0.016785,
+      "rms_keV": 2.897829,
+      "max_abs_keV": 5
+    },
+    "legacy17_minus_RIPL4_Z110to124": {
+      "n": 1704,
+      "exact": 1256,
+      "le5": 1704,
+      "le15": 1704,
+      "mean_keV": -0.014085,
+      "rms_keV": 1.555695,
+      "max_abs_keV": 5
+    },
+    "beta_accepted_pairs_Z8to109": 8281,
+    "beta_accepted_pairs_Z110to124": 1704
+  },
+  "checked_input_files": 19,
+  "LISE_HFB17_exact": 8388,
+  "HFB24_site_exact_in_each_external_text_table": 8392,
+  "tabulated_energy_checks": {
+    "HFB17": {
+      "Neutron separation energy": {
+        "n": 8284,
+        "max_abs_keV": 11.31714
+      },
+      "Proton separation energy": {
+        "n": 8140,
+        "max_abs_keV": 11.02941
+      },
+      "Beta-decay energy": {
+        "n": 8040,
+        "max_abs_keV": 10
+      }
+    },
+    "HFB24_O2scl": {
+      "Neutron separation energy": {
+        "n": 8285,
+        "max_abs_keV": 11.31714
+      },
+      "Proton separation energy": {
+        "n": 8141,
+        "max_abs_keV": 11.02941
+      },
+      "Beta-decay energy": {
+        "n": 8041,
+        "max_abs_keV": 10
+      }
+    }
+  },
+  "AME_minus_model": {
+    "2003": {
+      "legacy_site17": {
+        "n": 2149,
+        "exact": 0,
+        "le5": 11,
+        "le15": 50,
+        "mean_keV": -40.704712,
+        "rms_keV": 563.593362,
+        "max_abs_keV": 2798.449
+      },
+      "HFB17": {
+        "n": 2149,
+        "exact": 0,
+        "le5": 12,
+        "le15": 48,
+        "mean_keV": -19.021604,
+        "rms_keV": 581.205541,
+        "max_abs_keV": 2776.946
+      },
+      "HFB24_O2scl": {
+        "n": 2149,
+        "exact": 0,
+        "le5": 20,
+        "le15": 63,
+        "mean_keV": -27.141659,
+        "rms_keV": 566.414607,
+        "max_abs_keV": 2802.449
+      },
+      "HFB24_site": {
+        "n": 2149,
+        "exact": 0,
+        "le5": 11,
+        "le15": 54,
+        "mean_keV": -40.757295,
+        "rms_keV": 563.636398,
+        "max_abs_keV": 2802.449
+      }
+    },
+    "2012": {
+      "legacy_site17": {
+        "n": 2353,
+        "exact": 0,
+        "le5": 8,
+        "le15": 53,
+        "mean_keV": -24.986622,
+        "rms_keV": 545.903832,
+        "max_abs_keV": 2798.391
+      },
+      "HFB17": {
+        "n": 2353,
+        "exact": 0,
+        "le5": 13,
+        "le15": 48,
+        "mean_keV": 1.890981,
+        "rms_keV": 575.761988,
+        "max_abs_keV": 2767.614
+      },
+      "HFB24_O2scl": {
+        "n": 2353,
+        "exact": 0,
+        "le5": 15,
+        "le15": 57,
+        "mean_keV": -11.615181,
+        "rms_keV": 549.059513,
+        "max_abs_keV": 2802.391
+      },
+      "HFB24_site": {
+        "n": 2353,
+        "exact": 0,
+        "le5": 10,
+        "le15": 51,
+        "mean_keV": -24.751603,
+        "rms_keV": 546.12472,
+        "max_abs_keV": 2802.391
+      }
+    }
+  },
+  "model_comparisons": {
+    "legacy_site17 minus HFB17": {
+      "all": {
+        "n": 8387,
+        "exact": 8,
+        "le5": 67,
+        "le15": 196,
+        "mean_keV": 491.519614,
+        "rms_keV": 1093.520113,
+        "max_abs_keV": 11713
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 4,
+        "le5": 34,
+        "le15": 115,
+        "mean_keV": 21.683108,
+        "rms_keV": 352.80147,
+        "max_abs_keV": 4980
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 4,
+        "le5": 38,
+        "le15": 125,
+        "mean_keV": 26.877603,
+        "rms_keV": 352.285674,
+        "max_abs_keV": 4980
+      }
+    },
+    "legacy_site17 minus HFB24_site": {
+      "all": {
+        "n": 8392,
+        "exact": 840,
+        "le5": 8281,
+        "le15": 8281,
+        "mean_keV": 46.587822,
+        "rms_keV": 561.740658,
+        "max_abs_keV": 11353
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 217,
+        "le5": 2149,
+        "le15": 2149,
+        "mean_keV": -0.052583,
+        "rms_keV": 2.850143,
+        "max_abs_keV": 5
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 238,
+        "le5": 2351,
+        "le15": 2351,
+        "mean_keV": 0.235019,
+        "rms_keV": 10.94566,
+        "max_abs_keV": 488
+      }
+    },
+    "HFB17 minus HFB24_O2scl": {
+      "all": {
+        "n": 8387,
+        "exact": 68,
+        "le5": 68,
+        "le15": 200,
+        "mean_keV": -313.698581,
+        "rms_keV": 888.19969,
+        "max_abs_keV": 4980
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 37,
+        "le5": 37,
+        "le15": 117,
+        "mean_keV": -8.120056,
+        "rms_keV": 353.124918,
+        "max_abs_keV": 4980
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 38,
+        "le5": 38,
+        "le15": 123,
+        "mean_keV": -13.506162,
+        "rms_keV": 352.699142,
+        "max_abs_keV": 4980
+      }
+    },
+    "HFB24_O2scl minus HFB24_site": {
+      "all": {
+        "n": 8388,
+        "exact": 2158,
+        "le5": 2158,
+        "le15": 2860,
+        "mean_keV": -131.189795,
+        "rms_keV": 327.694691,
+        "max_abs_keV": 4090
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 1428,
+        "le5": 1428,
+        "le15": 1692,
+        "mean_keV": -13.615635,
+        "rms_keV": 53.96602,
+        "max_abs_keV": 1160
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 1556,
+        "le5": 1556,
+        "le15": 1847,
+        "mean_keV": -13.136422,
+        "rms_keV": 49.858704,
+        "max_abs_keV": 1160
+      }
+    },
+    "HFB17 minus HFB24_site": {
+      "all": {
+        "n": 8387,
+        "exact": 60,
+        "le5": 60,
+        "le15": 191,
+        "mean_keV": -444.904018,
+        "rms_keV": 959.71357,
+        "max_abs_keV": 4980
+      },
+      "AME2003": {
+        "n": 2149,
+        "exact": 32,
+        "le5": 32,
+        "le15": 114,
+        "mean_keV": -21.735691,
+        "rms_keV": 352.818935,
+        "max_abs_keV": 4980
+      },
+      "AME2012": {
+        "n": 2353,
+        "exact": 36,
+        "le5": 36,
+        "le15": 123,
+        "mean_keV": -26.642584,
+        "rms_keV": 352.434132,
+        "max_abs_keV": 4980
+      }
+    }
+  }
+}
